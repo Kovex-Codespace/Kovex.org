@@ -41,6 +41,28 @@ button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight
 .brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:.04em}
 .nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
 .nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:.9rem;padding:10px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+/* hamburger (mobile only) */
+.hamburger{display:none;margin-left:auto;width:48px;height:48px;min-height:48px;padding:0;border-radius:12px;background:var(--panel);border:1.5px solid var(--line);color:var(--ink);align-items:center;justify-content:center;flex:none}
+.hamburger:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.hamburger-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:22px}
+.hamburger-box span{display:block;width:22px;height:2.5px;border-radius:999px;background:currentColor;transition:transform .22s ease,opacity .18s ease}
+.topbar-in.menu-open .hamburger-box span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.topbar-in.menu-open .hamburger-box span:nth-child(2){opacity:0}
+.topbar-in.menu-open .hamburger-box span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+@media(max-width:860px){
+  .topbar-in{flex-wrap:wrap;gap:10px;padding:10px 14px}
+  .brand{flex:1 1 auto;min-width:0}
+  .brand>div:last-child{line-height:1.25;white-space:nowrap}
+  .hamburger{display:inline-flex}
+  .topbar-in .nav,.topbar-in .kx-top{display:none;width:100%}
+  .topbar-in.menu-open .nav{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-left:0;padding-top:2px}
+  .topbar-in.menu-open .nav a{display:flex;align-items:center;min-height:48px;padding:12px 16px;border-radius:12px;font-size:1rem}
+  .topbar-in.menu-open .kx-top{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:2px 0 6px}
+  .topbar-in.menu-open .kx-top .kx-official{display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 16px;border-radius:12px;font-size:.95rem;text-align:center}
+  .topbar-in.menu-open .kx-top .kx-userchip{justify-content:flex-start;min-height:48px;padding:6px 14px 6px 6px}
+  .topbar-in.menu-open .kx-top #kxTopBtn{width:100%;min-height:48px;padding:12px 16px;font-size:.95rem}
+}
+@media(prefers-reduced-motion:reduce){.hamburger-box span{transition:none}}
 /* hero */
 .hero{padding:28px 0 8px;display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
 @media(max-width:760px){.hero{grid-template-columns:1fr}}
@@ -131,6 +153,7 @@ summary{cursor:pointer;font-weight:800;min-height:36px}
 .kx-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .kx-official{text-decoration:none;font-weight:800;font-size:.88rem;padding:10px 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
 .kx-userchip{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-weight:800;font-size:.88rem}
+.kx-userchip[hidden]{display:none}
 .kx-userchip img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--panel2)}
 .kx-badge{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:900;letter-spacing:.05em;vertical-align:middle}
 @media(prefers-color-scheme:dark){.kx-badge{color:#06231e}}
@@ -162,10 +185,11 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
 <body>
 <header class="topbar"><div class="topbar-in">
   <div class="brand"><div class="brand-mark">Aa</div><div>language room<small>powered by Kovex</small></div></div>
-  <nav class="nav">
+  <button class="hamburger" id="menuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mainNav kxTop"><span class="hamburger-box" aria-hidden="true"><span></span><span></span><span></span></span></button>
+  <nav class="nav" id="mainNav" aria-label="ページ内メニュー">
     <a href="#account">Kovex ID</a><a href="#translate">翻訳</a><a href="#words">単語帳</a><a href="#quiz">クイズ</a><a href="#tests">テスト作成</a><a href="#print">印刷・問題用紙</a>
   </nav>
-  <div class="kx-top">
+  <div class="kx-top" id="kxTop">
     <a class="kx-official" href="https://kovex-org.onrender.com/" target="_blank" rel="noopener">Kovex公式サイト ↗</a>
     <span class="kx-userchip" id="kxChip" hidden><img id="kxChipAvatar" alt=""><span id="kxChipName"></span></span>
     <button class="btn-primary btn-small" id="kxTopBtn" type="button">Kovex IDでログイン</button>
@@ -917,6 +941,42 @@ auth.onAuthStateChanged(function(user){
     setMsg($("kxProfileMsg"),"プロフィールの読み込みに失敗しました。Firestoreのルール公開をご確認ください。",false);
   });
 });
+})();
+</script>
+<script>
+(function(){
+"use strict";
+var btn=document.getElementById("menuBtn");
+var bar=btn?btn.closest(".topbar-in"):null;
+if(!btn||!bar)return;
+function setOpen(open){
+  bar.classList.toggle("menu-open",open);
+  btn.setAttribute("aria-expanded",open?"true":"false");
+  btn.setAttribute("aria-label",open?"メニューを閉じる":"メニューを開く");
+}
+btn.addEventListener("click",function(){
+  setOpen(!bar.classList.contains("menu-open"));
+});
+/* メニュー内のリンク／ログインボタンを押したら閉じる（スマホで遷移先が見えるように） */
+bar.addEventListener("click",function(e){
+  var t=e.target;
+  var link=(t&&t.closest)?t.closest("#mainNav a, #kxTopBtn"):null;
+  if(link)setOpen(false);
+});
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&bar.classList.contains("menu-open")){setOpen(false);btn.focus();}
+});
+document.addEventListener("click",function(e){
+  if(!bar.classList.contains("menu-open"))return;
+  if(!bar.contains(e.target))setOpen(false);
+});
+/* 幅が広くなったらメニュー状態をリセット（PC表示へ戻す） */
+if(window.matchMedia){
+  var mq=window.matchMedia("(max-width: 860px)");
+  var onChange=function(ev){if(!ev.matches)setOpen(false);};
+  if(mq.addEventListener)mq.addEventListener("change",onChange);
+  else if(mq.addListener)mq.addListener(onChange);
+}
 })();
 </script>
 </body>
