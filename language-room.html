@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>language room (powered by Kovex)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f0; --panel:#ffffff; --panel2:#e6ede9; --ink:#13211d; --muted:#5a6b65; --line:#cbd8d2;
+  --teal:#0b6b5e; --teal-dark:#084f46; --amber:#e9a426; --amber-soft:#fff3d6; --red:#c0392b; --green:#178a4c;
+  --paper:#ffffff; --paper-ink:#111111;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0e1714; --panel:#16231f; --panel2:#1c2e28; --ink:#edf5f1; --muted:#a7bab2; --line:#2e443c; --teal:#2dd4bf; --teal-dark:#99f6e4; --amber:#f5b942; --amber-soft:#3a2f14; --paper:#ffffff; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans JP",system-ui,sans-serif;line-height:1.6}
+a{color:var(--teal)}
+button,input,select,textarea{font:inherit}
+button,select,input,textarea{ min-height:44px }
+button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:800}
+.btn-primary{background:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.btn-primary{color:#06231e}}
+.btn-primary:hover{background:var(--teal-dark);color:#fff}
+.btn-amber{background:var(--amber);color:#231a00}
+.btn-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn-small{padding:7px 13px;font-size:.88rem;min-height:38px}
+.btn-danger{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+/* header */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--teal);color:#fff;display:grid;place-items:center;font-family:"DM Mono",monospace;font-size:18px}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;letter-spacing:.04em}
+.nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.nav a{text-decoration:none;color:var(--ink);font-weight:700;font-size:.9rem;padding:10px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+/* hero */
+.hero{padding:28px 0 8px;display:grid;grid-template-columns:1.25fr .75fr;gap:18px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.hero h1{font-family:"Noto Serif JP",serif;font-size:clamp(1.9rem,5vw,3.1rem);line-height:1.15;margin:6px 0 10px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%, var(--amber) 62%)}
+.hero p{color:var(--muted);margin:0;max-width:56ch}
+.kicker{font-family:"DM Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.hero-card{background:var(--teal);color:#fff;border-radius:var(--radius);padding:20px}
+.hero-card h2{margin:0 0 8px;font-size:1.05rem}
+.hero-card ol{margin:0;padding-left:1.2em;font-size:.92rem}
+.hero-card li{margin:5px 0}
+/* sections */
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-top:20px}
+section.card>h2{font-family:"Noto Serif JP",serif;font-size:1.45rem;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.num{font-family:"DM Mono",monospace;background:var(--amber);color:#231a00;font-size:.8rem;width:30px;height:30px;border-radius:50%;display:inline-grid;place-items:center;flex:none}
+.sub{color:var(--muted);margin:0 0 16px;font-size:.94rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+label.f{display:block;font-weight:800;font-size:.88rem;margin-bottom:6px}
+input[type=text],input[type=date],select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--panel);color:var(--ink)}
+textarea{resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:none}
+.row .grow{flex:1 1 160px}
+.hint{font-size:.83rem;color:var(--muted)}
+.status{font-size:.9rem;font-weight:700}
+.status.ok{color:var(--green)} .status.err{color:var(--red)}
+.langbar{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:12px}
+.langbar .grow{flex:1 1 140px}
+.swap{align-self:center}
+/* word list */
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:14px}
+.word-item{border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:var(--panel2)}
+.word-item.is-sentence{grid-column:1 / -1;background:var(--panel);border-color:var(--teal)}
+.word-item .a{font-weight:900;font-size:1.05rem;word-break:break-word}
+.word-item.is-sentence .a{font-weight:700;line-height:1.55}
+.word-item .b{color:var(--teal);font-weight:700;word-break:break-word}
+.word-item.is-sentence .b{line-height:1.55}
+.word-item .kind{display:inline-block;border-radius:999px;padding:1px 9px;font-size:.7rem;font-weight:900;letter-spacing:.05em;margin-bottom:6px}
+.word-item .kind-word{background:var(--panel);border:1px solid var(--line);color:var(--muted)}
+.word-item .kind-sentence{background:var(--teal);color:#fff}
+@media(prefers-color-scheme:dark){.word-item .kind-sentence{color:#06231e}}
+.word-item .note{font-size:.83rem;color:var(--muted);word-break:break-word}
+.word-item .ops{display:flex;gap:6px;margin-top:8px}
+.tag{display:inline-block;background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:1px 9px;font-size:.72rem;font-weight:800}
+/* quiz */
+.progress{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--teal);width:0%}
+.quizbox{border:1.5px dashed var(--line);border-radius:16px;padding:20px;margin-top:14px;text-align:center}
+.quiz-q{font-family:"Noto Serif JP",serif;font-size:clamp(1.5rem,4vw,2.2rem);font-weight:900;margin:8px 0}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;text-align:left}
+@media(max-width:560px){.choices{grid-template-columns:1fr}}
+.choice{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;text-align:left;width:100%}
+.choice.correct{border-color:var(--green);background:#dcfce7;color:#14532d}
+.choice.wrong{border-color:var(--red);background:#fee2e2;color:#7f1d1d}
+.flash{perspective:800px}
+.flash-inner{border-radius:16px;background:var(--teal);color:#fff;padding:34px 18px;cursor:pointer;min-height:170px;display:grid;place-items:center;text-align:center}
+.flash-inner .big{font-family:"Noto Serif JP",serif;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:900}
+.flash-inner small{opacity:.85}
+.mode-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.mode-tabs button{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line)}
+.mode-tabs button.active{background:var(--ink);color:var(--bg)}
+/* print sheets */
+.sheets{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+@media(max-width:860px){.sheets{grid-template-columns:1fr}}
+.sheet{background:var(--paper);color:var(--paper-ink);border-radius:6px;padding:26px 24px;box-shadow:0 8px 28px rgba(0,0,0,.14);font-size:.92rem}
+.sheet h3{font-family:"Noto Serif JP",serif;font-size:1.25rem;margin:0 0 4px;text-align:center}
+.sheet .meta{display:flex;gap:14px;flex-wrap:wrap;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px;font-size:.86rem}
+.sheet .meta span{white-space:nowrap}
+.sheet ol{padding-left:1.4em;margin:0}
+.sheet li{margin:0 0 14px}
+.sheet .blank{display:block;border-bottom:1px solid #999;height:1.5em;margin-top:4px}
+.sheet .ans{font-weight:700}
+.sheet .sheet-label{font-family:"DM Mono",monospace;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;text-align:center;color:#555}
+/* test builder */
+.pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:12px}
+.pick-item{text-align:left;background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;width:100%}
+.pick-item .pb{display:block;color:var(--teal);font-weight:700;font-size:.9rem}
+.pick-item .st{float:right;font-size:.75rem;font-weight:900;border-radius:999px;padding:1px 9px;background:var(--panel);border:1px solid var(--line)}
+.pick-item.selected{border-color:var(--teal);background:var(--amber-soft)}
+.pick-item.selected .st{background:var(--teal);color:#fff;border-color:var(--teal)}
+.test-card{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel2);margin-top:10px}
+.test-card .tname{font-weight:900;font-size:1.05rem}
+.test-card .tmeta{font-size:.85rem;color:var(--muted)}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:12px}
+summary{cursor:pointer;font-weight:800;min-height:36px}
+/* Kovex ID / Kovex link */
+.kx-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.kx-official{text-decoration:none;font-weight:800;font-size:.88rem;padding:10px 12px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.kx-userchip{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-weight:800;font-size:.88rem}
+.kx-userchip img{width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--panel2)}
+.kx-badge{display:inline-block;background:var(--teal);color:#fff;border-radius:999px;padding:2px 10px;font-size:.72rem;font-weight:900;letter-spacing:.05em;vertical-align:middle}
+@media(prefers-color-scheme:dark){.kx-badge{color:#06231e}}
+.kx-panel{border:1.5px solid var(--teal);border-radius:16px;padding:18px;background:var(--panel2)}
+.kx-hello{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.kx-hello img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:var(--panel);border:1px solid var(--line)}
+.kx-hello .who{font-weight:900;font-size:1.15rem}
+.kx-meta{font-size:.83rem;color:var(--muted);word-break:break-all}
+.kx-svc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+@media(max-width:760px){.kx-svc{grid-template-columns:1fr}}
+.kx-svc a,.kx-svc .here{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--panel)}
+.kx-svc a:hover{border-color:var(--teal)}
+.kx-svc h3{margin:0 0 4px;font-size:1rem}
+.kx-svc p{margin:0;font-size:.85rem;color:var(--muted)}
+.kx-svc .go{font-weight:900;color:var(--teal);font-size:.85rem}
+.kx-svc .here{border-color:var(--teal);background:var(--amber-soft)}
+input[type=email],input[type=password]{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--panel);color:var(--ink)}
+footer{color:var(--muted);font-size:.85rem;text-align:center;padding:26px 0 0}
+footer nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+#printArea{display:none}
+@media print{
+  body>*{display:none !important}
+  body>#printArea{display:block !important}
+  #printArea .sheet{box-shadow:none;border-radius:0}
+}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><div class="brand-mark">Aa</div><div>language room<small>powered by Kovex</small></div></div>
+  <nav class="nav">
+    <a href="#account">Kovex ID</a><a href="#translate">翻訳</a><a href="#words">単語帳</a><a href="#quiz">クイズ</a><a href="#tests">テスト作成</a><a href="#print">印刷・問題用紙</a>
+  </nav>
+  <div class="kx-top">
+    <a class="kx-official" href="https://kovex-org.onrender.com/" target="_blank" rel="noopener">Kovex公式サイト ↗</a>
+    <span class="kx-userchip" id="kxChip" hidden><img id="kxChipAvatar" alt=""><span id="kxChipName"></span></span>
+    <button class="btn-primary btn-small" id="kxTopBtn" type="button">Kovex IDでログイン</button>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">Kovex Language Learning</div>
+      <h1>言葉を集めて、<br><em>自分の問題</em>にする。</h1>
+      <p>翻訳して調べる、単語や文をためる、ワンクリックでテスト問題に変える。授業の小テストから自習用ドリルまで、問題用紙と解答用紙を別々に印刷できます。</p>
+      <p style="margin-top:12px"><span class="kx-badge">Kovex公式サービス</span>　<a href="https://kovex-org.onrender.com/" target="_blank" rel="noopener"><strong>Kovex公式サイト</strong></a> と連携する、Kovexの語学学習アプリです。<a href="#account"><strong>Kovex ID</strong></a>（公式サイト・G-HUBと共通のアカウント）でログインできます。</p>
+    </div>
+    <aside class="hero-card"><h2>使い方（3ステップ）</h2><ol>
+      <li>翻訳ツールで分からない言葉を調べる</li>
+      <li>「単語帳」に 単語・文 ⇄ 訳 のペアを追加する</li>
+      <li>クイズで練習し、問題用紙・解答用紙を印刷する</li>
+    </ol></aside>
+  </div>
+
+  <!-- 0 KOVEX ID -->
+  <section class="card" id="account">
+    <h2><span class="num">K</span>Kovex ID — ログイン＆マイページ</h2>
+    <p class="sub">Kovex IDは、<a href="https://kovex-org.onrender.com/" target="_blank" rel="noopener">Kovex公式サイト</a>・<a href="https://ghub-zka1.onrender.com/" target="_blank" rel="noopener">G-HUB</a>・language room で共通して使えるアカウントです。公式サイトやG-HUBで作ったアカウントが、そのままここでも使えます。ログインしなくても、翻訳・単語帳・クイズ・問題用紙は今までどおりすべて使えます。</p>
+
+    <div id="kxLoggedOut">
+      <div class="kx-panel">
+        <p style="margin:0 0 12px"><strong>ログイン方法を選んでください</strong>（Kovex公式サイト・G-HUBと同じ3方式です）</p>
+        <div class="row">
+          <button class="btn-primary" id="kxGoogleBtn" type="button">Googleでログイン</button>
+          <button class="btn-ghost" id="kxGithubBtn" type="button">GitHubでログイン</button>
+        </div>
+        <div class="grid2" style="margin-top:14px">
+          <div><label class="f" for="kxEmail">メールアドレス</label><input type="email" id="kxEmail" autocomplete="email" placeholder="例：you@example.com"></div>
+          <div><label class="f" for="kxPassword">パスワード</label><input type="password" id="kxPassword" autocomplete="current-password" placeholder="6文字以上"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn-primary" id="kxEmailLoginBtn" type="button">メールでログイン</button>
+          <button class="btn-amber" id="kxEmailSignupBtn" type="button">新規登録</button>
+          <button class="btn-ghost btn-small" id="kxResetBtn" type="button">パスワードを忘れた方（再設定メール）</button>
+        </div>
+        <p class="status" id="kxMsg" role="status" style="margin:10px 0 0"></p>
+        <p class="hint" style="margin:8px 0 0">パスワードは認証基盤（Firebase）が管理し、Kovexがパスワードそのものを知ることはありません。新規登録の方は、確認のためメールが届く場合があります。</p>
+      </div>
+    </div>
+
+    <div id="kxLoggedIn" hidden>
+      <div class="kx-panel">
+        <div class="kx-hello">
+          <img id="kxAvatar" alt="プロフィール画像">
+          <div>
+            <div class="who"><span id="kxHello">マイページ</span> さん <span class="kx-badge">Kovex ID ログイン中</span></div>
+            <div class="kx-meta">メール：<span id="kxEmailView">-</span> ／ 登録日：<span id="kxCreated">-</span><br>ユーザーID：<span id="kxUid">-</span></div>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:14px">
+          <div><label class="f" for="kxDisplayName">表示名（Kovex各サービス共通）</label><input type="text" id="kxDisplayName" placeholder="例：ことば好きのタロウ"></div>
+          <div><label class="f" for="kxBio">自己紹介（任意）</label><input type="text" id="kxBio" placeholder="例：英語を勉強中です"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn-primary" id="kxSaveBtn" type="button">プロフィールを保存</button>
+          <button class="btn-ghost" id="kxLogoutBtn" type="button">ログアウト</button>
+          <span class="status" id="kxProfileMsg" role="status"></span>
+        </div>
+        <p class="hint" style="margin:10px 0 0">学習データ（単語帳・自作テスト）は今までどおりこのブラウザに保存されます。Kovex IDのプロフィールは、公式サイト・G-HUBと共通です。</p>
+      </div>
+    </div>
+
+    <div class="kx-svc">
+      <a href="https://kovex-org.onrender.com/" target="_blank" rel="noopener"><h3>Kovex公式サイト</h3><p>KovexGroupのすべてのサービスと最新情報はこちら。language room もKovexのサービスの一つです。</p><span class="go">公式サイトを開く ↗</span></a>
+      <a href="https://ghub-zka1.onrender.com/" target="_blank" rel="noopener"><h3>G-HUB</h3><p>ダウンロード不要で即プレイできるブラウザゲーム広場。同じKovex IDでログインできます。</p><span class="go">G-HUBで遊ぶ ↗</span></a>
+      <div class="here"><h3>language room <span class="kx-badge">このページ</span></h3><p>Kovexの語学学習アプリ。翻訳・単語帳・クイズ・問題用紙の作成ができます。</p><span class="go">いま使っているサービスです</span></div>
+    </div>
+  </section>
+
+  <!-- 1 TRANSLATE -->
+  <section class="card" id="translate">
+    <h2><span class="num">1</span>翻訳ツール</h2>
+    <p class="sub">文章を入力して翻訳します（オンライン翻訳 MyMemory を使用します。通信できない場合は内蔵の基礎単語辞書で単語単位の訳を試みます）。音声読み上げにも対応しています。</p>
+    <div class="langbar">
+      <div class="grow"><label class="f" for="srcLang">翻訳元</label>
+        <select id="srcLang"><option value="en">英語</option><option value="ja" selected>日本語</option><option value="es">スペイン語</option><option value="fr">フランス語</option><option value="de">ドイツ語</option><option value="ko">韓国語</option><option value="zh-CN">中国語（簡体字）</option><option value="it">イタリア語</option><option value="pt">ポルトガル語</option></select></div>
+      <button class="btn-ghost swap" id="swapBtn" type="button" aria-label="言語を入れ替える">⇄ 入れ替え</button>
+      <div class="grow"><label class="f" for="tgtLang">翻訳先</label>
+        <select id="tgtLang"><option value="en" selected>英語</option><option value="ja">日本語</option><option value="es">スペイン語</option><option value="fr">フランス語</option><option value="de">ドイツ語</option><option value="ko">韓国語</option><option value="zh-CN">中国語（簡体字）</option><option value="it">イタリア語</option><option value="pt">ポルトガル語</option></select></div>
+    </div>
+    <div class="grid2">
+      <div><label class="f" for="srcText">原文</label><textarea id="srcText" rows="5" placeholder="例：明日は図書館で勉強します。">明日は図書館で英語を勉強します。</textarea></div>
+      <div><label class="f" for="tgtText">訳文</label><textarea id="tgtText" rows="5" readonly placeholder="翻訳結果がここに表示されます"></textarea></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn-primary" id="translateBtn" type="button">翻訳する</button>
+      <button class="btn-ghost" id="speakBtn" type="button">🔊 訳文を読み上げる</button>
+      <button class="btn-ghost" id="copyBtn" type="button">訳文をコピー</button>
+      <button class="btn-amber" id="addFromTransBtn" type="button">このペアを単語帳へ追加</button>
+      <span class="status" id="transStatus" role="status"></span>
+    </div>
+  </section>
+
+  <!-- 2 WORDS -->
+  <section class="card" id="words">
+    <h2><span class="num">2</span>単語帳 — 単語も文も登録できます</h2>
+    <p class="sub">単語だけでなく、<strong>文（例文・フレーズ）も登録できます</strong>。「種類」で「文」を選ぶと入力欄が広がり、長い文でもそのまま登録できます。ためたペアは、そのままクイズと問題用紙の元になります。最初に基礎単語12組と例文2組が入っています（不要なら「すべて削除」できます）。<strong>データはこのブラウザに自動保存されます</strong>（localStorage）。ページを閉じても、次回同じブラウザで開けばそのまま使えます。別の端末へ移す場合は CSV で書き出してください。 <span class="status ok" id="saveStatus" role="status"></span></p>
+    <form id="addForm" class="grid2">
+      <div><label class="f" for="wordKind">種類 *</label><select id="wordKind"><option value="word">単語・語句</option><option value="sentence">文（例文・フレーズ）</option></select></div>
+      <div><label class="f" for="wordCat">カテゴリ（任意）</label><input type="text" id="wordCat" placeholder="例：食べ物 / Unit 3"></div>
+      <div id="cellA"><label class="f" for="wordA" id="labelA">表の語（出題される語）*</label><input type="text" id="wordA" required placeholder="例：apple"><textarea id="sentenceA" rows="3" hidden placeholder="例：I go to school by bus every day."></textarea></div>
+      <div id="cellB"><label class="f" for="wordB" id="labelB">訳・意味（答え）*</label><input type="text" id="wordB" required placeholder="例：りんご"><textarea id="sentenceB" rows="3" hidden placeholder="例：私は毎日バスで学校へ行きます。"></textarea></div>
+      <div><label class="f" for="wordNote">メモ（任意）</label><input type="text" id="wordNote" placeholder="例：よく使う表現"></div>
+      <div><button class="btn-primary" type="submit" style="width:100%">＋ ペアを追加する</button></div>
+    </form>
+
+    <details><summary>まとめて追加（1行に1ペア）</summary>
+      <p class="hint">形式： <code>表の語 = 訳</code> ／ <code>表の語 , 訳</code> ／ タブ区切り のいずれか。1行に1ペア書いてください。文として登録したい行は、行頭に <code>[文]</code> を付けてください（例： <code>[文] Thank you very much. = どうもありがとうございます。</code>）。</p>
+      <textarea id="bulkText" rows="5" placeholder="dog = いぬ&#10;cat = ねこ&#10;[文] See you tomorrow. = また明日。"></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn-primary btn-small" id="bulkBtn" type="button">まとめて追加</button><span class="status" id="bulkStatus"></span></div>
+    </details>
+
+    <div class="row" style="margin-top:16px">
+      <input type="text" id="searchBox" class="grow" placeholder="単語帳を検索（単語・文どちらも）…" aria-label="単語帳を検索">
+      <span class="status" id="wordCount"></span>
+      <button class="btn-ghost btn-small" id="shuffleBtn" type="button">シャッフル表示</button>
+      <button class="btn-ghost btn-small" id="exportBtn" type="button">CSVで書き出す</button>
+      <label class="btn-ghost btn-small" style="display:inline-flex;align-items:center;border-radius:999px;padding:7px 13px;font-weight:800;cursor:pointer">CSVを読み込む<input type="file" id="importFile" accept=".csv,.txt" hidden></label>
+      <button class="btn-danger btn-small" id="clearBtn" type="button">すべて削除</button>
+    </div>
+    <div class="word-grid" id="wordGrid"></div>
+    <p class="hint" id="emptyMsg" hidden>単語帳は空です。上のフォームから単語や文のペアを追加してください。</p>
+  </section>
+
+  <!-- 3 QUIZ -->
+  <section class="card" id="quiz">
+    <h2><span class="num">3</span>学習クイズ＆フラッシュカード</h2>
+    <p class="sub">単語帳から自動で問題を作ります（登録した文もそのまま出題されます）。出題方向と形式を選んでスタートしてください。</p>
+    <div class="grid2">
+      <div><label class="f" for="qDir">出題方向</label><select id="qDir"><option value="ab">表の語 → 訳を答える</option><option value="ba">訳 → 表の語を答える</option><option value="mix">ミックス</option></select></div>
+      <div><label class="f" for="qFormat">形式</label><select id="qFormat"><option value="choice">4択クイズ</option><option value="write">記述クイズ（入力して判定）</option><option value="flash">フラッシュカード</option></select></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn-primary" id="startQuizBtn" type="button">クイズをスタート</button>
+      <span class="status" id="quizStatus"></span>
+    </div>
+    <div id="quizArea"></div>
+  </section>
+
+  <!-- 4 TEST BUILDER -->
+  <section class="card" id="tests">
+    <h2><span class="num">4</span>テスト作成 — 自分で選んで作る</h2>
+    <p class="sub">単語帳から出題したい単語・文をタップで選んで、オリジナルのテストを作れます。作ったテストはこのブラウザに保存され（localStorage）、アプリ内クイズとして解くことも、印刷用の問題用紙・解答用紙にすることもできます。</p>
+    <div class="grid2">
+      <div><label class="f" for="testName">テスト名 *</label><input type="text" id="testName" placeholder="例：Unit 3 確認テスト"></div>
+      <div><label class="f" for="testDir">出題方向</label><select id="testDir"><option value="ab">表の語 → 訳を答える</option><option value="ba">訳 → 表の語を答える</option><option value="mix">ミックス</option></select></div>
+      <div><label class="f" for="testFormat">形式</label><select id="testFormat"><option value="choice">4択クイズ</option><option value="write">記述クイズ（入力して判定）</option><option value="flash">フラッシュカード</option></select></div>
+      <div><label class="f">出題する単語・文を選ぶ</label>
+        <div class="row"><button class="btn-ghost btn-small" id="pickAllBtn" type="button">すべて選択</button><button class="btn-ghost btn-small" id="pickNoneBtn" type="button">選択を解除</button><span class="status" id="pickCount"></span></div>
+      </div>
+    </div>
+    <div class="pick-grid" id="pickGrid"></div>
+    <p class="hint" id="pickEmpty" hidden>単語帳が空です。先に「2 単語帳」からペアを追加してください。</p>
+    <div class="row" style="margin-top:14px">
+      <button class="btn-primary" id="saveTestBtn" type="button">このテストを保存する</button>
+      <button class="btn-amber" id="startCustomBtn" type="button">選択した項目でクイズを開始</button>
+      <button class="btn-ghost" id="sheetCustomBtn" type="button">選択した項目で問題用紙を作る</button>
+      <span class="status" id="testStatus" role="status"></span>
+    </div>
+    <div id="savedTests"></div>
+  </section>
+
+  <!-- 5 PRINT -->
+  <section class="card" id="print">
+    <h2><span class="num">5</span>問題用紙の作成・印刷</h2>
+    <p class="sub">用紙のヘッダー（タイトル・組番号・氏名・日付）を設定すると、プレビューに反映されます。<strong>問題用紙（解答欄つき）と解答用紙は別々に表示・ダウンロードできます。</strong>印刷するときは、表示ボタンでその用紙だけを表示するか、ダウンロードした HTML ファイルを開いてブラウザの印刷機能をご利用ください。</p>
+    <div class="grid2">
+      <div><label class="f" for="sheetTitle">タイトル</label><input type="text" id="sheetTitle" value="英単語テスト Unit 3"></div>
+      <div><label class="f" for="sheetDate">日付</label><input type="date" id="sheetDate"></div>
+      <div><label class="f" for="sheetClass">組・番号（記入欄の見出し）</label><input type="text" id="sheetClass" value="　年　組　番"></div>
+      <div><label class="f" for="sheetNameLabel">氏名欄の見出し</label><input type="text" id="sheetNameLabel" value="氏名"></div>
+      <div><label class="f" for="sheetDir">出題方向</label><select id="sheetDir"><option value="ab">表の語 → 訳を書く</option><option value="ba">訳 → 表の語を書く</option><option value="mix">ミックス</option></select></div>
+      <div><label class="f" for="sheetInstruction">指示文</label><input type="text" id="sheetInstruction" value="次の語句の意味を日本語で書きなさい。"></div>
+    </div>
+    <p class="hint" id="sheetSourceNote" style="margin:0 0 10px"></p>
+    <div class="row" style="margin-top:12px">
+      <button class="btn-primary" id="regenSheetBtn" type="button">用紙を更新（シャッフル）</button>
+      <button class="btn-ghost btn-small" id="resetSheetBtn" type="button" hidden>単語帳すべてに戻す</button>
+      <button class="btn-amber" id="printQBtn" type="button">問題用紙だけを表示（印刷用）</button>
+      <button class="btn-ghost" id="printABtn" type="button">解答用紙だけを表示（印刷用）</button>
+      <button class="btn-ghost btn-small" id="dlQBtn" type="button">問題用紙をダウンロード</button>
+      <button class="btn-ghost btn-small" id="dlABtn" type="button">解答用紙をダウンロード</button>
+    </div>
+    <div id="singleSheetView" hidden style="margin-top:16px">
+      <div class="row" style="margin-bottom:10px"><button class="btn-ghost btn-small" id="closeSingleBtn" type="button">← プレビューに戻る</button><span class="hint">この用紙だけが表示されています。ブラウザの印刷機能（メニュー → 印刷）で印刷できます。ダウンロードして印刷もできます。</span></div>
+      <div class="sheet" id="singleSheet"></div>
+    </div>
+    <div class="sheets">
+      <div class="sheet" id="questionSheet"></div>
+      <div class="sheet" id="answerSheet"></div>
+    </div>
+  </section>
+
+  <footer>
+    <nav>
+      <a href="https://kovex-org.onrender.com/" target="_blank" rel="noopener">Kovex公式サイト ↗</a>
+      <a href="https://ghub-zka1.onrender.com/" target="_blank" rel="noopener">G-HUB ↗</a>
+      <a href="#account">Kovex IDでログイン</a>
+      <a href="https://kovex-org.onrender.com/terms.html" target="_blank" rel="noopener">利用規約 ↗</a>
+      <a href="https://kovex-org.onrender.com/privacy.html" target="_blank" rel="noopener">プライバシーポリシー ↗</a>
+    </nav>
+    language room — powered by Kovex ／ 翻訳：MyMemory Translation API ・ 読み上げ：端末の音声合成
+  </footer>
+</div>
+
+<div id="printArea"></div>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ");}
+
+/* ---------- storage (localStorage) ---------- */
+var WORDS_KEY="language-room-words-v1", TESTS_KEY="language-room-tests-v1";
+function loadJSON(key){
+  try{var raw=window.localStorage.getItem(key);if(raw===null)return null;return JSON.parse(raw);}catch(e){return null;}
+}
+function saveJSON(key,val){
+  try{window.localStorage.setItem(key,JSON.stringify(val));return true;}catch(e){return false;}
+}
+function persistWords(){
+  var ok=saveJSON(WORDS_KEY,words);
+  var el=$("saveStatus");
+  if(el)el.textContent=ok?"（自動保存しました ✓）":"（保存できませんでした。ブラウザの設定をご確認ください）";
+}
+function persistTests(){saveJSON(TESTS_KEY,savedTests);}
+
+/* ---------- words ---------- */
+var defaultWords=[
+ {a:"apple",b:"りんご",note:"",cat:"食べ物",kind:"word"},
+ {a:"library",b:"図書館",note:"",cat:"場所",kind:"word"},
+ {a:"beautiful",b:"美しい",note:"",cat:"形容詞",kind:"word"},
+ {a:"important",b:"重要な",note:"",cat:"形容詞",kind:"word"},
+ {a:"environment",b:"環境",note:"",cat:"Unit 3",kind:"word"},
+ {a:"experience",b:"経験",note:"",cat:"Unit 3",kind:"word"},
+ {a:"decide",b:"決める",note:"",cat:"動詞",kind:"word"},
+ {a:"practice",b:"練習する",note:"",cat:"動詞",kind:"word"},
+ {a:"science",b:"科学",note:"",cat:"教科",kind:"word"},
+ {a:"history",b:"歴史",note:"",cat:"教科",kind:"word"},
+ {a:"weather",b:"天気",note:"",cat:"日常",kind:"word"},
+ {a:"future",b:"未来",note:"",cat:"日常",kind:"word"},
+ {a:"I eat an apple every morning.",b:"私は毎朝りんごを食べます。",note:"",cat:"例文",kind:"sentence"},
+ {a:"Could you say that again, please?",b:"もう一度言っていただけますか？",note:"",cat:"会話表現",kind:"sentence"}
+];
+var storedWords=loadJSON(WORDS_KEY);
+var words=(storedWords&&Object.prototype.toString.call(storedWords)==="[object Array]")?storedWords:defaultWords.slice();
+var storedTests=loadJSON(TESTS_KEY);
+var savedTests=(storedTests&&Object.prototype.toString.call(storedTests)==="[object Array]")?storedTests:[];
+var displayOrder=null;
+function renderWords(){
+  var q=norm($("searchBox").value);
+  var list=displayOrder||words;
+  var filtered=list.filter(function(w){return !q||norm(w.a).indexOf(q)>-1||norm(w.b).indexOf(q)>-1||norm(w.cat).indexOf(q)>-1;});
+  var nWord=words.filter(function(w){return w.kind!=="sentence";}).length;
+  var nSent=words.length-nWord;
+  $("wordCount").textContent="全 "+words.length+" 組（単語 "+nWord+" ・ 文 "+nSent+"）"+(q?"（"+filtered.length+"件表示）":"");
+  $("emptyMsg").hidden=words.length>0;
+  renderPicker();
+  $("wordGrid").innerHTML=filtered.map(function(w){
+    var idx=words.indexOf(w);
+    var isSent=w.kind==="sentence";
+    return '<div class="word-item'+(isSent?" is-sentence":"")+'"><span class="kind '+(isSent?"kind-sentence":"kind-word")+'">'+(isSent?"文":"単語")+'</span><div class="a">'+esc(w.a)+'</div><div class="b">'+esc(w.b)+'</div>'+
+      (w.note?'<div class="note">'+esc(w.note)+'</div>':"")+
+      (w.cat?'<span class="tag">'+esc(w.cat)+'</span>':"")+
+      '<div class="ops"><button type="button" class="btn-ghost btn-small" data-speak="'+idx+'">🔊 発音</button>'+
+      '<button type="button" class="btn-danger btn-small" data-del="'+idx+'">削除</button></div></div>';
+  }).join("");
+}
+$("wordGrid").addEventListener("click",function(e){
+  var del=e.target.getAttribute("data-del"), sp=e.target.getAttribute("data-speak");
+  if(del!==null&&del!==undefined&&del!==""){words.splice(parseInt(del,10),1);displayOrder=null;persistWords();renderWords();renderSheets(false);}
+  if(sp!==null&&sp!==undefined&&sp!==""){speak(words[parseInt(sp,10)].a,"en-US");}
+});
+function syncKindUI(){
+  var isSent=$("wordKind").value==="sentence";
+  $("wordA").hidden=isSent;$("wordB").hidden=isSent;
+  $("sentenceA").hidden=!isSent;$("sentenceB").hidden=!isSent;
+  $("wordA").required=!isSent;$("wordB").required=!isSent;
+  $("sentenceA").required=isSent;$("sentenceB").required=isSent;
+  $("labelA").textContent=isSent?"文（出題される文）*":"表の語（出題される語）*";
+  $("labelB").textContent=isSent?"文の訳（答え）*":"訳・意味（答え）*";
+  $("labelA").setAttribute("for",isSent?"sentenceA":"wordA");
+  $("labelB").setAttribute("for",isSent?"sentenceB":"wordB");
+}
+$("wordKind").addEventListener("change",syncKindUI);
+syncKindUI();
+$("addForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var isSent=$("wordKind").value==="sentence";
+  var a=(isSent?$("sentenceA").value:$("wordA").value).trim();
+  var b=(isSent?$("sentenceB").value:$("wordB").value).trim();
+  if(!a||!b)return;
+  words.push({a:a,b:b,note:$("wordNote").value.trim(),cat:$("wordCat").value.trim(),kind:isSent?"sentence":"word"});
+  displayOrder=null;
+  $("wordA").value="";$("wordB").value="";$("sentenceA").value="";$("sentenceB").value="";$("wordNote").value="";$("wordCat").value="";
+  persistWords();renderWords();renderSheets(false);
+  (isSent?$("sentenceA"):$("wordA")).focus();
+});
+$("bulkBtn").addEventListener("click",function(){
+  var lines=$("bulkText").value.split(/\n/),added=0;
+  lines.forEach(function(line){
+    line=line.trim();if(!line)return;
+    var kind="word";
+    var m=line.match(/^\[文\]\s*/);
+    if(m){kind="sentence";line=line.slice(m[0].length);}
+    var parts=line.split(/\s*=\s*|\t|,/);
+    if(parts.length>=2&&parts[0].trim()&&parts[1].trim()){words.push({a:parts[0].trim(),b:parts.slice(1).join(",").trim(),note:"",cat:"",kind:kind});added++;}
+  });
+  $("bulkStatus").textContent=added+" 組を追加しました";$("bulkStatus").className="status ok";
+  $("bulkText").value="";displayOrder=null;persistWords();renderWords();renderSheets(false);
+});
+$("searchBox").addEventListener("input",renderWords);
+$("shuffleBtn").addEventListener("click",function(){displayOrder=shuffle(words);renderWords();});
+$("clearBtn").addEventListener("click",function(){words=[];displayOrder=null;pickedKeys={};sheetSourceItems=null;persistWords();renderWords();renderSheets(true);$("quizArea").innerHTML="";});
+$("exportBtn").addEventListener("click",function(){
+  var csv="表の語,訳・意味,メモ,カテゴリ,種類\n"+words.map(function(w){return [w.a,w.b,w.note,w.cat,w.kind==="sentence"?"文":"単語"].map(function(v){return '"'+String(v||"").replace(/"/g,'""')+'"';}).join(",");}).join("\n");
+  download(new Blob(["\ufeff"+csv],{type:"text/csv"}),"language-room-words.csv");
+});
+$("importFile").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    String(r.result).split(/\n/).slice(1).forEach(function(line){
+      var p=line.split(",").map(function(v){return v.trim().replace(/^"|"$/g,"");});
+      if(p.length>=2&&p[0]&&p[1])words.push({a:p[0],b:p[1],note:p[2]||"",cat:p[3]||"",kind:(p[4]==="文"||p[4]==="sentence")?"sentence":"word"});
+    });
+    displayOrder=null;persistWords();renderWords();renderSheets(false);
+  };
+  r.readAsText(f);this.value="";
+});
+function download(blob,name){var u=URL.createObjectURL(blob);var a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},2000);}
+
+/* ---------- speech ---------- */
+function speak(text,lang){
+  try{var u=new SpeechSynthesisUtterance(text);u.lang=lang||"en-US";speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}
+}
+$("speakBtn").addEventListener("click",function(){
+  var t=$("tgtText").value.trim();if(!t)return;
+  var map={"en":"en-US","ja":"ja-JP","es":"es-ES","fr":"fr-FR","de":"de-DE","ko":"ko-KR","zh-CN":"zh-CN","it":"it-IT","pt":"pt-PT"};
+  speak(t,map[$("tgtLang").value]||"en-US");
+});
+
+/* ---------- translate ---------- */
+var miniDict={"apple":"りんご","dog":"いぬ","cat":"ねこ","book":"本","school":"学校","teacher":"先生","study":"勉強する","english":"英語","library":"図書館","りんご":"apple","いぬ":"dog","ねこ":"cat","本":"book","学校":"school","勉強":"study","英語":"English","図書館":"library"};
+$("swapBtn").addEventListener("click",function(){
+  var s=$("srcLang").value;$("srcLang").value=$("tgtLang").value;$("tgtLang").value=s;
+  var t=$("srcText").value;$("srcText").value=$("tgtText").value;$("tgtText").value=t;
+});
+$("translateBtn").addEventListener("click",function(){
+  var text=$("srcText").value.trim(),st=$("transStatus");
+  if(!text){st.textContent="原文を入力してください";st.className="status err";return;}
+  st.textContent="翻訳中…";st.className="status";
+  var pair=$("srcLang").value+"|"+$("tgtLang").value;
+  fetch("https://api.mymemory.translated.net/get?q="+encodeURIComponent(text)+"&langpair="+encodeURIComponent(pair))
+    .then(function(r){return r.json();})
+    .then(function(d){
+      var out=d&&d.responseData&&d.responseData.translatedText;
+      if(out){$("tgtText").value=out;st.textContent="翻訳しました";st.className="status ok";}
+      else throw new Error("empty");
+    })
+    .catch(function(){
+      var key=norm(text);
+      if(miniDict[key]||miniDict[text]){$("tgtText").value=miniDict[key]||miniDict[text];st.textContent="オフライン辞書で訳しました（単語単位）";st.className="status ok";}
+      else{st.textContent="翻訳サービスに接続できませんでした。通信環境をご確認ください";st.className="status err";}
+    });
+});
+$("copyBtn").addEventListener("click",function(){
+  var t=$("tgtText").value;if(!t)return;
+  if(navigator.clipboard)navigator.clipboard.writeText(t);
+  $("transStatus").textContent="訳文をコピーしました";$("transStatus").className="status ok";
+});
+$("addFromTransBtn").addEventListener("click",function(){
+  var a=$("srcText").value.trim(),b=$("tgtText").value.trim();
+  if(!a||!b){$("transStatus").textContent="先に翻訳してください";$("transStatus").className="status err";return;}
+  var fromJa=$("srcLang").value==="ja";
+  var isSent=/[\s　]/.test(a)||/[。！？.!?]/.test(a);
+  var kind=isSent?"sentence":"word";
+  words.push(fromJa?{a:b,b:a,note:"",cat:"翻訳から追加",kind:kind}:{a:a,b:b,note:"",cat:"翻訳から追加",kind:kind});
+  displayOrder=null;persistWords();renderWords();renderSheets(false);
+  $("transStatus").textContent=isSent?"文として単語帳に追加しました":"単語帳に追加しました";$("transStatus").className="status ok";
+});
+
+/* ---------- quiz ---------- */
+var quiz=null;
+function makeQuestions(dir,format,source){
+  var src=(source&&source.length)?source:words;
+  return shuffle(src).map(function(w){
+    var flip=dir==="ba"||(dir==="mix"&&Math.random()<0.5);
+    var q=flip?w.b:w.a, ans=flip?w.a:w.b;
+    var choices=null;
+    if(format==="choice"){
+      var pool=src.length>=4?src:words;
+      var sameKind=pool.filter(function(x){return (x.kind==="sentence")===(w.kind==="sentence");});
+      var rest=pool.filter(function(x){return (x.kind==="sentence")!==(w.kind==="sentence");});
+      var seen={};seen[ans]=true;var others=[];
+      shuffle(sameKind).concat(shuffle(rest)).forEach(function(x){var v=flip?x.a:x.b;if(!seen[v]&&others.length<3){seen[v]=true;others.push(v);}});
+      choices=shuffle(others.concat([ans]));
+    }
+    return {q:q,ans:ans,choices:choices,note:w.note,kind:w.kind||"word"};
+  });
+}
+function startQuizWith(list,dir,fmt,statusEl){
+  if(!list||list.length<1){if(statusEl){statusEl.textContent="出題する項目がありません。単語帳に単語や文を追加してください";statusEl.className="status err";}return false;}
+  if(fmt==="choice"&&list.length<4&&words.length<4){if(statusEl){statusEl.textContent="4択には4組以上のペアが必要です";statusEl.className="status err";}return false;}
+  if(statusEl)statusEl.textContent="";
+  quiz={list:makeQuestions(dir,fmt,list),i:0,score:0,fmt:fmt,flipped:false,answered:false,src:list.slice(),dir:dir};
+  renderQuiz();
+  $("quiz").scrollIntoView({behavior:"smooth",block:"start"});
+  return true;
+}
+$("startQuizBtn").addEventListener("click",function(){
+  startQuizWith(words.slice(),$("qDir").value,$("qFormat").value,$("quizStatus"));
+});
+function renderQuiz(){
+  var area=$("quizArea");
+  if(!quiz)return;
+  if(quiz.i>=quiz.list.length){
+    area.innerHTML='<div class="quizbox"><p class="hint">結果</p><div class="quiz-q">'+quiz.score+" / "+quiz.list.length+" 正解</div>"+
+      '<p>'+(quiz.score===quiz.list.length?"全問正解です。お見事でした！":quiz.score>=quiz.list.length/2?"よくできました。間違えた語は単語帳で復習しましょう。":"まずはフラッシュカードで繰り返し練習しましょう。")+'</p>'+
+      '<button class="btn-primary" id="againBtn" type="button">もう一度挑戦</button></div>';
+    $("againBtn").addEventListener("click",function(){var q=quiz;if(q&&q.src){startQuizWith(q.src.slice(),q.dir,q.fmt,null);}else{$("startQuizBtn").click();}});
+    return;
+  }
+  var item=quiz.list[quiz.i];
+  var pct=Math.round(quiz.i/quiz.list.length*100);
+  var head='<div class="row" style="justify-content:space-between;margin-top:14px"><span class="status">問題 '+(quiz.i+1)+" / "+quiz.list.length+'</span><span class="status">スコア '+quiz.score+'</span></div><div class="progress"><i style="width:'+pct+'%"></i></div>';
+  if(quiz.fmt==="flash"){
+    area.innerHTML=head+'<div class="quizbox flash"><div class="flash-inner" id="flashCard"><div><div class="big">'+esc(quiz.flipped?item.ans:item.q)+'</div><small>'+(quiz.flipped?"答え（タップで問題に戻る）":"タップで答えを表示")+'</small></div></div></div>'+
+      '<div class="row" style="justify-content:center;margin-top:12px"><button class="btn-ghost" id="flashKnow" type="button">覚えた ✓</button><button class="btn-amber" id="flashDont" type="button">まだ ✗</button></div></div>';
+    $("flashCard").addEventListener("click",function(){quiz.flipped=!quiz.flipped;renderQuiz();});
+    $("flashKnow").addEventListener("click",function(){quiz.score++;quiz.i++;quiz.flipped=false;renderQuiz();});
+    $("flashDont").addEventListener("click",function(){quiz.i++;quiz.flipped=false;renderQuiz();});
+    return;
+  }
+  if(quiz.fmt==="choice"){
+    area.innerHTML=head+'<div class="quizbox"><p class="hint">'+(item.kind==="sentence"?"次の文の訳として正しいものを選んでください":"次の意味・訳として正しいものを選んでください")+'</p><div class="quiz-q">'+esc(item.q)+'</div><div class="choices">'+
+      item.choices.map(function(c){return '<button type="button" class="choice" data-c="'+esc(c)+'">'+esc(c)+'</button>';}).join("")+'</div><p class="status" id="qMsg"></p>'+
+      '<button class="btn-primary" id="qNext" type="button" hidden>次の問題へ</button></div>';
+    area.querySelectorAll(".choice").forEach(function(btn){
+      btn.addEventListener("click",function(){
+        if(quiz.answered)return;quiz.answered=true;
+        var ok=norm(btn.getAttribute("data-c"))===norm(item.ans);
+        btn.classList.add(ok?"correct":"wrong");
+        area.querySelectorAll(".choice").forEach(function(b){if(norm(b.getAttribute("data-c"))===norm(item.ans))b.classList.add("correct");});
+        if(ok)quiz.score++;
+        $("qMsg").textContent=ok?"正解です！":"不正解… 正解は「"+item.ans+"」です";
+        $("qMsg").className="status "+(ok?"ok":"err");
+        $("qNext").hidden=false;
+      });
+    });
+    $("qNext").addEventListener("click",function(){quiz.i++;quiz.answered=false;renderQuiz();});
+    return;
+  }
+  /* write */
+  area.innerHTML=head+'<div class="quizbox"><p class="hint">'+(item.kind==="sentence"?"文の訳を入力してください":"答えを入力してください")+'</p><div class="quiz-q">'+esc(item.q)+'</div>'+
+    '<div class="row" style="justify-content:center"><input type="text" id="qInput" class="grow" style="max-width:420px" placeholder="ここに答えを入力" autocomplete="off"><button class="btn-primary" id="qCheck" type="button">判定</button></div>'+
+    '<p class="status" id="qMsg"></p><button class="btn-primary" id="qNext" type="button" hidden>次の問題へ</button></div>';
+  var check=function(){
+    if(quiz.answered)return;
+    var ok=norm($("qInput").value)===norm(item.ans);quiz.answered=true;
+    if(ok)quiz.score++;
+    $("qMsg").textContent=ok?"正解です！":"不正解… 正解は「"+item.ans+"」です";$("qMsg").className="status "+(ok?"ok":"err");
+    $("qNext").hidden=false;$("qNext").focus();
+  };
+  $("qCheck").addEventListener("click",check);
+  $("qInput").addEventListener("keydown",function(e){if(e.key==="Enter")check();});
+  $("qInput").focus();
+  $("qNext").addEventListener("click",function(){quiz.i++;quiz.answered=false;renderQuiz();});
+}
+
+/* ---------- test builder ---------- */
+var pickedKeys={};
+var sheetSourceItems=null;
+var sheetSourceName="";
+function wordKey(w){return w.a+""+w.b;}
+function pickedWords(){return words.filter(function(w){return pickedKeys[wordKey(w)];});}
+function renderPicker(){
+  var grid=$("pickGrid");if(!grid)return;
+  var valid={};words.forEach(function(w){valid[wordKey(w)]=true;});
+  Object.keys(pickedKeys).forEach(function(k){if(!valid[k])delete pickedKeys[k];});
+  $("pickEmpty").hidden=words.length>0;
+  grid.innerHTML=words.map(function(w,i){
+    var on=!!pickedKeys[wordKey(w)];
+    return '<button type="button" class="pick-item'+(on?" selected":"")+'" data-pick="'+i+'"><span class="st">'+(on?"選択中":"未選択")+'</span>'+(w.kind==="sentence"?"［文］ ":"")+esc(w.a)+'<span class="pb">'+esc(w.b)+'</span></button>';
+  }).join("");
+  $("pickCount").textContent=pickedWords().length+" 件を選択中";
+}
+$("pickGrid").addEventListener("click",function(e){
+  var t=e.target;
+  var btn=(t&&t.closest)?t.closest("[data-pick]"):null;
+  if(!btn)return;
+  var w=words[parseInt(btn.getAttribute("data-pick"),10)];
+  if(!w)return;
+  var k=wordKey(w);
+  if(pickedKeys[k])delete pickedKeys[k];else pickedKeys[k]=true;
+  renderPicker();
+});
+$("pickAllBtn").addEventListener("click",function(){words.forEach(function(w){pickedKeys[wordKey(w)]=true;});renderPicker();});
+$("pickNoneBtn").addEventListener("click",function(){pickedKeys={};renderPicker();});
+function renderTests(){
+  var box=$("savedTests");if(!box)return;
+  if(!savedTests.length){box.innerHTML='<p class="hint" style="margin-top:14px">保存済みのテストはまだありません。語を選んで「このテストを保存する」を押してください。</p>';return;}
+  box.innerHTML='<h3 style="margin:16px 0 4px;font-size:1.05rem">保存済みテスト（'+savedTests.length+'件）</h3>'+savedTests.map(function(t){
+    var d=t.createdAt?new Date(t.createdAt):null;
+    var ds=d?(d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate()):"";
+    var fmtLabel=t.format==="choice"?"4択":t.format==="flash"?"フラッシュカード":"記述";
+    var dirLabel=t.dir==="ba"?"訳 → 表の語":t.dir==="mix"?"ミックス":"表の語 → 訳";
+    return '<div class="test-card"><div class="tname">'+esc(t.name)+'</div><div class="tmeta">'+t.items.length+' 問 ・ '+fmtLabel+" ・ "+dirLabel+(ds?" ・ 作成："+ds:"")+'</div>'+
+    '<div class="row" style="margin-top:8px"><button type="button" class="btn-primary btn-small" data-tstart="'+t.id+'">クイズを開始</button>'+
+    '<button type="button" class="btn-ghost btn-small" data-tsheet="'+t.id+'">問題用紙にする</button>'+
+    '<button type="button" class="btn-danger btn-small" data-tdel="'+t.id+'">削除</button></div></div>';
+  }).join("");
+}
+$("savedTests").addEventListener("click",function(e){
+  var s=e.target.getAttribute("data-tstart"),sh=e.target.getAttribute("data-tsheet"),dl=e.target.getAttribute("data-tdel");
+  function find(id){for(var i=0;i<savedTests.length;i++){if(String(savedTests[i].id)===String(id))return savedTests[i];}return null;}
+  if(s){var t=find(s);if(t)startQuizWith(t.items.slice(),t.dir,t.format,$("testStatus"));}
+  if(sh){var t2=find(sh);if(t2){sheetSourceItems=t2.items.slice();sheetSourceName=t2.name;$("sheetTitle").value=t2.name;renderSheets(true);$("print").scrollIntoView({behavior:"smooth",block:"start"});}}
+  if(dl){savedTests=savedTests.filter(function(x){return String(x.id)!==String(dl);});persistTests();renderTests();}
+});
+$("saveTestBtn").addEventListener("click",function(){
+  var st=$("testStatus");
+  var name=$("testName").value.trim();
+  var items=pickedWords();
+  if(!name){st.textContent="テスト名を入力してください";st.className="status err";return;}
+  if(!items.length){st.textContent="出題する単語・文を1つ以上選んでください";st.className="status err";return;}
+  var fmt=$("testFormat").value;
+  if(fmt==="choice"&&items.length<4&&words.length<4){st.textContent="4択には合計4組以上のペアが必要です";st.className="status err";return;}
+  savedTests.unshift({id:Date.now(),name:name,dir:$("testDir").value,format:fmt,items:items.map(function(w){return {a:w.a,b:w.b,note:w.note||"",cat:w.cat||"",kind:w.kind||"word"};}),createdAt:Date.now()});
+  persistTests();renderTests();
+  st.textContent="テスト「"+name+"」を保存しました";st.className="status ok";
+});
+$("startCustomBtn").addEventListener("click",function(){
+  startQuizWith(pickedWords(),$("testDir").value,$("testFormat").value,$("testStatus"));
+});
+$("sheetCustomBtn").addEventListener("click",function(){
+  var items=pickedWords(),st=$("testStatus");
+  if(!items.length){st.textContent="出題する単語・文を1つ以上選んでください";st.className="status err";return;}
+  sheetSourceItems=items.slice();
+  var nm=$("testName").value.trim();
+  sheetSourceName=nm||"選択した語のテスト";
+  if(nm)$("sheetTitle").value=nm;
+  renderSheets(true);
+  $("print").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+/* ---------- sheets / print ---------- */
+var sheetList=[];
+$("sheetDate").value=new Date().toISOString().slice(0,10);
+function sheetHeader(label){
+  var d=$("sheetDate").value;
+  var dateStr=d?d.replace(/-/g,"/"):"　　年　月　日";
+  return '<div class="sheet-label">'+label+'</div><h3>'+esc($("sheetTitle").value||"テスト")+'</h3>'+
+    '<div class="meta"><span>'+esc($("sheetClass").value)+'</span><span>'+esc($("sheetNameLabel").value)+"：＿＿＿＿＿＿＿＿＿＿"+'</span><span>日付：'+esc(dateStr)+'</span></div>';
+}
+function buildSheetHTML(type,list){
+  if(!list.length)return sheetHeader(type==="q"?"Question Sheet":"Answer Key")+'<p>単語帳に単語・文がありません。</p>';
+  var items=list.map(function(it){
+    if(type==="q")return "<li><strong>"+esc(it.q)+"</strong>"+(it.choices?'<br><span style="font-size:.86rem">'+it.choices.map(function(c,i){return "①②③④"[i]+" "+esc(c);}).join("　")+"</span>":'<span class="blank"></span>')+"</li>";
+    return "<li><strong>"+esc(it.q)+"</strong> → <span class='ans'>"+esc(it.ans)+"</span></li>";
+  }).join("");
+  return sheetHeader(type==="q"?"Question Sheet — 問題用紙":"Answer Key — 解答用紙")+
+    (type==="q"?'<p style="margin:0 0 12px">'+esc($("sheetInstruction").value)+"</p>":"")+"<ol>"+items+"</ol>"+
+    (type==="q"?'<p style="font-size:.8rem;color:#555">全 '+list.length+' 問</p>':'<p style="font-size:.8rem;color:#555">採点用 — 全 '+list.length+' 問</p>');
+}
+function renderSheets(reshuffle){
+  var src=sheetSourceItems||words;
+  if(reshuffle||!sheetList.length){
+    sheetList=makeQuestions($("sheetDir").value,"write",src);
+  }
+  var note=$("sheetSourceNote");
+  if(note){
+    note.textContent=sheetSourceItems?("現在の用紙の対象：テスト「"+sheetSourceName+"」（"+src.length+"問）"):"現在の用紙の対象：単語帳すべて（"+words.length+"問）。「4 テスト作成」で選んだ語や保存済みテストからも作れます。";
+    $("resetSheetBtn").hidden=!sheetSourceItems;
+  }
+  $("questionSheet").innerHTML=buildSheetHTML("q",sheetList);
+  $("answerSheet").innerHTML=buildSheetHTML("a",sheetList);
+}
+$("resetSheetBtn").addEventListener("click",function(){sheetSourceItems=null;sheetSourceName="";renderSheets(true);});
+["sheetTitle","sheetDate","sheetClass","sheetNameLabel","sheetInstruction","sheetDir"].forEach(function(id){
+  $(id).addEventListener("input",function(){renderSheets(id==="sheetDir");});
+  $(id).addEventListener("change",function(){renderSheets(id==="sheetDir");});
+});
+$("regenSheetBtn").addEventListener("click",function(){renderSheets(true);});
+function standaloneHTML(type){
+  return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>'+esc($("sheetTitle").value)+'</title><style>body{font-family:sans-serif;padding:32px;color:#111}.sheet h3{text-align:center;font-size:22px}.meta{display:flex;gap:16px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:14px}.sheet-label{text-align:center;font-size:11px;letter-spacing:.12em;color:#555;text-transform:uppercase}li{margin-bottom:14px}.blank{display:block;border-bottom:1px solid #999;height:1.5em;margin-top:4px}.ans{font-weight:700}@media print{body{padding:8px}}</style></head><body><div class="sheet">'+buildSheetHTML(type,sheetList)+"</div></body></html>";
+}
+function showSingleSheet(type){
+  $("singleSheet").innerHTML=buildSheetHTML(type,sheetList);
+  $("singleSheetView").hidden=false;
+  $("singleSheetView").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("printQBtn").addEventListener("click",function(){showSingleSheet("q");});
+$("printABtn").addEventListener("click",function(){showSingleSheet("a");});
+$("closeSingleBtn").addEventListener("click",function(){$("singleSheetView").hidden=true;});
+$("dlQBtn").addEventListener("click",function(){download(new Blob([standaloneHTML("q")],{type:"text/html"}),"question-sheet.html");});
+$("dlABtn").addEventListener("click",function(){download(new Blob([standaloneHTML("a")],{type:"text/html"}),"answer-sheet.html");});
+
+/* init */
+renderWords();
+renderTests();
+if(storedWords===null)persistWords();
+renderSheets(true);
+})();
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id);};
+function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function setMsg(el,text,ok){if(!el)return;el.textContent=text;el.className="status "+(ok?"ok":"err");}
+var topBtn=$("kxTopBtn");
+function goAccount(){var a=$("account");if(a)a.scrollIntoView({behavior:"smooth",block:"start"});}
+if(topBtn)topBtn.addEventListener("click",goAccount);
+if(typeof firebase==="undefined"){
+  setMsg($("kxMsg"),"ログイン機能の読み込みに失敗しました。通信環境をご確認のうえ、ページを再読み込みしてください。",false);
+  return;
+}
+/* Kovex ID（Firebase / プロジェクト: kovex-spaces）— Kovex公式サイト・G-HUBと共通の設定です */
+var firebaseConfig={
+  apiKey:"AIzaSyCdUPu2Umr0sTSeeHIjsELh4WrvoU2r-GM",
+  authDomain:"kovex-spaces.firebaseapp.com",
+  projectId:"kovex-spaces",
+  storageBucket:"kovex-spaces.firebasestorage.app",
+  messagingSenderId:"132736286400",
+  appId:"1:132736286400:web:f35f58c7e67a2e96337725",
+  measurementId:"G-9MBXNDR91Z"
+};
+var auth,db;
+try{
+  if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
+  auth=firebase.auth();db=firebase.firestore();
+}catch(e){
+  setMsg($("kxMsg"),"ログイン機能の初期化に失敗しました。",false);
+  return;
+}
+function errText(e,base){
+  var map={
+    "auth/unauthorized-domain":"このページのドメインがFirebaseの「承認済みドメイン」に未登録のため、ログインできません。Firebaseコンソール（Authentication ＞ 設定 ＞ 承認済みドメイン）に、このページのドメインを追加してください。",
+    "auth/popup-closed-by-user":"ログイン画面が閉じられました。もう一度お試しください。",
+    "auth/popup-blocked":"ポップアップがブロックされました。ブラウザのポップアップ許可を有効にしてください。",
+    "auth/cancelled-popup-request":"ログイン画面が閉じられました。もう一度お試しください。",
+    "auth/account-exists-with-different-credential":"そのメールアドレスは、すでに別の方法（Google／メールなど）で登録されています。先に元の方法でログインしてください。",
+    "auth/operation-not-allowed":"そのログイン方法はFirebase側で有効になっていません。",
+    "auth/invalid-email":"メールアドレスの形式が正しくありません。",
+    "auth/missing-password":"パスワードを入力してください。",
+    "auth/weak-password":"パスワードは6文字以上にしてください。",
+    "auth/email-already-in-use":"このメールアドレスは登録済みです。「メールでログイン」をお試しください。",
+    "auth/invalid-credential":"メールアドレスかパスワードが違います。",
+    "auth/user-not-found":"このメールアドレスのアカウントが見つかりません。「新規登録」をお試しください。",
+    "auth/wrong-password":"パスワードが違います。",
+    "auth/too-many-requests":"試行回数が多すぎます。しばらく待ってからお試しください。",
+    "auth/network-request-failed":"通信に失敗しました。接続をご確認ください。"
+  };
+  if(e&&map[e.code])return map[e.code];
+  return base+((e&&e.code)?"（"+e.code+"）":"");
+}
+function popupLogin(provider,label){
+  var m=$("kxMsg");m.textContent=label+"のログイン画面を開いています…";m.className="status";
+  auth.signInWithPopup(provider).catch(function(e){setMsg(m,errText(e,label+"ログインができませんでした。"),false);});
+}
+$("kxGoogleBtn").addEventListener("click",function(){popupLogin(new firebase.auth.GoogleAuthProvider(),"Google");});
+$("kxGithubBtn").addEventListener("click",function(){popupLogin(new firebase.auth.GithubAuthProvider(),"GitHub");});
+function emailValues(){return{email:$("kxEmail").value.trim(),password:$("kxPassword").value};}
+$("kxEmailLoginBtn").addEventListener("click",function(){
+  var v=emailValues(),m=$("kxMsg");
+  if(!v.email||!v.password){setMsg(m,"メールアドレスとパスワードを入力してください。",false);return;}
+  m.textContent="ログインしています…";m.className="status";
+  auth.signInWithEmailAndPassword(v.email,v.password).catch(function(e){setMsg(m,errText(e,"ログインできませんでした。"),false);});
+});
+$("kxEmailSignupBtn").addEventListener("click",function(){
+  var v=emailValues(),m=$("kxMsg");
+  if(!v.email||!v.password){setMsg(m,"メールアドレスとパスワードを入力してください。",false);return;}
+  m.textContent="アカウントを作成しています…";m.className="status";
+  auth.createUserWithEmailAndPassword(v.email,v.password).then(function(){
+    setMsg(m,"アカウントを作成しました。そのままログインしています。",true);
+  }).catch(function(e){setMsg(m,errText(e,"登録できませんでした。"),false);});
+});
+$("kxResetBtn").addEventListener("click",function(){
+  var v=emailValues(),m=$("kxMsg");
+  if(!v.email){setMsg(m,"パスワード再設定には、まずメールアドレスを入力してください。",false);return;}
+  auth.sendPasswordResetEmail(v.email).then(function(){
+    setMsg(m,"パスワード再設定のメールを送りました。受信箱をご確認ください。",true);
+  }).catch(function(e){setMsg(m,errText(e,"再設定メールを送れませんでした。"),false);});
+});
+$("kxPassword").addEventListener("keydown",function(e){if(e.key==="Enter")$("kxEmailLoginBtn").click();});
+$("kxLogoutBtn").addEventListener("click",function(){auth.signOut();});
+$("kxSaveBtn").addEventListener("click",function(){
+  var user=auth.currentUser;if(!user)return;
+  var btn=$("kxSaveBtn");btn.disabled=true;
+  var name=$("kxDisplayName").value.trim();
+  db.collection("users").doc(user.uid).set({
+    displayName:name,bio:$("kxBio").value.trim(),
+    photoURL:user.photoURL||"",email:user.email||"",
+    updatedAt:firebase.firestore.FieldValue.serverTimestamp()
+  },{merge:true}).then(function(){
+    $("kxHello").textContent=name||"マイページ";
+    var cn=$("kxChipName");if(cn)cn.textContent=name||user.email||"ログイン中";
+    setMsg($("kxProfileMsg"),"保存しました。Kovex公式サイト・G-HUBでも同じ表示名が使われます。",true);
+  }).catch(function(){
+    setMsg($("kxProfileMsg"),"保存できませんでした。Firestoreのルールが公開されているかご確認ください。",false);
+  }).then(function(){btn.disabled=false;});
+});
+function loadOrCreateProfile(user){
+  var ref=db.collection("users").doc(user.uid);
+  return ref.get().then(function(snap){
+    if(snap.exists)return snap.data();
+    var data={displayName:user.displayName||"",photoURL:user.photoURL||"",email:user.email||"",bio:"",role:"user",
+      createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    return ref.set(data).then(function(){return data;});
+  });
+}
+auth.onAuthStateChanged(function(user){
+  var out=$("kxLoggedOut"),inn=$("kxLoggedIn"),chip=$("kxChip");
+  if(!user){
+    out.hidden=false;inn.hidden=true;
+    if(chip)chip.hidden=true;
+    if(topBtn)topBtn.textContent="Kovex IDでログイン";
+    return;
+  }
+  out.hidden=true;inn.hidden=false;
+  if(topBtn)topBtn.textContent="マイページ（ログイン中）";
+  if(chip){chip.hidden=false;$("kxChipName").textContent=user.displayName||user.email||"ログイン中";var ca=$("kxChipAvatar");if(user.photoURL){ca.src=user.photoURL;ca.hidden=false;}else{ca.hidden=true;}}
+  $("kxEmailView").textContent=user.email||"-";
+  $("kxUid").textContent=user.uid;
+  $("kxHello").textContent=user.displayName||"マイページ";
+  var av=$("kxAvatar");if(user.photoURL){av.src=user.photoURL;av.hidden=false;}else{av.hidden=true;}
+  loadOrCreateProfile(user).then(function(p){
+    if(!p)return;
+    $("kxDisplayName").value=p.displayName||user.displayName||"";
+    $("kxBio").value=p.bio||"";
+    if(p.displayName){$("kxHello").textContent=p.displayName;var cn2=$("kxChipName");if(cn2)cn2.textContent=p.displayName;}
+    $("kxCreated").textContent=(p.createdAt&&p.createdAt.toDate)?p.createdAt.toDate().toLocaleDateString("ja-JP"):"-";
+  }).catch(function(){
+    setMsg($("kxProfileMsg"),"プロフィールの読み込みに失敗しました。Firestoreのルール公開をご確認ください。",false);
+  });
+});
+})();
+</script>
+</body>
+</html>
