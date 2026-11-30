@@ -174,11 +174,27 @@ input[type=email],input[type=password]{width:100%;border:1.5px solid var(--line)
 footer{color:var(--muted);font-size:.85rem;text-align:center;padding:26px 0 0}
 footer nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
 footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line);color:var(--ink)}
+/* ---- page split (one feature at a time) ---- */
+.page-section{display:none}
+.page-section.active{display:block}
+.nav a.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+@media(prefers-color-scheme:dark){.nav a.active{color:#06231e}}
+.tabbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px}
+.tab-btn{flex:1 1 140px;background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px 10px;font-weight:900;font-size:.95rem;min-height:52px}
+.tab-btn small{display:block;font-weight:500;font-size:.75rem;color:var(--muted);margin-top:2px}
+.tab-btn.active{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tab-btn.active small{color:rgba(255,255,255,.85)}
+@media(prefers-color-scheme:dark){.tab-btn.active{color:#06231e}.tab-btn.active small{color:#06231e;opacity:.75}}
+@media(max-width:560px){.tab-btn{flex:1 1 calc(50% - 8px);font-size:.88rem}}
+/* ---- direct print ---- */
 #printArea{display:none}
+@page{size:A4;margin:14mm}
 @media print{
+  body{background:#fff !important}
   body>*{display:none !important}
   body>#printArea{display:block !important}
-  #printArea .sheet{box-shadow:none;border-radius:0}
+  #printArea .sheet{box-shadow:none !important;border-radius:0 !important;padding:0 !important;max-width:none !important}
+  #printArea .print-break{page-break-before:always;break-before:page}
 }
 </style>
 </head>
@@ -187,7 +203,7 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
   <div class="brand"><div class="brand-mark">Aa</div><div>language room<small>powered by Kovex</small></div></div>
   <button class="hamburger" id="menuBtn" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="mainNav kxTop"><span class="hamburger-box" aria-hidden="true"><span></span><span></span><span></span></span></button>
   <nav class="nav" id="mainNav" aria-label="ページ内メニュー">
-    <a href="#account">Kovex ID</a><a href="#translate">翻訳</a><a href="#words">単語帳</a><a href="#quiz">クイズ</a><a href="#tests">テスト作成</a><a href="#print">印刷・問題用紙</a>
+    <a href="#account" data-page="account">Kovex ID</a><a href="#translate" data-page="translate" class="active">翻訳</a><a href="#words" data-page="words">単語帳</a><a href="#quiz" data-page="quiz">クイズ</a><a href="#tests" data-page="tests">テスト作成</a><a href="#print" data-page="print">印刷・問題用紙</a>
   </nav>
   <div class="kx-top" id="kxTop">
     <a class="kx-official" href="https://kovex-org.onrender.com/" target="_blank" rel="noopener">Kovex公式サイト ↗</a>
@@ -211,8 +227,18 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
     </ol></aside>
   </div>
 
+  <div class="tabbar" role="tablist" aria-label="機能を選ぶ">
+    <button type="button" class="tab-btn active" role="tab" data-page="translate" aria-selected="true">🌐 翻訳<small>文章を訳す・読み上げ</small></button>
+    <button type="button" class="tab-btn" role="tab" data-page="words" aria-selected="false">📖 単語帳<small>単語・文を登録</small></button>
+    <button type="button" class="tab-btn" role="tab" data-page="quiz" aria-selected="false">✏️ クイズ<small>4択・記述・カード</small></button>
+    <button type="button" class="tab-btn" role="tab" data-page="tests" aria-selected="false">🧩 テスト作成<small>選んでオリジナル作成</small></button>
+    <button type="button" class="tab-btn" role="tab" data-page="print" aria-selected="false">🖨 印刷・問題用紙<small>そのまま印刷できます</small></button>
+    <button type="button" class="tab-btn" role="tab" data-page="account" aria-selected="false">👤 Kovex ID<small>ログイン・マイページ</small></button>
+  </div>
+  <p class="hint" style="margin:10px 2px 0">↑ 使いたい機能を1つ選んでください。選んだ機能だけが下に表示されます（データは機能を切り替えても消えません）。</p>
+
   <!-- 0 KOVEX ID -->
-  <section class="card" id="account">
+  <section class="card page-section" id="account">
     <h2><span class="num">K</span>Kovex ID — ログイン＆マイページ</h2>
     <p class="sub">Kovex IDは、<a href="https://kovex-org.onrender.com/" target="_blank" rel="noopener">Kovex公式サイト</a>・<a href="https://ghub-zka1.onrender.com/" target="_blank" rel="noopener">G-HUB</a>・language room で共通して使えるアカウントです。公式サイトやG-HUBで作ったアカウントが、そのままここでも使えます。ログインしなくても、翻訳・単語帳・クイズ・問題用紙は今までどおりすべて使えます。</p>
 
@@ -267,7 +293,7 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
   </section>
 
   <!-- 1 TRANSLATE -->
-  <section class="card" id="translate">
+  <section class="card page-section active" id="translate">
     <h2><span class="num">1</span>翻訳ツール</h2>
     <p class="sub">文章を入力して翻訳します（オンライン翻訳 MyMemory を使用します。通信できない場合は内蔵の基礎単語辞書で単語単位の訳を試みます）。音声読み上げにも対応しています。</p>
     <div class="langbar">
@@ -288,10 +314,11 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
       <button class="btn-amber" id="addFromTransBtn" type="button">このペアを単語帳へ追加</button>
       <span class="status" id="transStatus" role="status"></span>
     </div>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn-ghost btn-small" data-page="words">📖 単語帳を開く →</button><button type="button" class="btn-ghost btn-small" data-page="quiz">✏️ クイズを開く →</button></div>
   </section>
 
   <!-- 2 WORDS -->
-  <section class="card" id="words">
+  <section class="card page-section" id="words">
     <h2><span class="num">2</span>単語帳 — 単語も文も登録できます</h2>
     <p class="sub">単語だけでなく、<strong>文（例文・フレーズ）も登録できます</strong>。「種類」で「文」を選ぶと入力欄が広がり、長い文でもそのまま登録できます。ためたペアは、そのままクイズと問題用紙の元になります。最初に基礎単語12組と例文2組が入っています（不要なら「すべて削除」できます）。<strong>データはこのブラウザに自動保存されます</strong>（localStorage）。ページを閉じても、次回同じブラウザで開けばそのまま使えます。別の端末へ移す場合は CSV で書き出してください。 <span class="status ok" id="saveStatus" role="status"></span></p>
     <form id="addForm" class="grid2">
@@ -319,10 +346,11 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
     </div>
     <div class="word-grid" id="wordGrid"></div>
     <p class="hint" id="emptyMsg" hidden>単語帳は空です。上のフォームから単語や文のペアを追加してください。</p>
+    <div class="row" style="margin-top:14px"><button type="button" class="btn-ghost btn-small" data-page="quiz">✏️ この単語帳でクイズをする →</button><button type="button" class="btn-ghost btn-small" data-page="tests">🧩 テスト作成へ →</button><button type="button" class="btn-ghost btn-small" data-page="print">🖨 問題用紙を印刷する →</button></div>
   </section>
 
   <!-- 3 QUIZ -->
-  <section class="card" id="quiz">
+  <section class="card page-section" id="quiz">
     <h2><span class="num">3</span>学習クイズ＆フラッシュカード</h2>
     <p class="sub">単語帳から自動で問題を作ります（登録した文もそのまま出題されます）。出題方向と形式を選んでスタートしてください。</p>
     <div class="grid2">
@@ -337,7 +365,7 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
   </section>
 
   <!-- 4 TEST BUILDER -->
-  <section class="card" id="tests">
+  <section class="card page-section" id="tests">
     <h2><span class="num">4</span>テスト作成 — 自分で選んで作る</h2>
     <p class="sub">単語帳から出題したい単語・文をタップで選んで、オリジナルのテストを作れます。作ったテストはこのブラウザに保存され（localStorage）、アプリ内クイズとして解くことも、印刷用の問題用紙・解答用紙にすることもできます。</p>
     <div class="grid2">
@@ -360,9 +388,9 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
   </section>
 
   <!-- 5 PRINT -->
-  <section class="card" id="print">
+  <section class="card page-section" id="print">
     <h2><span class="num">5</span>問題用紙の作成・印刷</h2>
-    <p class="sub">用紙のヘッダー（タイトル・組番号・氏名・日付）を設定すると、プレビューに反映されます。<strong>問題用紙（解答欄つき）と解答用紙は別々に表示・ダウンロードできます。</strong>印刷するときは、表示ボタンでその用紙だけを表示するか、ダウンロードした HTML ファイルを開いてブラウザの印刷機能をご利用ください。</p>
+    <p class="sub">用紙のヘッダー（タイトル・組番号・氏名・日付）を設定すると、下のプレビューに反映されます。<strong>「印刷」ボタンを押すと、その用紙だけが直接印刷できます</strong>（ファイルをダウンロードする必要はありません）。問題用紙と解答用紙は別々に印刷できます。必要な方だけ印刷してください。</p>
     <div class="grid2">
       <div><label class="f" for="sheetTitle">タイトル</label><input type="text" id="sheetTitle" value="英単語テスト Unit 3"></div>
       <div><label class="f" for="sheetDate">日付</label><input type="date" id="sheetDate"></div>
@@ -373,15 +401,21 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
     </div>
     <p class="hint" id="sheetSourceNote" style="margin:0 0 10px"></p>
     <div class="row" style="margin-top:12px">
-      <button class="btn-primary" id="regenSheetBtn" type="button">用紙を更新（シャッフル）</button>
+      <button class="btn-primary" id="printQBtn" type="button">🖨 問題用紙を印刷</button>
+      <button class="btn-primary" id="printABtn" type="button">🖨 解答用紙を印刷</button>
+      <button class="btn-amber" id="printBothBtn" type="button">🖨 両方を印刷（問題→解答の順）</button>
+    </div>
+    <p class="hint" style="margin:8px 0 0">印刷ボタンを押すと印刷画面が開き、選んだ用紙だけが印刷されます。画面のメニューやボタンは印刷されません。</p>
+    <div class="row" style="margin-top:10px">
+      <button class="btn-ghost btn-small" id="regenSheetBtn" type="button">用紙を更新（シャッフル）</button>
       <button class="btn-ghost btn-small" id="resetSheetBtn" type="button" hidden>単語帳すべてに戻す</button>
-      <button class="btn-amber" id="printQBtn" type="button">問題用紙だけを表示（印刷用）</button>
-      <button class="btn-ghost" id="printABtn" type="button">解答用紙だけを表示（印刷用）</button>
+      <button class="btn-ghost btn-small" id="previewQBtn" type="button">問題用紙を大きく表示</button>
+      <button class="btn-ghost btn-small" id="previewABtn" type="button">解答用紙を大きく表示</button>
       <button class="btn-ghost btn-small" id="dlQBtn" type="button">問題用紙をダウンロード</button>
       <button class="btn-ghost btn-small" id="dlABtn" type="button">解答用紙をダウンロード</button>
     </div>
     <div id="singleSheetView" hidden style="margin-top:16px">
-      <div class="row" style="margin-bottom:10px"><button class="btn-ghost btn-small" id="closeSingleBtn" type="button">← プレビューに戻る</button><span class="hint">この用紙だけが表示されています。ブラウザの印刷機能（メニュー → 印刷）で印刷できます。ダウンロードして印刷もできます。</span></div>
+      <div class="row" style="margin-bottom:10px"><button class="btn-ghost btn-small" id="closeSingleBtn" type="button">← プレビューに戻る</button><button class="btn-primary btn-small" id="singlePrintBtn" type="button">🖨 この用紙を印刷</button><span class="hint">この用紙だけが大きく表示されています。「この用紙を印刷」ですぐ印刷できます。</span></div>
       <div class="sheet" id="singleSheet"></div>
     </div>
     <div class="sheets">
@@ -408,6 +442,26 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
 (function(){
 "use strict";
 var $=function(id){return document.getElementById(id);};
+/* ---------- page split: show one feature at a time ---------- */
+var PAGE_IDS=["account","translate","words","quiz","tests","print"];
+function showPage(id){
+  if(PAGE_IDS.indexOf(id)===-1)id="translate";
+  PAGE_IDS.forEach(function(pid){var el=$(pid);if(el)el.classList.toggle("active",pid===id);});
+  var nodes=document.querySelectorAll("[data-page]");
+  for(var i=0;i<nodes.length;i++){var t=nodes[i].getAttribute("data-page");var on=t===id;nodes[i].classList.toggle("active",on);if(nodes[i].classList.contains("tab-btn"))nodes[i].setAttribute("aria-selected",on?"true":"false");}
+  try{history.replaceState(null,"","#"+id);}catch(e){}
+  var bar=document.querySelector(".tabbar");if(bar)bar.scrollIntoView({behavior:"smooth",block:"start"});
+}
+window.showPage=showPage;
+document.addEventListener("click",function(e){
+  var t=e.target;var el=(t&&t.closest)?t.closest("[data-page]"):null;
+  if(el){e.preventDefault();showPage(el.getAttribute("data-page"));return;}
+  var a=(t&&t.closest)?t.closest('a[href^="#"]'):null;
+  if(a){var hid=(a.getAttribute("href")||"").slice(1);if(PAGE_IDS.indexOf(hid)>-1){e.preventDefault();showPage(hid);}}
+});
+var initHash=(location.hash||"").replace("#","");
+if(PAGE_IDS.indexOf(initHash)>-1&&initHash!=="translate"){/* applied after DOM sections exist via timeout below */}
+setTimeout(function(){if(PAGE_IDS.indexOf(initHash)>-1)showPage(initHash);},0);
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ");}
@@ -607,7 +661,7 @@ function startQuizWith(list,dir,fmt,statusEl){
   if(statusEl)statusEl.textContent="";
   quiz={list:makeQuestions(dir,fmt,list),i:0,score:0,fmt:fmt,flipped:false,answered:false,src:list.slice(),dir:dir};
   renderQuiz();
-  $("quiz").scrollIntoView({behavior:"smooth",block:"start"});
+  if(window.showPage)window.showPage("quiz");
   return true;
 }
 $("startQuizBtn").addEventListener("click",function(){
@@ -717,7 +771,7 @@ $("savedTests").addEventListener("click",function(e){
   var s=e.target.getAttribute("data-tstart"),sh=e.target.getAttribute("data-tsheet"),dl=e.target.getAttribute("data-tdel");
   function find(id){for(var i=0;i<savedTests.length;i++){if(String(savedTests[i].id)===String(id))return savedTests[i];}return null;}
   if(s){var t=find(s);if(t)startQuizWith(t.items.slice(),t.dir,t.format,$("testStatus"));}
-  if(sh){var t2=find(sh);if(t2){sheetSourceItems=t2.items.slice();sheetSourceName=t2.name;$("sheetTitle").value=t2.name;renderSheets(true);$("print").scrollIntoView({behavior:"smooth",block:"start"});}}
+  if(sh){var t2=find(sh);if(t2){sheetSourceItems=t2.items.slice();sheetSourceName=t2.name;$("sheetTitle").value=t2.name;renderSheets(true);if(window.showPage)window.showPage("print");}}
   if(dl){savedTests=savedTests.filter(function(x){return String(x.id)!==String(dl);});persistTests();renderTests();}
 });
 $("saveTestBtn").addEventListener("click",function(){
@@ -743,7 +797,7 @@ $("sheetCustomBtn").addEventListener("click",function(){
   sheetSourceName=nm||"選択した語のテスト";
   if(nm)$("sheetTitle").value=nm;
   renderSheets(true);
-  $("print").scrollIntoView({behavior:"smooth",block:"start"});
+  if(window.showPage)window.showPage("print");
 });
 
 /* ---------- sheets / print ---------- */
@@ -787,13 +841,30 @@ $("regenSheetBtn").addEventListener("click",function(){renderSheets(true);});
 function standaloneHTML(type){
   return '<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>'+esc($("sheetTitle").value)+'</title><style>body{font-family:sans-serif;padding:32px;color:#111}.sheet h3{text-align:center;font-size:22px}.meta{display:flex;gap:16px;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:14px}.sheet-label{text-align:center;font-size:11px;letter-spacing:.12em;color:#555;text-transform:uppercase}li{margin-bottom:14px}.blank{display:block;border-bottom:1px solid #999;height:1.5em;margin-top:4px}.ans{font-weight:700}@media print{body{padding:8px}}</style></head><body><div class="sheet">'+buildSheetHTML(type,sheetList)+"</div></body></html>";
 }
+var singleType="q";
 function showSingleSheet(type){
+  singleType=type;
   $("singleSheet").innerHTML=buildSheetHTML(type,sheetList);
   $("singleSheetView").hidden=false;
   $("singleSheetView").scrollIntoView({behavior:"smooth",block:"start"});
 }
-$("printQBtn").addEventListener("click",function(){showSingleSheet("q");});
-$("printABtn").addEventListener("click",function(){showSingleSheet("a");});
+function printSheetDirect(type){
+  var area=$("printArea");if(!area)return;
+  if(type==="both"){
+    area.innerHTML='<div class="sheet">'+buildSheetHTML("q",sheetList)+'</div><div class="print-break"></div><div class="sheet">'+buildSheetHTML("a",sheetList)+"</div>";
+  }else{
+    area.innerHTML='<div class="sheet">'+buildSheetHTML(type,sheetList)+"</div>";
+  }
+  /* 印刷用エリアを描画してから印刷ダイアログを開く（公開サイトではそのまま印刷できます） */
+  setTimeout(function(){try{window.print();}catch(e){}},80);
+}
+window.printSheetDirect=printSheetDirect;
+$("printQBtn").addEventListener("click",function(){printSheetDirect("q");});
+$("printABtn").addEventListener("click",function(){printSheetDirect("a");});
+var bothBtn=$("printBothBtn");if(bothBtn)bothBtn.addEventListener("click",function(){printSheetDirect("both");});
+var pvQ=$("previewQBtn");if(pvQ)pvQ.addEventListener("click",function(){showSingleSheet("q");});
+var pvA=$("previewABtn");if(pvA)pvA.addEventListener("click",function(){showSingleSheet("a");});
+var spBtn=$("singlePrintBtn");if(spBtn)spBtn.addEventListener("click",function(){printSheetDirect(singleType);});
 $("closeSingleBtn").addEventListener("click",function(){$("singleSheetView").hidden=true;});
 $("dlQBtn").addEventListener("click",function(){download(new Blob([standaloneHTML("q")],{type:"text/html"}),"question-sheet.html");});
 $("dlABtn").addEventListener("click",function(){download(new Blob([standaloneHTML("a")],{type:"text/html"}),"answer-sheet.html");});
@@ -816,7 +887,7 @@ var $=function(id){return document.getElementById(id);};
 function esc2(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function setMsg(el,text,ok){if(!el)return;el.textContent=text;el.className="status "+(ok?"ok":"err");}
 var topBtn=$("kxTopBtn");
-function goAccount(){var a=$("account");if(a)a.scrollIntoView({behavior:"smooth",block:"start"});}
+function goAccount(){if(window.showPage){window.showPage("account");}else{var a=$("account");if(a)a.scrollIntoView({behavior:"smooth",block:"start"});}}
 if(topBtn)topBtn.addEventListener("click",goAccount);
 if(typeof firebase==="undefined"){
   setMsg($("kxMsg"),"ログイン機能の読み込みに失敗しました。通信環境をご確認のうえ、ページを再読み込みしてください。",false);
