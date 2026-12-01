@@ -371,6 +371,7 @@
       <a href="#omnia">Omnia</a>
       <a href="language-room.html" target="_blank" rel="noopener">language room</a>
       <a href="kopel.html" target="_blank" rel="noopener">Kopel</a>
+      <a href="code-studio.html" target="_blank" rel="noopener">Code Studio</a>
       <a href="#opensource">AI・OSS</a>
       <a href="#works">作品</a>
       <a href="#history">歩み</a>
@@ -469,6 +470,11 @@
           <span class="no">08</span>
           <h3>Web OS<small>WEB OS — KOPEL</small></h3>
           <p>ブラウザの中にパソコンそのものを届ける新サービスが、Kovex製Web OS <b>「Kopel（コペル）」</b> です。Kovex IDでログインするとデスクトップが開き、ウィンドウでアプリを使いながら、G-HUBやlanguage roomなどKovexのサービスをひとつの場所から開けます。<a href="kopel.html" target="_blank" rel="noopener">Kopel を開く ↗</a></p>
+        </article>
+        <article class="pillar">
+          <span class="no">09</span>
+          <h3>開発環境<small>CODE STUDIO — POWERED BY KOVEX</small></h3>
+          <p>ブラウザでコードを書いて、その場で実行できる開発環境が <b>「Code Studio powered by Kovex」</b> です。現在はC#に対応し、サンプルコードや標準入力、書いたコードの保存までそろっています。今後のアップデートで対応言語を増やしていく予定で、Web OS「Kopel」への実装も予定しています。<a href="code-studio.html" target="_blank" rel="noopener">Code Studio を開く ↗</a></p>
         </article>
       </div>
 
@@ -894,6 +900,62 @@
   </section>
 
 
+  <!-- CODE STUDIO -->
+  <section id="codestudio" style="padding-top:8px">
+    <div class="wrap">
+      <div class="darkband">
+        <div class="sec-head" style="border-color:#39434F">
+          <div><span class="sec-num" style="color:#7DD3CE">10 — CODE STUDIO</span><h2>Code Studio powered by Kovex — ブラウザでコードを書いて実行できる開発環境</h2></div>
+          <p style="color:#B9C4CF">「書いたら、すぐ動かせる。」インストール不要で、ブラウザ上のエディタにコードを書けば、その場で実行して結果を確認できます。</p>
+        </div>
+        <style>
+          .cs-ed{border:1px solid #2E3946;border-radius:14px;overflow:hidden;background:#0D1420;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+          .cs-tb{display:flex;align-items:center;gap:5px;padding:9px 12px;background:rgba(240,244,248,.06);border-bottom:1px solid #2E3946}
+          .cs-tb .dot{width:9px;height:9px;border-radius:50%}
+          .cs-tb b{color:#E2E8F0;font-size:11.5px;margin-left:4px;font-family:"JetBrains Mono",monospace}
+          .cs-tb .cs-run{margin-left:auto;background:#0F766E;color:#fff;font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 10px}
+          .cs-code{padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.75;color:#CBD5E1;white-space:pre;overflow-x:auto}
+          .cs-code .k{color:#7DD3CE}.cs-code .s{color:#FBBF24}.cs-code .f{color:#A5B4FC}
+          .cs-out{border-top:1px solid #2E3946;padding:11px 16px;font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.7;color:#86EFAC;background:rgba(255,255,255,.03)}
+          .cs-out .cs-dim{color:#64748B}
+        </style>
+        <div class="dark-grid">
+          <div>
+            <div class="tagrow"><span class="tag hot">● 公開中</span><span class="tag">現在は C# に対応</span><span class="tag">インストール不要</span><span class="tag">無料</span></div>
+            <p style="color:#CBD5E1;margin:0;font-size:15px">Code Studio powered by Kovex は、ブラウザでコードを書いて実行できる Kovex の開発環境です。現在は C# に対応し、行番号と色分けのあるエディタで書いたプログラムを、ボタンひとつでその場で実行できます。</p>
+            <ul class="feature-list">
+              <li><b>▶️ 書いてすぐ実行</b><span>エディタに C# のコードを書いて「実行」を押すだけ。標準出力はそのまま、コンパイルエラーや実行時エラーは色を分けて表示し、結果をすぐ確認できます。</span></li>
+              <li><b>📚 サンプルと標準入力</b><span>Hello World から FizzBuzz、配列と LINQ、クラス、再帰まで、読み込んですぐ試せるサンプルを収録。標準入力欄もあるので、入力を受け取るプログラムも試せます。</span></li>
+              <li><b>💾 保存と書き出し</b><span>書いたコードは名前を付けてブラウザ内へ保存でき、.cs ファイルとしてダウンロードもできます。環境構築なしで、開いた瞬間から書き始められます。</span></li>
+              <li><b>🌐 対応言語はこれから拡大</b><span>現在は C# に対応していますが、今後のアップデートで対応言語を増やしていく予定です。少しずつ、試せる言語を広げていきます。</span></li>
+              <li><b>🖥️ Kopel への実装も予定</b><span>Web OS「Kopel」の中でも Code Studio を使えるよう、実装を予定しています。デスクトップのウィンドウでコードを書く体験を目指します。</span></li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+              <a class="btn btn-light" href="code-studio.html" target="_blank" rel="noopener">Code Studio を開く →</a>
+              <a class="btn" style="background:transparent;color:#fff;border-color:#475569" href="#kopel">Kopelについて見る</a>
+            </div>
+          </div>
+          <div>
+            <div class="cs-ed" role="img" aria-label="Code Studioのエディタのイメージ。C#のコードと実行結果が表示されている">
+              <div class="cs-tb" aria-hidden="true"><span class="dot" style="background:#F87171"></span><span class="dot" style="background:#FBBF24"></span><span class="dot" style="background:#34D399"></span><b>Program.cs</b><span class="cs-run">▶ 実行</span></div>
+              <div class="cs-code" aria-hidden="true"><span class="k">using</span> System;
+
+<span class="k">class</span> <span class="f">Program</span>
+{
+    <span class="k">static void</span> <span class="f">Main</span>()
+    {
+        Console.<span class="f">WriteLine</span>(<span class="s">"Hello, Code Studio!"</span>);
+    }
+}</div>
+              <div class="cs-out" aria-hidden="true"><span class="cs-dim">— 実行結果 —</span><br>Hello, Code Studio!<br><span class="cs-dim">終了ステータス： 0</span></div>
+            </div>
+            <p style="color:#8B98A5;font-size:13px;margin-top:14px;line-height:1.7">Code Studio は、Kovex の「作る」を支える道具です。Omnia が新しい言語への挑戦なら、Code Studio は今ある言語をブラウザで気軽に試せる場所として育てていきます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <div class="wrap" style="padding-bottom:64px">
     <div class="cta-band">
@@ -921,6 +983,7 @@
         <a href="https://ghub-zka1.onrender.com/" target="_blank" rel="noopener">G-HUB公式 ↗</a>
         <a href="language-room.html" target="_blank" rel="noopener">language room ↗</a>
         <a href="kopel.html" target="_blank" rel="noopener">Kopel ↗</a>
+        <a href="code-studio.html" target="_blank" rel="noopener">Code Studio ↗</a>
         <a href="https://github.com/Kovex-Codespace" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://huggingface.co/Kovex-Codespace" target="_blank" rel="noopener">Hugging Face ↗</a>
       </nav>
