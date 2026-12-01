@@ -372,6 +372,7 @@
       <a href="language-room.html" target="_blank" rel="noopener">language room</a>
       <a href="kopel.html" target="_blank" rel="noopener">Kopel</a>
       <a href="code-studio.html" target="_blank" rel="noopener">Code Studio</a>
+      <a href="route-map-maker.html" target="_blank" rel="noopener">路線図メーカー</a>
       <a href="#opensource">AI・OSS</a>
       <a href="#works">作品</a>
       <a href="#history">歩み</a>
@@ -475,6 +476,11 @@
           <span class="no">09</span>
           <h3>開発環境<small>CODE STUDIO — POWERED BY KOVEX</small></h3>
           <p>ブラウザでコードを書いて、その場で実行できる開発環境が <b>「Code Studio powered by Kovex」</b> です。現在はC#に対応し、サンプルコードや標準入力、書いたコードの保存までそろっています。今後のアップデートで対応言語を増やしていく予定で、Web OS「Kopel」への実装も予定しています。<a href="code-studio.html" target="_blank" rel="noopener">Code Studio を開く ↗</a></p>
+        </article>
+        <article class="pillar">
+          <span class="no">10</span>
+          <h3>路線図作成ツール<small>ROUTE MAP MAKER — POWERED BY KOVEX</small></h3>
+          <p>ブラウザで鉄道の路線図を描ける作成ツールが <b>「Route Map Maker powered by Kovex」</b> です。駅を置いて線で結び、路線ごとに色や太さを変えられ、2路線以上がつながる駅は自動で乗換駅として表示されます。作った路線図はPNG／SVG画像やJSONで保存でき、架空鉄道の路線図づくりにも使えます。<a href="route-map-maker.html" target="_blank" rel="noopener">路線図メーカーを開く ↗</a></p>
         </article>
       </div>
 
@@ -956,6 +962,55 @@
     </div>
   </section>
 
+  <!-- ROUTE MAP MAKER -->
+  <section id="routemap" style="padding-top:8px">
+    <div class="wrap">
+      <div class="darkband">
+        <div class="sec-head" style="border-color:#39434F">
+          <div><span class="sec-num" style="color:#7DD3CE">11 — ROUTE MAP MAKER</span><h2>Route Map Maker powered by Kovex — ブラウザで描ける路線図作成ツール</h2></div>
+          <p style="color:#B9C4CF">「駅を置いて、線で結ぶ。」キャンバスに駅を並べて路線でつなぐだけで、鉄道の路線図が描けます。</p>
+        </div>
+        <style>
+          .rm-map{border:1px solid #2E3946;border-radius:14px;background:#0D1420;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:18px 14px 10px}
+          .rm-map svg{width:100%;height:auto;display:block}
+          .rm-cap{color:#64748B;font-size:11px;text-align:right;padding:6px 4px 2px;font-family:"JetBrains Mono",monospace}
+        </style>
+        <div class="dark-grid">
+          <div>
+            <div class="tagrow"><span class="tag hot">● 公開中</span><span class="tag">インストール不要</span><span class="tag">無料</span></div>
+            <p style="color:#CBD5E1;margin:0;font-size:15px">Route Map Maker powered by Kovex は、ブラウザで鉄道の路線図を描ける Kovex の作成ツールです。駅を追加してドラッグで並べ、路線ごとに色や太さを決めて駅を順につないでいくと、乗換駅が自動で分かる路線図ができあがります。</p>
+            <ul class="feature-list">
+              <li><b>🚉 駅を置いて、線で結ぶ</b><span>キャンバスに駅を追加し、駅を順にクリックして路線を引くだけ。駅名の変更や駅の移動もその場ででき、2路線以上がつながる駅は自動で「乗換駅」として表示されます。</span></li>
+              <li><b>🎨 路線ごとに色と太さ</b><span>路線ごとに色と線の太さを設定できます。グリッドとスナップを使えば、駅をきれいに整列させて本物らしい路線図に仕上げられます。</span></li>
+              <li><b>💾 画像とデータで保存</b><span>作った路線図は PNG／SVG 画像として書き出せるほか、JSON で保存しておけば、あとから読み込んで編集を続けられます。</span></li>
+              <li><b>🗺️ サンプルから始められる</b><span>起動すると3路線・13駅のサンプル路線図が開くので、触りながら使い方を覚えられます。架空鉄道の路線図づくりにもそのまま使えます。</span></li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+              <a class="btn btn-light" href="route-map-maker.html" target="_blank" rel="noopener">路線図メーカーを開く →</a>
+              <a class="btn" style="background:transparent;color:#fff;border-color:#475569" href="#codestudio">Code Studioについて見る</a>
+            </div>
+          </div>
+          <div>
+            <div class="rm-map" role="img" aria-label="Route Map Makerで描いた路線図のイメージ。3つの路線と駅、乗換駅が表示されている">
+              <svg viewBox="0 0 320 190" aria-hidden="true">
+                <polyline points="20,150 90,150 160,110 230,110 300,70" fill="none" stroke="#E4572E" stroke-width="5" stroke-linecap="round"/>
+                <polyline points="40,30 110,70 160,110 215,150 285,160" fill="none" stroke="#2E86AB" stroke-width="5" stroke-linecap="round"/>
+                <polyline points="160,20 160,110 160,175" fill="none" stroke="#3FA34D" stroke-width="5" stroke-linecap="round"/>
+                <g fill="#0D1420" stroke="#E4572E" stroke-width="3"><circle cx="20" cy="150" r="6"/><circle cx="90" cy="150" r="6"/><circle cx="230" cy="110" r="6"/><circle cx="300" cy="70" r="6"/></g>
+                <g fill="#0D1420" stroke="#2E86AB" stroke-width="3"><circle cx="40" cy="30" r="6"/><circle cx="110" cy="70" r="6"/><circle cx="215" cy="150" r="6"/><circle cx="285" cy="160" r="6"/></g>
+                <g fill="#0D1420" stroke="#3FA34D" stroke-width="3"><circle cx="160" cy="20" r="6"/><circle cx="160" cy="175" r="6"/></g>
+                <circle cx="160" cy="110" r="9" fill="#fff" stroke="#E2E8F0" stroke-width="2"/>
+                <g fill="#E2E8F0" font-size="10" font-family="sans-serif"><text x="150" y="95">乗換駅</text><text x="24" y="140">駅</text><text x="288" y="60">駅</text><text x="150" y="14">駅</text></g>
+              </svg>
+              <div class="rm-cap">ROUTE MAP — SAMPLE</div>
+            </div>
+            <p style="color:#8B98A5;font-size:13px;margin-top:14px;line-height:1.7">Route Map Maker は、Kovex の「作る」を支える道具のひとつです。頭の中にある路線網を、そのまま図に起こす場所として育てていきます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <div class="wrap" style="padding-bottom:64px">
     <div class="cta-band">
@@ -984,6 +1039,7 @@
         <a href="language-room.html" target="_blank" rel="noopener">language room ↗</a>
         <a href="kopel.html" target="_blank" rel="noopener">Kopel ↗</a>
         <a href="code-studio.html" target="_blank" rel="noopener">Code Studio ↗</a>
+        <a href="route-map-maker.html" target="_blank" rel="noopener">路線図メーカー ↗</a>
         <a href="mailto:h47296440-muse@muse.ai">公式メール：h47296440-muse@muse.ai</a>
         <a href="https://github.com/Kovex-Codespace" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://huggingface.co/Kovex-Codespace" target="_blank" rel="noopener">Hugging Face ↗</a>

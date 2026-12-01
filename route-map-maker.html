@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Route Map Maker powered by Kovex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Archivo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef1f5; --panel:#ffffff; --panel2:#f6f8fa; --ink:#14202e; --muted:#5c6b7a;
+    --line:#d9e0e8; --accent:#00796b; --accent-ink:#ffffff; --navy:#0e2233; --navy2:#16324a;
+    --danger:#c62828; --warn-bg:#fff6e0; --chip:#e8eef3; --shadow:0 1px 3px rgba(14,34,51,.12),0 4px 14px rgba(14,34,51,.06);
+    --canvas-bg:#fbfcfd;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c141c; --panel:#14222f; --panel2:#101c27; --ink:#e8eef3; --muted:#9db0c0;
+      --line:#2a3d4f; --accent:#2ec4a6; --accent-ink:#06231c; --navy:#0a1826; --navy2:#12293e;
+      --danger:#ef7a7a; --warn-bg:#33290f; --chip:#1d3042; --shadow:0 1px 3px rgba(0,0,0,.4);
+      --canvas-bg:#101a24;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:"Noto Sans JP",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+  button,[role="button"],select,input:not([type="checkbox"]){min-height:2.25rem}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* ---------- header ---------- */
+  header{background:var(--navy);color:#eaf2f8;flex:none}
+  .hrow{display:flex;align-items:center;gap:.75rem;padding:.55rem .9rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.65rem;min-width:0}
+  .mark{width:38px;height:38px;flex:none;border-radius:9px;background:#0aa08a;display:grid;place-items:center}
+  .mark svg{display:block}
+  .brand h1{font-family:"Archivo","Noto Sans JP",sans-serif;font-size:1.02rem;font-weight:800;letter-spacing:.04em;margin:0;line-height:1.15;white-space:nowrap}
+  .brand h1 small{display:block;font-family:"Noto Sans JP",sans-serif;font-size:.66rem;font-weight:500;letter-spacing:.14em;color:#9fd8cd}
+  .hactions{margin-left:auto;display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+  .hbtn{background:var(--navy2);color:#eaf2f8;border:1px solid #2c4a63;border-radius:8px;padding:.35rem .7rem;font-size:.8rem;font-weight:500}
+  .hbtn:hover{border-color:#4a7396}
+  .hbtn.primary{background:#0aa08a;border-color:#0aa08a;color:#fff;font-weight:700}
+  .hbtn.primary:hover{background:#0b8a76}
+  .kovexlink{color:#9fd8cd;font-size:.78rem;text-decoration:none;padding:.4rem .3rem}
+  .kovexlink:hover{text-decoration:underline}
+
+  /* ---------- toolbar ---------- */
+  .toolbar{background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:.6rem;padding:.5rem .9rem;flex-wrap:wrap;flex:none}
+  .seg{display:flex;background:var(--chip);border-radius:9px;padding:3px;gap:2px}
+  .seg button{border:0;background:transparent;border-radius:7px;padding:.35rem .75rem;font-size:.83rem;font-weight:600;color:var(--muted)}
+  .seg button[aria-pressed="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+  .tgroup{display:flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--muted)}
+  .tbtn{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.35rem .65rem;font-size:.82rem;color:var(--ink)}
+  .tbtn:hover{border-color:var(--accent)}
+  .tbtn:disabled{opacity:.4;cursor:default}
+  .chk{display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;color:var(--ink);padding:.35rem .2rem;cursor:pointer}
+  .chk input{width:1.05rem;height:1.05rem;accent-color:var(--accent)}
+  .zoomval{font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center;color:var(--ink);font-weight:600}
+
+  /* ---------- layout ---------- */
+  .layout{flex:1;display:flex;min-height:0}
+  aside{background:var(--panel);overflow-y:auto;flex:none}
+  .left{width:248px;border-right:1px solid var(--line);padding:.85rem}
+  .right{width:264px;border-left:1px solid var(--line);padding:.85rem}
+  aside h2{font-size:.78rem;letter-spacing:.1em;color:var(--muted);margin:1rem 0 .5rem;font-weight:700}
+  aside h2:first-child{margin-top:0}
+  .titleinput{width:100%;border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;font-size:.92rem;font-weight:700;background:var(--panel);color:var(--ink)}
+  .subtitleinput{width:100%;border:1px solid var(--line);border-radius:8px;padding:.4rem .6rem;font-size:.8rem;background:var(--panel);color:var(--ink);margin-top:.4rem}
+
+  .lineitem{display:flex;align-items:center;gap:.5rem;width:100%;text-align:left;background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:.5rem .55rem;margin-bottom:.45rem;color:var(--ink)}
+  .lineitem[aria-pressed="true"]{border-color:var(--accent);background:var(--panel)}
+  .swatch{width:20px;height:20px;border-radius:6px;flex:none;border:1px solid rgba(0,0,0,.18)}
+  .lineitem .lname{font-weight:700;font-size:.88rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lineitem .lmeta{font-size:.7rem;color:var(--muted);white-space:nowrap}
+  .lineitem .ldel{border:0;background:transparent;color:var(--muted);font-size:1rem;line-height:1;padding:.3rem;border-radius:6px;min-height:2rem}
+  .lineitem .ldel:hover{color:var(--danger)}
+  .addline{width:100%;border:1.5px dashed var(--line);background:transparent;color:var(--accent);border-radius:10px;padding:.5rem;font-weight:700;font-size:.85rem}
+  .addline:hover{border-color:var(--accent)}
+  .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.45rem}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:.5rem .3rem;text-align:center}
+  .stat b{display:block;font-size:1.05rem}
+  .stat span{font-size:.68rem;color:var(--muted)}
+  .stationlist{list-style:none;margin:0;padding:0}
+  .stationlist li{margin-bottom:.3rem}
+  .stationlist button{width:100%;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;padding:.35rem .5rem;font-size:.85rem;color:var(--ink);display:flex;gap:.45rem;align-items:center}
+  .stationlist button:hover{background:var(--panel2)}
+  .stationlist button[aria-pressed="true"]{background:var(--panel2);border-color:var(--accent)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--panel);border:2.5px solid var(--muted);flex:none}
+  .dot.transfer{border-color:var(--ink);width:11px;height:11px}
+  .empty-note{font-size:.8rem;color:var(--muted);line-height:1.6}
+
+  /* ---------- canvas ---------- */
+  .stage{flex:1;position:relative;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
+  .canvaswrap{flex:1;position:relative;min-height:0;margin:.7rem;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--canvas-bg);box-shadow:var(--shadow)}
+  #map{width:100%;height:100%;display:block;touch-action:none}
+  #map.mode-station{cursor:copy}
+  #map.mode-connect{cursor:crosshair}
+  #map.mode-delete{cursor:not-allowed}
+  .hintbar{flex:none;margin:0 .7rem .7rem;background:var(--warn-bg);border:1px solid var(--line);border-radius:9px;padding:.45rem .7rem;font-size:.8rem;color:var(--ink)}
+  .toast{position:absolute;left:50%;bottom:1rem;transform:translateX(-50%) translateY(8px);background:var(--navy);color:#fff;padding:.55rem 1rem;border-radius:9px;font-size:.85rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:5;max-width:92%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  /* ---------- properties ---------- */
+  .field{margin-bottom:.7rem}
+  .field label{display:block;font-size:.75rem;font-weight:700;color:var(--muted);margin-bottom:.3rem;letter-spacing:.04em}
+  .field input[type="text"],.field input[type="number"]{width:100%;border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;font-size:.9rem;background:var(--panel);color:var(--ink)}
+  .xyrow{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .colorrow{display:flex;align-items:center;gap:.55rem}
+  .colorrow input[type="color"]{width:52px;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:3px;cursor:pointer}
+  .palette{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.5rem}
+  .palette button{width:30px;height:30px;border-radius:8px;border:2px solid transparent;padding:0;min-height:30px}
+  .palette button[aria-pressed="true"]{border-color:var(--ink)}
+  input[type="range"]{width:100%;accent-color:var(--accent)}
+  .danger{width:100%;background:transparent;border:1.5px solid var(--danger);color:var(--danger);border-radius:9px;padding:.5rem;font-weight:700;font-size:.85rem}
+  .danger:hover{background:var(--danger);color:#fff}
+  .taglist{display:flex;flex-wrap:wrap;gap:.35rem}
+  .tag{font-size:.72rem;font-weight:700;color:#fff;border-radius:20px;padding:.22rem .6rem}
+  .prop-empty{font-size:.83rem;color:var(--muted);line-height:1.7}
+  .kbd{background:var(--chip);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 .35rem;font-size:.75rem;font-family:inherit}
+
+  @media (max-width:900px){
+    body{overflow:auto;height:auto}
+    .layout{flex-direction:column}
+    .canvaswrap{height:56vh;flex:none}
+    .stage{order:-1}
+    .left,.right{width:auto;border:0;border-top:1px solid var(--line)}
+    .brand h1{font-size:.92rem}
+    .hactions .kovexlink{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M3 17 L9 17 L13 7 L21 7" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="3" cy="17" r="2.4" fill="#0e2233" stroke="#fff" stroke-width="1.8"/><circle cx="13" cy="7" r="2.4" fill="#0e2233" stroke="#fff" stroke-width="1.8"/><circle cx="21" cy="7" r="2.4" fill="#0e2233" stroke="#fff" stroke-width="1.8"/></svg>
+      </span>
+      <h1>ROUTE MAP MAKER<small>POWERED BY KOVEX</small></h1>
+    </div>
+    <div class="hactions">
+      <button class="hbtn" id="btnSample" type="button">サンプルを開く</button>
+      <button class="hbtn" id="btnNew" type="button">新規作成</button>
+      <button class="hbtn" id="btnImport" type="button">JSONを読込</button>
+      <button class="hbtn" id="btnExportJson" type="button">JSON保存</button>
+      <button class="hbtn" id="btnExportSvg" type="button">SVG保存</button>
+      <button class="hbtn primary" id="btnExportPng" type="button">PNGで書き出し</button>
+      <a class="kovexlink" href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex.org ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar" role="toolbar" aria-label="編集ツール">
+  <div class="seg" role="group" aria-label="モード切替">
+    <button type="button" data-mode="select" aria-pressed="true">選択・移動</button>
+    <button type="button" data-mode="station" aria-pressed="false">＋ 駅を追加</button>
+    <button type="button" data-mode="connect" aria-pressed="false">線を引く</button>
+    <button type="button" data-mode="delete" aria-pressed="false">削除</button>
+  </div>
+  <div class="tgroup">
+    <button class="tbtn" id="btnUndo" type="button">↩ 元に戻す</button>
+    <button class="tbtn" id="btnRedo" type="button">↪ やり直す</button>
+  </div>
+  <div class="tgroup" aria-label="表示倍率">
+    <button class="tbtn" id="btnZoomOut" type="button" aria-label="縮小">−</button>
+    <span class="zoomval" id="zoomVal">100%</span>
+    <button class="tbtn" id="btnZoomIn" type="button" aria-label="拡大">＋</button>
+    <button class="tbtn" id="btnFit" type="button">全体表示</button>
+  </div>
+  <label class="chk"><input type="checkbox" id="chkGrid" checked> グリッド</label>
+  <label class="chk"><input type="checkbox" id="chkSnap" checked> 位置をそろえる</label>
+  <label class="chk"><input type="checkbox" id="chkLabels" checked> 駅名を表示</label>
+</div>
+
+<div class="layout">
+  <!-- left -->
+  <aside class="left" aria-label="路線と駅の一覧">
+    <h2>路線図のタイトル</h2>
+    <input class="titleinput" id="inpTitle" type="text" value="マイ路線図" maxlength="40" aria-label="路線図のタイトル">
+    <input class="subtitleinput" id="inpSubtitle" type="text" value="" placeholder="サブタイトル（任意）" maxlength="60" aria-label="サブタイトル">
+
+    <h2>路線</h2>
+    <div id="lineList"></div>
+    <button class="addline" id="btnAddLine" type="button">＋ 路線を追加</button>
+
+    <h2>概要</h2>
+    <div class="stats">
+      <div class="stat"><b id="statLines">0</b><span>路線</span></div>
+      <div class="stat"><b id="statStations">0</b><span>駅</span></div>
+      <div class="stat"><b id="statSegs">0</b><span>区間</span></div>
+    </div>
+
+    <h2>駅一覧</h2>
+    <ul class="stationlist" id="stationList"></ul>
+  </aside>
+
+  <!-- center -->
+  <div class="stage">
+    <div class="canvaswrap">
+      <svg id="map" viewBox="0 0 1000 680" preserveAspectRatio="xMidYMid meet" role="application" aria-label="路線図キャンバス">
+        <defs>
+          <pattern id="gridPat" width="25" height="25" patternUnits="userSpaceOnUse">
+            <path d="M25 0H0V25" fill="none" stroke-width="0.7" class="gridln"/>
+          </pattern>
+          <pattern id="gridPatBig" width="125" height="125" patternUnits="userSpaceOnUse">
+            <path d="M125 0H0V125" fill="none" stroke-width="1.1" class="gridlnbig"/>
+          </pattern>
+        </defs>
+        <g id="bgLayer"></g>
+        <g id="titleLayer" pointer-events="none"></g>
+        <g id="segLayer"></g>
+        <g id="stationLayer"></g>
+      </svg>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <p class="hintbar" id="hintBar"></p>
+  </div>
+
+  <!-- right -->
+  <aside class="right" aria-label="プロパティ">
+    <h2>プロパティ</h2>
+    <div id="props"></div>
+
+    <h2>使い方</h2>
+    <p class="prop-empty">
+      1. 「＋ 駅を追加」でキャンバスをクリックして駅を置きます。<br>
+      2. 路線を選んで「線を引く」で駅を順にクリックすると線がつながります。続けてクリックすればそのまま伸ばせます。<br>
+      3. 「選択・移動」では駅をドラッグで動かせます。2路線以上が止まる駅は自動で乗換駅の表示になります。<br>
+      4. 完成したら PNG / SVG で書き出せます。作業の続きは JSON 保存 → JSON 読込で再開できます。
+    </p>
+  </aside>
+</div>
+
+<input type="file" id="fileImport" accept="application/json,.json" hidden>
+
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+var svg = $("map");
+
+var PALETTE = ["#E60012","#009944","#0068B7","#F39800","#920783","#00A0E9","#E4007F","#8FC31F","#009AD6","#DA0442","#5F4B8B","#795548","#607D8B","#14202E"];
+var LINE_NAMES = ["本線","環状線","支線","空港線","海岸線","山手線","東西線","南北線","新線","特急線"];
+
+var counter = 0;
+function uid(p){ counter++; return p + Date.now().toString(36) + counter; }
+
+var state, selected, activeLineId, mode, connectFromId;
+var history = [], hIndex = -1;
+
+function blankState(){
+  return { title:"マイ路線図", subtitle:"", lines:[], stations:[], connections:[], nextStationNum:1 };
+}
+function makeLine(name){
+  var used = state.lines.map(function(l){return l.color;});
+  var color = PALETTE.filter(function(c){return used.indexOf(c)<0;})[0] || PALETTE[state.lines.length % PALETTE.length];
+  return { id:uid("L"), name:name || (LINE_NAMES[state.lines.length % LINE_NAMES.length]), color:color, width:10 };
+}
+function makeStation(x,y){
+  var n = state.nextStationNum++;
+  return { id:uid("S"), name:"駅"+n, x:Math.round(x), y:Math.round(y) };
+}
+
+function loadSample(){
+  state = blankState();
+  state.title = "大東エリア 路線案内図";
+  state.subtitle = "サンプル — 自由に編集できます";
+  var L1 = makeLine("中央線"); L1.color = "#E60012";
+  var L2 = makeLine("環状線"); L2.color = "#009944";
+  var L3 = makeLine("海岸線"); L3.color = "#0068B7";
+  state.lines = [L1,L2,L3];
+  function st(name,x,y){ var s={id:uid("S"),name:name,x:x,y:y}; state.stations.push(s); return s; }
+  var a=st("西港",90,430), b=st("港南",230,430), c=st("大東",390,430), d=st("東大東",560,430), e=st("新町",730,430), f=st("空港前",890,430);
+  var g=st("北大東",390,250), h=st("大東大学前",390,120), i=st("南大東",390,580), j=st("緑ヶ丘",560,250), k=st("山の手",730,250), l=st("海浜公園",730,580), m=st("港北",230,250);
+  function cn(line,from,to){ state.connections.push({id:uid("C"),lineId:line.id,fromId:from.id,toId:to.id}); }
+  [a,b,c,d,e,f].reduce(function(p,q){ cn(L1,p,q); return q; });
+  cn(L1,c,g); cn(L1,g,h); cn(L1,c,i);
+  cn(L2,m,g); cn(L2,g,j); cn(L2,j,k); cn(L2,k,e); cn(L2,m,b);
+  cn(L3,b,i); cn(L3,i,l); cn(L3,l,f);
+  state.nextStationNum = 20;
+  activeLineId = L1.id; selected = null; connectFromId = null;
+  pushHistory(); render();
+  toast("サンプルを読み込みました");
+}
+
+function pushHistory(){
+  history = history.slice(0, hIndex+1);
+  history.push(JSON.stringify(state));
+  if(history.length > 60) history.shift();
+  hIndex = history.length - 1;
+  syncUndoBtns();
+}
+function restore(json){
+  state = JSON.parse(json);
+  if(!state.lines.find(function(l){return l.id===activeLineId;})) activeLineId = state.lines.length ? state.lines[0].id : null;
+  selected = null; connectFromId = null;
+  render();
+}
+function undo(){ if(hIndex>0){ hIndex--; restore(history[hIndex]); } syncUndoBtns(); }
+function redo(){ if(hIndex<history.length-1){ hIndex++; restore(history[hIndex]); } syncUndoBtns(); }
+function syncUndoBtns(){ $("btnUndo").disabled = hIndex<=0; $("btnRedo").disabled = hIndex>=history.length-1; }
+
+/* ---------- geometry ---------- */
+function snap(v){ return $("chkSnap").checked ? Math.round(v/25)*25 : Math.round(v); }
+function svgPoint(evt){
+  var pt = svg.createSVGPoint(); pt.x = evt.clientX; pt.y = evt.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+function stationById(id){ return state.stations.find(function(s){return s.id===id;}); }
+function lineById(id){ return state.lines.find(function(l){return l.id===id;}); }
+function linesOfStation(sid){
+  var set = {};
+  state.connections.forEach(function(c){ if(c.fromId===sid||c.toId===sid) set[c.lineId]=true; });
+  return Object.keys(set).map(lineById).filter(Boolean);
+}
+function isTransfer(sid){ return linesOfStation(sid).length >= 2; }
+
+/* ---------- render ---------- */
+var NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, parent){
+  var n = document.createElementNS(NS, tag);
+  for(var k in attrs) n.setAttribute(k, attrs[k]);
+  if(parent) parent.appendChild(n);
+  return n;
+}
+function cssVar(name){ return getComputedStyle(document.body).getPropertyValue(name).trim(); }
+
+function render(){
+  renderCanvas(); renderLines(); renderStationList(); renderProps(); renderStats();
+  $("inpTitle").value = state.title;
+  if(document.activeElement !== $("inpSubtitle")) $("inpSubtitle").value = state.subtitle;
+  svg.setAttribute("class", "mode-"+mode);
+}
+
+function renderCanvas(){
+  var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var ink = dark ? "#E8EEF3" : "#14202E";
+  var sub = dark ? "#9DB0C0" : "#5C6B7A";
+  var gridC = dark ? "#22374a" : "#dde5ec";
+  var gridB = dark ? "#2e4a63" : "#c3d2df";
+
+  var style = svg.querySelector("style#dynstyle");
+  if(!style){ style = el("style",{id:"dynstyle"}, svg.querySelector("defs")); }
+  style.textContent = ".gridln{stroke:"+gridC+"}.gridlnbig{stroke:"+gridB+"}";
+
+  var bg = $("bgLayer"); bg.innerHTML = "";
+  if($("chkGrid").checked){
+    el("rect",{x:-1000,y:-1000,width:3000,height:3000,fill:"url(#gridPat)"}, bg);
+    el("rect",{x:-1000,y:-1000,width:3000,height:3000,fill:"url(#gridPatBig)"}, bg);
+  }
+
+  var tl = $("titleLayer"); tl.innerHTML = "";
+  var t = el("text",{x:36,y:56,"font-size":30,"font-weight":900,fill:ink,"font-family":"'Noto Sans JP',sans-serif"}, tl);
+  t.textContent = state.title || "";
+  if(state.subtitle){
+    var st = el("text",{x:37,y:84,"font-size":15,fill:sub,"font-family":"'Noto Sans JP',sans-serif"}, tl);
+    st.textContent = state.subtitle;
+  }
+  var wm = el("text",{x:964,y:652,"text-anchor":"end","font-size":12,fill:sub,"font-family":"'Archivo',sans-serif","letter-spacing":"1"}, tl);
+  wm.textContent = "ROUTE MAP MAKER powered by Kovex";
+
+  var segL = $("segLayer"); segL.innerHTML = "";
+  state.connections.forEach(function(c){
+    var line = lineById(c.lineId), a = stationById(c.fromId), b = stationById(c.toId);
+    if(!line||!a||!b) return;
+    var isSel = selected && selected.type==="connection" && selected.id===c.id;
+    var ln = el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:line.color,"stroke-width":isSel? line.width+5 : line.width,"stroke-linecap":"round",opacity:isSel?0.55:1}, segL);
+    var hit = el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:"transparent","stroke-width":22,style:"cursor:pointer"}, segL);
+    hit.addEventListener("pointerdown", function(ev){ ev.stopPropagation(); onConnectionTap(c, ev); });
+    ln.style.pointerEvents = "none";
+  });
+  if(connectFromId){
+    var from = stationById(connectFromId);
+    if(from) el("circle",{cx:from.x,cy:from.y,r:20,fill:"none",stroke:cssVar("--accent")||"#00796b","stroke-width":2.5,"stroke-dasharray":"5 4"}, segL);
+  }
+
+  var stL = $("stationLayer"); stL.innerHTML = "";
+  var showLabels = $("chkLabels").checked;
+  state.stations.forEach(function(s){
+    var g = el("g",{}, stL);
+    var transfer = isTransfer(s.id);
+    var isSel = selected && selected.type==="station" && selected.id===s.id;
+    var lines = linesOfStation(s.id);
+    var stroke = lines.length===1 ? lines[0].color : ink;
+    if(isSel) el("circle",{cx:s.x,cy:s.y,r:transfer?22:18,fill:"none",stroke:"#00796b","stroke-width":2.5,"stroke-dasharray":"5 4"}, g);
+    var circ = el("circle",{cx:s.x,cy:s.y,r:transfer?13:10,fill:dark?"#101A24":"#FFFFFF",stroke:stroke,"stroke-width":transfer?5:4,style:"cursor:pointer"}, g);
+    if(transfer) el("circle",{cx:s.x,cy:s.y,r:5.5,fill:stroke}, g);
+    circ.addEventListener("pointerdown", function(ev){ ev.stopPropagation(); onStationTap(s, ev); });
+    if(showLabels){
+      var label = el("text",{x:s.x+ (transfer?19:16), y:s.y-12, "font-size":16,"font-weight":700, fill:ink, "font-family":"'Noto Sans JP',sans-serif", style:"paint-order:stroke;stroke:"+(dark?"#101A24":"#FBFCFD")+";stroke-width:4px;pointer-events:none"}, g);
+      label.textContent = s.name;
+    }
+  });
+}
+
+function renderLines(){
+  var wrap = $("lineList"); wrap.innerHTML = "";
+  if(!state.lines.length){ wrap.innerHTML = '<p class="empty-note">路線がまだありません。「＋ 路線を追加」から作ってください。</p>'; return; }
+  state.lines.forEach(function(l){
+    var nSeg = state.connections.filter(function(c){return c.lineId===l.id;}).length;
+    var nSt = {};
+    state.connections.forEach(function(c){ if(c.lineId===l.id){ nSt[c.fromId]=1; nSt[c.toId]=1; } });
+    var btn = document.createElement("button");
+    btn.type = "button"; btn.className = "lineitem"; btn.setAttribute("aria-pressed", l.id===activeLineId ? "true":"false");
+    btn.innerHTML = '<span class="swatch"></span><span class="lname"></span><span class="lmeta"></span><span class="ldel" role="button" aria-label="路線を削除" title="路線を削除">✕</span>';
+    btn.querySelector(".swatch").style.background = l.color;
+    btn.querySelector(".lname").textContent = l.name;
+    btn.querySelector(".lmeta").textContent = Object.keys(nSt).length + "駅・" + nSeg + "区間";
+    btn.addEventListener("click", function(){ activeLineId = l.id; selected = {type:"line", id:l.id}; render(); });
+    btn.querySelector(".ldel").addEventListener("click", function(ev){
+      ev.stopPropagation();
+      if(!confirmLineDelete(l)) return;
+      state.connections = state.connections.filter(function(c){return c.lineId!==l.id;});
+      state.lines = state.lines.filter(function(x){return x.id!==l.id;});
+      if(activeLineId===l.id) activeLineId = state.lines.length? state.lines[0].id : null;
+      if(selected && selected.id===l.id) selected = null;
+      pushHistory(); render(); toast("路線「"+l.name+"」を削除しました");
+    });
+    wrap.appendChild(btn);
+  });
+}
+function confirmLineDelete(l){
+  /* 削除は「元に戻す」で復旧できるため、確認ダイアログなしで実行する */
+  return true;
+}
+
+function renderStationList(){
+  var ul = $("stationList"); ul.innerHTML = "";
+  if(!state.stations.length){ ul.innerHTML = '<li class="empty-note">駅がまだありません。</li>'; return; }
+  state.stations.slice().sort(function(a,b){return a.name<b.name?-1:1;}).forEach(function(s){
+    var li = document.createElement("li");
+    var b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", selected&&selected.id===s.id?"true":"false");
+    var tr = isTransfer(s.id);
+    b.innerHTML = '<span class="dot'+(tr?" transfer":"")+'"></span><span></span>' + (tr?'<span style="margin-left:auto;font-size:.68rem;color:var(--muted)">乗換</span>':"");
+    b.querySelector("span:nth-child(2)").textContent = s.name;
+    b.addEventListener("click", function(){ selected = {type:"station", id:s.id}; render(); });
+    li.appendChild(b); ul.appendChild(li);
+  });
+}
+function renderStats(){
+  $("statLines").textContent = state.lines.length;
+  $("statStations").textContent = state.stations.length;
+  $("statSegs").textContent = state.connections.length;
+}
+
+/* ---------- properties ---------- */
+function renderProps(){
+  var box = $("props"); box.innerHTML = "";
+  if(!selected){
+    var act = lineById(activeLineId);
+    box.innerHTML = '<p class="prop-empty">駅・路線・区間を選ぶと、ここで名前や色を編集できます。</p>' +
+      (act ? '<p class="prop-empty">現在選択中の路線：<b></b><br>「線を引く」モードでは、この路線の区間が引かれます。</p>' : '');
+    if(act) box.querySelector("b").textContent = act.name;
+    return;
+  }
+  if(selected.type==="station"){
+    var s = stationById(selected.id); if(!s){ selected=null; renderProps(); return; }
+    var lines = linesOfStation(s.id);
+    var tags = lines.length ? lines.map(function(l){return '<span class="tag" style="background:'+safeColor(l.color)+'">'+escapeHtml(l.name)+'</span>';}).join("") : '<span class="prop-empty">どの路線にも接続していません</span>';
+    box.innerHTML =
+      '<div class="field"><label for="pStName">駅名</label><input type="text" id="pStName" maxlength="20"></div>' +
+      '<div class="field"><label>位置</label><div class="xyrow">' +
+      '<input type="number" id="pStX" step="5" aria-label="X座標"><input type="number" id="pStY" step="5" aria-label="Y座標"></div></div>' +
+      '<div class="field"><label>停車する路線' + (lines.length>=2 ? '（乗換駅）':'') + '</label><div class="taglist">'+tags+'</div></div>' +
+      '<button class="danger" id="pStDel" type="button">この駅を削除</button>';
+    $("pStName").value = s.name; $("pStX").value = s.x; $("pStY").value = s.y;
+    $("pStName").addEventListener("input", function(){ s.name = this.value; renderCanvas(); renderStationList(); });
+    $("pStName").addEventListener("change", function(){ pushHistory(); });
+    $("pStX").addEventListener("change", function(){ s.x = +this.value||0; pushHistory(); render(); });
+    $("pStY").addEventListener("change", function(){ s.y = +this.value||0; pushHistory(); render(); });
+    $("pStDel").addEventListener("click", function(){ deleteStation(s.id); });
+  }
+  else if(selected.type==="line"){
+    var l = lineById(selected.id); if(!l){ selected=null; renderProps(); return; }
+    var pal = PALETTE.map(function(c){ return '<button type="button" data-c="'+c+'" style="background:'+c+'" aria-pressed="'+(l.color===c)+'" aria-label="色 '+c+'"></button>'; }).join("");
+    box.innerHTML =
+      '<div class="field"><label for="pLnName">路線名</label><input type="text" id="pLnName" maxlength="24"></div>' +
+      '<div class="field"><label>ラインカラー</label><div class="colorrow"><input type="color" id="pLnColor"><span class="prop-empty" id="pLnHex"></span></div><div class="palette">'+pal+'</div></div>' +
+      '<div class="field"><label for="pLnWidth">線の太さ（<span id="pLnWVal"></span>）</label><input type="range" id="pLnWidth" min="5" max="16" step="1"></div>';
+    $("pLnName").value = l.name; $("pLnColor").value = l.color; $("pLnHex").textContent = l.color.toUpperCase();
+    $("pLnWidth").value = l.width; $("pLnWVal").textContent = l.width;
+    $("pLnName").addEventListener("input", function(){ l.name = this.value; renderCanvas(); renderLines(); });
+    $("pLnName").addEventListener("change", function(){ pushHistory(); });
+    $("pLnColor").addEventListener("input", function(){ l.color = this.value; $("pLnHex").textContent = this.value.toUpperCase(); renderCanvas(); renderLines(); });
+    $("pLnColor").addEventListener("change", function(){ pushHistory(); });
+    box.querySelectorAll(".palette button").forEach(function(b){
+      b.addEventListener("click", function(){ l.color = b.getAttribute("data-c"); pushHistory(); render(); });
+    });
+    $("pLnWidth").addEventListener("input", function(){ l.width = +this.value; $("pLnWVal").textContent = this.value; renderCanvas(); });
+    $("pLnWidth").addEventListener("change", function(){ pushHistory(); });
+  }
+  else if(selected.type==="connection"){
+    var c = state.connections.find(function(x){return x.id===selected.id;});
+    if(!c){ selected=null; renderProps(); return; }
+    var line = lineById(c.lineId), a = stationById(c.fromId), b = stationById(c.toId);
+    box.innerHTML = '<p class="prop-empty">区間：<b id="pCnText"></b></p><button class="danger" id="pCnDel" type="button">この区間を削除</button>';
+    $("pCnText").textContent = (line?line.name:"") + " ／ " + (a?a.name:"?") + " 〜 " + (b?b.name:"?");
+    $("pCnDel").addEventListener("click", function(){
+      state.connections = state.connections.filter(function(x){return x.id!==c.id;});
+      selected = null; pushHistory(); render(); toast("区間を削除しました");
+    });
+  }
+}
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]; }); }
+function safeColor(c){ return (typeof c==="string" && /^#[0-9a-fA-F]{6}$/.test(c)) ? c : "#607D8B"; }
+function sanitizeState(data){
+  data.title = String(data.title || "マイ路線図").slice(0,40);
+  data.subtitle = String(data.subtitle || "").slice(0,60);
+  data.nextStationNum = (typeof data.nextStationNum==="number" && isFinite(data.nextStationNum)) ? data.nextStationNum : 100;
+  data.lines = data.lines.filter(function(l){ return l && typeof l.id==="string"; }).map(function(l, i){
+    return { id:l.id, name:String(l.name || "路線").slice(0,24), color:safeColor(l.color),
+      width:(typeof l.width==="number" && l.width>=5 && l.width<=16) ? l.width : 10 };
+  });
+  data.stations = data.stations.filter(function(s){ return s && typeof s.id==="string" && isFinite(+s.x) && isFinite(+s.y); }).map(function(s){
+    return { id:s.id, name:String(s.name || "駅").slice(0,20), x:+s.x, y:+s.y };
+  });
+  var lineIds = {}, stIds = {};
+  data.lines.forEach(function(l){ lineIds[l.id]=1; });
+  data.stations.forEach(function(s){ stIds[s.id]=1; });
+  data.connections = data.connections.filter(function(c){
+    return c && typeof c.id==="string" && lineIds[c.lineId] && stIds[c.fromId] && stIds[c.toId];
+  }).map(function(c){ return { id:c.id, lineId:c.lineId, fromId:c.fromId, toId:c.toId }; });
+  return data;
+}
+
+function deleteStation(sid){
+  var s = stationById(sid);
+  state.stations = state.stations.filter(function(x){return x.id!==sid;});
+  state.connections = state.connections.filter(function(c){return c.fromId!==sid && c.toId!==sid;});
+  if(connectFromId===sid) connectFromId = null;
+  selected = null; pushHistory(); render();
+  toast("駅「"+(s?s.name:"")+"」を削除しました");
+}
+
+/* ---------- interactions ---------- */
+var dragging = null, panning = null, downPos = null;
+
+function onStationTap(s, ev){
+  if(mode==="delete"){ deleteStation(s.id); return; }
+  if(mode==="connect"){
+    if(!activeLineId || !lineById(activeLineId)){ toast("先に路線を追加・選択してください"); return; }
+    if(!connectFromId){ connectFromId = s.id; selected = {type:"station", id:s.id}; render(); return; }
+    if(connectFromId === s.id){ connectFromId = null; render(); return; }
+    var exists = state.connections.some(function(c){ return c.lineId===activeLineId && ((c.fromId===connectFromId&&c.toId===s.id)||(c.fromId===s.id&&c.toId===connectFromId)); });
+    if(!exists){
+      state.connections.push({id:uid("C"), lineId:activeLineId, fromId:connectFromId, toId:s.id});
+      pushHistory();
+    } else {
+      toast("その区間はすでにあります");
+    }
+    connectFromId = s.id; selected = {type:"station", id:s.id}; render();
+    return;
+  }
+  if(mode==="station"){ return; }
+  selected = {type:"station", id:s.id};
+  var p = svgPoint(ev);
+  dragging = { id:s.id, dx:s.x - p.x, dy:s.y - p.y, moved:false };
+  render();
+}
+function onConnectionTap(c, ev){
+  if(mode==="delete"){
+    state.connections = state.connections.filter(function(x){return x.id!==c.id;});
+    pushHistory(); render(); toast("区間を削除しました"); return;
+  }
+  if(mode==="select"){ selected = {type:"connection", id:c.id}; activeLineId = c.lineId; render(); }
+}
+
+svg.addEventListener("pointerdown", function(ev){
+  downPos = {x:ev.clientX, y:ev.clientY};
+  if(ev.target === svg || ev.target.parentNode === $("bgLayer") || ev.target === $("bgLayer")){
+    if(mode==="select"){ panning = { vx:viewBox.x, vy:viewBox.y, cx:ev.clientX, cy:ev.clientY }; }
+  }
+});
+svg.addEventListener("pointermove", function(ev){
+  if(dragging){
+    var s = stationById(dragging.id); if(!s) return;
+    var p = svgPoint(ev);
+    s.x = snap(p.x + dragging.dx); s.y = snap(p.y + dragging.dy);
+    dragging.moved = true;
+    renderCanvas();
+    if(selected && selected.id===s.id){ var xi=$("pStX"), yi=$("pStY"); if(xi) xi.value=s.x; if(yi) yi.value=s.y; }
+    return;
+  }
+  if(panning){
+    var rect = svg.getBoundingClientRect();
+    var scale = viewBox.w / rect.width;
+    viewBox.x = panning.vx - (ev.clientX - panning.cx) * scale;
+    viewBox.y = panning.vy - (ev.clientY - panning.cy) * (viewBox.h / rect.height);
+    applyViewBox();
+  }
+});
+window.addEventListener("pointerup", function(ev){
+  if(dragging){
+    if(dragging.moved) pushHistory();
+    dragging = null;
+  }
+  panning = null;
+  var tgt = ev.target;
+  var onCanvasBg = tgt === svg || (tgt.closest && tgt.closest("#bgLayer"));
+  if(downPos && Math.hypot(ev.clientX-downPos.x, ev.clientY-downPos.y) < 5 && onCanvasBg){
+    handleCanvasTap(ev);
+  }
+  downPos = null;
+});
+function handleCanvasTap(ev){
+  var p = svgPoint(ev);
+  if(mode==="station"){
+    if(!state.lines.length){ toast("先に路線を追加してください（左パネル）"); }
+    var s = makeStation(snap(p.x), snap(p.y));
+    state.stations.push(s);
+    selected = {type:"station", id:s.id};
+    pushHistory(); render();
+    var inp = $("pStName"); if(inp){ inp.focus(); inp.select(); }
+    return;
+  }
+  if(mode==="select"){ selected = null; connectFromId = null; render(); }
+  if(mode==="connect"){ connectFromId = null; render(); }
+}
+
+/* ---------- view / zoom ---------- */
+var viewBox = {x:0, y:0, w:1000, h:680};
+function applyViewBox(){
+  svg.setAttribute("viewBox", viewBox.x+" "+viewBox.y+" "+viewBox.w+" "+viewBox.h);
+  $("zoomVal").textContent = Math.round(1000/viewBox.w*100) + "%";
+}
+function zoom(factor, cx, cy){
+  cx = (cx===undefined)? viewBox.x + viewBox.w/2 : cx;
+  cy = (cy===undefined)? viewBox.y + viewBox.h/2 : cy;
+  var nw = Math.min(2200, Math.max(220, viewBox.w * factor));
+  var r = nw / viewBox.w;
+  viewBox.x = cx - (cx - viewBox.x) * r;
+  viewBox.y = cy - (cy - viewBox.y) * r;
+  viewBox.w = nw; viewBox.h = nw * 0.68;
+  applyViewBox();
+}
+svg.addEventListener("wheel", function(ev){
+  ev.preventDefault();
+  var p = svgPoint(ev);
+  zoom(ev.deltaY > 0 ? 1.12 : 0.89, p.x, p.y);
+}, {passive:false});
+
+/* ---------- modes & toolbar ---------- */
+var HINTS = {
+  select:"選択・移動：駅をドラッグで移動できます。何もない場所をドラッグすると画面がスクロールします。区間（線）をクリックすると選べます。",
+  station:"駅を追加：キャンバスをクリックした場所に駅ができます。追加後は右パネルで駅名を変更してください。",
+  connect:"線を引く：始点の駅 → 終点の駅の順にクリックします。続けてクリックすると線が伸びていきます。空の場所をクリックすると一度区切ります。",
+  delete:"削除：クリックした駅や区間を削除します。駅を消すと、その駅につながる区間も一緒に消えます。"
+};
+function setMode(m){
+  mode = m; connectFromId = null;
+  document.querySelectorAll("[data-mode]").forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-mode")===m ? "true":"false"); });
+  $("hintBar").textContent = HINTS[m];
+  renderCanvas();
+}
+document.querySelectorAll("[data-mode]").forEach(function(b){
+  b.addEventListener("click", function(){ setMode(b.getAttribute("data-mode")); });
+});
+document.addEventListener("keydown", function(ev){
+  if(ev.target.tagName==="INPUT" || ev.target.tagName==="TEXTAREA") return;
+  if((ev.ctrlKey||ev.metaKey) && ev.key.toLowerCase()==="z"){ ev.preventDefault(); ev.shiftKey ? redo() : undo(); }
+  else if((ev.ctrlKey||ev.metaKey) && ev.key.toLowerCase()==="y"){ ev.preventDefault(); redo(); }
+  else if(ev.key==="1") setMode("select");
+  else if(ev.key==="2") setMode("station");
+  else if(ev.key==="3") setMode("connect");
+  else if(ev.key==="4") setMode("delete");
+  else if((ev.key==="Delete"||ev.key==="Backspace") && selected){
+    if(selected.type==="station") deleteStation(selected.id);
+    else if(selected.type==="connection"){ state.connections = state.connections.filter(function(x){return x.id!==selected.id;}); selected=null; pushHistory(); render(); }
+  }
+});
+
+$("btnUndo").addEventListener("click", undo);
+$("btnRedo").addEventListener("click", redo);
+$("btnZoomIn").addEventListener("click", function(){ zoom(0.8); });
+$("btnZoomOut").addEventListener("click", function(){ zoom(1.25); });
+$("btnFit").addEventListener("click", function(){
+  if(!state.stations.length){ viewBox={x:0,y:0,w:1000,h:680}; applyViewBox(); return; }
+  var xs = state.stations.map(function(s){return s.x;}), ys = state.stations.map(function(s){return s.y;});
+  var minX=Math.min.apply(null,xs)-110, maxX=Math.max.apply(null,xs)+190, minY=Math.min.apply(null,ys)-130, maxY=Math.max.apply(null,ys)+90;
+  var w = Math.max(320, maxX-minX), h = w*0.68;
+  if(maxY-minY > h){ h = maxY-minY; w = h/0.68; }
+  viewBox = {x:minX + (maxX-minX-w)/2, y:minY + (maxY-minY-h)/2, w:w, h:h};
+  applyViewBox();
+});
+["chkGrid","chkLabels"].forEach(function(id){ $(id).addEventListener("change", renderCanvas); });
+
+$("inpTitle").addEventListener("input", function(){ state.title = this.value; renderCanvas(); });
+$("inpTitle").addEventListener("change", function(){ pushHistory(); });
+$("inpSubtitle").addEventListener("input", function(){ state.subtitle = this.value; renderCanvas(); });
+$("inpSubtitle").addEventListener("change", function(){ pushHistory(); });
+
+$("btnAddLine").addEventListener("click", function(){
+  var l = makeLine();
+  state.lines.push(l); activeLineId = l.id; selected = {type:"line", id:l.id};
+  pushHistory(); render();
+  var inp = $("pLnName"); if(inp){ inp.focus(); inp.select(); }
+  toast("路線を追加しました。「線を引く」で駅をつないでください");
+});
+$("btnNew").addEventListener("click", function(){
+  state = blankState();
+  var l = makeLine("本線"); state.lines.push(l); activeLineId = l.id;
+  selected = null; connectFromId = null;
+  viewBox = {x:0,y:0,w:1000,h:680}; applyViewBox();
+  pushHistory(); render();
+  toast("新規の路線図を作成しました（「元に戻す」で前の内容に戻せます）");
+});
+$("btnSample").addEventListener("click", function(){
+  loadSample();
+  fitSilent();
+});
+function fitSilent(){ $("btnFit").click(); }
+
+/* ---------- export / import ---------- */
+function download(blob, filename){
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+function fileBase(){ return (state.title || "route-map").replace(/[\\/:*?"<>|]/g,"_"); }
+
+function buildExportSvg(){
+  var clone = svg.cloneNode(true);
+  clone.setAttribute("xmlns", NS);
+  clone.setAttribute("viewBox", "0 0 1000 680");
+  clone.setAttribute("width", "1600"); clone.setAttribute("height", "1088");
+  clone.removeAttribute("class");
+  var bgRect = document.createElementNS(NS,"rect");
+  var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  bgRect.setAttribute("x",0); bgRect.setAttribute("y",0); bgRect.setAttribute("width",1000); bgRect.setAttribute("height",680);
+  bgRect.setAttribute("fill", dark ? "#101A24" : "#FFFFFF");
+  clone.insertBefore(bgRect, clone.children[1] || null);
+  clone.querySelectorAll("[style]").forEach(function(n){
+    var st = n.getAttribute("style") || "";
+    if(st.indexOf("paint-order")<0 && st.indexOf("cursor")<0) return;
+    if(st.indexOf("paint-order")>=0){
+      var m = st.match(/stroke:([^;]+)/); var w = st.match(/stroke-width:([^;]+)/);
+      if(m) n.setAttribute("stroke", m[1]);
+      if(w) n.setAttribute("stroke-width", w[1].replace("px",""));
+      n.setAttribute("paint-order","stroke");
+    }
+    n.removeAttribute("style");
+  });
+  return new XMLSerializer().serializeToString(clone);
+}
+$("btnExportSvg").addEventListener("click", function(){
+  download(new Blob([buildExportSvg()], {type:"image/svg+xml"}), fileBase()+".svg");
+  toast("SVGを保存しました");
+});
+$("btnExportPng").addEventListener("click", function(){
+  var svgText = buildExportSvg();
+  var img = new Image();
+  var url = URL.createObjectURL(new Blob([svgText], {type:"image/svg+xml;charset=utf-8"}));
+  img.onload = function(){
+    var canvas = document.createElement("canvas");
+    canvas.width = 2000; canvas.height = 1360;
+    var ctx = canvas.getContext("2d");
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    URL.revokeObjectURL(url);
+    canvas.toBlob(function(blob){ download(blob, fileBase()+".png"); toast("PNGを書き出しました"); }, "image/png");
+  };
+  img.onerror = function(){ URL.revokeObjectURL(url); toast("PNGの書き出しに失敗しました。SVG保存をお試しください"); };
+  img.src = url;
+});
+$("btnExportJson").addEventListener("click", function(){
+  download(new Blob([JSON.stringify(state, null, 2)], {type:"application/json"}), fileBase()+".json");
+  toast("JSONを保存しました");
+});
+$("btnImport").addEventListener("click", function(){ $("fileImport").click(); });
+$("fileImport").addEventListener("change", function(){
+  var f = this.files[0]; if(!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var data = JSON.parse(reader.result);
+      if(!data || !Array.isArray(data.lines) || !Array.isArray(data.stations) || !Array.isArray(data.connections)) throw new Error("bad");
+      state = sanitizeState(data); selected = null; connectFromId = null;
+      activeLineId = state.lines.length ? state.lines[0].id : null;
+      pushHistory(); render(); fitSilent();
+      toast("JSONを読み込みました");
+    }catch(e){ toast("読み込めませんでした。Route Map Maker のJSONファイルを選んでください"); }
+  };
+  reader.readAsText(f);
+  this.value = "";
+});
+
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- init ---------- */
+state = blankState();
+var first = makeLine("本線"); state.lines.push(first); activeLineId = first.id;
+selected = null; mode = "select"; connectFromId = null;
+pushHistory();
+setMode("select");
+applyViewBox();
+render();
+loadSample();
+history = [JSON.stringify(state)]; hIndex = 0; syncUndoBtns();
+})();
+</script>
+</body>
+</html>
