@@ -135,6 +135,15 @@ textarea{resize:vertical}
 .choice{background:var(--panel2);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;text-align:left;width:100%}
 .choice.correct{border-color:var(--green);background:#dcfce7;color:#14532d}
 .choice.wrong{border-color:var(--red);background:#fee2e2;color:#7f1d1d}
+.ai-note{background:var(--amber-soft);border:1.5px solid var(--amber);border-radius:12px;padding:12px 14px;margin-top:12px;text-align:left;font-size:.9rem;line-height:1.65}
+.ai-note .ai-tag{display:inline-block;background:var(--amber);color:#231a00;border-radius:999px;padding:1px 10px;font-size:.72rem;font-weight:900;margin-right:8px;letter-spacing:.03em;vertical-align:middle}
+.answer-note{border:1.5px solid var(--red);border-radius:12px;padding:12px 14px;margin-top:12px;text-align:left;font-size:.95rem;background:var(--panel)}
+.answer-note strong{color:var(--red)}
+.wrong-review{text-align:left;margin-top:16px;border-top:1.5px dashed var(--line);padding-top:12px}
+.wrong-review h3{margin:0 0 8px;font-size:1rem}
+.wrong-review ul{margin:0;padding-left:1.3em}
+.wrong-review li{margin:7px 0}
+.wrong-review .wans{font-weight:900;color:var(--teal)}
 .flash{perspective:800px}
 .flash-inner{border-radius:16px;background:var(--teal);color:#fff;padding:34px 18px;cursor:pointer;min-height:170px;display:grid;place-items:center;text-align:center}
 .flash-inner .big{font-family:"Noto Serif JP",serif;font-size:clamp(1.6rem,5vw,2.4rem);font-weight:900}
@@ -371,9 +380,9 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
   <!-- 3 QUIZ -->
   <section class="card page-section" id="quiz">
     <h2><span class="num">3</span>学習クイズ＆フラッシュカード</h2>
-    <p class="sub">単語帳から自動で問題を作ります（登録した文もそのまま出題されます）。出題方向と形式を選んでスタートしてください。</p>
+    <p class="sub">単語帳から自動で問題を作ります（登録した文もそのまま出題されます）。出題方向と形式を選んでスタートしてください。<strong>間違えると、その場で正しい答えが表示されます。</strong>記述クイズでは、超軽量AIチェックが表記ゆれ（大文字・小文字、全角・半角、ひらがな・カタカナ、長音など）かどうかをその場で判定してコメントします。</p>
     <div class="grid2">
-      <div><label class="f" for="qDir">出題方向</label><select id="qDir"><option value="ab">表の語 → 訳を答える</option><option value="ba">訳 → 表の語を答える</option><option value="mix">ミックス</option></select></div>
+      <div><label class="f" for="qDir">出題方向（英語 ⇄ 日本語の入れ替え）</label><select id="qDir"><option value="ab">表の語（英語など） → 訳（日本語）を答える</option><option value="ba">訳（日本語） → 表の語（英語など）を答える</option><option value="mix">ミックス</option></select><button class="btn-ghost btn-small" id="qSwapBtn" type="button" style="margin-top:8px">⇄ 英語と日本語を入れ替える</button></div>
       <div><label class="f" for="qFormat">形式</label><select id="qFormat"><option value="choice">4択クイズ</option><option value="write">記述クイズ（入力して判定）</option><option value="flash">フラッシュカード</option></select></div>
     </div>
     <div class="row" style="margin-top:12px">
@@ -389,7 +398,7 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
     <p class="sub">単語帳から出題したい単語・文をタップで選んで、オリジナルのテストを作れます。作ったテストはこのブラウザに保存され（localStorage）、アプリ内クイズとして解くことも、印刷用の問題用紙・解答用紙にすることもできます。</p>
     <div class="grid2">
       <div><label class="f" for="testName">テスト名 *</label><input type="text" id="testName" placeholder="例：Unit 3 確認テスト"></div>
-      <div><label class="f" for="testDir">出題方向</label><select id="testDir"><option value="ab">表の語 → 訳を答える</option><option value="ba">訳 → 表の語を答える</option><option value="mix">ミックス</option></select></div>
+      <div><label class="f" for="testDir">出題方向（英語 ⇄ 日本語の入れ替え）</label><select id="testDir"><option value="ab">表の語（英語など） → 訳（日本語）を答える</option><option value="ba">訳（日本語） → 表の語（英語など）を答える</option><option value="mix">ミックス</option></select><button class="btn-ghost btn-small" id="testSwapBtn" type="button" style="margin-top:8px">⇄ 英語と日本語を入れ替える</button></div>
       <div><label class="f" for="testFormat">形式</label><select id="testFormat"><option value="choice">4択クイズ</option><option value="write">記述クイズ（入力して判定）</option><option value="flash">フラッシュカード</option></select></div>
       <div><label class="f">出題する単語・文を選ぶ</label>
         <div class="row"><button class="btn-ghost btn-small" id="pickAllBtn" type="button">すべて選択</button><button class="btn-ghost btn-small" id="pickNoneBtn" type="button">選択を解除</button><span class="status" id="pickCount"></span></div>
@@ -484,6 +493,60 @@ setTimeout(function(){if(PAGE_IDS.indexOf(initHash)>-1)showPage(initHash);},0);
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
 function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
 function norm(s){return String(s||"").trim().toLowerCase().replace(/\s+/g," ");}
+
+/* ---------- 超軽量AIチェック（表記ゆれ判定・端末内で即時判定） ---------- */
+function kataToHira(s){return String(s||"").replace(/[ァ-ヶ]/g,function(c){return String.fromCharCode(c.charCodeAt(0)-0x60);});}
+var SMALL_KANA={"ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お","っ":"つ","ゃ":"や","ゅ":"ゆ","ょ":"よ","ゎ":"わ","ァ":"あ","ィ":"い","ゥ":"う","ェ":"え","ォ":"お","ッ":"つ","ャ":"や","ュ":"ゆ","ョ":"よ"};
+function looseNorm(s){
+  var t=String(s||"");
+  try{t=t.normalize("NFKC");}catch(e){}
+  t=t.toLowerCase();
+  t=kataToHira(t);
+  t=t.replace(/\s+/g,"");
+  t=t.replace(/[、。,.!！?？・:：;；「」『』()（）\[\]［］"'’‘""'']/g,"");
+  t=t.replace(/ー/g,"");
+  t=t.replace(/[ぁぃぅぇぉっゃゅょゎァィゥェォッャュョ]/g,function(c){return SMALL_KANA[c]||c;});
+  return t;
+}
+function editDist(a,b){
+  var m=a.length,n=b.length;
+  if(Math.abs(m-n)>3)return 99;
+  var prev=[],cur=[],i,j;
+  for(j=0;j<=n;j++)prev[j]=j;
+  for(i=1;i<=m;i++){
+    cur[0]=i;
+    for(j=1;j<=n;j++){
+      var cost=a.charAt(i-1)===b.charAt(j-1)?0:1;
+      cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+cost);
+    }
+    var tmp=prev;prev=cur;cur=tmp;
+  }
+  return prev[n];
+}
+function variantReasons(input,ans){
+  var a=String(input||""),b=String(ans||""),r=[];
+  if(norm(a)!==norm(b)&&a.toLowerCase()===b.toLowerCase())r.push("大文字・小文字");
+  if(/[Ａ-Ｚａ-ｚ０-９]/.test(a)||/[Ａ-Ｚａ-ｚ０-９]/.test(b))r.push("全角・半角");
+  if(/\s/.test(a)||/\s/.test(b))r.push("スペースの有無");
+  if(/[、。,.!！?？]/.test(a)||/[、。,.!！?？]/.test(b))r.push("句読点");
+  if(kataToHira(norm(a))===kataToHira(norm(b))&&(a!==kataToHira(a)||b!==kataToHira(b)))r.push("ひらがな・カタカナ");
+  if(a.indexOf("ー")>-1||b.indexOf("ー")>-1)r.push("長音「ー」の有無");
+  if(/[ぁぃぅぇぉっゃゅょ]/.test(a)||/[ぁぃぅぇぉっゃゅょ]/.test(b))r.push("小さいかな（っ・ゃなど）");
+  if(a.replace(/。$/,"")!==a||b.replace(/。$/,"")!==b)r.push("文末の「。」");
+  return r;
+}
+/* 戻り値: correct=完全一致 / variant=表記ゆれのみの違い / close=よく似ている / wrong=不一致 */
+function judgeAnswer(input,ans){
+  if(!String(input||"").trim())return{verdict:"wrong"};
+  if(norm(input)===norm(ans))return{verdict:"correct"};
+  var la=looseNorm(input),lb=looseNorm(ans);
+  if(lb!==""&&la===lb)return{verdict:"variant",reasons:variantReasons(input,ans)};
+  var d=editDist(la,lb);
+  var maxLen=Math.max(la.length,lb.length);
+  var threshold=maxLen>=8?2:1;
+  if(d>0&&d<=threshold)return{verdict:"close",dist:d};
+  return{verdict:"wrong"};
+}
 
 /* ---------- storage (localStorage) ---------- */
 var WORDS_KEY="language-room-words-v1", TESTS_KEY="language-room-tests-v1";
@@ -678,7 +741,7 @@ function startQuizWith(list,dir,fmt,statusEl){
   if(!list||list.length<1){if(statusEl){statusEl.textContent="出題する項目がありません。単語帳に単語や文を追加してください";statusEl.className="status err";}return false;}
   if(fmt==="choice"&&list.length<4&&words.length<4){if(statusEl){statusEl.textContent="4択には4組以上のペアが必要です";statusEl.className="status err";}return false;}
   if(statusEl)statusEl.textContent="";
-  quiz={list:makeQuestions(dir,fmt,list),i:0,score:0,fmt:fmt,flipped:false,answered:false,src:list.slice(),dir:dir};
+  quiz={list:makeQuestions(dir,fmt,list),i:0,score:0,fmt:fmt,flipped:false,answered:false,revealed:false,wrong:[],src:list.slice(),dir:dir};
   renderQuiz();
   if(window.showPage)window.showPage("quiz");
   return true;
@@ -686,13 +749,31 @@ function startQuizWith(list,dir,fmt,statusEl){
 $("startQuizBtn").addEventListener("click",function(){
   startQuizWith(words.slice(),$("qDir").value,$("qFormat").value,$("quizStatus"));
 });
+/* 英語 ⇄ 日本語の入れ替え（出題方向の切替） */
+function swapDirSelect(selId,statusId){
+  var sel=$(selId);if(!sel)return;
+  sel.value=(sel.value==="ba")?"ab":"ba";
+  var st=$(statusId);
+  if(st){st.textContent="出題方向を入れ替えました："+(sel.value==="ba"?"訳（日本語） → 表の語（英語など）を答える":"表の語（英語など） → 訳（日本語）を答える");st.className="status ok";}
+}
+$("qSwapBtn").addEventListener("click",function(){swapDirSelect("qDir","quizStatus");});
+var testSwapBtn=$("testSwapBtn");
+if(testSwapBtn)testSwapBtn.addEventListener("click",function(){swapDirSelect("testDir","testStatus");});
 function renderQuiz(){
   var area=$("quizArea");
   if(!quiz)return;
   if(quiz.i>=quiz.list.length){
+    var review="";
+    if(quiz.wrong&&quiz.wrong.length){
+      review='<div class="wrong-review"><h3>間違えた問題と答え（'+quiz.wrong.length+'問）</h3><ul>'+
+        quiz.wrong.map(function(w){
+          return "<li>問題："+esc(w.q)+(w.your?' ／ あなたの答え：'+esc(w.your):"")+' ／ 正解：<span class="wans">'+esc(w.ans)+"</span></li>";
+        }).join("")+"</ul></div>";
+    }
     area.innerHTML='<div class="quizbox"><p class="hint">結果</p><div class="quiz-q">'+quiz.score+" / "+quiz.list.length+" 正解</div>"+
       '<p>'+(quiz.score===quiz.list.length?"全問正解です。お見事でした！":quiz.score>=quiz.list.length/2?"よくできました。間違えた語は単語帳で復習しましょう。":"まずはフラッシュカードで繰り返し練習しましょう。")+'</p>'+
-      '<button class="btn-primary" id="againBtn" type="button">もう一度挑戦</button></div>';
+      review+
+      '<button class="btn-primary" id="againBtn" type="button" style="margin-top:14px">もう一度挑戦</button></div>';
     $("againBtn").addEventListener("click",function(){var q=quiz;if(q&&q.src){startQuizWith(q.src.slice(),q.dir,q.fmt,null);}else{$("startQuizBtn").click();}});
     return;
   }
@@ -700,11 +781,25 @@ function renderQuiz(){
   var pct=Math.round(quiz.i/quiz.list.length*100);
   var head='<div class="row" style="justify-content:space-between;margin-top:14px"><span class="status">問題 '+(quiz.i+1)+" / "+quiz.list.length+'</span><span class="status">スコア '+quiz.score+'</span></div><div class="progress"><i style="width:'+pct+'%"></i></div>';
   if(quiz.fmt==="flash"){
+    var flashFoot;
+    if(quiz.revealed){
+      flashFoot='<div class="answer-note">答えは <strong>「'+esc(item.ans)+'」</strong> でした。声に出して読んでから次へ進みましょう。</div>'+
+        '<div class="row" style="justify-content:center;margin-top:12px"><button class="btn-primary" id="flashNext" type="button">次のカードへ</button></div>';
+    }else{
+      flashFoot='<div class="row" style="justify-content:center;margin-top:12px"><button class="btn-ghost" id="flashKnow" type="button">覚えた ✓</button><button class="btn-amber" id="flashDont" type="button">まだ ✗（答えを見る）</button></div>';
+    }
     area.innerHTML=head+'<div class="quizbox flash"><div class="flash-inner" id="flashCard"><div><div class="big">'+esc(quiz.flipped?item.ans:item.q)+'</div><small>'+(quiz.flipped?"答え（タップで問題に戻る）":"タップで答えを表示")+'</small></div></div></div>'+
-      '<div class="row" style="justify-content:center;margin-top:12px"><button class="btn-ghost" id="flashKnow" type="button">覚えた ✓</button><button class="btn-amber" id="flashDont" type="button">まだ ✗</button></div></div>';
+      flashFoot+'</div>';
     $("flashCard").addEventListener("click",function(){quiz.flipped=!quiz.flipped;renderQuiz();});
-    $("flashKnow").addEventListener("click",function(){quiz.score++;quiz.i++;quiz.flipped=false;renderQuiz();});
-    $("flashDont").addEventListener("click",function(){quiz.i++;quiz.flipped=false;renderQuiz();});
+    if(quiz.revealed){
+      $("flashNext").addEventListener("click",function(){quiz.i++;quiz.flipped=false;quiz.revealed=false;renderQuiz();});
+    }else{
+      $("flashKnow").addEventListener("click",function(){quiz.score++;quiz.i++;quiz.flipped=false;renderQuiz();});
+      $("flashDont").addEventListener("click",function(){
+        quiz.wrong.push({q:item.q,ans:item.ans,your:"（カードで未回答）"});
+        quiz.flipped=true;quiz.revealed=true;renderQuiz();
+      });
+    }
     return;
   }
   if(quiz.fmt==="choice"){
@@ -718,6 +813,7 @@ function renderQuiz(){
         btn.classList.add(ok?"correct":"wrong");
         area.querySelectorAll(".choice").forEach(function(b){if(norm(b.getAttribute("data-c"))===norm(item.ans))b.classList.add("correct");});
         if(ok)quiz.score++;
+        else quiz.wrong.push({q:item.q,ans:item.ans,your:btn.getAttribute("data-c")});
         $("qMsg").textContent=ok?"正解です！":"不正解… 正解は「"+item.ans+"」です";
         $("qMsg").className="status "+(ok?"ok":"err");
         $("qNext").hidden=false;
@@ -729,12 +825,25 @@ function renderQuiz(){
   /* write */
   area.innerHTML=head+'<div class="quizbox"><p class="hint">'+(item.kind==="sentence"?"文の訳を入力してください":"答えを入力してください")+'</p><div class="quiz-q">'+esc(item.q)+'</div>'+
     '<div class="row" style="justify-content:center"><input type="text" id="qInput" class="grow" style="max-width:420px" placeholder="ここに答えを入力" autocomplete="off"><button class="btn-primary" id="qCheck" type="button">判定</button></div>'+
-    '<p class="status" id="qMsg"></p><button class="btn-primary" id="qNext" type="button" hidden>次の問題へ</button></div>';
+    '<p class="status" id="qMsg"></p><div id="qAi"></div><button class="btn-primary" id="qNext" type="button" hidden style="margin-top:12px">次の問題へ</button></div>';
   var check=function(){
     if(quiz.answered)return;
-    var ok=norm($("qInput").value)===norm(item.ans);quiz.answered=true;
-    if(ok)quiz.score++;
-    $("qMsg").textContent=ok?"正解です！":"不正解… 正解は「"+item.ans+"」です";$("qMsg").className="status "+(ok?"ok":"err");
+    var input=$("qInput").value;
+    var res=judgeAnswer(input,item.ans);
+    quiz.answered=true;
+    var ai=$("qAi");
+    if(res.verdict==="correct"){
+      quiz.score++;
+      $("qMsg").textContent="正解です！";$("qMsg").className="status ok";
+    }else if(res.verdict==="variant"){
+      quiz.score++;
+      $("qMsg").textContent="正解です！（表記ゆれとして判定しました）";$("qMsg").className="status ok";
+      if(ai)ai.innerHTML='<div class="ai-note"><span class="ai-tag">超軽量AIチェック</span>入力と正解は意味が同じで、表記の違いだけのようです'+(res.reasons&&res.reasons.length?"（違いの候補："+res.reasons.join("、")+"）":"")+'。正解の表記は「'+esc(item.ans)+'」です。この表記で覚えましょう。</div>';
+    }else{
+      quiz.wrong.push({q:item.q,ans:item.ans,your:input});
+      $("qMsg").textContent="不正解… 正解は「"+item.ans+"」です";$("qMsg").className="status err";
+      if(res.verdict==="close"&&ai)ai.innerHTML='<div class="ai-note"><span class="ai-tag">超軽量AIチェック</span>正解とよく似ています（わずかな違いです）。表記ゆれやタイプミスの可能性があります。正解は「'+esc(item.ans)+'」ですので、表記をよく見て覚え直しましょう。</div>';
+    }
     $("qNext").hidden=false;$("qNext").focus();
   };
   $("qCheck").addEventListener("click",check);
