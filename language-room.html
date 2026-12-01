@@ -213,6 +213,38 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
 .tab-btn.active small{color:rgba(255,255,255,.85)}
 @media(prefers-color-scheme:dark){.tab-btn.active{color:#06231e}.tab-btn.active small{color:#06231e;opacity:.75}}
 @media(max-width:560px){.tab-btn{flex:1 1 calc(50% - 8px);font-size:.88rem}}
+/* ---- dashboard / stats ---- */
+.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+@media(max-width:760px){.dash{grid-template-columns:repeat(2,1fr)}}
+.dash-item{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.dash-item .dv{font-family:"Noto Serif JP",serif;font-size:1.7rem;font-weight:900;line-height:1.1}
+.dash-item .dv small{font-size:.85rem;font-weight:700;color:var(--muted)}
+.dash-item .dl{font-size:.8rem;color:var(--muted);font-weight:700;margin-top:2px}
+.dash-bar{height:7px;background:var(--panel2);border-radius:999px;overflow:hidden;margin-top:8px}
+.dash-bar i{display:block;height:100%;background:var(--amber);width:0%}
+/* ---- word filters ---- */
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:16px;padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px}
+.filterbar .fg{flex:1 1 130px}
+.filterbar label.f{margin-bottom:4px;font-size:.8rem}
+.chiprow{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:800;min-height:36px}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.word-item.mastered{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.mastered-badge{display:inline-block;background:var(--green);color:#fff;border-radius:999px;padding:1px 9px;font-size:.7rem;font-weight:900;margin-left:6px;vertical-align:middle}
+.edit-banner{display:none;border:1.5px solid var(--amber);background:var(--amber-soft);border-radius:12px;padding:10px 14px;margin-top:12px;font-size:.9rem;font-weight:700}
+.edit-banner.show{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+/* ---- toast ---- */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:999px;font-weight:800;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .22s ease,transform .22s ease;z-index:60;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+/* ---- quiz extras ---- */
+.score-ring{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap;margin:6px 0 2px}
+.score-ring .bigpct{font-family:"Noto Serif JP",serif;font-size:2.4rem;font-weight:900;line-height:1}
+.hist-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hist-item{border:1.5px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 12px;font-size:.82rem;font-weight:700;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.charcount{font-size:.78rem;color:var(--muted);text-align:right;margin-top:4px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.tabbar{position:sticky;top:64px;z-index:15;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+@media(max-width:860px){.tabbar{top:60px}}
 /* ---- direct print ---- */
 #printArea{display:none}
 @page{size:A4;margin:14mm}
@@ -254,6 +286,14 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
       <li>クイズで練習し、問題用紙・解答用紙を印刷する</li>
     </ol></aside>
   </div>
+
+  <div class="dash" aria-label="学習の記録">
+    <div class="dash-item"><div class="dv"><span id="dashWords">0</span><small> 組</small></div><div class="dl">単語帳に登録中（単語＋文）</div><div class="dash-bar"><i id="dashWordsBar"></i></div></div>
+    <div class="dash-item"><div class="dv"><span id="dashMastered">0</span><small> 組</small></div><div class="dl">「覚えた」マーク済み</div><div class="dash-bar"><i id="dashMasteredBar"></i></div></div>
+    <div class="dash-item"><div class="dv"><span id="dashQuizCount">0</span><small> 回</small></div><div class="dl">クイズに挑戦した回数</div><div class="dash-bar"><i id="dashQuizBar"></i></div></div>
+    <div class="dash-item"><div class="dv"><span id="dashAccuracy">—</span></div><div class="dl">クイズ通算の正答率</div><div class="dash-bar"><i id="dashAccBar"></i></div></div>
+  </div>
+  <p class="hint" style="margin:8px 2px 0" id="dashHint">学習の記録はこのブラウザに保存されます。クイズを解くと正答率がここに反映されます。</p>
 
   <div class="tabbar" role="tablist" aria-label="機能を選ぶ">
     <button type="button" class="tab-btn active" role="tab" data-page="translate" aria-selected="true"><svg class="tab-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.9 5.7 3.9 9s-1.4 6.4-3.9 9c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>翻訳<small>文章を訳す・読み上げ</small></button>
@@ -323,7 +363,7 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
   <!-- 1 TRANSLATE -->
   <section class="card page-section active" id="translate">
     <h2><span class="num">1</span>翻訳ツール</h2>
-    <p class="sub">文章を入力して翻訳します（オンライン翻訳 MyMemory を使用します。通信できない場合は内蔵の基礎単語辞書で単語単位の訳を試みます）。音声読み上げにも対応しています。</p>
+    <p class="sub">文章を入力して翻訳します（オンライン翻訳 MyMemory を使用します。通信できない場合は内蔵の基礎単語辞書で単語単位の訳を試みます）。原文・訳文どちらも読み上げできます。<strong>Ctrl＋Enter</strong> でも翻訳できます。最近の翻訳は下に残り、タップで戻せます。</p>
     <div class="langbar">
       <div class="grow"><label class="f" for="srcLang">翻訳元</label>
         <select id="srcLang"><option value="en">英語</option><option value="ja" selected>日本語</option><option value="es">スペイン語</option><option value="fr">フランス語</option><option value="de">ドイツ語</option><option value="ko">韓国語</option><option value="zh-CN">中国語（簡体字）</option><option value="it">イタリア語</option><option value="pt">ポルトガル語</option></select></div>
@@ -332,8 +372,8 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
         <select id="tgtLang"><option value="en" selected>英語</option><option value="ja">日本語</option><option value="es">スペイン語</option><option value="fr">フランス語</option><option value="de">ドイツ語</option><option value="ko">韓国語</option><option value="zh-CN">中国語（簡体字）</option><option value="it">イタリア語</option><option value="pt">ポルトガル語</option></select></div>
     </div>
     <div class="grid2">
-      <div><label class="f" for="srcText">原文</label><textarea id="srcText" rows="5" placeholder="例：明日は図書館で勉強します。">明日は図書館で英語を勉強します。</textarea></div>
-      <div><label class="f" for="tgtText">訳文</label><textarea id="tgtText" rows="5" readonly placeholder="翻訳結果がここに表示されます"></textarea></div>
+      <div><label class="f" for="srcText">原文</label><textarea id="srcText" rows="5" placeholder="例：明日は図書館で勉強します。">明日は図書館で英語を勉強します。</textarea><div class="charcount"><span id="srcCount">0</span> 文字 ／ <button type="button" class="btn-ghost btn-small" id="speakSrcBtn" style="min-height:32px;padding:4px 10px">🔊 原文を読み上げる</button> <button type="button" class="btn-ghost btn-small" id="clearTransBtn" style="min-height:32px;padding:4px 10px">クリア</button></div></div>
+      <div><label class="f" for="tgtText">訳文</label><textarea id="tgtText" rows="5" readonly placeholder="翻訳結果がここに表示されます"></textarea><div class="charcount"><span id="tgtCount">0</span> 文字</div></div>
     </div>
     <div class="row" style="margin-top:12px">
       <button class="btn-primary" id="translateBtn" type="button">翻訳する</button>
@@ -342,6 +382,7 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
       <button class="btn-amber" id="addFromTransBtn" type="button">このペアを単語帳へ追加</button>
       <span class="status" id="transStatus" role="status"></span>
     </div>
+    <div id="transHistoryWrap" hidden><p class="hint" style="margin:12px 0 0">最近の翻訳（タップで戻せます）</p><div class="hist-list" id="transHistory"></div></div>
     <div class="row" style="margin-top:14px"><button type="button" class="btn-ghost btn-small" data-page="words">📖 単語帳を開く →</button><button type="button" class="btn-ghost btn-small" data-page="quiz">✏️ クイズを開く →</button></div>
   </section>
 
@@ -364,6 +405,13 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
       <div class="row" style="margin-top:8px"><button class="btn-primary btn-small" id="bulkBtn" type="button">まとめて追加</button><span class="status" id="bulkStatus"></span></div>
     </details>
 
+    <div class="edit-banner" id="editBanner"><span>✏️ 編集中です。内容を直して「更新する」を押してください。</span><span class="row"><button type="button" class="btn-primary btn-small" id="editSaveBtn">更新する</button><button type="button" class="btn-ghost btn-small" id="editCancelBtn">キャンセル</button></span></div>
+    <div class="filterbar">
+      <div class="fg"><label class="f" for="filterKind">種類で絞り込む</label><select id="filterKind"><option value="all">すべて</option><option value="word">単語・語句のみ</option><option value="sentence">文のみ</option><option value="mastered">覚えたのみ</option><option value="unmastered">まだ覚えていない</option></select></div>
+      <div class="fg"><label class="f" for="filterCat">カテゴリ</label><select id="filterCat"><option value="">すべてのカテゴリ</option></select></div>
+      <div class="fg"><label class="f" for="sortWords">並び替え</label><select id="sortWords"><option value="added">登録した順</option><option value="az">表の語 A→Z</option><option value="kind">種類順（単語→文）</option><option value="unmastered">未習得を先に</option></select></div>
+    </div>
+    <div class="chiprow" id="catChips" aria-label="カテゴリで絞り込む"></div>
     <div class="row" style="margin-top:16px">
       <input type="text" id="searchBox" class="grow" placeholder="単語帳を検索（単語・文どちらも）…" aria-label="単語帳を検索">
       <span class="status" id="wordCount"></span>
@@ -380,10 +428,12 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
   <!-- 3 QUIZ -->
   <section class="card page-section" id="quiz">
     <h2><span class="num">3</span>学習クイズ＆フラッシュカード</h2>
-    <p class="sub">単語帳から自動で問題を作ります（登録した文もそのまま出題されます）。出題方向と形式を選んでスタートしてください。<strong>間違えると、その場で正しい答えが表示されます。</strong>記述クイズでは、超軽量AIチェックが表記ゆれ（大文字・小文字、全角・半角、ひらがな・カタカナ、長音など）かどうかをその場で判定してコメントします。</p>
+    <p class="sub">単語帳から自動で問題を作ります（登録した文もそのまま出題されます）。出題方向・形式・問題数・出題範囲を選んでスタートしてください。<strong>間違えると、その場で正しい答えが表示されます。</strong>結果画面では正答率が分かり、間違えた問題だけの再挑戦や、正解した問題への「覚えた」一括付けもできます。記述クイズでは、超軽量AIチェックが表記ゆれ（大文字・小文字、全角・半角、ひらがな・カタカナ、長音など）かどうかをその場で判定してコメントします。</p>
     <div class="grid2">
       <div><label class="f" for="qDir">出題方向（英語 ⇄ 日本語の入れ替え）</label><select id="qDir"><option value="ab">表の語（英語など） → 訳（日本語）を答える</option><option value="ba">訳（日本語） → 表の語（英語など）を答える</option><option value="mix">ミックス</option></select><button class="btn-ghost btn-small" id="qSwapBtn" type="button" style="margin-top:8px">⇄ 英語と日本語を入れ替える</button></div>
       <div><label class="f" for="qFormat">形式</label><select id="qFormat"><option value="choice">4択クイズ</option><option value="write">記述クイズ（入力して判定）</option><option value="flash">フラッシュカード</option></select></div>
+      <div><label class="f" for="qCount">問題数</label><select id="qCount"><option value="0">すべて出題</option><option value="5">5問だけ</option><option value="10" selected>10問</option><option value="20">20問</option></select></div>
+      <div><label class="f" for="qScope">出題範囲</label><select id="qScope"><option value="all">単語帳すべて</option><option value="unmastered">まだ覚えていないものだけ</option><option value="mastered">覚えたものの確認</option><option value="sentence">文だけ</option><option value="word">単語だけ</option></select></div>
     </div>
     <div class="row" style="margin-top:12px">
       <button class="btn-primary" id="startQuizBtn" type="button">クイズをスタート</button>
@@ -464,6 +514,7 @@ footer nav a{text-decoration:none;font-weight:700;font-size:.85rem;padding:8px 1
   </footer>
 </div>
 
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div id="printArea"></div>
 
 <script>
@@ -585,30 +636,103 @@ var words=(storedWords&&Object.prototype.toString.call(storedWords)==="[object A
 var storedTests=loadJSON(TESTS_KEY);
 var savedTests=(storedTests&&Object.prototype.toString.call(storedTests)==="[object Array]")?storedTests:[];
 var displayOrder=null;
+var editingIndex=-1;
+var STATS_KEY="language-room-stats-v1";
+function loadStats(){var s=loadJSON(STATS_KEY);if(!s||typeof s!=="object")s={};return{quizCount:s.quizCount||0,totalAnswered:s.totalAnswered||0,totalCorrect:s.totalCorrect||0,lastQuizAt:s.lastQuizAt||""};}
+function saveStats(st){saveJSON(STATS_KEY,st);}
+var toastTimer=null;
+function showToast(msg){var t=$("toast");if(!t)return;t.textContent=msg;t.classList.add("show");if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show");},2600);}
+function updateDashboard(){
+  var total=words.length;
+  var mastered=words.filter(function(w){return !!w.mastered;}).length;
+  var st=loadStats();
+  var dw=$("dashWords");if(!dw)return;
+  dw.textContent=total;$("dashMastered").textContent=mastered;$("dashQuizCount").textContent=st.quizCount;
+  var acc=st.totalAnswered>0?Math.round(st.totalCorrect/st.totalAnswered*100):null;
+  $("dashAccuracy").textContent=acc===null?"—":acc+"%";
+  $("dashWordsBar").style.width=Math.min(100,total*5)+"%";
+  $("dashMasteredBar").style.width=(total?Math.round(mastered/total*100):0)+"%";
+  $("dashQuizBar").style.width=Math.min(100,st.quizCount*10)+"%";
+  $("dashAccBar").style.width=(acc===null?0:acc)+"%";
+  var hint=$("dashHint");
+  if(hint){hint.textContent=total===0?"まずは「単語帳」に単語や文を追加してみましょう。クイズを解くと正答率がここに反映されます。":(mastered===total&&total>0?"すべてのペアに「覚えた」が付いています。新しい単語を追加して、さらに広げましょう。":"学習の記録はこのブラウザに保存されます。あと "+(total-mastered)+" 組が未習得です。クイズの「まだ覚えていないものだけ」で集中的に復習できます。");}
+}
 function renderWords(){
   var q=norm($("searchBox").value);
-  var list=displayOrder||words;
-  var filtered=list.filter(function(w){return !q||norm(w.a).indexOf(q)>-1||norm(w.b).indexOf(q)>-1||norm(w.cat).indexOf(q)>-1;});
+  var fk=$("filterKind")?$("filterKind").value:"all";
+  var fc=$("filterCat")?$("filterCat").value:"";
+  var sortMode=$("sortWords")?$("sortWords").value:"added";
+  var list=(displayOrder||words).slice();
+  if(sortMode==="az")list.sort(function(x,y){return String(x.a).localeCompare(String(y.a));});
+  else if(sortMode==="kind")list.sort(function(x,y){return (x.kind==="sentence"?1:0)-(y.kind==="sentence"?1:0);});
+  else if(sortMode==="unmastered")list.sort(function(x,y){return (x.mastered?1:0)-(y.mastered?1:0);});
+  var filtered=list.filter(function(w){
+    if(q&&!(norm(w.a).indexOf(q)>-1||norm(w.b).indexOf(q)>-1||norm(w.cat).indexOf(q)>-1||norm(w.note).indexOf(q)>-1))return false;
+    if(fk==="word"&&w.kind==="sentence")return false;
+    if(fk==="sentence"&&w.kind!=="sentence")return false;
+    if(fk==="mastered"&&!w.mastered)return false;
+    if(fk==="unmastered"&&w.mastered)return false;
+    if(fc&&(w.cat||"")!==fc)return false;
+    return true;
+  });
   var nWord=words.filter(function(w){return w.kind!=="sentence";}).length;
   var nSent=words.length-nWord;
-  $("wordCount").textContent="全 "+words.length+" 組（単語 "+nWord+" ・ 文 "+nSent+"）"+(q?"（"+filtered.length+"件表示）":"");
+  var nMastered=words.filter(function(w){return !!w.mastered;}).length;
+  $("wordCount").textContent="全 "+words.length+" 組（単語 "+nWord+" ・ 文 "+nSent+" ・ 覚えた "+nMastered+"）"+((q||fk!=="all"||fc)?"（"+filtered.length+"件表示）":"");
   $("emptyMsg").hidden=words.length>0;
+  /* category filter + chips */
+  var cats=[];words.forEach(function(w){var c=(w.cat||"").trim();if(c&&cats.indexOf(c)===-1)cats.push(c);});cats.sort();
+  var catSel=$("filterCat");
+  if(catSel){var cur=catSel.value;catSel.innerHTML='<option value="">すべてのカテゴリ</option>'+cats.map(function(c){return '<option value="'+esc(c)+'">'+esc(c)+'</option>';}).join("");if(cats.indexOf(cur)>-1)catSel.value=cur;}
+  var chips=$("catChips");
+  if(chips){chips.innerHTML='<button type="button" class="chip'+(fc===""?" active":"")+'" data-cat="">すべて</button>'+cats.map(function(c){return '<button type="button" class="chip'+(fc===c?" active":"")+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';}).join("");}
   renderPicker();
+  if(!filtered.length&&words.length>0){$("wordGrid").innerHTML='<p class="hint" style="grid-column:1/-1">条件に合うペアがありません。検索や絞り込みを変えてみてください。</p>';}
+  else{
   $("wordGrid").innerHTML=filtered.map(function(w){
     var idx=words.indexOf(w);
     var isSent=w.kind==="sentence";
-    return '<div class="word-item'+(isSent?" is-sentence":"")+'"><span class="kind '+(isSent?"kind-sentence":"kind-word")+'">'+(isSent?"文":"単語")+'</span><div class="a">'+esc(w.a)+'</div><div class="b">'+esc(w.b)+'</div>'+
+    return '<div class="word-item'+(isSent?" is-sentence":"")+(w.mastered?" mastered":"")+'"><span class="kind '+(isSent?"kind-sentence":"kind-word")+'">'+(isSent?"文":"単語")+'</span>'+(w.mastered?'<span class="mastered-badge">✓ 覚えた</span>':"")+'<div class="a">'+esc(w.a)+'</div><div class="b">'+esc(w.b)+'</div>'+
       (w.note?'<div class="note">'+esc(w.note)+'</div>':"")+
       (w.cat?'<span class="tag">'+esc(w.cat)+'</span>':"")+
       '<div class="ops"><button type="button" class="btn-ghost btn-small" data-speak="'+idx+'">🔊 発音</button>'+
+      '<button type="button" class="btn-ghost btn-small" data-master="'+idx+'">'+(w.mastered?"覚えたを外す":"✓ 覚えた")+'</button>'+
+      '<button type="button" class="btn-ghost btn-small" data-edit="'+idx+'">編集</button>'+
       '<button type="button" class="btn-danger btn-small" data-del="'+idx+'">削除</button></div></div>';
   }).join("");
+  }
+  updateDashboard();
 }
 $("wordGrid").addEventListener("click",function(e){
-  var del=e.target.getAttribute("data-del"), sp=e.target.getAttribute("data-speak");
-  if(del!==null&&del!==undefined&&del!==""){words.splice(parseInt(del,10),1);displayOrder=null;persistWords();renderWords();renderSheets(false);}
+  var del=e.target.getAttribute("data-del"), sp=e.target.getAttribute("data-speak"), ms=e.target.getAttribute("data-master"), ed=e.target.getAttribute("data-edit");
+  if(del!==null&&del!==undefined&&del!==""){words.splice(parseInt(del,10),1);displayOrder=null;if(editingIndex===parseInt(del,10)){editingIndex=-1;$("editBanner").classList.remove("show");}persistWords();renderWords();renderSheets(false);showToast("削除しました");}
   if(sp!==null&&sp!==undefined&&sp!==""){speak(words[parseInt(sp,10)].a,"en-US");}
+  if(ms!==null&&ms!==undefined&&ms!==""){var wi=words[parseInt(ms,10)];wi.mastered=!wi.mastered;persistWords();renderWords();showToast(wi.mastered?"「覚えた」にしました":"「覚えた」を外しました");}
+  if(ed!==null&&ed!==undefined&&ed!==""){startEditWord(parseInt(ed,10));}
 });
+function startEditWord(idx){
+  var w=words[idx];if(!w)return;
+  editingIndex=idx;
+  $("wordKind").value=w.kind==="sentence"?"sentence":"word";syncKindUI();
+  if(w.kind==="sentence"){$("sentenceA").value=w.a;$("sentenceB").value=w.b;}else{$("wordA").value=w.a;$("wordB").value=w.b;}
+  $("wordNote").value=w.note||"";$("wordCat").value=w.cat||"";
+  $("editBanner").classList.add("show");
+  $("addForm").scrollIntoView({behavior:"smooth",block:"start"});
+  showToast("編集中です。直したら「更新する」を押してください");
+}
+function finishEditWord(){
+  if(editingIndex<0)return;
+  var isSent=$("wordKind").value==="sentence";
+  var a=(isSent?$("sentenceA").value:$("wordA").value).trim();
+  var b=(isSent?$("sentenceB").value:$("wordB").value).trim();
+  if(!a||!b){showToast("両方入力してください");return;}
+  words[editingIndex]={a:a,b:b,note:$("wordNote").value.trim(),cat:$("wordCat").value.trim(),kind:isSent?"sentence":"word",mastered:!!words[editingIndex].mastered};
+  editingIndex=-1;$("editBanner").classList.remove("show");
+  $("wordA").value="";$("wordB").value="";$("sentenceA").value="";$("sentenceB").value="";$("wordNote").value="";$("wordCat").value="";
+  displayOrder=null;persistWords();renderWords();renderSheets(false);showToast("更新しました");
+}
+$("editSaveBtn").addEventListener("click",finishEditWord);
+$("editCancelBtn").addEventListener("click",function(){editingIndex=-1;$("editBanner").classList.remove("show");$("wordA").value="";$("wordB").value="";$("sentenceA").value="";$("sentenceB").value="";$("wordNote").value="";$("wordCat").value="";});
 function syncKindUI(){
   var isSent=$("wordKind").value==="sentence";
   $("wordA").hidden=isSent;$("wordB").hidden=isSent;
@@ -624,11 +748,15 @@ $("wordKind").addEventListener("change",syncKindUI);
 syncKindUI();
 $("addForm").addEventListener("submit",function(e){
   e.preventDefault();
+  if(editingIndex>=0){finishEditWord();return;}
   var isSent=$("wordKind").value==="sentence";
   var a=(isSent?$("sentenceA").value:$("wordA").value).trim();
   var b=(isSent?$("sentenceB").value:$("wordB").value).trim();
   if(!a||!b)return;
-  words.push({a:a,b:b,note:$("wordNote").value.trim(),cat:$("wordCat").value.trim(),kind:isSent?"sentence":"word"});
+  var dup=words.some(function(w){return norm(w.a)===norm(a)&&norm(w.b)===norm(b);});
+  if(dup){showToast("同じペアがすでに登録されています");return;}
+  words.push({a:a,b:b,note:$("wordNote").value.trim(),cat:$("wordCat").value.trim(),kind:isSent?"sentence":"word",mastered:false});
+  showToast((isSent?"文":"単語")+"を追加しました（全 "+words.length+" 組）");
   displayOrder=null;
   $("wordA").value="";$("wordB").value="";$("sentenceA").value="";$("sentenceB").value="";$("wordNote").value="";$("wordCat").value="";
   persistWords();renderWords();renderSheets(false);
@@ -648,6 +776,8 @@ $("bulkBtn").addEventListener("click",function(){
   $("bulkText").value="";displayOrder=null;persistWords();renderWords();renderSheets(false);
 });
 $("searchBox").addEventListener("input",renderWords);
+["filterKind","filterCat","sortWords"].forEach(function(id){var el=$(id);if(el)el.addEventListener("change",function(){displayOrder=null;renderWords();});});
+$("catChips").addEventListener("click",function(e){var b=e.target.closest?e.target.closest("[data-cat]"):null;if(!b)return;$("filterCat").value=b.getAttribute("data-cat")||"";renderWords();});
 $("shuffleBtn").addEventListener("click",function(){displayOrder=shuffle(words);renderWords();});
 $("clearBtn").addEventListener("click",function(){words=[];displayOrder=null;pickedKeys={};sheetSourceItems=null;persistWords();renderWords();renderSheets(true);$("quizArea").innerHTML="";});
 $("exportBtn").addEventListener("click",function(){
@@ -693,7 +823,7 @@ $("translateBtn").addEventListener("click",function(){
     .then(function(r){return r.json();})
     .then(function(d){
       var out=d&&d.responseData&&d.responseData.translatedText;
-      if(out){$("tgtText").value=out;st.textContent="翻訳しました";st.className="status ok";}
+      if(out){$("tgtText").value=out;st.textContent="翻訳しました";st.className="status ok";syncTransCounts();pushTransHistory();}
       else throw new Error("empty");
     })
     .catch(function(){
@@ -717,6 +847,24 @@ $("addFromTransBtn").addEventListener("click",function(){
   displayOrder=null;persistWords();renderWords();renderSheets(false);
   $("transStatus").textContent=isSent?"文として単語帳に追加しました":"単語帳に追加しました";$("transStatus").className="status ok";
 });
+
+/* ---------- translation extras: count / clear / history ---------- */
+function syncTransCounts(){$("srcCount").textContent=String($("srcText").value||"").length;$("tgtCount").textContent=String($("tgtText").value||"").length;}
+$("srcText").addEventListener("input",syncTransCounts);
+$("srcText").addEventListener("keydown",function(e){if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){$("translateBtn").click();}});
+var transHist=[];
+function pushTransHistory(){
+  var a=$("srcText").value.trim(),b=$("tgtText").value.trim();if(!a||!b)return;
+  transHist=transHist.filter(function(h){return h.a!==a;});
+  transHist.unshift({a:a,b:b,sl:$("srcLang").value,tl:$("tgtLang").value});
+  if(transHist.length>5)transHist=transHist.slice(0,5);
+  var wrap=$("transHistoryWrap");wrap.hidden=false;
+  $("transHistory").innerHTML=transHist.map(function(h,i){return '<button type="button" class="hist-item" data-hist="'+i+'" title="'+esc(h.b)+'">'+esc(h.a.length>22?h.a.slice(0,22)+"…":h.a)+'</button>';}).join("");
+}
+$("transHistory").addEventListener("click",function(e){var btn=e.target.closest?e.target.closest("[data-hist]"):null;if(!btn)return;var h=transHist[parseInt(btn.getAttribute("data-hist"),10)];if(!h)return;$("srcText").value=h.a;$("tgtText").value=h.b;$("srcLang").value=h.sl;$("tgtLang").value=h.tl;syncTransCounts();showToast("翻訳履歴から戻しました");});
+$("clearTransBtn").addEventListener("click",function(){$("srcText").value="";$("tgtText").value="";$("transStatus").textContent="";syncTransCounts();$("srcText").focus();});
+$("speakSrcBtn").addEventListener("click",function(){var t=$("srcText").value.trim();if(!t)return;var map={"en":"en-US","ja":"ja-JP","es":"es-ES","fr":"fr-FR","de":"de-DE","ko":"ko-KR","zh-CN":"zh-CN","it":"it-IT","pt":"pt-PT"};speak(t,map[$("srcLang").value]||"ja-JP");});
+syncTransCounts();
 
 /* ---------- quiz ---------- */
 var quiz=null;
@@ -747,7 +895,16 @@ function startQuizWith(list,dir,fmt,statusEl){
   return true;
 }
 $("startQuizBtn").addEventListener("click",function(){
-  startQuizWith(words.slice(),$("qDir").value,$("qFormat").value,$("quizStatus"));
+  var scope=$("qScope")?$("qScope").value:"all";
+  var pool=words.slice();
+  if(scope==="unmastered")pool=pool.filter(function(w){return !w.mastered;});
+  else if(scope==="mastered")pool=pool.filter(function(w){return !!w.mastered;});
+  else if(scope==="sentence")pool=pool.filter(function(w){return w.kind==="sentence";});
+  else if(scope==="word")pool=pool.filter(function(w){return w.kind!=="sentence";});
+  if(!pool.length){$("quizStatus").textContent="その範囲には出題できるペアがありません。単語帳で「覚えた」の付け方や登録内容をご確認ください";$("quizStatus").className="status err";return;}
+  var cnt=$("qCount")?parseInt($("qCount").value,10):0;
+  if(cnt>0&&pool.length>cnt)pool=shuffle(pool).slice(0,cnt);
+  startQuizWith(pool,$("qDir").value,$("qFormat").value,$("quizStatus"));
 });
 /* 英語 ⇄ 日本語の入れ替え（出題方向の切替） */
 function swapDirSelect(selId,statusId){
@@ -763,6 +920,8 @@ function renderQuiz(){
   var area=$("quizArea");
   if(!quiz)return;
   if(quiz.i>=quiz.list.length){
+    if(!quiz._counted){quiz._counted=true;var _st=loadStats();_st.quizCount+=1;_st.totalAnswered+=quiz.list.length;_st.totalCorrect+=quiz.score;_st.lastQuizAt=new Date().toISOString();saveStats(_st);updateDashboard();}
+    var pct=quiz.list.length?Math.round(quiz.score/quiz.list.length*100):0;
     var review="";
     if(quiz.wrong&&quiz.wrong.length){
       review='<div class="wrong-review"><h3>間違えた問題と答え（'+quiz.wrong.length+'問）</h3><ul>'+
@@ -770,11 +929,26 @@ function renderQuiz(){
           return "<li>問題："+esc(w.q)+(w.your?' ／ あなたの答え：'+esc(w.your):"")+' ／ 正解：<span class="wans">'+esc(w.ans)+"</span></li>";
         }).join("")+"</ul></div>";
     }
-    area.innerHTML='<div class="quizbox"><p class="hint">結果</p><div class="quiz-q">'+quiz.score+" / "+quiz.list.length+" 正解</div>"+
-      '<p>'+(quiz.score===quiz.list.length?"全問正解です。お見事でした！":quiz.score>=quiz.list.length/2?"よくできました。間違えた語は単語帳で復習しましょう。":"まずはフラッシュカードで繰り返し練習しましょう。")+'</p>'+
+    area.innerHTML='<div class="quizbox"><p class="hint">結果</p><div class="score-ring"><div><div class="bigpct">'+pct+'%</div><div class="hint">今回の正答率</div></div><div class="quiz-q" style="margin:0">'+quiz.score+" / "+quiz.list.length+" 正解</div></div>"+
+      '<div class="progress" style="max-width:420px;margin:10px auto 0"><i style="width:'+pct+'%"></i></div>'+
+      '<p>'+(quiz.score===quiz.list.length?"全問正解です。お見事でした！下のボタンで「覚えた」にまとめて付けられます。":quiz.score>=quiz.list.length/2?"よくできました。間違えた問題だけでもう一度挑戦すると定着します。":"まずはフラッシュカードで繰り返し練習しましょう。間違えた問題だけの復習もおすすめです。")+'</p>'+
       review+
-      '<button class="btn-primary" id="againBtn" type="button" style="margin-top:14px">もう一度挑戦</button></div>';
+      '<div class="row" style="justify-content:center;margin-top:14px"><button class="btn-primary" id="againBtn" type="button">もう一度挑戦</button>'+(quiz.wrong&&quiz.wrong.length?'<button class="btn-amber" id="retryWrongBtn" type="button">間違えた問題だけ再挑戦</button>':"")+(quiz.score>0?'<button class="btn-ghost" id="markMasteredBtn" type="button">正解した問題を「覚えた」にする</button>':"")+'</div></div>';
     $("againBtn").addEventListener("click",function(){var q=quiz;if(q&&q.src){startQuizWith(q.src.slice(),q.dir,q.fmt,null);}else{$("startQuizBtn").click();}});
+    var rw=$("retryWrongBtn");
+    if(rw)rw.addEventListener("click",function(){
+      var wrongQs=(quiz.wrong||[]).map(function(w){return w.q;});
+      var retrySrc=(quiz.src||[]).filter(function(w){return wrongQs.indexOf(w.a)>-1||wrongQs.indexOf(w.b)>-1;});
+      if(!retrySrc.length)retrySrc=quiz.src.slice(0,3);
+      startQuizWith(retrySrc,quiz.dir,quiz.fmt,null);
+    });
+    var mm=$("markMasteredBtn");
+    if(mm)mm.addEventListener("click",function(){
+      var wrongQs=(quiz.wrong||[]).map(function(w){return w.q;});
+      var n=0;
+      words.forEach(function(w){if(wrongQs.indexOf(w.a)===-1&&wrongQs.indexOf(w.b)===-1&&(quiz.src||[]).some(function(s){return s.a===w.a&&s.b===w.b;})){if(!w.mastered){w.mastered=true;n++;}}});
+      persistWords();renderWords();showToast(n+" 組を「覚えた」にしました");mm.disabled=true;mm.textContent="✓ 付けました";
+    });
     return;
   }
   var item=quiz.list[quiz.i];
@@ -935,7 +1109,7 @@ function sheetHeader(label){
   var d=$("sheetDate").value;
   var dateStr=d?d.replace(/-/g,"/"):"　　年　月　日";
   return '<div class="sheet-label">'+label+'</div><h3>'+esc($("sheetTitle").value||"テスト")+'</h3>'+
-    '<div class="meta"><span>'+esc($("sheetClass").value)+'</span><span>'+esc($("sheetNameLabel").value)+"：＿＿＿＿＿＿＿＿＿＿"+'</span><span>日付：'+esc(dateStr)+'</span></div>';
+    '<div class="meta"><span>'+esc($("sheetClass").value)+'</span><span>'+esc($("sheetNameLabel").value)+"：＿＿＿＿＿＿＿＿＿＿"+'</span><span>日付：'+esc(dateStr)+'</span><span>得点：＿＿＿ ／ ＿＿＿</span></div>';
 }
 function buildSheetHTML(type,list){
   if(!list.length)return sheetHeader(type==="q"?"Question Sheet":"Answer Key")+'<p>単語帳に単語・文がありません。</p>';
