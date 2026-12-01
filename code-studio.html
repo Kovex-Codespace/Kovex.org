@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Code Studio powered by Kovex</title>
+<style>
+button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem;}
+:root{
+color-scheme: light dark;
+--bg:#eef1f4;
+--panel:#ffffff;
+--panel-border:#d5dbe1;
+--text:#17202a;
+--muted:#5b6b7a;
+--accent:#0e7c6b;
+--accent-strong:#0a6355;
+--accent-ink:#ffffff;
+--header-bg:#101c26;
+--header-text:#eef4f2;
+--header-muted:#9db4ad;
+--chip-bg:#e3ebe8;
+--chip-text:#17352e;
+--editor-bg:#161d24;
+--editor-gutter:#10151b;
+--editor-border:#2a3641;
+--console-bg:#10151b;
+--console-text:#d7e0d8;
+--err:#ff8a7a;
+--err-bg:rgba(255,90,70,.08);
+--ok:#7fd6a4;
+--meta:#8fa6b8;
+--input-bg:#ffffff;
+--input-border:#c3ccd4;
+--danger:#b3372a;
+--shadow:0 1px 3px rgba(16,28,38,.12);
+}
+@media (prefers-color-scheme: dark){
+:root{
+--bg:#0d141a;
+--panel:#16202a;
+--panel-border:#2a3947;
+--text:#e6edf2;
+--muted:#93a7b5;
+--chip-bg:#1e2f2a;
+--chip-text:#cfe8dd;
+--input-bg:#101a22;
+--input-border:#33465a;
+--danger:#ff9a8a;
+--shadow:0 1px 3px rgba(0,0,0,.4);
+}
+}
+*{ box-sizing:border-box;}
+html,body{ margin:0; padding:0;}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,system-ui,sans-serif;
+line-height:1.55;
+}
+a{ color:inherit;}
+
+/* ---------- header ---------- */
+.site-header{
+background:var(--header-bg);
+color:var(--header-text);
+padding:.65rem 1rem;
+display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.2rem;
+}
+.brand{ display:flex; align-items:center; gap:.65rem; min-width:0;}
+.brand-mark{
+background:var(--accent); color:#fff;
+font-family:Consolas,"Cascadia Code",Menlo,monospace; font-weight:700;
+font-size:1.05rem; line-height:1;
+padding:.5rem.55rem; border-radius:6px; letter-spacing:-.02em;
+flex:none;
+}
+.brand-name{ font-size:1.25rem; font-weight:800; letter-spacing:.01em; line-height:1.15;}
+.brand-sub{ font-size:.72rem; color:var(--header-muted); letter-spacing:.14em; font-weight:600;}
+.site-nav{ display:flex; flex-wrap:wrap; gap:.25rem.4rem; margin-left:auto;}
+.site-nav a{
+color:var(--header-text); text-decoration:none; font-size:.85rem; font-weight:600;
+padding:.45rem.6rem; border-radius:6px; display:inline-flex; align-items:center; min-height:2.25rem;
+}
+.site-nav a:hover{ background:rgba(255,255,255,.1); text-decoration:underline;}
+.site-nav a.ext{ font-size:.7rem; color:var(--header-muted); margin-left:.2rem;}
+
+main{ max-width:1440px; margin:0 auto; padding:.8rem.9rem 1.4rem;}
+
+.intro{ display:flex; flex-wrap:wrap; align-items:baseline; gap:.3rem 1rem; margin:.1rem 0.7rem;}
+.intro h1{ font-size:1.05rem; margin:0; font-weight:700;}
+.intro p{ margin:0; font-size:.85rem; color:var(--muted);}
+
+/* ---------- roadmap ---------- */
+.roadmap{
+background:var(--panel); border:1px solid var(--panel-border); border-radius:10px;
+box-shadow:var(--shadow); padding:.8rem.95rem; margin-top:.9rem;
+}
+.roadmap h2{ font-size:.95rem; margin:0 0.45rem; font-weight:800;}
+.roadmap ul{ margin:0; padding-left:1.25rem; font-size:.86rem;}
+.roadmap li{ margin:.2rem 0;}
+.roadmap .now{ font-weight:700; color:var(--accent-strong);}
+@media (prefers-color-scheme: dark){.roadmap .now{ color:var(--ok);}}
+.roadmap a{ color:var(--accent-strong); font-weight:700;}
+@media (prefers-color-scheme: dark){.roadmap a{ color:var(--ok);}}
+
+/* ---------- action bar ---------- */
+.action-bar{
+display:flex; flex-wrap:wrap; gap:.5rem; align-items:center;
+background:var(--panel); border:1px solid var(--panel-border); border-radius:10px;
+padding:.55rem.65rem; box-shadow:var(--shadow); margin-bottom:.7rem;
+}
+.run-btn{
+background:var(--accent); color:var(--accent-ink); border:0; border-radius:8px;
+font-size:1rem; font-weight:800; padding:.55rem 1.5rem; cursor:pointer;
+display:inline-flex; align-items:center; gap:.45rem; min-height:2.75rem;
+}
+.run-btn:hover:not(:disabled){ background:var(--accent-strong);}
+.run-btn:disabled{ opacity:.55; cursor:wait;}
+.run-btn.tri{ font-size:.8rem;}
+.btn{
+background:var(--panel); color:var(--text); border:1px solid var(--panel-border);
+border-radius:8px; font-size:.86rem; font-weight:600; padding:.45rem.8rem; cursor:pointer;
+display:inline-flex; align-items:center; gap:.35rem;
+}
+.btn:hover{ border-color:var(--accent); color:var(--accent-strong);}
+@media (prefers-color-scheme: dark){.btn:hover{ color:var(--ok);}}
+.btn:disabled{ opacity:.5; cursor:default;}
+.run-status{ font-size:.83rem; color:var(--muted);}
+.run-status.busy{ color:var(--accent-strong); font-weight:700;}
+.kbd-hint{ font-size:.75rem; color:var(--muted); margin-left:auto;}
+kbd{
+font-family:Consolas,Menlo,monospace; font-size:.72rem;
+border:1px solid var(--panel-border); border-bottom-width:2px; border-radius:4px; padding:.05rem.3rem;
+background:var(--bg);
+}
+
+/* ---------- samples ---------- */
+.samples{
+display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-bottom:.7rem;
+}
+.samples.label{ font-size:.8rem; font-weight:700; color:var(--muted); margin-right:.15rem;}
+.chip{
+background:var(--chip-bg); color:var(--chip-text); border:1px solid transparent;
+border-radius:999px; font-size:.83rem; font-weight:600; padding:.4rem.8rem; cursor:pointer;
+}
+.chip:hover{ border-color:var(--accent);}
+.chip.active{ background:var(--accent); color:#fff;}
+
+/* ---------- workspace ---------- */
+.workspace{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:.8rem; align-items:start;}
+.panel{
+background:var(--panel); border:1px solid var(--panel-border); border-radius:10px;
+box-shadow:var(--shadow); overflow:hidden;
+}
+.panel-head{
+display:flex; flex-wrap:wrap; align-items:center; gap:.4rem.6rem;
+padding:.45rem.65rem; border-bottom:1px solid var(--panel-border);
+}
+.panel-title{ font-size:.85rem; font-weight:800; display:flex; align-items:center; gap:.45rem;}
+.file-tab{
+font-family:Consolas,"Cascadia Code",Menlo,monospace; font-size:.82rem; font-weight:700;
+background:var(--editor-bg); color:#cfe3d8; padding:.3rem.7rem; border-radius:6px 6px 0 0;
+}
+.panel-head.spacer{ flex:1;}
+.head-ctl{ display:inline-flex; align-items:center; gap:.35rem; font-size:.78rem; color:var(--muted); font-weight:600;}
+.head-ctl select,.save-row select,.save-row input{
+font-size:.86rem; padding:.35rem.5rem; border-radius:6px;
+border:1px solid var(--input-border); background:var(--input-bg); color:var(--text);
+}
+.mini-btn{
+background:transparent; color:var(--text); border:1px solid var(--panel-border);
+border-radius:6px; font-size:.8rem; font-weight:600; padding:.35rem.65rem; cursor:pointer;
+}
+.mini-btn:hover{ border-color:var(--accent); color:var(--accent-strong);}
+@media (prefers-color-scheme: dark){.mini-btn:hover{ color:var(--ok);}}
+
+/* ---------- editor ---------- */
+.editor-wrap{
+display:flex; background:var(--editor-bg); height:520px; min-height:300px;
+}
+.gutter{
+flex:none; width:3.1rem; overflow:hidden; background:var(--editor-gutter);
+border-right:1px solid var(--editor-border);
+font-family:Consolas,"Cascadia Code","SF Mono",Menlo,monospace;
+color:#5f7484; text-align:right; padding:.7rem.55rem.7rem 0;
+user-select:none; white-space:pre; line-height:1.5;
+}
+.code-area{ position:relative; flex:1; min-width:0;}
+.code-area pre,.code-area textarea{
+margin:0; padding:.7rem.8rem;
+font-family:Consolas,"Cascadia Code","SF Mono",Menlo,"DejaVu Sans Mono",monospace;
+line-height:1.5; tab-size:4; white-space:pre; word-wrap:normal;
+}
+.code-area pre{
+position:absolute; inset:0; overflow:hidden; pointer-events:none;
+color:#dbe7de; background:transparent;
+}
+.code-area textarea{
+position:absolute; inset:0; width:100%; height:100%; resize:none; border:0; outline:none;
+background:transparent; color:transparent; caret-color:#7fd6a4;
+overflow:auto;
+}
+.code-area textarea::selection{ background:rgba(127,214,164,.28);}
+.tok-kw{ color:#6fc3ff;}
+.tok-type{ color:#4ec9b0;}
+.tok-str{ color:#e8a87c;}
+.tok-num{ color:#b5d99c;}
+.tok-com{ color:#71879a; font-style:italic;}
+.tok-pre{ color:#c586c0;}
+
+/* save row */
+.save-row{
+display:flex; flex-wrap:wrap; gap:.45rem; align-items:center;
+padding:.55rem.65rem; border-top:1px solid var(--panel-border);
+}
+.save-row.label{ font-size:.8rem; font-weight:700; color:var(--muted);}
+.save-row input{ flex:1 1 9rem; min-width:0;}
+.save-row select{ flex:1 1 9rem; min-width:0; max-width:100%;}
+.save-msg{ font-size:.78rem; color:var(--accent-strong); font-weight:600; width:100%; min-height:1em;}
+@media (prefers-color-scheme: dark){.save-msg{ color:var(--ok);}}
+
+/* ---------- side panel ---------- */
+.side{ display:flex; flex-direction:column; gap:.8rem;}
+.stdin-area{
+width:100%; min-height:5.2rem; resize:vertical; border:0; outline:none; display:block;
+font-family:Consolas,"Cascadia Code",Menlo,monospace; font-size:.88rem; line-height:1.5;
+padding:.6rem.7rem; background:var(--input-bg); color:var(--text);
+}
+.stdin-note{ font-size:.76rem; color:var(--muted); padding:.4rem.7rem.55rem; border-top:1px dashed var(--panel-border);}
+.console{
+background:var(--console-bg); color:var(--console-text);
+font-family:Consolas,"Cascadia Code","SF Mono",Menlo,monospace; font-size:.86rem; line-height:1.55;
+padding:.65rem.75rem; height:330px; overflow:auto; white-space:pre-wrap; word-break:break-word;
+}
+.console.c-err{ color:var(--err);}
+.console.c-err-block{ display:block; background:var(--err-bg); border-radius:4px; padding:.3rem.45rem; margin:.25rem 0;}
+.console.c-meta{ color:var(--meta);}
+.console.c-ok{ color:var(--ok);}
+.console.c-sys{ color:#e8c87a;}
+.console.placeholder{ color:#71879a;}
+
+footer{ max-width:1440px; margin:0 auto; padding:0.9rem 1.2rem;}
+.fineprint{ font-size:.74rem; color:var(--muted); margin:0;}
+
+@media (max-width:860px){
+.workspace{ grid-template-columns:minmax(0,1fr);}
+.editor-wrap{ height:380px;}
+.console{ height:260px;}
+.site-nav{ margin-left:0;}
+.kbd-hint{ display:none;}
+.run-btn{ flex:1; justify-content:center;}
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+<div class="brand">
+<span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+<span>
+<span class="brand-name">Code Studio</span><br />
+<span class="brand-sub">POWERED BY KOVEX — ONLINE CODE RUNNER</span>
+</span>
+</div>
+<nav class="site-nav" aria-label="Kovex のサービス">
+<a href="https://kovex-org.onrender.com/" target="_blank" rel="noopener">Kovex 公式サイト<span class="ext">↗</span></a>
+<a href="https://kovex-org.onrender.com/" target="_blank" rel="noopener">G-HUB<span class="ext">↗</span></a>
+<a href="https://kovex-org.onrender.com/language-room.html" target="_blank" rel="noopener">language room<span class="ext">↗</span></a>
+<a href="https://kovex-org.onrender.com/kopel.html" target="_blank" rel="noopener">Kopel<span class="ext">↗</span></a>
+<a href="https://kovex-org.onrender.com/code-studio.html" target="_blank" rel="noopener">Code Studio<span class="ext">↗</span></a>
+<a href="https://kovex-org.onrender.com/" target="_blank" rel="noopener">Omnia<span class="ext">↗</span></a>
+</nav>
+</header>
+
+<main>
+<div class="intro">
+<h1>ブラウザでコードを書いて、その場で実行</h1>
+<p>現在の対応言語は C# です。左のエディタにコードを書き、「実行」を押すと結果が右のコンソールに表示されます。</p>
+</div>
+
+<div class="action-bar">
+<button type="button" class="run-btn" id="runBtn"><span class="tri" aria-hidden="true">▶</span>実行</button>
+<span class="run-status" id="runStatus" role="status">準備完了</span>
+<span class="kbd-hint"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> でも実行できます</span>
+</div>
+
+<div class="samples" id="samples" aria-label="サンプルコード">
+<span class="label">サンプル:</span>
+<!-- サンプルボタンは JS で生成 -->
+</div>
+
+<div class="workspace">
+<!-- ===== editor ===== -->
+<section class="panel" aria-label="コードエディタ">
+<div class="panel-head">
+<span class="file-tab">Program.cs</span>
+<span class="spacer"></span>
+<label class="head-ctl">文字サイズ
+<select id="fontSize" aria-label="エディタの文字サイズ">
+<option value="12">12px</option>
+<option value="13">13px</option>
+<option value="14" selected>14px</option>
+<option value="16">16px</option>
+<option value="18">18px</option>
+</select>
+</label>
+<button type="button" class="mini-btn" id="copyBtn">コードをコピー</button>
+<button type="button" class="mini-btn" id="dlBtn">.cs でダウンロード</button>
+</div>
+<div class="editor-wrap">
+<div class="gutter" id="gutter" aria-hidden="true">1</div>
+<div class="code-area">
+<pre id="highlight" aria-hidden="true"><code id="highlightCode"></code></pre>
+<textarea id="editor" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"
+aria-label="C# コードエディタ"></textarea>
+</div>
+</div>
+<div class="save-row">
+<span class="label">保存（この端末のブラウザ内）</span>
+<input type="text" id="saveName" placeholder="保存名（例：練習1）" aria-label="保存名" />
+<button type="button" class="mini-btn" id="saveBtn">保存する</button>
+<select id="saveList" aria-label="保存済みコードの一覧"></select>
+<button type="button" class="mini-btn" id="loadBtn">読み込む</button>
+<button type="button" class="mini-btn" id="delBtn">削除</button>
+<span class="save-msg" id="saveMsg" role="status"></span>
+</div>
+</section>
+
+<!-- ===== side ===== -->
+<div class="side">
+<section class="panel" aria-label="標準入力">
+<div class="panel-head">
+<span class="panel-title">標準入力（stdin）</span>
+</div>
+<textarea class="stdin-area" id="stdin" placeholder="プログラムへの入力を、1行に1つずつ書きます" aria-label="標準入力"></textarea>
+<p class="stdin-note">Console.ReadLine() で読み取る内容です。「標準入力の読み取り」サンプルと一緒に試せます。</p>
+</section>
+
+<section class="panel" aria-label="実行結果コンソール">
+<div class="panel-head">
+<span class="panel-title">実行結果</span>
+<span class="spacer"></span>
+<button type="button" class="mini-btn" id="clearBtn">コンソールをクリア</button>
+</div>
+<div class="console" id="console" aria-live="polite"><span class="placeholder">ここに実行結果が表示されます。「実行」ボタンを押してください。</span></div>
+</section>
+</div>
+</div>
+
+<section class="roadmap" aria-label="今後の予定">
+<h2>今後の予定</h2>
+<ul>
+<li><span class="now">現在：C# に対応</span>しています。ブラウザだけでコードを書いて実行できます。</li>
+<li>今後のアップデートで、対応言語を順次増やしていく予定です。</li>
+<li>Web OS「<a href="https://kovex-org.onrender.com/kopel.html" target="_blank" rel="noopener">Kopel</a>」への実装も予定しています。Kopel の中から Code Studio を開いて使えるようになります。</li>
+</ul>
+</section>
+</main>
+
+<footer>
+<p class="fineprint">※ Code Studio powered by Kovex。コードの実行にはインターネット接続が必要です。実行は外部の無料コード実行 API「Piston」（emkc.org）へコードと標準入力を送信して行われます。実行環境は Mono 系の C# です。保存したコードはこの端末のブラウザ内（localStorage）にのみ保存され、サーバーへは送られません（実行時にコードが Piston へ送られる場合を除きます）。</p>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= samples ================= */
+var SAMPLES = [
+{ id:"hello", name:"Hello World", code:
+"using System;\n\nclass Program\n{\n static void Main()\n {\n Console.WriteLine(\"Hello, World!\");\n}\n}\n"},
+{ id:"vars", name:"変数と計算", code:
+"using System;\n\nclass Program\n{\n static void Main()\n {\n int price = 480;\n int count = 3;\n double taxRate = 0.10;\n\n int subtotal = price * count;\n double total = subtotal * (1 + taxRate);\n\n Console.WriteLine(\"単価: \" + price + \"円 × \" + count + \"個\");\n Console.WriteLine(\"小計: \" + subtotal + \"円\");\n Console.WriteLine(\"税込: \" + total + \"円\");\n}\n}\n"},
+{ id:"fizzbuzz", name:"FizzBuzz", code:
+"using System;\n\nclass Program\n{\n static void Main()\n {\n for (int i = 1; i <= 30; i++)\n {\n if (i % 15 == 0)\n {\n Console.WriteLine(\"FizzBuzz\");\n}\n else if (i % 3 == 0)\n {\n Console.WriteLine(\"Fizz\");\n}\n else if (i % 5 == 0)\n {\n Console.WriteLine(\"Buzz\");\n}\n else\n {\n Console.WriteLine(i);\n}\n}\n}\n}\n"},
+{ id:"linq", name:"配列と LINQ", code:
+"using System;\nusing System.Linq;\n\nclass Program\n{\n static void Main()\n {\n int[] scores = { 72, 85, 90, 58, 100, 67, 93};\n\n Console.WriteLine(\"人数: \" + scores.Length);\n Console.WriteLine(\"合計: \" + scores.Sum());\n Console.WriteLine(\"平均: \" + scores.Average());\n Console.WriteLine(\"最高: \" + scores.Max() + \" / 最低: \" + scores.Min());\n\n var passed = scores.Where(s => s >= 80).OrderByDescending(s => s);\n Console.WriteLine(\"80点以上（高い順）:\");\n foreach (int s in passed)\n {\n Console.WriteLine(\" \" + s + \"点\");\n}\n}\n}\n"},
+{ id:"class", name:"クラス", code:
+"using System;\n\nclass Person\n{\n public string Name;\n public int Age;\n public string Hobby;\n\n public void Introduce()\n {\n Console.WriteLine(\"はじめまして、\" + Name + \"です。\");\n Console.WriteLine(\"年齢は \" + Age + \" 歳で、趣味は \" + Hobby + \" です。\");\n}\n}\n\nclass Program\n{\n static void Main()\n {\n Person p = new Person();\n p.Name = \"ソラ\";\n p.Age = 16;\n p.Hobby = \"プログラミング\";\n p.Introduce();\n}\n}\n"},
+{ id:"strings", name:"文字列処理", code:
+"using System;\n\nclass Program\n{\n static void Main()\n {\n string text = \"Kovex Code Studio\";\n\n Console.WriteLine(\"元の文字列: \" + text);\n Console.WriteLine(\"長さ: \" + text.Length);\n Console.WriteLine(\"大文字: \" + text.ToUpper());\n Console.WriteLine(\"小文字: \" + text.ToLower());\n Console.WriteLine(\"Code を含む？: \" + text.Contains(\"Code\"));\n Console.WriteLine(\"置き換え: \" + text.Replace(\"Code\", \"C#\"));\n\n string[] words = text.Split(' ');\n Console.WriteLine(\"単語の数: \" + words.Length);\n foreach (string w in words)\n {\n Console.WriteLine(\" - \" + w);\n}\n}\n}\n"},
+{ id:"fib", name:"フィボナッチ（再帰）", code:
+"using System;\n\nclass Program\n{\n static int Fib(int n)\n {\n if (n <= 1)\n {\n return n;\n}\n return Fib(n - 1) + Fib(n - 2);\n}\n\n static void Main()\n {\n for (int i = 0; i < 15; i++)\n {\n Console.Write(Fib(i));\n Console.Write(i < 14? \", \": \"\\n\");\n}\n}\n}\n"},
+{ id:"stdin", name:"標準入力の読み取り", stdin:"タロウ", code:
+"using System;\n\nclass Program\n{\n static void Main()\n {\n Console.WriteLine(\"あなたの名前を入力してください：\");\n string name = Console.ReadLine();\n\n if (string.IsNullOrEmpty(name))\n {\n name = \"ゲスト\";\n}\n Console.WriteLine(\"こんにちは、\" + name + \"さん！ Code Studio へようこそ。\");\n}\n}\n"}
+];
+
+/* ================= elements ================= */
+var editor = document.getElementById("editor");
+var highlightPre = document.getElementById("highlight");
+var highlightCode = document.getElementById("highlightCode");
+var gutter = document.getElementById("gutter");
+var stdinEl = document.getElementById("stdin");
+var consoleEl = document.getElementById("console");
+var runBtn = document.getElementById("runBtn");
+var runStatus = document.getElementById("runStatus");
+var saveMsg = document.getElementById("saveMsg");
+
+/* ================= syntax highlight ================= */
+var KEYWORDS = {};
+("abstract as base bool break byte case catch char checked class const continue decimal default delegate do double else enum event explicit extern false finally fixed float for foreach goto if implicit in int interface internal is lock long namespace new null object operator out override params private protected public readonly record ref return sbyte sealed short sizeof stackalloc static string struct switch this throw true try typeof uint ulong unchecked unsafe ushort using var virtual void volatile while get set add remove value")
+.split(" ").forEach(function(w){ KEYWORDS[w] = true;});
+
+function escapeHtml(s){
+return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+var TOKEN_RE = /(\/\*[\s\S]*?\*\/)|(\/\/[^\n]*)|(\$?@"(?:[^"]|"")*")|(\$?"(?:\\.|[^"\\\n])*")|('(?:\\.|[^'\\\n])')|(^\s*#[^\n]*)|\b(\d[\d_]*(?:\.\d[\d_]*)?[fFdDmMuUlL]*)\b|([A-Za-z_][A-Za-z0-9_]*)/gm;
+
+function highlight(src){
+var out = "";
+var last = 0;
+var m;
+TOKEN_RE.lastIndex = 0;
+while ((m = TOKEN_RE.exec(src))!== null){
+out += escapeHtml(src.slice(last, m.index));
+var cls = null;
+if (m[1] || m[2]) cls = "tok-com";
+else if (m[3] || m[4] || m[5]) cls = "tok-str";
+else if (m[6]) cls = "tok-pre";
+else if (m[7]) cls = "tok-num";
+else if (m[8]){
+if (KEYWORDS[m[8]]) cls = "tok-kw";
+else if (/^[A-Z]/.test(m[8])) cls = "tok-type";
+}
+var text = escapeHtml(m[0]);
+out += cls? '<span class="' + cls + '">' + text + "</span>": text;
+last = m.index + m[0].length;
+if (m[0].length === 0) TOKEN_RE.lastIndex++;
+}
+out += escapeHtml(src.slice(last));
+return out;
+}
+
+function refreshEditor(){
+var src = editor.value;
+highlightCode.innerHTML = highlight(src) + "\n";
+var lines = src.split("\n").length;
+var nums = "";
+for (var i = 1; i <= lines; i++) nums += i + "\n";
+gutter.textContent = nums;
+syncScroll();
+}
+function syncScroll(){
+highlightPre.scrollTop = editor.scrollTop;
+highlightPre.scrollLeft = editor.scrollLeft;
+gutter.scrollTop = editor.scrollTop;
+}
+editor.addEventListener("scroll", syncScroll);
+editor.addEventListener("input", refreshEditor);
+
+/* ================= editing helpers ================= */
+editor.addEventListener("keydown", function(e){
+var start = editor.selectionStart, end = editor.selectionEnd;
+if (e.key === "Tab"){
+e.preventDefault();
+if (e.shiftKey){
+// outdent lines in selection
+var before = editor.value.slice(0, start);
+var lineStart = before.lastIndexOf("\n") + 1;
+var sel = editor.value.slice(lineStart, end);
+var removedFirst = 0;
+var newSel = sel.replace(/^ {1,4}/gm, function(mm, offset){
+if (offset === 0) removedFirst = mm.length;
+return "";
+});
+editor.setRangeText(newSel, lineStart, end, "end");
+editor.selectionStart = Math.max(lineStart, start - removedFirst);
+editor.selectionEnd = Math.max(editor.selectionStart, end - (sel.length - newSel.length));
+} else if (start!== end && editor.value.slice(start, end).indexOf("\n") >= 0){
+var ls = editor.value.slice(0, start).lastIndexOf("\n") + 1;
+var block = editor.value.slice(ls, end);
+editor.setRangeText(block.replace(/^/gm, " "), ls, end, "end");
+editor.selectionStart = start + 4;
+editor.selectionEnd = end + 4 * (block.split("\n").length);
+} else {
+editor.setRangeText(" ", start, end, "end");
+}
+refreshEditor();
+return;
+}
+if ((e.ctrlKey || e.metaKey) && e.key === "Enter"){
+e.preventDefault();
+runCode();
+return;
+}
+var pairs = { "(":")", "[":"]", "{":"}", "\"":"\"", "'":"'"};
+if (pairs[e.key] && start === end &&!e.ctrlKey &&!e.metaKey &&!e.altKey){
+var next = editor.value.charAt(start);
+if (e.key === "\"" || e.key === "'"){
+if (next === e.key){ // skip over closing quote
+e.preventDefault();
+editor.selectionStart = editor.selectionEnd = start + 1;
+return;
+}
+if (/[A-Za-z0-9_]/.test(next)) return; // don't pair before a word
+}
+if ((e.key === "(" || e.key === "[" || e.key === "{") && next === pairs[e.key]){
+// still pair normally
+}
+e.preventDefault();
+editor.setRangeText(e.key + pairs[e.key], start, end, "end");
+editor.selectionStart = editor.selectionEnd = start + 1;
+refreshEditor();
+return;
+}
+if (e.key === "Backspace" && start === end && start > 0){
+var prev = editor.value.charAt(start - 1);
+var cur = editor.value.charAt(start);
+if (pairs[prev] && pairs[prev] === cur){
+e.preventDefault();
+editor.setRangeText("", start - 1, start + 1, "end");
+editor.selectionStart = editor.selectionEnd = start - 1;
+refreshEditor();
+}
+}
+});
+
+/* font size */
+var fontSizeSel = document.getElementById("fontSize");
+function applyFontSize(){
+var px = fontSizeSel.value + "px";
+editor.style.fontSize = px;
+highlightPre.style.fontSize = px;
+gutter.style.fontSize = px;
+}
+fontSizeSel.addEventListener("change", applyFontSize);
+
+/* ================= samples UI ================= */
+var samplesEl = document.getElementById("samples");
+var chipById = {};
+SAMPLES.forEach(function(s){
+var b = document.createElement("button");
+b.type = "button";
+b.className = "chip";
+b.textContent = s.name;
+b.addEventListener("click", function(){ loadSample(s.id);});
+samplesEl.appendChild(b);
+chipById[s.id] = b;
+});
+function markActive(id){
+SAMPLES.forEach(function(s){
+chipById[s.id].classList.toggle("active", s.id === id);
+});
+}
+function loadSample(id){
+for (var i = 0; i < SAMPLES.length; i++){
+if (SAMPLES[i].id === id){
+editor.value = SAMPLES[i].code;
+if (typeof SAMPLES[i].stdin === "string") stdinEl.value = SAMPLES[i].stdin;
+markActive(id);
+refreshEditor();
+editor.scrollTop = 0; editor.scrollLeft = 0;
+setStatus("サンプル「" + SAMPLES[i].name + "」を読み込みました");
+return;
+}
+}
+}
+editor.addEventListener("input", function(){ markActive("__none__");});
+
+/* ================= console ================= */
+function consoleClear(){
+consoleEl.innerHTML = '<span class="placeholder">ここに実行結果が表示されます。「実行」ボタンを押してください。</span>';
+}
+function consoleAppend(text, cls, block){
+var ph = consoleEl.querySelector(".placeholder");
+if (ph) ph.remove();
+var span = document.createElement("span");
+if (cls) span.className = cls;
+if (block) span.style.display = "block";
+span.textContent = text;
+consoleEl.appendChild(span);
+consoleEl.scrollTop = consoleEl.scrollHeight;
+}
+function setStatus(text, busy){
+runStatus.textContent = text;
+runStatus.classList.toggle("busy",!!busy);
+}
+document.getElementById("clearBtn").addEventListener("click", consoleClear);
+
+/* ================= run via Piston ================= */
+var running = false;
+function runCode(){
+if (running) return;
+var code = editor.value;
+if (!code.trim()){
+consoleClear();
+consoleAppend("コードが空です。まず C# のコードを書いてください。\n", "c-sys");
+return;
+}
+running = true;
+runBtn.disabled = true;
+runBtn.innerHTML = '<span class="tri" aria-hidden="true">…</span>実行中…';
+setStatus("Piston API へ送信して実行しています…", true);
+consoleClear();
+consoleAppend("▶ 実行を開始しました（コンパイル＋実行には数秒かかることがあります）\n", "c-meta");
+
+var controller = (typeof AbortController!== "undefined")? new AbortController(): null;
+var timer = controller? setTimeout(function(){ controller.abort();}, 45000): null;
+
+fetch("https://emkc.org/api/v2/piston/execute", {
+method: "POST",
+headers: { "Content-Type": "application/json"},
+body: JSON.stringify({
+language: "csharp",
+version: "*",
+files: [{ name: "Program.cs", content: code}],
+stdin: stdinEl.value,
+args: [],
+compile_timeout: 20000,
+run_timeout: 8000
+}),
+signal: controller? controller.signal: undefined
+}).then(function(res){
+if (timer) clearTimeout(timer);
+return res.text().then(function(text){
+var data = null;
+try { data = JSON.parse(text);} catch (e) { /* handled below */}
+if (!res.ok){
+throw new Error("API がステータス " + res.status + " を返しました" + (data && data.message? "：" + data.message: ""));
+}
+if (!data) throw new Error("API から解釈できない応答が返りました。");
+showResult(data);
+});
+}).catch(function(err){
+if (timer) clearTimeout(timer);
+consoleAppend("\n✕ 実行 API（Piston）に接続できませんでした。\n", "c-err");
+if (err && err.name === "AbortError"){
+consoleAppend("時間内にAPIから応答がありませんでした（タイムアウト）。時間をおいて再度お試しください。\n", "c-err");
+} else {
+consoleAppend("インターネット接続を確認して、再度「実行」を押してください。\n詳細: " + (err && err.message? err.message: String(err)) + "\n", "c-err");
+}
+setStatus("実行に失敗しました（APIに接続できませんでした）");
+}).then(function(){
+running = false;
+runBtn.disabled = false;
+runBtn.innerHTML = '<span class="tri" aria-hidden="true">▶</span>実行';
+});
+}
+
+function showResult(data){
+if (data.message){
+consoleAppend("\n✕ API エラー: " + data.message + "\n", "c-err");
+setStatus("API エラーが発生しました");
+return;
+}
+var compile = data.compile || null;
+var run = data.run || null;
+
+if (compile && (compile.stdout || compile.stderr)){
+var compileText = (compile.stdout || "") + (compile.stderr || "");
+if (compile.code!== 0){
+consoleAppend("\n\n", "c-err");
+consoleAppend(compileText.replace(/\n$/, "") + "\n", "c-err c-err-block");
+} else if (compileText.trim()){
+consoleAppend("\n\n" + compileText, "c-meta");
+}
+}
+if (compile && compile.code!== 0){
+consoleAppend("■ 終了ステータス: コンパイル失敗（コード " + compile.code + (compile.signal? " / シグナル " + compile.signal: "") + "）\n", "c-meta");
+setStatus("コンパイルエラーがあります");
+return;
+}
+if (!run){
+consoleAppend("\n✕ 実行結果が返りませんでした。\n", "c-err");
+setStatus("実行結果を取得できませんでした");
+return;
+}
+if (run.stdout){
+consoleAppend("\n" + run.stdout.replace(/\n$/, "") + "\n", null);
+} else if (!run.stderr){
+consoleAppend("\n（出力はありませんでした）\n", "c-meta");
+}
+if (run.stderr){
+consoleAppend("\n\n", "c-err");
+consoleAppend(run.stderr.replace(/\n$/, "") + "\n", "c-err c-err-block");
+}
+var okRun = run.code === 0 &&!run.signal;
+var statusText = "■ 終了ステータス: " + (okRun? "正常終了": "異常終了") +
+"（終了コード " + run.code + (run.signal? " / シグナル " + run.signal: "") + "）\n";
+consoleAppend(statusText, okRun? "c-ok": "c-err");
+setStatus(okRun? "実行が完了しました": "実行時エラーで終了しました");
+}
+runBtn.addEventListener("click", runCode);
+
+/* ================= copy / download ================= */
+document.getElementById("copyBtn").addEventListener("click", function(){
+var done = function(){ setStatus("コードをクリップボードにコピーしました");};
+if (navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(editor.value).then(done, function(){
+fallbackCopy(); done();
+});
+} else { fallbackCopy(); done();}
+});
+function fallbackCopy(){
+editor.focus();
+editor.select();
+try { document.execCommand("copy");} catch (e) {}
+editor.setSelectionRange(0, 0);
+}
+document.getElementById("dlBtn").addEventListener("click", function(){
+var blob = new Blob([editor.value], { type: "text/plain;charset=utf-8"});
+var url = URL.createObjectURL(blob);
+var a = document.createElement("a");
+a.href = url;
+a.download = "Program.cs";
+document.body.appendChild(a);
+a.click();
+document.body.removeChild(a);
+setTimeout(function(){ URL.revokeObjectURL(url);}, 1000);
+setStatus("Program.cs をダウンロードしました");
+});
+
+/* ================= localStorage saves ================= */
+var LS_KEY = "csemu-saves-v1";
+var saveNameEl = document.getElementById("saveName");
+var saveListEl = document.getElementById("saveList");
+
+function readSaves(){
+try {
+var raw = localStorage.getItem(LS_KEY);
+if (!raw) return {};
+var obj = JSON.parse(raw);
+return (obj && typeof obj === "object")? obj: {};
+} catch (e) { return {};}
+}
+function writeSaves(obj){
+try { localStorage.setItem(LS_KEY, JSON.stringify(obj)); return true;}
+catch (e) { return false;}
+}
+function refreshSaveList(selected){
+var saves = readSaves();
+var names = Object.keys(saves).sort();
+saveListEl.innerHTML = "";
+if (names.length === 0){
+var opt = document.createElement("option");
+opt.value = "";
+opt.textContent = "（保存済みコードはありません）";
+saveListEl.appendChild(opt);
+return;
+}
+names.forEach(function(n){
+var opt = document.createElement("option");
+opt.value = n;
+opt.textContent = n;
+saveListEl.appendChild(opt);
+});
+if (selected && saves[selected]!== undefined) saveListEl.value = selected;
+}
+function showSaveMsg(text){ saveMsg.textContent = text;}
+
+document.getElementById("saveBtn").addEventListener("click", function(){
+var name = saveNameEl.value.trim();
+if (!name){ showSaveMsg("保存名を入力してください。"); saveNameEl.focus(); return;}
+var saves = readSaves();
+var existed = saves[name]!== undefined;
+saves[name] = editor.value;
+if (!writeSaves(saves)){ showSaveMsg("保存できませんでした（ブラウザの保存領域が使えません）。"); return;}
+refreshSaveList(name);
+showSaveMsg("「" + name + "」を" + (existed? "上書き保存": "保存") + "しました。");
+});
+document.getElementById("loadBtn").addEventListener("click", function(){
+var name = saveListEl.value;
+var saves = readSaves();
+if (!name || saves[name] === undefined){ showSaveMsg("読み込むコードを選んでください。"); return;}
+editor.value = saves[name];
+saveNameEl.value = name;
+markActive("__none__");
+refreshEditor();
+showSaveMsg("「" + name + "」を読み込みました。");
+});
+document.getElementById("delBtn").addEventListener("click", function(){
+var name = saveListEl.value;
+var saves = readSaves();
+if (!name || saves[name] === undefined){ showSaveMsg("削除するコードを選んでください。"); return;}
+delete saves[name];
+if (!writeSaves(saves)){ showSaveMsg("削除できませんでした。"); return;}
+refreshSaveList();
+showSaveMsg("「" + name + "」を削除しました。");
+});
+
+/* ================= init ================= */
+loadSample("hello");
+refreshSaveList();
+applyFontSize();
+setStatus("準備完了");
+})();
+</script>
+</body>
+</html>
