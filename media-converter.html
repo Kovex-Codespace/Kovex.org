@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Media Converter powered by Kovex</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #eef1f2;
+        --surface: #ffffff;
+        --surface-2: #e6ebec;
+        --ink: #10171c;
+        --ink-2: #4b5a63;
+        --ink-3: #7b8a92;
+        --line: #d3dbde;
+        --accent: #0a7a96;
+        --accent-strong: #065f75;
+        --accent-ink: #ffffff;
+        --accent-soft: #dff1f5;
+        --ok: #157347;
+        --ok-soft: #e0f2e7;
+        --err: #b3352b;
+        --err-soft: #fbe9e6;
+        --track: #dde4e7;
+        --radius: 14px;
+        --font: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #090d10;
+          --surface: #12181d;
+          --surface-2: #1a2229;
+          --ink: #e9eff2;
+          --ink-2: #a3b4bd;
+          --ink-3: #6d808b;
+          --line: #27333c;
+          --accent: #43c2dd;
+          --accent-strong: #7cd6ec;
+          --accent-ink: #052530;
+          --accent-soft: #10303b;
+          --ok: #4cc38a;
+          --ok-soft: #123527;
+          --err: #f08a80;
+          --err-soft: #3d1d19;
+          --track: #232f38;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        font-size: 16px;
+        line-height: 1.7;
+      }
+      button, select, input { font: inherit; }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      a { color: var(--accent); }
+      .wrap { max-width: 880px; margin: 0 auto; padding: 28px 20px 56px; }
+
+      /* ---------- Head ---------- */
+      .head { margin-bottom: 22px; }
+      .head .brand {
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: .14em;
+        color: var(--ink-2);
+        margin: 0 0 10px;
+      }
+      .head .brand b { color: var(--accent); font-weight: 600; }
+      h1 {
+        font-size: clamp(26px, 5.4vw, 38px);
+        font-weight: 900;
+        line-height: 1.3;
+        margin: 0 0 10px;
+        letter-spacing: .01em;
+      }
+      .head p.lede { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .flowline {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+        margin-top: 16px;
+        font-family: var(--mono); font-size: 13px; font-weight: 600;
+      }
+      .flowline .fmt {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 8px; padding: 4px 10px;
+      }
+      .flowline .fmt.out { background: var(--accent-soft); border-color: transparent; color: var(--accent-strong); }
+      .flowline .arrow { color: var(--ink-3); }
+
+      /* ---------- Converter panel ---------- */
+      .panel {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+        margin-top: 26px;
+      }
+      .drop {
+        border: 1.5px dashed var(--line);
+        border-radius: 12px;
+        padding: 34px 18px 28px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color .15s ease, background .15s ease;
+      }
+      .drop:hover, .drop:focus-visible { border-color: var(--accent); outline: none; }
+      .drop.dragover { border-color: var(--accent); background: var(--accent-soft); }
+      .drop svg { width: 40px; height: 40px; color: var(--accent); }
+      .drop .drop-main { font-weight: 700; font-size: 17px; margin: 10px 0 2px; }
+      .drop .drop-sub { color: var(--ink-2); font-size: 13px; margin: 0; }
+      .drop .drop-sub .pick {
+        color: var(--accent); font-weight: 700; text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .settings {
+        display: flex; flex-wrap: wrap; gap: 18px 28px;
+        align-items: flex-end;
+        margin-top: 20px;
+      }
+      .setting label, .setting .slabel {
+        display: block; font-size: 12.5px; font-weight: 700;
+        color: var(--ink-2); margin-bottom: 7px; letter-spacing: .04em;
+      }
+      .seg {
+        display: inline-flex; background: var(--surface-2);
+        border-radius: 10px; padding: 3px; gap: 3px;
+      }
+      .seg button {
+        border: 0; background: transparent; color: var(--ink-2);
+        font-weight: 700; font-size: 15px;
+        padding: 6px 22px; border-radius: 8px; cursor: pointer; min-height: 2.5rem;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--surface); color: var(--ink);
+        box-shadow: 0 1px 4px rgba(10, 30, 40, .18);
+      }
+      .seg button .unit { font-family: var(--mono); font-size: 11px; color: var(--ink-3); margin-left: 5px; }
+      select {
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 10px;
+        padding: 6px 12px; min-height: 2.75rem; font-weight: 500;
+      }
+      .engine {
+        margin-left: auto; font-size: 12.5px; color: var(--ink-2);
+        display: flex; align-items: center; gap: 7px; padding-bottom: 10px;
+      }
+      .engine .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink-3); flex: none; }
+      .engine.loading .dot { background: #d99a16; }
+      .engine.ready .dot { background: var(--ok); }
+      .engine.failed .dot { background: var(--err); }
+
+      /* ---------- File list ---------- */
+      .list { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 10px; }
+      .item {
+        border: 1px solid var(--line); border-radius: 12px;
+        padding: 13px 14px;
+        display: grid; grid-template-columns: 40px 1fr auto; gap: 12px;
+        align-items: center;
+      }
+      .item .fic {
+        width: 40px; height: 40px; border-radius: 9px;
+        background: var(--surface-2); color: var(--ink-2);
+        display: grid; place-items: center;
+      }
+      .item .fic svg { width: 20px; height: 20px; }
+      .item .fname {
+        font-weight: 700; font-size: 14.5px; line-height: 1.45;
+        overflow-wrap: anywhere;
+      }
+      .item .fmeta {
+        font-family: var(--mono); font-size: 12px; color: var(--ink-3);
+        display: flex; flex-wrap: wrap; gap: 4px 12px;
+      }
+      .item .status-wrap { display: flex; align-items: center; gap: 10px; justify-content: flex-end; }
+      .item .status { font-size: 12.5px; font-weight: 700; color: var(--ink-2); white-space: nowrap; }
+      .item .status.done { color: var(--ok); }
+      .item .status.error { color: var(--err); }
+      .item .actions { display: flex; gap: 8px; align-items: center; }
+      .btn-dl {
+        display: inline-flex; align-items: center; gap: 7px;
+        background: var(--accent); color: var(--accent-ink);
+        border: 0; border-radius: 9px; padding: 8px 14px;
+        font-weight: 700; font-size: 14px; cursor: pointer; min-height: 2.5rem;
+        text-decoration: none;
+      }
+      .btn-dl svg { width: 16px; height: 16px; }
+      .btn-x {
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
+        width: 40px; height: 40px; border-radius: 9px; cursor: pointer;
+        display: grid; place-items: center; flex: none;
+      }
+      .btn-x svg { width: 15px; height: 15px; }
+      .btn-x:disabled { opacity: .35; cursor: default; }
+      .prog { grid-column: 2 / 4; display: none; }
+      .item.converting .prog { display: block; }
+      .prog .bar { height: 7px; border-radius: 99px; background: var(--track); overflow: hidden; }
+      .prog .bar i { display: block; height: 100%; width: 0%; background: var(--accent); border-radius: 99px; transition: width .2s ease; }
+      .prog .pct { font-family: var(--mono); font-size: 11.5px; color: var(--ink-2); margin-top: 4px; }
+      .item .err-msg { grid-column: 2 / 4; font-size: 13px; color: var(--err); display: none; }
+      .item.error .err-msg { display: block; }
+
+      .listbar {
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+        margin-top: 20px;
+      }
+      .btn-convert {
+        background: var(--accent); color: var(--accent-ink);
+        border: 0; border-radius: 11px; padding: 12px 26px;
+        font-weight: 900; font-size: 16px; cursor: pointer; min-height: 3rem;
+      }
+      .btn-convert:disabled { background: var(--surface-2); color: var(--ink-3); cursor: default; }
+      .btn-clear {
+        background: transparent; border: 0; color: var(--ink-2);
+        font-size: 13.5px; font-weight: 700; cursor: pointer; padding: 10px 6px;
+        text-decoration: underline; text-underline-offset: 3px;
+      }
+      .note { font-size: 12.5px; color: var(--ink-3); margin: 14px 0 0; }
+
+      /* ---------- Info sections ---------- */
+      section.info { margin-top: 40px; }
+      section.info h2 { font-size: 19px; font-weight: 900; margin: 0 0 14px; }
+      .steps { list-style: none; counter-reset: st; margin: 0; padding: 0; display: grid; gap: 12px; }
+      .steps li {
+        counter-increment: st; display: flex; gap: 14px; align-items: flex-start;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 14px 16px;
+      }
+      .steps li::before {
+        content: counter(st);
+        font-family: var(--mono); font-weight: 600; font-size: 14px;
+        background: var(--accent-soft); color: var(--accent-strong);
+        width: 30px; height: 30px; border-radius: 50%;
+        display: grid; place-items: center; flex: none; margin-top: 2px;
+      }
+      .steps b { display: block; font-size: 15px; }
+      .steps span { color: var(--ink-2); font-size: 13.5px; }
+      .spec {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 12px; padding: 6px 18px;
+      }
+      .spec dl { margin: 0; }
+      .spec .row {
+        display: grid; grid-template-columns: 108px 1fr; gap: 12px;
+        padding: 12px 0; border-bottom: 1px solid var(--line);
+      }
+      .spec .row:last-child { border-bottom: 0; }
+      .spec dt { font-weight: 700; font-size: 13.5px; color: var(--ink-2); padding-top: 3px; }
+      .spec dd { margin: 0; font-size: 14.5px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+      .chip {
+        font-family: var(--mono); font-size: 12.5px; font-weight: 600;
+        background: var(--surface-2); border-radius: 7px; padding: 3px 10px;
+      }
+      .chip.out { background: var(--accent-soft); color: var(--accent-strong); }
+
+      footer {
+        margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
+        font-size: 13px; color: var(--ink-2);
+        display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center;
+      }
+      footer .svc { font-weight: 700; color: var(--ink); }
+      footer a { padding: 6px 0; display: inline-block; }
+
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; overflow: hidden;
+        clip: rect(0 0 0 0); white-space: nowrap;
+      }
+      @media (max-width: 560px) {
+        .wrap { padding: 20px 14px 44px; }
+        .panel { padding: 14px; }
+        .item { grid-template-columns: 40px 1fr; }
+        .item .actions { grid-column: 2; }
+        .item .status-wrap { grid-column: 2; }
+        .prog, .item .err-msg { grid-column: 1 / 3; }
+        .engine { margin-left: 0; padding-bottom: 0; }
+        .spec .row { grid-template-columns: 1fr; gap: 4px; }
+        .btn-convert { width: 100%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .prog .bar i, .drop { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="head">
+        <p class="brand">MEDIA CONVERTER <b>powered by Kovex</b></p>
+        <h1>動画ファイルから、音声だけを取り出す。</h1>
+        <p class="lede">WEBM・MP4・MOV の動画を、MP3 または M4A の音声ファイルに変換する無料ツールです。変換はこのブラウザの中で行われ、ファイルがサーバーへ送られることはありません。</p>
+        <div class="flowline" aria-label="対応形式">
+          <span class="fmt">WEBM</span><span class="fmt">MP4</span><span class="fmt">MOV</span>
+          <span class="arrow" aria-hidden="true">→</span>
+          <span class="fmt out">MP3</span><span class="fmt out">M4A</span>
+        </div>
+      </header>
+
+      <div class="panel">
+        <div class="drop" id="drop" role="button" tabindex="0" aria-label="動画ファイルを追加">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m6 10 6-6 6 6"/><path d="M4 20h16"/></svg>
+          <p class="drop-main">動画ファイルをここにドロップ</p>
+          <p class="drop-sub">または <span class="pick">ファイルを選ぶ</span>（WEBM / MP4 / MOV・複数選択可）</p>
+        </div>
+        <input class="sr-only" type="file" id="fileInput" multiple accept=".webm,.mp4,.mov,video/webm,video/mp4,video/quicktime" />
+
+        <div class="settings">
+          <div class="setting">
+            <span class="slabel" id="fmtLabel">変換後の形式</span>
+            <div class="seg" role="group" aria-labelledby="fmtLabel">
+              <button type="button" id="fmtMp3" aria-pressed="true">MP3</button>
+              <button type="button" id="fmtM4a" aria-pressed="false">M4A</button>
+            </div>
+          </div>
+          <div class="setting">
+            <label for="bitrate">音質（ビットレート）</label>
+            <select id="bitrate"></select>
+          </div>
+          <p class="engine" id="engineStatus"><span class="dot" aria-hidden="true"></span><span id="engineText">変換エンジン：未読み込み</span></p>
+        </div>
+
+        <ul class="list" id="fileList"></ul>
+
+        <div class="listbar">
+          <button type="button" class="btn-convert" id="convertBtn" disabled>変換を開始</button>
+          <button type="button" class="btn-clear" id="clearBtn" hidden>リストをクリア</button>
+        </div>
+        <p class="note">初回の変換時に、変換エンジン（約30MB）を読み込みます。ファイルは1件ずつ順番に変換されます。大きなファイルは変換に時間がかかる場合があります。</p>
+      </div>
+
+      <section class="info" aria-labelledby="howtoH">
+        <h2 id="howtoH">使い方</h2>
+        <ol class="steps">
+          <li><div><b>動画ファイルを追加</b><span>WEBM・MP4・MOV ファイルをドロップするか、クリックして選びます。複数ファイルの一括追加もできます。</span></div></li>
+          <li><div><b>形式と音質を選ぶ</b><span>MP3 か M4A と、ビットレート（音質）を選びます。迷ったら MP3・192kbps がおすすめです。</span></div></li>
+          <li><div><b>変換してダウンロード</b><span>「変換を開始」を押すと順番に変換されます。終わったファイルからダウンロードボタンで保存できます。</span></div></li>
+        </ol>
+      </section>
+
+      <section class="info" aria-labelledby="specH">
+        <h2 id="specH">対応形式と仕様</h2>
+        <div class="spec">
+          <dl>
+            <div class="row">
+              <dt>入力形式</dt>
+              <dd><span class="chips"><span class="chip">.webm</span><span class="chip">.mp4</span><span class="chip">.mov</span></span></dd>
+            </div>
+            <div class="row">
+              <dt>出力形式</dt>
+              <dd><span class="chips"><span class="chip out">.mp3</span><span class="chip out">.m4a</span></span></dd>
+            </div>
+            <div class="row">
+              <dt>ビットレート</dt>
+              <dd>MP3：128 / 192 / 256 / 320 kbps　・　M4A：96 / 128 / 192 / 256 kbps</dd>
+            </div>
+            <div class="row">
+              <dt>料金・登録</dt>
+              <dd>無料。アカウント登録は不要です。</dd>
+            </div>
+            <div class="row">
+              <dt>変換の仕組み</dt>
+              <dd>FFmpeg（WebAssembly版）をブラウザ上で動かして変換します。ファイルが外部サーバーへ送信されることはありません。</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <footer>
+        <span class="svc">Media Converter</span>
+        <span>powered by Kovex</span>
+        <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex 公式サイト ↗</a>
+        <a href="https://x.com/KovexGroup" target="_blank" rel="noopener">公式X：@KovexGroup ↗</a>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        'use strict';
+
+        var FFMPEG_JS = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.11.0/dist/ffmpeg.min.js';
+        var FFMPEG_CORE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js';
+        var OK_EXTS = ['webm', 'mp4', 'mov'];
+        var BITRATES = {
+          mp3: [128, 192, 256, 320],
+          m4a: [96, 128, 192, 256]
+        };
+
+        var state = {
+          format: 'mp3',
+          bitrate: 192,
+          items: [],
+          nextId: 1,
+          converting: false,
+          current: null
+        };
+
+        var drop = document.getElementById('drop');
+        var fileInput = document.getElementById('fileInput');
+        var listEl = document.getElementById('fileList');
+        var convertBtn = document.getElementById('convertBtn');
+        var clearBtn = document.getElementById('clearBtn');
+        var bitrateSel = document.getElementById('bitrate');
+        var fmtMp3 = document.getElementById('fmtMp3');
+        var fmtM4a = document.getElementById('fmtM4a');
+        var engineBox = document.getElementById('engineStatus');
+        var engineText = document.getElementById('engineText');
+
+        /* ---------- helpers ---------- */
+        function fmtSize(bytes) {
+          if (bytes < 1024) return bytes + ' B';
+          if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+          if (bytes < 1024 * 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+          return (bytes / (1024 * 1024 * 1024)).toFixed(2) + ' GB';
+        }
+        function extOf(name) {
+          var m = /\.([^.]+)$/.exec(name || '');
+          return m ? m[1].toLowerCase() : '';
+        }
+        function baseOf(name) {
+          return (name || 'audio').replace(/\.[^.]+$/, '').replace(/[\\/:*?"<>|]/g, '_');
+        }
+        function el(tag, cls, text) {
+          var e = document.createElement(tag);
+          if (cls) e.className = cls;
+          if (text != null) e.textContent = text;
+          return e;
+        }
+        var FILE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></svg>';
+        var DL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m6 10 6 6 6-6"/><path d="M4 20h16"/></svg>';
+        var X_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+
+        /* ---------- settings ---------- */
+        function fillBitrates() {
+          bitrateSel.innerHTML = '';
+          BITRATES[state.format].forEach(function (b) {
+            var o = document.createElement('option');
+            o.value = String(b);
+            o.textContent = b + ' kbps';
+            bitrateSel.appendChild(o);
+          });
+          var def = state.format === 'mp3' ? 192 : 192;
+          bitrateSel.value = String(def);
+          state.bitrate = def;
+        }
+        function setFormat(f) {
+          state.format = f;
+          fmtMp3.setAttribute('aria-pressed', f === 'mp3' ? 'true' : 'false');
+          fmtM4a.setAttribute('aria-pressed', f === 'm4a' ? 'true' : 'false');
+          fillBitrates();
+        }
+        fmtMp3.addEventListener('click', function () { setFormat('mp3'); });
+        fmtM4a.addEventListener('click', function () { setFormat('m4a'); });
+        bitrateSel.addEventListener('change', function () { state.bitrate = parseInt(bitrateSel.value, 10); });
+        fillBitrates();
+
+        /* ---------- file intake ---------- */
+        function addFiles(fileList) {
+          var added = false;
+          Array.prototype.forEach.call(fileList, function (file) {
+            var ext = extOf(file.name);
+            var item = {
+              id: state.nextId++,
+              file: file,
+              ext: ext,
+              status: OK_EXTS.indexOf(ext) >= 0 ? 'pending' : 'invalid',
+              outUrl: null,
+              outName: '',
+              outSize: 0,
+              node: null
+            };
+            state.items.push(item);
+            renderItem(item);
+            added = true;
+          });
+          if (added) { refreshBar(); warmEngine(); }
+        }
+        function renderItem(item) {
+          var li = el('li', 'item');
+          var fic = el('div', 'fic');
+          fic.innerHTML = FILE_ICON;
+          var mid = el('div');
+          var fname = el('div', 'fname', item.file.name);
+          var meta = el('div', 'fmeta');
+          meta.appendChild(el('span', null, (item.ext || '—').toUpperCase()));
+          meta.appendChild(el('span', null, fmtSize(item.file.size)));
+          mid.appendChild(fname);
+          mid.appendChild(meta);
+          var statusWrap = el('div', 'status-wrap');
+          var status = el('span', 'status');
+          statusWrap.appendChild(status);
+          var actions = el('div', 'actions');
+          var removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.className = 'btn-x';
+          removeBtn.setAttribute('aria-label', item.file.name + ' をリストから削除');
+          removeBtn.innerHTML = X_ICON;
+          removeBtn.addEventListener('click', function () { removeItem(item); });
+          actions.appendChild(removeBtn);
+          statusWrap.appendChild(actions);
+
+          var prog = el('div', 'prog');
+          var bar = el('div', 'bar');
+          var fill = document.createElement('i');
+          bar.appendChild(fill);
+          var pct = el('div', 'pct', '0%');
+          prog.appendChild(bar);
+          prog.appendChild(pct);
+          var errMsg = el('div', 'err-msg');
+
+          li.appendChild(fic);
+          li.appendChild(mid);
+          li.appendChild(statusWrap);
+          li.appendChild(prog);
+          li.appendChild(errMsg);
+          listEl.appendChild(li);
+
+          item.node = { li: li, status: status, fill: fill, pct: pct, errMsg: errMsg, actions: actions, removeBtn: removeBtn };
+          paintItem(item);
+        }
+        function paintItem(item) {
+          var n = item.node;
+          if (!n) return;
+          n.li.classList.toggle('converting', item.status === 'converting');
+          n.li.classList.toggle('error', item.status === 'error' || item.status === 'invalid');
+          n.status.className = 'status' + (item.status === 'done' ? ' done' : ((item.status === 'error' || item.status === 'invalid') ? ' error' : ''));
+          if (item.status === 'pending') n.status.textContent = '待機中';
+          else if (item.status === 'converting') n.status.textContent = '変換中…';
+          else if (item.status === 'done') n.status.textContent = '完了';
+          else if (item.status === 'invalid') n.status.textContent = '未対応の形式';
+          else if (item.status === 'error') n.status.textContent = 'エラー';
+          if (item.status === 'invalid') n.errMsg.textContent = '対応しているのは WEBM・MP4・MOV ファイルです。';
+          else if (item.status === 'error') n.errMsg.textContent = item.errorText || '変換に失敗しました。ファイルが壊れているか、ブラウザのメモリ不足の可能性があります。';
+          if (item.status === 'done' && !n.dlBtn) {
+            var a = document.createElement('a');
+            a.className = 'btn-dl';
+            a.href = item.outUrl;
+            a.download = item.outName;
+            a.innerHTML = DL_ICON + '<span>保存</span>';
+            n.actions.insertBefore(a, n.removeBtn);
+            n.dlBtn = a;
+            var meta = n.li.querySelector('.fmeta');
+            var out = el('span', null, '→ ' + item.outName.split('.').pop().toUpperCase() + ' ' + fmtSize(item.outSize));
+            meta.appendChild(out);
+          }
+          n.removeBtn.disabled = state.converting;
+        }
+        function removeItem(item) {
+          if (state.converting) return;
+          if (item.outUrl) URL.revokeObjectURL(item.outUrl);
+          state.items = state.items.filter(function (i) { return i !== item; });
+          if (item.node) item.node.li.remove();
+          refreshBar();
+        }
+        function refreshBar() {
+          var pending = state.items.filter(function (i) { return i.status === 'pending' || i.status === 'error'; }).length;
+          convertBtn.disabled = state.converting || pending === 0;
+          convertBtn.textContent = state.converting ? '変換中…' : (pending > 0 ? '変換を開始（' + pending + '件）' : '変換を開始');
+          clearBtn.hidden = state.items.length === 0;
+        }
+        clearBtn.addEventListener('click', function () {
+          if (state.converting) return;
+          state.items.forEach(function (i) { if (i.outUrl) URL.revokeObjectURL(i.outUrl); });
+          state.items = [];
+          listEl.innerHTML = '';
+          refreshBar();
+        });
+
+        drop.addEventListener('click', function () { fileInput.click(); });
+        drop.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); }
+        });
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files.length) addFiles(fileInput.files);
+          fileInput.value = '';
+        });
+        ['dragenter', 'dragover'].forEach(function (ev) {
+          drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('dragover'); });
+        });
+        ['dragleave', 'drop'].forEach(function (ev) {
+          drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('dragover'); });
+        });
+        drop.addEventListener('drop', function (e) {
+          var files = e.dataTransfer && e.dataTransfer.files;
+          if (files && files.length) addFiles(files);
+        });
+        document.addEventListener('dragover', function (e) { e.preventDefault(); });
+        document.addEventListener('drop', function (e) { e.preventDefault(); });
+
+        /* ---------- ffmpeg engine ---------- */
+        var ffmpeg = null;
+        var engineState = 'idle'; // idle | loading | ready | failed
+        var enginePromise = null;
+
+        function setEngine(stateName, text) {
+          engineState = stateName;
+          engineBox.className = 'engine' + (stateName === 'loading' ? ' loading' : stateName === 'ready' ? ' ready' : stateName === 'failed' ? ' failed' : '');
+          engineText.textContent = text;
+        }
+        function warmEngine() {
+          if (engineState === 'idle' || engineState === 'failed') loadEngine().catch(function () {});
+        }
+        function loadScript(src) {
+          return new Promise(function (resolve, reject) {
+            var s = document.createElement('script');
+            s.src = src;
+            s.onload = resolve;
+            s.onerror = function () { reject(new Error('script')); };
+            document.head.appendChild(s);
+          });
+        }
+        function loadEngine() {
+          if (engineState === 'ready') return Promise.resolve();
+          if (enginePromise) return enginePromise;
+          setEngine('loading', '変換エンジン：読み込み中…（約30MB）');
+          enginePromise = loadScript(FFMPEG_JS).then(function () {
+            ffmpeg = FFmpeg.createFFmpeg({
+              log: false,
+              corePath: FFMPEG_CORE
+            });
+            ffmpeg.setProgress(function (p) {
+              if (state.current) updateProgress(state.current, p.ratio);
+            });
+            return ffmpeg.load();
+          }).then(function () {
+            setEngine('ready', '変換エンジン：準備完了');
+          }).catch(function (err) {
+            enginePromise = null;
+            ffmpeg = null;
+            setEngine('failed', '変換エンジン：読み込みに失敗しました');
+            throw err;
+          });
+          return enginePromise;
+        }
+        function updateProgress(item, ratio) {
+          if (!item.node) return;
+          var r = Math.round(Math.max(0, Math.min(1, isFinite(ratio) ? ratio : 0)) * 100);
+          item.node.fill.style.width = r + '%';
+          item.node.pct.textContent = r + '%';
+        }
+
+        /* ---------- conversion ---------- */
+        function convertOne(item) {
+          var outExt = state.format;
+          var inName = 'in_' + item.id + '.' + item.ext;
+          var outName = 'out_' + item.id + '.' + outExt;
+          item.status = 'converting';
+          state.current = item;
+          paintItem(item);
+          updateProgress(item, 0);
+          return FFmpeg.fetchFile(item.file).then(function (data) {
+            ffmpeg.FS('writeFile', inName, data);
+            var codec = outExt === 'mp3' ? 'libmp3lame' : 'aac';
+            return ffmpeg.run('-i', inName, '-vn', '-c:a', codec, '-b:a', state.bitrate + 'k', outName);
+          }).then(function () {
+            var data = ffmpeg.FS('readFile', outName);
+            var blob = new Blob([data], { type: outExt === 'mp3' ? 'audio/mpeg' : 'audio/mp4' });
+            item.outUrl = URL.createObjectURL(blob);
+            item.outName = baseOf(item.file.name) + '.' + outExt;
+            item.outSize = blob.size;
+            item.status = 'done';
+            try { ffmpeg.FS('unlink', inName); } catch (e) {}
+            try { ffmpeg.FS('unlink', outName); } catch (e) {}
+          }).catch(function (err) {
+            item.status = 'error';
+            item.errorText = '変換に失敗しました。ファイルが壊れているか、ブラウザのメモリ不足の可能性があります。';
+            try { ffmpeg.FS('unlink', inName); } catch (e) {}
+            try { ffmpeg.FS('unlink', outName); } catch (e) {}
+          }).then(function () {
+            state.current = null;
+            paintItem(item);
+          });
+        }
+
+        convertBtn.addEventListener('click', function () {
+          if (state.converting) return;
+          var queue = state.items.filter(function (i) { return i.status === 'pending' || i.status === 'error'; });
+          if (!queue.length) return;
+          state.converting = true;
+          state.items.forEach(paintItem);
+          refreshBar();
+          loadEngine().then(function () {
+            var chain = Promise.resolve();
+            queue.forEach(function (item) {
+              chain = chain.then(function () { return convertOne(item); });
+            });
+            return chain;
+          }).catch(function () {
+            queue.forEach(function (item) {
+              if (item.status === 'pending') {
+                item.status = 'error';
+                item.errorText = '変換エンジンを読み込めませんでした。通信環境を確認して、もう一度お試しください。';
+                paintItem(item);
+              }
+            });
+          }).then(function () {
+            state.converting = false;
+            state.items.forEach(paintItem);
+            refreshBar();
+          });
+        });
+
+        refreshBar();
+      })();
+    </script>
+  </body>
+</html>
