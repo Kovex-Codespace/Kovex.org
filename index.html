@@ -1284,7 +1284,7 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, GithubAuthProvider, signInWithPopup, signOut, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail }
+import { getAuth, GoogleAuthProvider, GithubAuthProvider, signInWithPopup, signOut, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification }
   from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, setDoc, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
@@ -1306,6 +1306,7 @@ try {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   const db = getFirestore(app);
+  auth.languageCode = "ja";
   const provider = new GoogleAuthProvider();
   const $ = (id) => document.getElementById(id);
   const outView = $("kaLoggedOut"), inView = $("kaLoggedIn");
@@ -1368,8 +1369,17 @@ try {
     } finally { btn.disabled = false; }
   }
 
+  function kaIsUnverified(user) {
+    return !!user && !user.emailVerified && user.providerData.some((p) => p.providerId === "password");
+  }
+
   onAuthStateChanged(auth, async (user) => {
     if (!user) { outView.classList.remove("ka-hidden"); inView.classList.add("ka-hidden"); return; }
+    if (kaIsUnverified(user)) {
+      outView.classList.remove("ka-hidden"); inView.classList.add("ka-hidden");
+      kaMsg($("kaEmailMsg"), "メールアドレス認証が必要です。登録時に届いた確認メールのリンクをクリックして認証を完了してから、ログインしてください。（ログイン操作をすると確認メールが再送されます）", false);
+      return;
+    }
     outView.classList.add("ka-hidden"); inView.classList.remove("ka-hidden");
     $("kaEmail").textContent = user.email || "-";
     $("kaUid").textContent = user.uid;
@@ -1409,14 +1419,28 @@ try {
     const { email, password } = kaEmailValues();
     const msg = $("kaEmailMsg");
     if (!email || !password) { kaMsg(msg, "メールアドレスとパスワードを入力してください。", false); return; }
-    try { msg.textContent = "ログインしています…"; msg.className = "ka-msg"; await signInWithEmailAndPassword(auth, email, password); }
+    try {
+      msg.textContent = "ログインしています…"; msg.className = "ka-msg";
+      const cred = await signInWithEmailAndPassword(auth, email, password);
+      if (kaIsUnverified(cred.user)) {
+        try { await sendEmailVerification(cred.user); } catch (_) {}
+        await signOut(auth);
+        kaMsg(msg, "メールアドレス認証が必要です。確認メールを再送信しましたので、メール内のリンクをクリックして認証を完了してから、再度ログインしてください。", false);
+      }
+    }
     catch (e) { console.error(e); kaMsg(msg, kaEmailError(e), false); }
   }
   async function kaEmailSignup() {
     const { email, password } = kaEmailValues();
     const msg = $("kaEmailMsg");
     if (!email || !password) { kaMsg(msg, "メールアドレスとパスワードを入力してください。", false); return; }
-    try { msg.textContent = "アカウントを作成しています…"; msg.className = "ka-msg"; await createUserWithEmailAndPassword(auth, email, password); }
+    try {
+      msg.textContent = "アカウントを作成しています…"; msg.className = "ka-msg";
+      const cred = await createUserWithEmailAndPassword(auth, email, password);
+      await sendEmailVerification(cred.user);
+      await signOut(auth);
+      kaMsg(msg, "確認メールを送信しました。メール内のリンクをクリックして認証を完了してから、ログインしてください。", true);
+    }
     catch (e) { console.error(e); kaMsg(msg, kaEmailError(e), false); }
   }
   async function kaReset() {

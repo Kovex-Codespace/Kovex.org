@@ -1208,7 +1208,7 @@ var firebaseConfig={
 var auth,db;
 try{
   if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
-  auth=firebase.auth();db=firebase.firestore();
+  auth=firebase.auth();db=firebase.firestore();auth.languageCode="ja";
 }catch(e){
   setMsg($("kxMsg"),"ログイン機能の初期化に失敗しました。",false);
   return;
@@ -1245,14 +1245,22 @@ $("kxEmailLoginBtn").addEventListener("click",function(){
   var v=emailValues(),m=$("kxMsg");
   if(!v.email||!v.password){setMsg(m,"メールアドレスとパスワードを入力してください。",false);return;}
   m.textContent="ログインしています…";m.className="status";
-  auth.signInWithEmailAndPassword(v.email,v.password).catch(function(e){setMsg(m,errText(e,"ログインできませんでした。"),false);});
+  auth.signInWithEmailAndPassword(v.email,v.password).then(function(cred){
+    if(isUnverified(cred.user)){
+      return cred.user.sendEmailVerification().catch(function(){}).then(function(){return auth.signOut();}).then(function(){
+        setMsg(m,"メールアドレス認証が必要です。確認メールを再送信しましたので、メール内のリンクをクリックして認証を完了してから、再度ログインしてください。",false);
+      });
+    }
+  }).catch(function(e){setMsg(m,errText(e,"ログインできませんでした。"),false);});
 });
 $("kxEmailSignupBtn").addEventListener("click",function(){
   var v=emailValues(),m=$("kxMsg");
   if(!v.email||!v.password){setMsg(m,"メールアドレスとパスワードを入力してください。",false);return;}
   m.textContent="アカウントを作成しています…";m.className="status";
-  auth.createUserWithEmailAndPassword(v.email,v.password).then(function(){
-    setMsg(m,"アカウントを作成しました。そのままログインしています。",true);
+  auth.createUserWithEmailAndPassword(v.email,v.password).then(function(cred){
+    return cred.user.sendEmailVerification().then(function(){return auth.signOut();}).then(function(){
+      setMsg(m,"確認メールを送信しました。メール内のリンクをクリックして認証を完了してから、ログインしてください。",true);
+    });
   }).catch(function(e){setMsg(m,errText(e,"登録できませんでした。"),false);});
 });
 $("kxResetBtn").addEventListener("click",function(){
@@ -1289,8 +1297,16 @@ function loadOrCreateProfile(user){
     return ref.set(data).then(function(){return data;});
   });
 }
+function isUnverified(u){return !!u&&!u.emailVerified&&u.providerData.some(function(p){return p.providerId==="password";});}
 auth.onAuthStateChanged(function(user){
   var out=$("kxLoggedOut"),inn=$("kxLoggedIn"),chip=$("kxChip");
+  if(isUnverified(user)){
+    out.hidden=false;inn.hidden=true;
+    if(chip)chip.hidden=true;
+    if(topBtn)topBtn.textContent="Kovex IDでログイン";
+    setMsg($("kxMsg"),"メールアドレス認証が必要です。登録時に届いた確認メールのリンクをクリックして認証を完了してから、ログインしてください。（ログイン操作をすると確認メールが再送されます）",false);
+    return;
+  }
   if(!user){
     out.hidden=false;inn.hidden=true;
     if(chip)chip.hidden=true;

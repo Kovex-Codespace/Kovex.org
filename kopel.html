@@ -733,7 +733,7 @@ function initFirebase(){
   if(typeof firebase==="undefined")return false;
   try{
     if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);
-    auth=firebase.auth();db=firebase.firestore();
+    auth=firebase.auth();db=firebase.firestore();auth.languageCode="ja";
     return true;
   }catch(e){return false;}
 }
@@ -798,6 +798,8 @@ function showLogin(){
   $("setup").classList.add("hidden");
   $("desktop").classList.add("hidden");
 }
+var loginNoticeOnce=null;
+function isUnverified(u){return !!u&&!u.emailVerified&&u.providerData.some(function(p){return p.providerId==="password";});}
 $("bootSkip").addEventListener("click",finishBoot);
 
 /* ログイン UI */
@@ -813,7 +815,12 @@ $("lgEmailBtn").addEventListener("click",function(){
   var em=$("lgEmail").value.trim(),pw=$("lgPass").value;
   if(!em||!pw){setLoginMsg("メールアドレスとパスワードを入力してください。",false);return;}
   setLoginMsg("ログインしています…",true);
-  auth.signInWithEmailAndPassword(em,pw).catch(function(e){setLoginMsg(authErrText(e,"ログインできませんでした。"),false);});
+  auth.signInWithEmailAndPassword(em,pw).then(function(cred){
+    if(isUnverified(cred.user)){
+      loginNoticeOnce={text:"メールアドレス認証が必要です。確認メールを再送信しましたので、メール内のリンクをクリックして認証を完了してから、再度ログインしてください。",ok:false};
+      return cred.user.sendEmailVerification().catch(function(){}).then(function(){return auth.signOut();});
+    }
+  }).catch(function(e){setLoginMsg(authErrText(e,"ログインできませんでした。"),false);});
 });
 $("lgPass").addEventListener("keydown",function(e){if(e.key==="Enter")$("lgEmailBtn").click();});
 $("lgSignup").addEventListener("click",function(){
@@ -821,8 +828,9 @@ $("lgSignup").addEventListener("click",function(){
   var em=$("lgEmail").value.trim(),pw=$("lgPass").value;
   if(!em||!pw){setLoginMsg("新規登録には、メールアドレスとパスワード（6文字以上）を入力してください。",false);return;}
   setLoginMsg("Kovex ID を作成しています…",true);
-  auth.createUserWithEmailAndPassword(em,pw).then(function(){
-    setLoginMsg("アカウントを作成しました。そのままログインしています。",true);
+  auth.createUserWithEmailAndPassword(em,pw).then(function(cred){
+    loginNoticeOnce={text:"確認メールを送信しました。メール内のリンクをクリックして認証を完了してから、ログインしてください。",ok:true};
+    return cred.user.sendEmailVerification().then(function(){return auth.signOut();});
   }).catch(function(e){setLoginMsg(authErrText(e,"登録できませんでした。"),false);});
 });
 $("lgReset").addEventListener("click",function(){
@@ -2416,6 +2424,11 @@ firebaseOK=initFirebase();
 if(firebaseOK&&auth){
   auth.onAuthStateChanged(function(user){
     authKnown=true;pendingUser=user;
+    if(user&&isUnverified(user)){
+      loginNoticeOnce={text:"メールアドレス認証が必要です。登録時に届いた確認メールのリンクをクリックして認証を完了してから、ログインしてください。（ログイン操作をすると確認メールが再送されます）",ok:false};
+      auth.signOut();
+      return;
+    }
     if(user){
       if(bootDone)enterOS(user);
     }else{
@@ -2423,7 +2436,7 @@ if(firebaseOK&&auth){
       stopUnreadWatchers();
       Object.keys(windows).forEach(function(id){var w=windows[id];if(w.onClose)w.onClose();w.el.remove();delete windows[id];});
       if(bgAudio){bgAudio.pause();}
-      if(bootDone){showLogin();setLoginMsg("",true);}
+      if(bootDone){showLogin();if(loginNoticeOnce){setLoginMsg(loginNoticeOnce.text,loginNoticeOnce.ok);loginNoticeOnce=null;}else{setLoginMsg("",true);}}
     }
   });
 }else{
