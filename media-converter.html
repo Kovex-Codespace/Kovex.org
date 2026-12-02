@@ -151,6 +151,16 @@
         border: 1px solid var(--line); border-radius: 10px;
         padding: 6px 12px; min-height: 2.75rem; font-weight: 500;
       }
+      .trim { display: flex; align-items: center; gap: 8px; }
+      .trim input {
+        width: 108px; background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 10px;
+        padding: 6px 10px; min-height: 2.75rem; font-weight: 500;
+        font-family: var(--mono); font-size: 14px;
+      }
+      .trim-sep { color: var(--ink-3); }
+      .trim-hint { font-size: 12px; color: var(--ink-3); margin: 6px 0 0; }
+      .trim-err { font-size: 12.5px; color: var(--err); font-weight: 700; margin: 6px 0 0; }
       .engine {
         margin-left: auto; font-size: 12.5px; color: var(--ink-2);
         display: flex; align-items: center; gap: 7px; padding-bottom: 10px;
@@ -297,7 +307,7 @@
       <header class="head">
         <p class="brand">MEDIA CONVERTER <b>powered by Kovex</b></p>
         <h1>動画ファイルから、音声だけを取り出す。</h1>
-        <p class="lede">WEBM・MP4・MOV の動画を、MP3 または M4A の音声ファイルに変換する無料ツールです。変換はこのブラウザの中で行われ、ファイルがサーバーへ送られることはありません。</p>
+        <p class="lede">WEBM・MP4・MOV の動画を、MP3 または M4A の音声ファイルに変換する無料ツールです。開始・終了の位置を指定して、欲しい部分だけを切り出すこともできます。変換はこのブラウザの中で行われ、ファイルがサーバーへ送られることはありません。</p>
         <div class="flowline" aria-label="対応形式">
           <span class="fmt">WEBM</span><span class="fmt">MP4</span><span class="fmt">MOV</span>
           <span class="arrow" aria-hidden="true">→</span>
@@ -325,6 +335,16 @@
             <label for="bitrate">音質（ビットレート）</label>
             <select id="bitrate"></select>
           </div>
+          <div class="setting">
+            <span class="slabel" id="trimLabel">カット範囲（任意）</span>
+            <div class="trim" role="group" aria-labelledby="trimLabel">
+              <input type="text" id="trimStart" placeholder="開始 0:00" autocomplete="off" aria-label="カット開始位置" />
+              <span class="trim-sep" aria-hidden="true">〜</span>
+              <input type="text" id="trimEnd" placeholder="終了 1:30" autocomplete="off" aria-label="カット終了位置" />
+            </div>
+            <p class="trim-hint">「分:秒」で指定します。空欄なら全体を変換します。</p>
+            <p class="trim-err" id="trimErr" hidden>カット範囲を確認してください（形式は 分:秒、終了は開始より後）。</p>
+          </div>
           <p class="engine" id="engineStatus"><span class="dot" aria-hidden="true"></span><span id="engineText">変換エンジン：未読み込み</span></p>
         </div>
 
@@ -341,7 +361,7 @@
         <h2 id="howtoH">使い方</h2>
         <ol class="steps">
           <li><div><b>動画ファイルを追加</b><span>WEBM・MP4・MOV ファイルをドロップするか、クリックして選びます。複数ファイルの一括追加もできます。</span></div></li>
-          <li><div><b>形式と音質を選ぶ</b><span>MP3 か M4A と、ビットレート（音質）を選びます。迷ったら MP3・192kbps がおすすめです。</span></div></li>
+          <li><div><b>形式と音質を選ぶ</b><span>MP3 か M4A と、ビットレート（音質）を選びます。迷ったら MP3・192kbps がおすすめです。必要な部分だけにしたいときは、カット範囲に開始・終了（分:秒）を入れます。</span></div></li>
           <li><div><b>変換してダウンロード</b><span>「変換を開始」を押すと順番に変換されます。終わったファイルからダウンロードボタンで保存できます。</span></div></li>
         </ol>
       </section>
@@ -357,6 +377,10 @@
             <div class="row">
               <dt>出力形式</dt>
               <dd><span class="chips"><span class="chip out">.mp3</span><span class="chip out">.m4a</span></span></dd>
+            </div>
+            <div class="row">
+              <dt>カット</dt>
+              <dd>開始・終了位置（分:秒）を指定すると、その範囲だけを切り出して音声化します。複数ファイルすべてに同じ範囲が適用されます。</dd>
             </div>
             <div class="row">
               <dt>ビットレート</dt>
@@ -386,8 +410,10 @@
       (function () {
         'use strict';
 
-        var FFMPEG_JS = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.11.0/dist/ffmpeg.min.js';
-        var FFMPEG_CORE = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.11.0/dist/ffmpeg-core.js';
+        var FFMPEG_JS = 'https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.15/dist/umd/ffmpeg.js';
+        var FFMPEG_UTIL = 'https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.2/dist/umd/index.js';
+        var FFMPEG_CORE_JS = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.js';
+        var FFMPEG_CORE_WASM = 'https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/esm/ffmpeg-core.wasm';
         var OK_EXTS = ['webm', 'mp4', 'mov'];
         var BITRATES = {
           mp3: [128, 192, 256, 320],
@@ -413,6 +439,9 @@
         var fmtM4a = document.getElementById('fmtM4a');
         var engineBox = document.getElementById('engineStatus');
         var engineText = document.getElementById('engineText');
+        var trimStartEl = document.getElementById('trimStart');
+        var trimEndEl = document.getElementById('trimEnd');
+        var trimErr = document.getElementById('trimErr');
 
         /* ---------- helpers ---------- */
         function fmtSize(bytes) {
@@ -461,6 +490,33 @@
         fmtM4a.addEventListener('click', function () { setFormat('m4a'); });
         bitrateSel.addEventListener('change', function () { state.bitrate = parseInt(bitrateSel.value, 10); });
         fillBitrates();
+
+        /* ---------- trim (cut range) ---------- */
+        function parseTime(str) {
+          str = (str || '').replace(/[０-９]/g, function (c) {
+            return String.fromCharCode(c.charCodeAt(0) - 0xFEE0);
+          }).replace(/：/g, ':').trim();
+          if (!str) return null;
+          if (/^\d+(\.\d+)?$/.test(str)) return parseFloat(str);
+          var parts = str.split(':');
+          if (parts.length < 2 || parts.length > 3) return NaN;
+          var sec = 0;
+          for (var i = 0; i < parts.length; i++) {
+            if (!/^\d+(\.\d+)?$/.test(parts[i])) return NaN;
+            sec = sec * 60 + parseFloat(parts[i]);
+          }
+          return sec;
+        }
+        function getTrim() {
+          var s = parseTime(trimStartEl.value);
+          var e = parseTime(trimEndEl.value);
+          if (isNaN(s) || isNaN(e)) return { invalid: true };
+          if (s != null && e != null && e <= s) return { invalid: true };
+          return { start: s, end: e };
+        }
+        [trimStartEl, trimEndEl].forEach(function (inp) {
+          inp.addEventListener('input', function () { trimErr.hidden = true; });
+        });
 
         /* ---------- file intake ---------- */
         function addFiles(fileList) {
@@ -622,14 +678,18 @@
           if (enginePromise) return enginePromise;
           setEngine('loading', '変換エンジン：読み込み中…（約30MB）');
           enginePromise = loadScript(FFMPEG_JS).then(function () {
-            ffmpeg = FFmpeg.createFFmpeg({
-              log: false,
-              corePath: FFMPEG_CORE
+            return loadScript(FFMPEG_UTIL);
+          }).then(function () {
+            ffmpeg = new FFmpegWASM.FFmpeg();
+            ffmpeg.on('progress', function (p) {
+              if (state.current) updateProgress(state.current, p.progress);
             });
-            ffmpeg.setProgress(function (p) {
-              if (state.current) updateProgress(state.current, p.ratio);
-            });
-            return ffmpeg.load();
+            return Promise.all([
+              FFmpegUtil.toBlobURL(FFMPEG_CORE_JS, 'text/javascript'),
+              FFmpegUtil.toBlobURL(FFMPEG_CORE_WASM, 'application/wasm')
+            ]);
+          }).then(function (urls) {
+            return ffmpeg.load({ coreURL: urls[0], wasmURL: urls[1] });
           }).then(function () {
             setEngine('ready', '変換エンジン：準備完了');
           }).catch(function (err) {
@@ -648,7 +708,14 @@
         }
 
         /* ---------- conversion ---------- */
-        function convertOne(item) {
+        function tryDelete(name) {
+          if (!ffmpeg) return;
+          try {
+            var p = ffmpeg.deleteFile(name);
+            if (p && p.catch) p.catch(function () {});
+          } catch (e) {}
+        }
+        function convertOne(item, trim) {
           var outExt = state.format;
           var inName = 'in_' + item.id + '.' + item.ext;
           var outName = 'out_' + item.id + '.' + outExt;
@@ -656,24 +723,35 @@
           state.current = item;
           paintItem(item);
           updateProgress(item, 0);
-          return FFmpeg.fetchFile(item.file).then(function (data) {
-            ffmpeg.FS('writeFile', inName, data);
-            var codec = outExt === 'mp3' ? 'libmp3lame' : 'aac';
-            return ffmpeg.run('-i', inName, '-vn', '-c:a', codec, '-b:a', state.bitrate + 'k', outName);
+          return FFmpegUtil.fetchFile(item.file).then(function (data) {
+            return ffmpeg.writeFile(inName, data);
           }).then(function () {
-            var data = ffmpeg.FS('readFile', outName);
+            var codec = outExt === 'mp3' ? 'libmp3lame' : 'aac';
+            var args = [];
+            if (trim.start != null) args.push('-ss', String(trim.start));
+            args.push('-i', inName);
+            if (trim.end != null) {
+              var dur = trim.end - (trim.start || 0);
+              if (dur > 0) args.push('-t', String(dur));
+            }
+            args.push('-vn', '-c:a', codec, '-b:a', state.bitrate + 'k', outName);
+            return ffmpeg.exec(args);
+          }).then(function (code) {
+            if (code !== 0) throw new Error('ffmpeg exit ' + code);
+            return ffmpeg.readFile(outName);
+          }).then(function (data) {
             var blob = new Blob([data], { type: outExt === 'mp3' ? 'audio/mpeg' : 'audio/mp4' });
             item.outUrl = URL.createObjectURL(blob);
             item.outName = baseOf(item.file.name) + '.' + outExt;
             item.outSize = blob.size;
             item.status = 'done';
-            try { ffmpeg.FS('unlink', inName); } catch (e) {}
-            try { ffmpeg.FS('unlink', outName); } catch (e) {}
+            tryDelete(inName);
+            tryDelete(outName);
           }).catch(function (err) {
             item.status = 'error';
             item.errorText = '変換に失敗しました。ファイルが壊れているか、ブラウザのメモリ不足の可能性があります。';
-            try { ffmpeg.FS('unlink', inName); } catch (e) {}
-            try { ffmpeg.FS('unlink', outName); } catch (e) {}
+            tryDelete(inName);
+            tryDelete(outName);
           }).then(function () {
             state.current = null;
             paintItem(item);
@@ -684,13 +762,16 @@
           if (state.converting) return;
           var queue = state.items.filter(function (i) { return i.status === 'pending' || i.status === 'error'; });
           if (!queue.length) return;
+          var trim = getTrim();
+          if (trim.invalid) { trimErr.hidden = false; return; }
+          trimErr.hidden = true;
           state.converting = true;
           state.items.forEach(paintItem);
           refreshBar();
           loadEngine().then(function () {
             var chain = Promise.resolve();
             queue.forEach(function (item) {
-              chain = chain.then(function () { return convertOne(item); });
+              chain = chain.then(function () { return convertOne(item, trim); });
             });
             return chain;
           }).catch(function () {
