@@ -24,7 +24,7 @@
         --cell-beat: #dbd7d0;
         --now: #1d1a16;
         --danger: #c2261b;
-        --headw: 220px;
+        --headw: 264px;
         --shadow: 0 2px 10px rgba(30, 25, 18, 0.08);
       }
       @media (prefers-color-scheme: dark) {
@@ -172,9 +172,10 @@
       .icon-btn:hover { background: var(--cell-beat); }
       .tctl-row { display: flex; align-items: center; gap: 6px; }
       .tctl-row input[type="range"] { width: 100%; flex: 1; min-height: 30px; }
-      .ttune-row { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); font-weight: 700; }
-      .ttune-row input[type="range"] { width: 100%; flex: 1; min-height: 30px; }
-      .ttune-row output { font-weight: 900; min-width: 4.6em; text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+      .ttune-row { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); font-weight: 700; flex-wrap: wrap; }
+      .ttune-row input[type="range"] { flex: 1 1 110px; min-height: 30px; }
+      .ttune-row input[type="number"] { width: 72px; min-height: 32px; padding: 2px 6px; font-size: 12.5px; }
+      .ctl[hidden] { display: none; }
       .mute-btn {
         border: 1px solid var(--line); background: transparent; border-radius: 7px; font-size: 11px; font-weight: 700;
         padding: 2px 8px; min-height: 30px; white-space: nowrap;
@@ -263,7 +264,7 @@
   <body>
     <div class="wrap">
       <div class="titlebar">
-        <h1>音MADメーカー <span class="ver">ver.1.5</span></h1>
+        <h1>音MADメーカー <span class="ver">ver.1.6</span></h1>
         <span class="by">powered by Kovex</span>
       </div>
 
@@ -340,9 +341,14 @@
               <option value="12">＋1オクターブ</option>
             </select>
           </div>
+          <button class="mini-btn" id="midiSingleToggle" type="button" aria-pressed="false">単一音程モード：オフ</button>
+          <div class="ctl" id="midiSingleCtl" hidden>
+            <label for="midiSinglePitchSel">使う音程</label>
+            <select id="midiSinglePitchSel"></select>
+          </div>
           <button class="btn btn-primary" id="midiApply" type="button" style="min-width:0">グリッドに並べる</button>
         </div>
-        <p class="hint">MIDIのノートを16分音符に合わせて、選んだサンプルの行へ音程つきで配置します（基準は中央のド＝C4）。同じタイミングに重なった音（和音）は、複数音としてそのまま配置されます。曲のテンポ（BPM）も自動で取り込みます。小節数は最大16小節まで自動で広がり、長い曲は先頭16小節分までが対象で、選んだ行の既存の音は置き換わります。配置のあと、どの行にも音のない無音小節は自動でカット（削除して詰め）されます。打ち込み済みのメロディをそのまま音MADにできます。</p>
+        <p class="hint">MIDIのノートを16分音符に合わせて、選んだサンプルの行へ音程つきで配置します（基準は中央のド＝C4）。同じタイミングに重なった音（和音）は、複数音としてそのまま配置されます。曲のテンポ（BPM）も自動で取り込みます。小節数は最大16小節まで自動で広がり、長い曲は先頭16小節分までが対象で、選んだ行の既存の音は置き換わります。配置のあと、どの行にも音のない無音小節は自動でカット（削除して詰め）されます。打ち込み済みのメロディをそのまま音MADにできます。「単一音程モード」をオンにすると、MIDIの音の高さは使わず、すべての音を「使う音程」で選んだ1つの音程で配置します（リズムだけをそのまま使いたいときや、音程のない素材で鳴らしたいときに便利です。和音は1つの音にまとまります）。</p>
       </section>
 
       <!-- pitch -->
@@ -353,7 +359,7 @@
           <button class="mini-btn" id="pitchReset" type="button">±0 に戻す</button>
         </div>
         <div class="piano" id="piano" role="group" aria-label="音程を選ぶ鍵盤"></div>
-        <p class="hint">鍵盤で音程を選んでから、下のグリッドのマスをタップするとその音程で置けます。別の音程を選んでもう一度タップすると、そのマスに音が追加され、和音として一緒に鳴ります（同じ音程でタップすると、その音だけ消えます）。音程は実際の音の高さです：サンプルの原音の高さを自動で判定しているので、ドを選べば本当にド（C4）の音で鳴ります（各行の「原音：○」バッジが判定結果です）。判定が実際の音とズレていると感じたら、各行の「音程調整」スライダーで半音単位（0.1刻み・±12半音まで）で補正できます。キックなどの打楽器は音程がないため、元の音を基準に上下します。</p>
+        <p class="hint">鍵盤で音程を選んでから、下のグリッドのマスをタップするとその音程で置けます。別の音程を選んでもう一度タップすると、そのマスに音が追加され、和音として一緒に鳴ります（同じ音程でタップすると、その音だけ消えます）。音程は実際の音の高さです：サンプルの原音の高さを自動で判定しているので、ドを選べば本当にド（C4）の音で鳴ります（各行の「原音：○」バッジが判定結果です）。判定が実際の音とズレていると感じたら、各行の「音程調整」で補正できます。スライダーのほか、数字を直接入力しても半音単位（0.1刻み・±12半音まで）で細かく合わせられます。キックなどの打楽器は音程がないため、元の音を基準に上下します。</p>
       </section>
 
       <!-- sequencer -->
@@ -403,15 +409,15 @@
         <ol>
           <li>「素材」でBGMの曲と、切り刻みたい声や音のファイルを追加します（自分の声は「録音して追加」でも入れられます）。</li>
           <li>素材はその場でカットできます。サンプルの行やBGMの「カット」ボタンから波形を表示し、使いたい部分だけを切り取ってください（「全体に戻す」で元に戻せます）。</li>
-          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。別の音程でもう一度タップすると和音として重ねられます。音程は実際の音の高さで鳴ります（サンプルの原音の高さを自動判定して合わせているため、ドを選べば本当にドの音になります）。判定がズレているときは各行の「音程調整」で補正できます。行ごとの音量・ミュート・行クリアも使えます。小節は「＋ 小節」で最大16小節まで増やせます（5小節以上の長いフレーズも置けます）。どの行にも音のない小節は「無音小節をカット」で削除して詰められます。</li>
-          <li>メロディの打ち込みが面倒なときは「MIDI読み込み」が便利です。MIDIファイルを選んで「グリッドに並べる」を押すと、ノート（和音も含みます）とテンポが自動で配置され、無音小節は自動でカットされます。</li>
+          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。別の音程でもう一度タップすると和音として重ねられます。音程は実際の音の高さで鳴ります（サンプルの原音の高さを自動判定して合わせているため、ドを選べば本当にドの音になります）。判定がズレているときは各行の「音程調整」で補正できます（スライダーでも数字入力でも調整できます）。行ごとの音量・ミュート・行クリアも使えます。小節は「＋ 小節」で最大16小節まで増やせます（5小節以上の長いフレーズも置けます）。どの行にも音のない小節は「無音小節をカット」で削除して詰められます。</li>
+          <li>メロディの打ち込みが面倒なときは「MIDI読み込み」が便利です。MIDIファイルを選んで「グリッドに並べる」を押すと、ノート（和音も含みます）とテンポが自動で配置され、無音小節は自動でカットされます。リズムだけを使いたいときは「単一音程モード」をオンにすると、すべての音を選んだ1つの音程で配置できます。</li>
           <li>「▶ 再生」でBGMと一緒に確認します。テンポ（BPM）は曲に合わせて調整してください。</li>
           <li>できあがったら「WAVで書き出す」で保存します。動画と合わせたい場合は、動画編集アプリでこの音声を重ねてください。</li>
         </ol>
       </section>
 
       <footer>
-        音MADメーカー powered by Kovex — ver.1.5<br />
+        音MADメーカー powered by Kovex — ver.1.6<br />
         <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex公式サイト</a>で他のサービスも公開中です。
       </footer>
     </div>
@@ -929,23 +935,36 @@
           tune.type = "range"; tune.min = "-12"; tune.max = "12"; tune.step = "0.1";
           tune.value = s.tune || 0;
           tune.setAttribute("aria-label", s.name + " の音程調整");
-          var tuneOut = document.createElement("output");
-          tuneOut.textContent = tuneText(s.tune || 0);
-          tune.addEventListener("input", function () {
-            s.tune = parseFloat(tune.value) || 0;
-            tuneOut.textContent = tuneText(s.tune);
+          var tuneNum = document.createElement("input");
+          tuneNum.type = "number"; tuneNum.min = "-12"; tuneNum.max = "12"; tuneNum.step = "0.1";
+          tuneNum.value = s.tune || 0;
+          tuneNum.setAttribute("aria-label", s.name + " の音程調整（数字で入力）");
+          var tuneUnit = document.createElement("span");
+          tuneUnit.textContent = "半音";
+          function setTune(v, fromNum) {
+            v = parseFloat(v);
+            if (isNaN(v)) { v = 0; }
+            if (v < -12) { v = -12; }
+            if (v > 12) { v = 12; }
+            v = Math.round(v * 10) / 10;
+            s.tune = v;
+            tune.value = v;
+            if (!fromNum) { tuneNum.value = v; }
+          }
+          tune.addEventListener("input", function () { setTune(tune.value, false); });
+          tuneNum.addEventListener("input", function () {
+            if (tuneNum.value === "" || tuneNum.value === "-" || tuneNum.value === ".") { return; }
+            setTune(tuneNum.value, true);
           });
+          tuneNum.addEventListener("change", function () { tuneNum.value = s.tune; });
           var tuneReset = document.createElement("button");
           tuneReset.type = "button"; tuneReset.className = "mute-btn"; tuneReset.textContent = "0に戻す";
           tuneReset.setAttribute("aria-label", s.name + " の音程調整を0に戻す");
-          tuneReset.addEventListener("click", function () {
-            s.tune = 0;
-            tune.value = 0;
-            tuneOut.textContent = tuneText(0);
-          });
+          tuneReset.addEventListener("click", function () { setTune(0, false); });
           tuneRow.appendChild(tuneLabel);
           tuneRow.appendChild(tune);
-          tuneRow.appendChild(tuneOut);
+          tuneRow.appendChild(tuneNum);
+          tuneRow.appendChild(tuneUnit);
           tuneRow.appendChild(tuneReset);
           head.appendChild(tuneRow);
           row.appendChild(head);
@@ -1336,6 +1355,7 @@
 
       /* ================= MIDI import ================= */
       var midiData = null;
+      var midiSingle = false; // 単一音程モード：すべての音を選んだ1つの音程で配置する
       function parseMidi(arrayBuffer) {
         var bytes = new Uint8Array(arrayBuffer);
         var pos = 0;
@@ -1461,6 +1481,7 @@
         var s = findSample(parseInt(document.getElementById("midiSampleSel").value, 10));
         if (!tr || !s) { toast("並べる先のサンプルがありません"); return; }
         var shift = parseInt(document.getElementById("midiShiftSel").value, 10) || 0;
+        var singlePitch = parseInt(document.getElementById("midiSinglePitchSel").value, 10) || 0;
         for (var i = 0; i < s.steps.length; i++) { s.steps[i] = null; }
         var ticksPerStep = midiData.tpq / 4;
         var placed = 0, over = 0, maxStep = -1;
@@ -1470,12 +1491,12 @@
         sorted.forEach(function (n) {
           var st = Math.round(n.tick / ticksPerStep);
           if (st >= STEPS * MAX_BARS) { over++; return; }
-          var pitch = n.note - 60 + shift;
+          // 単一音程モードではMIDIの音の高さを使わず、すべて同じ音程にする
+          var pitch = midiSingle ? singlePitch : n.note - 60 + shift;
           if (pitch > 24) { pitch = 24; }
           if (pitch < -24) { pitch = -24; }
           if (!byStep[st]) { byStep[st] = []; }
-          if (byStep[st].indexOf(pitch) < 0) { byStep[st].push(pitch); }
-          placed++;
+          if (byStep[st].indexOf(pitch) < 0) { byStep[st].push(pitch); placed++; }
           if (st > maxStep) { maxStep = st; }
         });
         Object.keys(byStep).forEach(function (k) {
@@ -1495,6 +1516,7 @@
         var cut = cutSilentBars();
         setViewBar(0);
         var msg = "「" + s.name + "」の行に" + placed + "音を並べました";
+        if (midiSingle) { msg += "（単一音程モード：すべて" + pitchText(singlePitch) + "）"; }
         if (cut) { msg += "（無音小節" + cut + "つをカットしました）"; }
         if (over) { msg += "（" + MAX_BARS + "小節を超えた" + over + "音は省略しました）"; }
         toast(msg);
@@ -1755,6 +1777,22 @@
           e.target.value = "";
         });
         document.getElementById("midiApply").addEventListener("click", applyMidi);
+        // 単一音程モード：使う音程の選択肢（−12〜+12）を用意し、オン／オフを切り替える
+        var singleSel = document.getElementById("midiSinglePitchSel");
+        for (var sp = -12; sp <= 12; sp++) {
+          var sop = document.createElement("option");
+          sop.value = sp;
+          sop.textContent = pitchText(sp);
+          if (sp === 0) { sop.selected = true; }
+          singleSel.appendChild(sop);
+        }
+        var singleToggle = document.getElementById("midiSingleToggle");
+        singleToggle.addEventListener("click", function () {
+          midiSingle = !midiSingle;
+          singleToggle.setAttribute("aria-pressed", midiSingle ? "true" : "false");
+          singleToggle.textContent = midiSingle ? "単一音程モード：オン" : "単一音程モード：オフ";
+          document.getElementById("midiSingleCtl").hidden = !midiSingle;
+        });
         refreshMidiTargets();
 
         document.getElementById("bgmTrim").addEventListener("click", function () {
