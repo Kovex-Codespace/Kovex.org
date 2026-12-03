@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Kovexのすべてのアプリ・サービスの一覧ページです。G-HUB、Kopel、language room、Code Studio、路線図メーカー、メディア変換、音MADメーカー、波形動画メーカーへここからアクセスできます。" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="manifest" href="manifest.webmanifest" />
+<meta name="theme-color" content="#0D1116" />
+<title>アプリ一覧 — Kovex | すべてのアプリ・サービス</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#F3F2EC; --surface:#FFFFFF; --surface2:#FAF9F4;
+    --ink:#121417; --ink2:#3E454E; --muted:#6B747E;
+    --line:#DDDAD0; --line-strong:#121417;
+    --accent:#FF4A1C; --teal:#0E7A6E; --teal-bg:#DFF3EE;
+    --shadow:0 12px 32px rgba(18,20,23,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0B0E12; --surface:#14181F; --surface2:#171D26;
+      --ink:#F2F3EE; --ink2:#C9D0D8; --muted:#98A1AC;
+      --line:#242C36; --line-strong:#F2F3EE;
+      --accent:#FF6A3D; --teal:#2EC4B6; --teal-bg:#12302C;
+      --shadow:0 12px 32px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:50;background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .header-in{display:flex;align-items:center;gap:18px;padding:12px 0}
+  .logo{font-family:"Archivo",sans-serif;font-weight:900;font-size:26px;letter-spacing:.02em;text-decoration:none;line-height:1}
+  .logo small{display:block;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:10px;letter-spacing:.18em;color:var(--muted);margin-top:3px}
+  .backlink{margin-left:auto;text-decoration:none;font-weight:700;font-size:14px;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);min-height:44px;display:inline-flex;align-items:center}
+  .backlink:hover{outline:1px solid var(--line-strong)}
+  main{padding:44px 0 64px}
+  .page-label{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:900;letter-spacing:.08em;background:var(--surface)}
+  .page-label i{width:8px;height:8px;border-radius:50%;background:#22C55E;display:inline-block;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+  h1{font-size:clamp(32px,4.6vw,52px);line-height:1.15;font-weight:900;letter-spacing:-.02em;margin:18px 0 12px}
+  .lead{font-size:16px;color:var(--ink2);max-width:40em;margin:0 0 34px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:620px){.grid{grid-template-columns:1fr}}
+  .app-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow)}
+  .app-card:hover{border-color:var(--line-strong)}
+  .app-cat{align-self:flex-start;font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--teal);background:var(--teal-bg);border-radius:999px;padding:3px 10px}
+  .app-card h2{font-size:21px;font-weight:900;margin:0;line-height:1.35}
+  .app-card h2 small{display:block;font-family:"Archivo",sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);margin-top:4px}
+  .app-card p{margin:0;font-size:14px;color:var(--ink2);flex:1}
+  .app-open{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:900;font-size:14px;padding:11px 18px;border-radius:999px;background:var(--ink);color:var(--bg);min-height:44px}
+  .app-open:hover{opacity:.88}
+  .app-open.ext{background:var(--accent);color:#fff}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:13px;color:var(--muted)}
+  footer nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+  footer a{text-decoration:none;font-weight:700}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="index.html">KOVEX<small>作る。遊ぶ。届ける。</small></a>
+    <a class="backlink" href="index.html">← 公式サイトへ戻る</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <span class="page-label"><i></i>APPLICATIONS</span>
+    <h1>Kovex のアプリ一覧</h1>
+    <p class="lead">Kovex が公開しているすべてのアプリ・サービスをまとめました。どれもブラウザでそのまま使えます（G-HUB のみ別サイトで開きます）。</p>
+
+    <div class="grid">
+      <article class="app-card">
+        <span class="app-cat">遊ぶ｜ゲームプラットフォーム</span>
+        <h2>G-HUB<small>G-HUB — GAME PLATFORM</small></h2>
+        <p>みんなが作ったゲームで遊べる、Kovex のゲームプラットフォームです。ブラウザですぐにプレイでき、自分のゲームを投稿することもできます。</p>
+        <a class="app-open ext" href="https://ghub-zka1.onrender.com/" target="_blank" rel="noopener">G-HUBで遊ぶ ↗</a>
+      </article>
+
+      <article class="app-card">
+        <span class="app-cat">使う｜Web OS</span>
+        <h2>Kopel<small>KOPEL — WEB OS</small></h2>
+        <p>ブラウザの中で動く Kovex の Web OS です。デスクトップやウィンドウ操作、メモ・電卓・ファイル管理、メール＆チャットなどを備えています。利用には Kovex ID でのログインが必要です。</p>
+        <a class="app-open" href="kopel.html" target="_blank" rel="noopener">Kopel を開く →</a>
+      </article>
+
+      <article class="app-card">
+        <span class="app-cat">学ぶ｜語学学習</span>
+        <h2>language room<small>LANGUAGE ROOM — POWERED BY KOVEX</small></h2>
+        <p>翻訳、単語帳、クイズ、テスト作成ができる語学学習アプリです。Kovex ID でログインすると学習の記録も残せます。</p>
+        <a class="app-open" href="language-room.html" target="_blank" rel="noopener">language room を開く →</a>
+      </article>
+
+      <article class="app-card">
+        <span class="app-cat">作る｜開発環境</span>
+        <h2>Code Studio<small>CODE STUDIO — POWERED BY KOVEX</small></h2>
+        <p>ブラウザで C# を書いて、そのまま実行できる開発環境です。今後のアップデートで対応言語を増やす予定です。</p>
+        <a class="app-open" href="code-studio.html" target="_blank" rel="noopener">Code Studio を開く →</a>
+      </article>
+
+      <article class="app-card">
+        <span class="app-cat">作る｜路線図作成</span>
+        <h2>路線図メーカー<small>ROUTE MAP MAKER — POWERED BY KOVEX</small></h2>
+        <p>駅を置いて線で結ぶだけで、鉄道の路線図が描ける作成ツールです。PNG／SVG 画像や JSON で保存でき、架空鉄道の路線図づくりにも使えます。</p>
+        <a class="app-open" href="route-map-maker.html" target="_blank" rel="noopener">路線図メーカーを開く →</a>
+      </article>
+
+      <article class="app-card">
+        <span class="app-cat">届ける｜メディア変換</span>
+        <h2>メディア変換<small>MEDIA CONVERTER — POWERED BY KOVEX</small></h2>
+        <p>WEBM／MP4／MOV の動画から音声を取り出して MP3／M4A に変換できる無料ツールです。カット機能付きで、変換はブラウザの中で完結します。</p>
+        <a class="app-open" href="media-converter.html" target="_blank" rel="noopener">メディア変換を開く →</a>
+      </article>
+
+      <article class="app-card">
+        <span class="app-cat">作る｜音MAD作成</span>
+        <h2>音MADメーカー<small>OTO MAD MAKER — POWERED BY KOVEX</small></h2>
+        <p>BGM に同期してサンプルを打ち込むだけで音MADが作れるツールです。MIDI 読み込み、和音、素材カット、実音程への自動較正、音程調整の保存・一括調整に対応しています。</p>
+        <a class="app-open" href="otomad-maker.html" target="_blank" rel="noopener">音MADメーカーを開く →</a>
+      </article>
+
+      <article class="app-card">
+        <span class="app-cat">作る｜動画作成</span>
+        <h2>波形動画メーカー<small>WAVE VIDEO MAKER — POWERED BY KOVEX</small></h2>
+        <p>音声をアップロードすると、波形と音程（ピッチ）の曲線を重ねた「音程波」動画を作れるツールです。タイトルや画像を入れて、そのまま動画として書き出せます。</p>
+        <a class="app-open" href="wave-video-maker.html" target="_blank" rel="noopener">波形動画メーカーを開く →</a>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <nav>
+      <a href="index.html">Kovex 公式サイト</a>
+      <a href="terms.html">利用規約</a>
+      <a href="privacy.html">プライバシーポリシー</a>
+      <a href="mailto:h47296440-muse@muse.ai">公式メール：h47296440-muse@muse.ai</a>
+      <a href="https://x.com/KovexGroup" target="_blank" rel="noopener">公式X：@KovexGroup ↗</a>
+    </nav>
+    <p style="margin:0">© 2026 KovexGroup — Kovex 公式サイト「アプリ一覧」ページです。</p>
+  </div>
+</footer>
+</body>
+</html>
