@@ -189,6 +189,33 @@
       .cell.on.now { box-shadow: inset 0 0 0 2px #fff; }
       .empty-msg { color: var(--muted); font-size: 13.5px; padding: 10px 2px; }
 
+      /* ---- midi ---- */
+      .midi-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 12px; }
+      .midi-controls[hidden] { display: none; }
+
+      /* ---- trim modal ---- */
+      .modal-backdrop {
+        position: fixed; inset: 0; background: rgba(20, 16, 10, 0.52);
+        display: flex; align-items: center; justify-content: center;
+        z-index: 200; padding: 14px;
+      }
+      .modal-backdrop[hidden] { display: none; }
+      .modal {
+        background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+        padding: 18px; width: 100%; max-width: 560px; box-shadow: var(--shadow);
+        max-height: 92vh; overflow: auto;
+      }
+      .modal h3 { margin: 0 0 4px; font-size: 16px; font-weight: 900; word-break: break-all; }
+      #trimCanvas {
+        width: 100%; height: 120px; display: block; background: var(--surface-2);
+        border: 1px solid var(--line); border-radius: 10px; touch-action: none; cursor: ew-resize;
+      }
+      .trim-sliders { display: grid; gap: 6px; margin-top: 12px; }
+      .trim-sliders .ctl { width: 100%; }
+      .trim-sliders input[type="range"] { flex: 1; width: auto; }
+      .trim-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+      .trim-actions .spacer { flex: 1; }
+
       /* ---- export / howto ---- */
       .howto ol { margin: 0; padding-left: 1.4em; }
       .howto li { margin-bottom: 5px; }
@@ -232,7 +259,7 @@
   <body>
     <div class="wrap">
       <div class="titlebar">
-        <h1>音MADメーカー <span class="ver">ver.1.0</span></h1>
+        <h1>音MADメーカー <span class="ver">ver.1.1</span></h1>
         <span class="by">powered by Kovex</span>
       </div>
 
@@ -267,6 +294,7 @@
               <button class="mini-btn" id="bgmPick" type="button">ファイルを選ぶ</button>
               <button class="mini-btn" id="bgmPreview" type="button" disabled>▶ 試聴</button>
               <button class="mini-btn" id="bgmToggle" type="button" aria-pressed="true">BGMを使う</button>
+              <button class="mini-btn" id="bgmTrim" type="button" disabled>カット</button>
             </div>
             <div class="mat-row">
               <span class="vol-mini">音量 <input type="range" id="bgmVol" min="0" max="100" step="1" value="70" /></span>
@@ -282,6 +310,35 @@
             <p class="hint">音声ファイルはもちろん、動画ファイルからも音だけを取り込めます。内蔵サンプル（ボイス「あ」・キック・スネア・ハット・ピッ）は最初から入っています。追加したサンプルは下のシーケンサーに行として並びます。</p>
           </div>
         </div>
+      </section>
+
+      <!-- midi -->
+      <section class="card" aria-label="MIDI読み込み">
+        <h2>MIDI読み込み <span class="h2sub">MIDIファイルのメロディをグリッドへ自動で並べます</span></h2>
+        <div class="mat-row" style="margin-top:0">
+          <button class="mini-btn" id="midiPick" type="button">MIDIファイルを選ぶ</button>
+          <span class="file-name none" id="midiName">未選択</span>
+        </div>
+        <div class="midi-controls" id="midiControls" hidden>
+          <div class="ctl">
+            <label for="midiTrackSel">トラック</label>
+            <select id="midiTrackSel"></select>
+          </div>
+          <div class="ctl">
+            <label for="midiSampleSel">並べるサンプル</label>
+            <select id="midiSampleSel"></select>
+          </div>
+          <div class="ctl">
+            <label for="midiShiftSel">音域シフト</label>
+            <select id="midiShiftSel">
+              <option value="-12">−1オクターブ</option>
+              <option value="0" selected>そのまま</option>
+              <option value="12">＋1オクターブ</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="midiApply" type="button" style="min-width:0">グリッドに並べる</button>
+        </div>
+        <p class="hint">MIDIのノートを16分音符に合わせて、選んだサンプルの行へ音程つきで配置します（基準は中央のド＝C4）。曲のテンポ（BPM）も自動で取り込みます。長い曲は先頭4小節分までが対象で、選んだ行の既存の音は置き換わります。打ち込み済みのメロディをそのまま音MADにできます。</p>
       </section>
 
       <!-- pitch -->
@@ -339,22 +396,54 @@
         <h2>使い方</h2>
         <ol>
           <li>「素材」でBGMの曲と、切り刻みたい声や音のファイルを追加します（自分の声は「録音して追加」でも入れられます）。</li>
+          <li>素材はその場でカットできます。サンプルの行やBGMの「カット」ボタンから波形を表示し、使いたい部分だけを切り取ってください（「全体に戻す」で元に戻せます）。</li>
           <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。行ごとの音量・ミュート・行クリアも使えます。</li>
+          <li>メロディの打ち込みが面倒なときは「MIDI読み込み」が便利です。MIDIファイルを選んで「グリッドに並べる」を押すと、ノートとテンポが自動で配置されます。</li>
           <li>「▶ 再生」でBGMと一緒に確認します。テンポ（BPM）は曲に合わせて調整してください。</li>
           <li>できあがったら「WAVで書き出す」で保存します。動画と合わせたい場合は、動画編集アプリでこの音声を重ねてください。</li>
         </ol>
       </section>
 
       <footer>
-        音MADメーカー powered by Kovex — ver.1.0<br />
+        音MADメーカー powered by Kovex — ver.1.1<br />
         <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex公式サイト</a>で他のサービスも公開中です。
       </footer>
+    </div>
+
+    <!-- trim modal -->
+    <div class="modal-backdrop" id="trimModal" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="trimTitle">
+        <h3 id="trimTitle">素材カット</h3>
+        <p class="hint" id="trimInfo" style="margin:0 0 10px"></p>
+        <canvas id="trimCanvas" width="640" height="120"></canvas>
+        <div class="trim-sliders">
+          <div class="ctl">
+            <label for="trimStart">開始</label>
+            <input type="range" id="trimStart" min="0" max="1" step="0.005" value="0" />
+            <output id="trimStartVal">0.00秒</output>
+          </div>
+          <div class="ctl">
+            <label for="trimEnd">終了</label>
+            <input type="range" id="trimEnd" min="0" max="1" step="0.005" value="1" />
+            <output id="trimEndVal">0.00秒</output>
+          </div>
+        </div>
+        <p class="hint">波形の上をドラッグしても範囲を選べます。試聴はサンプルの場合いま選んでいる音程で鳴ります。</p>
+        <div class="trim-actions">
+          <button class="mini-btn" id="trimPreview" type="button">▶ 選択範囲を試聴</button>
+          <button class="mini-btn" id="trimRestore" type="button" hidden>全体に戻す</button>
+          <div class="spacer"></div>
+          <button class="mini-btn" id="trimCancel" type="button">キャンセル</button>
+          <button class="btn btn-primary" id="trimApply" type="button" style="min-width:0">この範囲で切り取る</button>
+        </div>
+      </div>
     </div>
 
     <div id="toast" role="status"></div>
 
     <input type="file" id="bgmFile" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.mp4,.webm,.mov,.m4v" hidden />
     <input type="file" id="sampleFile" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.mp4,.webm,.mov,.m4v" multiple hidden />
+    <input type="file" id="midiFile" accept=".mid,.midi,audio/midi,audio/x-midi" hidden />
 
     <script>
       "use strict";
@@ -520,11 +609,13 @@
       function loadBgmFile(file) {
         decodeFile(file).then(function (buf) {
           state.bgm.buffer = buf;
+          state.bgm.fullBuffer = null;
           state.bgm.name = file.name;
           var el = document.getElementById("bgmName");
           el.textContent = file.name;
           el.classList.remove("none");
           document.getElementById("bgmPreview").disabled = false;
+          document.getElementById("bgmTrim").disabled = false;
           toast("BGMを読み込みました");
         }).catch(function () {
           toast("そのファイルは読み込めませんでした（対応していない形式の可能性があります）");
@@ -705,9 +796,14 @@
             for (var i = 0; i < s.steps.length; i++) { s.steps[i] = null; }
             renderTracks();
           });
+          var cut = document.createElement("button");
+          cut.type = "button"; cut.className = "mute-btn"; cut.textContent = "カット";
+          cut.setAttribute("aria-label", s.name + " をカット");
+          cut.addEventListener("click", function () { openTrimmer({ kind: "sample", sample: s }); });
           ctlRow.appendChild(vol);
           ctlRow.appendChild(mute);
           ctlRow.appendChild(clr);
+          ctlRow.appendChild(cut);
           head.appendChild(ctlRow);
           row.appendChild(head);
 
@@ -729,6 +825,7 @@
           row.appendChild(cells);
           tracksEl.appendChild(row);
         });
+        refreshMidiTargets();
       }
       function paintCell(c, v) {
         if (v === null || v === undefined) {
@@ -1043,6 +1140,352 @@
         toast("デモパターンを読み込みました。「▶ 再生」を押してみてください");
       }
 
+      /* ================= MIDI import ================= */
+      var midiData = null;
+      function parseMidi(arrayBuffer) {
+        var bytes = new Uint8Array(arrayBuffer);
+        var pos = 0;
+        function u32() { var v = ((bytes[pos] << 24) | (bytes[pos + 1] << 16) | (bytes[pos + 2] << 8) | bytes[pos + 3]) >>> 0; pos += 4; return v; }
+        function u16() { var v = (bytes[pos] << 8) | bytes[pos + 1]; pos += 2; return v; }
+        function u8() { return bytes[pos++]; }
+        function str4() { var s = ""; for (var i = 0; i < 4; i++) { s += String.fromCharCode(bytes[pos++]); } return s; }
+        function vlq(end) {
+          var v = 0, guard = 0;
+          while (pos < end && guard < 5) {
+            var b = bytes[pos++]; guard++;
+            v = (v << 7) | (b & 0x7f);
+            if (!(b & 0x80)) { break; }
+          }
+          return v;
+        }
+        if (bytes.length < 14 || str4() !== "MThd") { throw new Error("not a MIDI file"); }
+        var hdrLen = u32();
+        u16(); // format
+        var ntrk = u16();
+        var division = u16();
+        if (hdrLen > 6) { pos += hdrLen - 6; }
+        var tpq = (division & 0x8000) || !division ? 480 : division; // SMPTE形式は480で代用
+        var tracks = [];
+        var tempo = null;
+        for (var t = 0; t < ntrk && pos + 8 <= bytes.length; t++) {
+          if (str4() !== "MTrk") { break; }
+          var len = u32();
+          var end = Math.min(pos + len, bytes.length);
+          var tick = 0, running = 0;
+          var notes = [];
+          while (pos < end) {
+            tick += vlq(end);
+            if (pos >= end) { break; }
+            var status = bytes[pos];
+            if (status & 0x80) { running = status; pos++; } else { status = running; }
+            if (!status) { break; }
+            if (status === 0xFF) {
+              if (pos >= end) { break; }
+              var meta = u8();
+              var mlen = vlq(end);
+              if (meta === 0x51 && mlen === 3 && pos + 3 <= end) {
+                var us = (bytes[pos] << 16) | (bytes[pos + 1] << 8) | bytes[pos + 2];
+                if (tempo === null && us > 0) { tempo = 60000000 / us; }
+              }
+              pos += mlen;
+              running = 0;
+            } else if (status === 0xF0 || status === 0xF7) {
+              pos += vlq(end);
+              running = 0;
+            } else {
+              var type = status & 0xF0;
+              if (type === 0x90 || type === 0x80) {
+                if (pos + 2 > end) { break; }
+                var note = u8(); var vel = u8();
+                if (type === 0x90 && vel > 0) { notes.push({ tick: tick, note: note }); }
+              } else if (type === 0xC0 || type === 0xD0) {
+                pos += 1;
+              } else {
+                pos += 2;
+              }
+              if (pos > end) { pos = end; }
+            }
+          }
+          pos = end;
+          if (notes.length) { tracks.push({ index: t, notes: notes }); }
+        }
+        return { tpq: tpq, tempo: tempo, tracks: tracks };
+      }
+      function loadMidiFile(file) {
+        file.arrayBuffer().then(function (ab) {
+          var parsed;
+          try { parsed = parseMidi(ab); } catch (e) { parsed = null; }
+          if (!parsed || !parsed.tracks.length) {
+            toast("このMIDIファイルからはノートを読み取れませんでした");
+            return;
+          }
+          midiData = parsed;
+          var nameEl = document.getElementById("midiName");
+          nameEl.textContent = file.name;
+          nameEl.classList.remove("none");
+          var sel = document.getElementById("midiTrackSel");
+          sel.innerHTML = "";
+          parsed.tracks.forEach(function (tr, i) {
+            var o = document.createElement("option");
+            o.value = i;
+            o.textContent = "トラック" + (tr.index + 1) + "（" + tr.notes.length + "音）";
+            sel.appendChild(o);
+          });
+          refreshMidiTargets();
+          document.getElementById("midiControls").hidden = false;
+          toast("MIDIを読み込みました。「グリッドに並べる」を押してください");
+        }).catch(function () {
+          toast("MIDIファイルを読み込めませんでした");
+        });
+      }
+      function refreshMidiTargets() {
+        var sel = document.getElementById("midiSampleSel");
+        if (!sel) { return; }
+        var prev = sel.value;
+        sel.innerHTML = "";
+        state.samples.forEach(function (s) {
+          var o = document.createElement("option");
+          o.value = s.id;
+          o.textContent = s.name;
+          sel.appendChild(o);
+        });
+        if (prev && findSample(parseInt(prev, 10))) {
+          sel.value = prev;
+        } else {
+          for (var i = 0; i < state.samples.length; i++) {
+            if (state.samples[i].name.indexOf("ボイス") === 0) { sel.value = state.samples[i].id; break; }
+          }
+        }
+      }
+      function applyMidi() {
+        if (!midiData) { toast("まずMIDIファイルを選んでください"); return; }
+        var tr = midiData.tracks[parseInt(document.getElementById("midiTrackSel").value, 10) || 0];
+        var s = findSample(parseInt(document.getElementById("midiSampleSel").value, 10));
+        if (!tr || !s) { toast("並べる先のサンプルがありません"); return; }
+        var shift = parseInt(document.getElementById("midiShiftSel").value, 10) || 0;
+        for (var i = 0; i < s.steps.length; i++) { s.steps[i] = null; }
+        var ticksPerStep = midiData.tpq / 4;
+        var placed = 0, over = 0, maxStep = -1;
+        var sorted = tr.notes.slice().sort(function (a, b) { return a.tick - b.tick; });
+        sorted.forEach(function (n) {
+          var st = Math.round(n.tick / ticksPerStep);
+          if (st >= STEPS * MAX_BARS) { over++; return; }
+          var pitch = n.note - 60 + shift;
+          if (pitch > 24) { pitch = 24; }
+          if (pitch < -24) { pitch = -24; }
+          s.steps[st] = pitch;
+          placed++;
+          if (st > maxStep) { maxStep = st; }
+        });
+        if (maxStep >= 0) {
+          var need = Math.min(MAX_BARS, Math.floor(maxStep / STEPS) + 1);
+          if (need > state.bars) { state.bars = need; }
+        }
+        if (midiData.tempo) {
+          var bpm = Math.max(60, Math.min(200, Math.round(midiData.tempo)));
+          state.bpm = bpm;
+          document.getElementById("bpmRange").value = bpm;
+          document.getElementById("bpmNum").value = bpm;
+        }
+        setViewBar(0);
+        var msg = "「" + s.name + "」の行に" + placed + "音を並べました";
+        if (over) { msg += "（4小節を超えた" + over + "音は省略しました）"; }
+        toast(msg);
+      }
+
+      /* ================= trimmer (素材カット) ================= */
+      var trimModal = document.getElementById("trimModal");
+      var trimCanvas = document.getElementById("trimCanvas");
+      var trimStartEl = document.getElementById("trimStart");
+      var trimEndEl = document.getElementById("trimEnd");
+      var trimTarget = null; // {kind:"sample", sample} | {kind:"bgm"}
+      var trimPreviewSrc = null;
+
+      function trimBufferOf() {
+        if (!trimTarget) { return null; }
+        return trimTarget.kind === "bgm" ? state.bgm.buffer : trimTarget.sample.buffer;
+      }
+      function fmtSec(v) { return v.toFixed(2) + "秒"; }
+      function sliceBuffer(buf, start, end) {
+        var sr = buf.sampleRate;
+        var s0 = Math.max(0, Math.floor(start * sr));
+        var s1 = Math.min(buf.length, Math.ceil(end * sr));
+        var len = Math.max(1, s1 - s0);
+        var out = ctx.createBuffer(buf.numberOfChannels, len, sr);
+        for (var ch = 0; ch < buf.numberOfChannels; ch++) {
+          out.getChannelData(ch).set(buf.getChannelData(ch).subarray(s0, s0 + len));
+        }
+        return out;
+      }
+      function updateTrimLabels() {
+        var buf = trimBufferOf();
+        if (!buf) { return; }
+        var s0 = parseFloat(trimStartEl.value), s1 = parseFloat(trimEndEl.value);
+        document.getElementById("trimStartVal").textContent = fmtSec(s0);
+        document.getElementById("trimEndVal").textContent = fmtSec(s1);
+        document.getElementById("trimInfo").textContent =
+          "全体 " + fmtSec(buf.duration) + " ／ 選択中 " + fmtSec(Math.max(0, s1 - s0));
+      }
+      function drawWave() {
+        var buf = trimBufferOf();
+        if (!buf || !trimCanvas.clientWidth) { return; }
+        var dpr = window.devicePixelRatio || 1;
+        var W = Math.round(trimCanvas.clientWidth * dpr);
+        var H = Math.round(trimCanvas.clientHeight * dpr);
+        if (trimCanvas.width !== W || trimCanvas.height !== H) { trimCanvas.width = W; trimCanvas.height = H; }
+        var g = trimCanvas.getContext("2d");
+        g.clearRect(0, 0, W, H);
+        var cs = getComputedStyle(document.documentElement);
+        var colAccent = (cs.getPropertyValue("--accent") || "#e8490f").trim();
+        var colMuted = (cs.getPropertyValue("--muted") || "#888888").trim();
+        var data = buf.getChannelData(0);
+        var dur = buf.duration;
+        var s0 = parseFloat(trimStartEl.value), s1 = parseFloat(trimEndEl.value);
+        var x0 = (s0 / dur) * W, x1 = (s1 / dur) * W;
+        g.fillStyle = colAccent;
+        g.globalAlpha = 0.16;
+        g.fillRect(x0, 0, Math.max(1, x1 - x0), H);
+        g.globalAlpha = 1;
+        var mid = H / 2;
+        for (var x = 0; x < W; x++) {
+          var i0 = Math.floor((x / W) * data.length);
+          var i1 = Math.max(i0 + 1, Math.floor(((x + 1) / W) * data.length));
+          var mn = 0, mx = 0;
+          for (var i = i0; i < i1 && i < data.length; i++) {
+            var v = data[i];
+            if (v < mn) { mn = v; }
+            if (v > mx) { mx = v; }
+          }
+          g.fillStyle = (x >= x0 && x <= x1) ? colAccent : colMuted;
+          var y0 = mid - mx * (H * 0.46);
+          var y1 = mid - mn * (H * 0.46);
+          g.fillRect(x, y0, 1, Math.max(1, y1 - y0));
+        }
+        g.fillStyle = colAccent;
+        g.fillRect(Math.round(x0), 0, Math.max(2, dpr), H);
+        g.fillRect(Math.round(x1) - Math.max(2, dpr), 0, Math.max(2, dpr), H);
+      }
+      function syncTrim(draw) {
+        var buf = trimBufferOf();
+        if (!buf) { return; }
+        var dur = buf.duration;
+        var s0 = parseFloat(trimStartEl.value), s1 = parseFloat(trimEndEl.value);
+        if (s0 > s1 - 0.03) {
+          if (document.activeElement === trimStartEl) { s0 = Math.max(0, s1 - 0.03); trimStartEl.value = s0; }
+          else { s1 = Math.min(dur, s0 + 0.03); trimEndEl.value = s1; }
+        }
+        updateTrimLabels();
+        if (draw !== false) { drawWave(); }
+      }
+      function stopTrimPreview() {
+        if (trimPreviewSrc) {
+          try { trimPreviewSrc.stop(); } catch (e) {}
+          trimPreviewSrc = null;
+        }
+        document.getElementById("trimPreview").textContent = "▶ 選択範囲を試聴";
+      }
+      function previewTrim() {
+        var buf = trimBufferOf();
+        if (!buf) { return; }
+        if (trimPreviewSrc) { stopTrimPreview(); return; }
+        ensureCtx();
+        var s0 = parseFloat(trimStartEl.value), s1 = parseFloat(trimEndEl.value);
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        if (trimTarget.kind === "sample") { src.playbackRate.value = rateOf(state.curPitch); }
+        var g = ctx.createGain();
+        g.gain.value = 0.9;
+        src.connect(g); g.connect(masterGain);
+        src.onended = function () { if (trimPreviewSrc === src) { stopTrimPreview(); } };
+        trimPreviewSrc = src;
+        src.start(0, s0, Math.max(0.03, s1 - s0));
+        document.getElementById("trimPreview").textContent = "■ 試聴を止める";
+      }
+      function openTrimmer(target) {
+        ensureCtx();
+        var buf = target.kind === "bgm" ? state.bgm.buffer : target.sample.buffer;
+        if (!buf) { return; }
+        stopPlay();
+        stopBgmPreview();
+        trimTarget = target;
+        stopTrimPreview();
+        document.getElementById("trimTitle").textContent =
+          "素材カット：" + (target.kind === "bgm" ? state.bgm.name : target.sample.name);
+        var dur = buf.duration;
+        var step = Math.max(0.001, dur / 1000);
+        trimStartEl.max = dur; trimStartEl.step = step; trimStartEl.value = 0;
+        trimEndEl.max = dur; trimEndEl.step = step; trimEndEl.value = dur;
+        var hasFull = target.kind === "bgm" ? !!state.bgm.fullBuffer : !!target.sample.fullBuffer;
+        document.getElementById("trimRestore").hidden = !hasFull;
+        trimModal.hidden = false;
+        updateTrimLabels();
+        drawWave();
+      }
+      function closeTrimmer() {
+        stopTrimPreview();
+        trimModal.hidden = true;
+        trimTarget = null;
+      }
+      function applyTrim() {
+        var buf = trimBufferOf();
+        if (!buf || !trimTarget) { return; }
+        var s0 = parseFloat(trimStartEl.value), s1 = parseFloat(trimEndEl.value);
+        if (s1 - s0 < 0.03) { toast("選択範囲が短すぎます"); return; }
+        ensureCtx();
+        var sliced = sliceBuffer(buf, s0, s1);
+        if (trimTarget.kind === "bgm") {
+          if (!state.bgm.fullBuffer) { state.bgm.fullBuffer = buf; }
+          state.bgm.buffer = sliced;
+        } else {
+          var s = trimTarget.sample;
+          if (!s.fullBuffer) { s.fullBuffer = buf; }
+          s.buffer = sliced;
+        }
+        closeTrimmer();
+        toast("カットしました（" + fmtSec(sliced.duration) + "）。「全体に戻す」で元に戻せます");
+      }
+      function restoreTrim() {
+        if (!trimTarget) { return; }
+        if (trimTarget.kind === "bgm") {
+          if (state.bgm.fullBuffer) { state.bgm.buffer = state.bgm.fullBuffer; }
+        } else if (trimTarget.sample.fullBuffer) {
+          trimTarget.sample.buffer = trimTarget.sample.fullBuffer;
+        }
+        closeTrimmer();
+        toast("全体に戻しました");
+      }
+      // 波形ドラッグで範囲選択
+      (function () {
+        var dragFrom = null;
+        function xToTime(e) {
+          var rect = trimCanvas.getBoundingClientRect();
+          var buf = trimBufferOf();
+          if (!buf || !rect.width) { return 0; }
+          var r = (e.clientX - rect.left) / rect.width;
+          if (r < 0) { r = 0; }
+          if (r > 1) { r = 1; }
+          return r * buf.duration;
+        }
+        trimCanvas.addEventListener("pointerdown", function (e) {
+          if (!trimTarget) { return; }
+          dragFrom = xToTime(e);
+          trimStartEl.value = dragFrom;
+          trimEndEl.value = dragFrom;
+          syncTrim();
+          try { trimCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+        });
+        trimCanvas.addEventListener("pointermove", function (e) {
+          if (dragFrom === null || !trimTarget) { return; }
+          var t = xToTime(e);
+          trimStartEl.value = Math.min(dragFrom, t);
+          trimEndEl.value = Math.max(dragFrom, t);
+          syncTrim();
+        });
+        function endDrag() { dragFrom = null; }
+        trimCanvas.addEventListener("pointerup", endDrag);
+        trimCanvas.addEventListener("pointercancel", endDrag);
+      })();
+
       /* ================= wiring ================= */
       function init() {
         buildNumCells();
@@ -1092,6 +1535,25 @@
           e.target.value = "";
         });
         recBtn.addEventListener("click", toggleRecord);
+
+        document.getElementById("midiPick").addEventListener("click", function () { document.getElementById("midiFile").click(); });
+        document.getElementById("midiFile").addEventListener("change", function (e) {
+          if (e.target.files && e.target.files[0]) { loadMidiFile(e.target.files[0]); }
+          e.target.value = "";
+        });
+        document.getElementById("midiApply").addEventListener("click", applyMidi);
+        refreshMidiTargets();
+
+        document.getElementById("bgmTrim").addEventListener("click", function () {
+          if (state.bgm.buffer) { openTrimmer({ kind: "bgm" }); }
+        });
+        trimStartEl.addEventListener("input", function () { syncTrim(); });
+        trimEndEl.addEventListener("input", function () { syncTrim(); });
+        document.getElementById("trimPreview").addEventListener("click", previewTrim);
+        document.getElementById("trimApply").addEventListener("click", applyTrim);
+        document.getElementById("trimRestore").addEventListener("click", restoreTrim);
+        document.getElementById("trimCancel").addEventListener("click", closeTrimmer);
+        trimModal.addEventListener("click", function (e) { if (e.target === trimModal) { closeTrimmer(); } });
 
         document.getElementById("pitchReset").addEventListener("click", function () { setPitch(0); });
 
