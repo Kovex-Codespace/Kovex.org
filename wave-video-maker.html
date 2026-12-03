@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>波形動画メーカー powered by Kovex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#0d1116;--surface:#161c23;--surface2:#1e2732;--ink:#eef1f4;--muted:#98a1ac;--line:#2a333e;--accent:#ff4a1c;--teal:#2ec4b6;--cyan:#22d3ee;--danger:#e5484d;--shadow:0 10px 28px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.65;font-size:15px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 14px 44px}
+.titlebar{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;padding:8px 2px 14px}
+.titlebar h1{font-size:25px;font-weight:900;margin:0}
+.titlebar .ver{font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 10px}
+.titlebar .by{color:var(--muted);font-size:13px;font-weight:700}
+.titlebar .en{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;font-weight:900;margin:0 0 10px}
+.card h2 .sub{font-size:12px;font-weight:500;color:var(--muted);margin-left:8px}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:6px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--muted)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;min-width:110px;font-size:16px}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn[disabled]{opacity:.45;cursor:default}
+.mini-btn{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:4px 12px;font-weight:700;font-size:13px;min-height:36px;display:inline-flex;align-items:center;gap:5px}
+.mini-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.mini-btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+.ctl{display:flex;align-items:center;gap:8px}
+.ctl label{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ctl output{font-weight:900;min-width:3.4em;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--accent);width:130px;min-height:36px}
+input[type=text]{border:1px solid var(--line);border-radius:8px;background:#0b0e12;padding:7px 10px;font-weight:700;width:100%}
+input[type=color]{width:52px;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);padding:2px;cursor:pointer}
+select{border:1px solid var(--line);border-radius:8px;background:#0b0e12;padding:6px 8px;font-weight:700}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;background:#0b0e12;transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--cyan);background:#12202a}
+.drop b{font-size:17px}
+.file-name{font-size:13px;font-weight:700;word-break:break-all}
+.file-name.none{color:var(--muted);font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.preview-wrap{background:#000;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+#stage{width:100%;height:auto;display:block;background:#000}
+.seek-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.seek-row input[type=range]{flex:1;width:auto}
+.time-label{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pitch-now{font-weight:900;font-size:16px}
+.pitch-now .note{color:var(--cyan)}
+progress{width:100%;height:14px;accent-color:var(--accent)}
+.howto ol{margin:0;padding-left:1.4em}.howto li{margin-bottom:5px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 0 0}
+footer a{color:var(--accent);font-weight:700}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#eef1f4;color:#0d1116;font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.theme-swatches{display:flex;gap:8px;flex-wrap:wrap}
+.swatch{width:44px;height:32px;border-radius:8px;border:2px solid var(--line);cursor:pointer;padding:0;min-height:32px}
+.swatch[aria-pressed="true"]{border-color:#fff;outline:2px solid var(--accent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="titlebar">
+    <h1>波形動画メーカー <span class="ver">ver.1.0</span></h1>
+    <span class="by">powered by Kovex</span>
+    <span class="en">WAVE VIDEO MAKER — POWERED BY KOVEX</span>
+  </div>
+
+  <section class="card" aria-label="音声の読み込み">
+    <h2>1. 音声を入れる <span class="sub">音をアップロードすると、波形と音程（ピッチ）を自動で解析します</span></h2>
+    <div class="drop" id="dropZone">
+      <b>ここに音声ファイルをドラッグ＆ドロップ</b>
+      <p class="hint" style="margin-top:4px">MP3／WAV／M4A／OGG などに対応しています。動画ファイル（MP4／WebM）の音声も使えます。<br>ファイルはサーバーへ送られません。解析も動画づくりも、すべてお使いのブラウザの中で完結します。</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn btn-primary" id="audioPick" type="button" style="min-width:0">ファイルを選ぶ</button>
+        <button class="mini-btn" id="demoBtn" type="button">デモ音源（ドレミ）で試す</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="file-name none" id="audioName">未選択</span>
+      <span class="hint" id="audioInfo" style="margin:0"></span>
+    </div>
+    <div class="row">
+      <span class="pitch-now">現在の音程：<span class="note" id="pitchNow">—</span></span>
+      <span class="hint" id="pitchInfo" style="margin:0">音声を読み込むと、再生位置の音程がここに表示されます。</span>
+    </div>
+  </section>
+
+  <section class="card" aria-label="プレビュー">
+    <h2>2. プレビュー <span class="sub">再生に合わせて波形と音程の曲線が進みます</span></h2>
+    <div class="preview-wrap"><canvas id="stage" width="1280" height="720"></canvas></div>
+    <div class="seek-row">
+      <button class="btn btn-primary" id="playBtn" type="button">▶ 再生</button>
+      <button class="btn" id="stopBtn" type="button">■ 最初へ</button>
+      <input type="range" id="seekBar" min="0" max="1000" step="1" value="0" aria-label="再生位置" />
+      <span class="time-label" id="timeLabel">0:00 / 0:00</span>
+    </div>
+    <div class="row">
+      <div class="ctl"><label for="waveStyle">波形スタイル</label>
+        <select id="waveStyle"><option value="bar" selected>バー波形</option><option value="line">ライン波形</option></select></div>
+      <button class="mini-btn" id="pitchToggle" type="button" aria-pressed="true">音程曲線：オン</button>
+      <div class="ctl"><label for="ratioSel">画面比率</label>
+        <select id="ratioSel"><option value="16:9" selected>16:9（1280×720）</option><option value="9:16">9:16（720×1280）</option><option value="1:1">1:1（960×960）</option></select></div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="見た目の設定">
+    <h2>3. タイトルと画像 <span class="sub">入力するとプレビューへすぐ反映されます</span></h2>
+    <div class="grid2">
+      <div>
+        <div class="field"><label for="titleInput">タイトル</label><input type="text" id="titleInput" value="My Song" maxlength="60" /></div>
+        <div class="field"><label for="subInput">サブタイトル／アーティスト名</label><input type="text" id="subInput" value="" maxlength="60" placeholder="例：Artist Name" /></div>
+        <div class="row" style="margin-top:0">
+          <div class="ctl"><label for="textColor">文字色</label><input type="color" id="textColor" value="#ffffff" /></div>
+          <div class="ctl"><label for="accentColor">波形の色</label><input type="color" id="accentColor" value="#22d3ee" /></div>
+          <div class="ctl"><label for="fontSizeRange">文字サイズ</label><input type="range" id="fontSizeRange" min="60" max="160" step="5" value="100" /><output id="fontSizeVal">100%</output></div>
+        </div>
+        <div class="field" style="margin-top:12px"><label>背景テーマ</label>
+          <div class="theme-swatches" id="themeSwatches"></div>
+        </div>
+      </div>
+      <div>
+        <div class="field"><label>背景画像（全面に敷きます）</label>
+          <div class="row" style="margin-top:0"><button class="mini-btn" id="bgPick" type="button">背景画像を選ぶ</button><button class="mini-btn" id="bgClear" type="button" disabled>背景画像を外す</button><span class="file-name none" id="bgName">未選択</span></div>
+          <div class="ctl" style="margin-top:8px"><label for="dimRange">背景を暗くする</label><input type="range" id="dimRange" min="0" max="90" step="5" value="45" /><output id="dimVal">45%</output></div>
+        </div>
+        <div class="field"><label>ジャケット画像（角丸で表示します）</label>
+          <div class="row" style="margin-top:0"><button class="mini-btn" id="jacketPick" type="button">ジャケット画像を選ぶ</button><button class="mini-btn" id="jacketClear" type="button" disabled>ジャケットを外す</button><span class="file-name none" id="jacketName">未選択</span></div>
+        </div>
+        <p class="hint">画像がなくても、選んだテーマのグラデーション背景でそのまま動画にできます。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-label="動画の書き出し">
+    <h2>4. 動画を書き出す <span class="sub">音声入りの動画ファイルとして保存します</span></h2>
+    <div class="row" style="margin-top:0">
+      <button class="btn btn-primary" id="exportBtn" type="button" disabled>● 動画を書き出す</button>
+      <button class="btn btn-danger" id="cancelBtn" type="button" hidden>書き出しをキャンセル</button>
+      <button class="btn" id="thumbBtn" type="button">サムネイルPNGを保存</button>
+    </div>
+    <div id="exportArea" hidden style="margin-top:12px">
+      <progress id="exportProgress" value="0" max="100"></progress>
+      <p class="hint" id="exportStatus" style="margin-top:4px">書き出し中です…</p>
+    </div>
+    <p class="hint">書き出しは「実時間録画」方式です。曲の長さと同じ時間だけ再生しながら録画するため、書き出しには曲の長さと同じくらいの時間がかかります。録画中はこのタブを開いたままにしてください。対応ブラウザではMP4、それ以外ではWebM形式で保存されます。音声トラックも必ず一緒に記録されます。</p>
+  </section>
+
+  <section class="card howto" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol>
+      <li>音声ファイル（または音声入りの動画ファイル）をドラッグ＆ドロップするか、「ファイルを選ぶ」から読み込みます。波形と音程の解析が自動で始まります。</li>
+      <li>タイトルやアーティスト名を入力し、テーマ・文字色・波形の色を選びます。お好みで背景画像とジャケット画像も入れられます。</li>
+      <li>画面比率（16:9／9:16／1:1）と波形スタイルを選び、「▶ 再生」でプレビューを確認します。再生中は現在の音程が音名（例：C4／ド）でも表示されます。</li>
+      <li>問題なければ「動画を書き出す」を押します。実時間で録画が進み、終わると動画ファイルがダウンロードされます。途中で止めたいときは「書き出しをキャンセル」を押してください。</li>
+      <li>動画の表紙画像が欲しいときは「サムネイルPNGを保存」で、現在のプレビュー画面を画像として保存できます。</li>
+    </ol>
+  </section>
+
+  <footer>波形動画メーカー powered by Kovex — ver.1.0<br />
+  <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex公式サイト</a>で他のサービスも公開中です。</footer>
+</div>
+<div id="toast" role="status"></div>
+<input type="file" id="audioFile" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.mp4,.webm,.mov,.m4v" hidden />
+<input type="file" id="bgFile" accept="image/*" hidden />
+<input type="file" id="jacketFile" accept="image/*" hidden />
+
+<script>
+"use strict";
+/* ============ state ============ */
+var THEMES=[
+ {name:"ミッドナイト",c1:"#0b1220",c2:"#1d3a5f",accent:"#22d3ee"},
+ {name:"サンセット",c1:"#2b0f1e",c2:"#8a2b12",accent:"#ffb020"},
+ {name:"フォレスト",c1:"#071a12",c2:"#14532d",accent:"#4ade80"},
+ {name:"パープル",c1:"#180b2e",c2:"#5b21b6",accent:"#e879f9"},
+ {name:"モノクロ",c1:"#0a0a0a",c2:"#3f3f46",accent:"#f4f4f5"}
+];
+var RATIOS={"16:9":[1280,720],"9:16":[720,1280],"1:1":[960,960]};
+var state={
+ buffer:null,fileName:"",duration:0,peaks:null,pitches:null,
+ title:"My Song",sub:"",textColor:"#ffffff",accentColor:"#22d3ee",fontScale:1,
+ theme:0,bgImg:null,jacketImg:null,dim:0.45,
+ waveStyle:"bar",showPitch:true,ratio:"16:9",
+ playing:false,offset:0,startedAt:0,exporting:false
+};
+var NOTE_EN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+var NOTE_JA=["ド","ド#","レ","レ#","ミ","ファ","ファ#","ソ","ソ#","ラ","ラ#","シ"];
+function freqToNote(f){
+ if(!f||f<=0)return null;
+ var midi=Math.round(69+12*Math.log2(f/440));
+ var pc=((midi%12)+12)%12; var oct=Math.floor(midi/12)-1;
+ return {en:NOTE_EN[pc]+oct,ja:NOTE_JA[pc],midi:midi};
+}
+/* ============ audio ctx ============ */
+var AC=window.AudioContext||window.webkitAudioContext;
+var actx=null,masterGain=null,exportDest=null,srcNode=null;
+function ensureCtx(){
+ if(!actx){
+  actx=new AC();
+  masterGain=actx.createGain(); masterGain.gain.value=0.9; masterGain.connect(actx.destination);
+  exportDest=actx.createMediaStreamDestination();
+  masterGain.connect(exportDest);
+ }
+ if(actx.state==="suspended")actx.resume();
+ return actx;
+}
+var toastTimer=null;
+function toast(m){var el=document.getElementById("toast");el.textContent=m;el.classList.add("show");if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},3400);}
+function fmt(t){if(!isFinite(t)||t<0)t=0;var m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s;}
+/* ============ pitch detection (autocorrelation) ============ */
+function detectPitchFrame(data,sr){
+ var n=data.length,rms=0,i;
+ for(i=0;i<n;i++)rms+=data[i]*data[i];
+ rms=Math.sqrt(rms/n); if(rms<0.01)return 0;
+ var minLag=Math.max(2,Math.floor(sr/1000)),maxLag=Math.min(n-2,Math.ceil(sr/60));
+ if(maxLag<=minLag)return 0;
+ var bestCorr=0,corrs=new Float32Array(maxLag+2),lag;
+ for(lag=minLag;lag<=maxLag;lag++){
+  var num=0,e1=0,e2=0,m=n-lag;
+  for(i=0;i<m;i++){num+=data[i]*data[i+lag];e1+=data[i]*data[i];e2+=data[i+lag]*data[i+lag];}
+  var c=num/Math.sqrt(e1*e2+1e-12); corrs[lag]=c; if(c>bestCorr)bestCorr=c;
+ }
+ if(bestCorr<0.55)return 0;
+ var bestLag=-1;
+ for(lag=minLag;lag<=maxLag;lag++){if(corrs[lag]>=bestCorr*0.92){bestLag=lag;break;}}
+ if(bestLag<0)return 0;
+ var shift=0;
+ if(bestLag>minLag&&bestLag<maxLag){var d=corrs[bestLag-1]-2*corrs[bestLag]+corrs[bestLag+1];if(d!==0)shift=0.5*(corrs[bestLag-1]-corrs[bestLag+1])/d;}
+ var f=sr/(bestLag+shift);
+ return (f>=50&&f<=1200)?f:0;
+}
+function analyze(buffer){
+ var ch=buffer.getChannelData(0),sr=buffer.sampleRate,dur=buffer.duration;
+ var buckets=Math.max(200,Math.min(1600,Math.floor(dur*20)));
+ var peaks=new Float32Array(buckets),per=Math.floor(ch.length/buckets);
+ for(var b=0;b<buckets;b++){var mx=0,s=b*per;for(var i=0;i<per;i+=4){var v=Math.abs(ch[s+i]);if(v>mx)mx=v;}peaks[b]=mx;}
+ var frames=Math.max(50,Math.min(1200,Math.floor(dur*10)));
+ var win=2048,hop=Math.floor(ch.length/frames);
+ var pitches=new Float32Array(frames),frame=new Float32Array(win),voiced=0;
+ for(var f=0;f<frames;f++){
+  var st=Math.min(ch.length-win,f*hop);
+  for(var j=0;j<win;j++)frame[j]=ch[st+j]||0;
+  var p=detectPitchFrame(frame,sr); pitches[f]=p; if(p>0)voiced++;
+ }
+ return {peaks:peaks,pitches:pitches,voiced:voiced,frames:frames};
+}
+/* ============ loading ============ */
+function loadAudioFile(file){
+ ensureCtx();
+ file.arrayBuffer().then(function(ab){return actx.decodeAudioData(ab);}).then(function(buf){
+  stopPlayback(); state.buffer=buf; state.fileName=file.name; state.duration=buf.duration; state.offset=0;
+  var a=analyze(buf); state.peaks=a.peaks; state.pitches=a.pitches;
+  var nm=document.getElementById("audioName"); nm.textContent=file.name; nm.classList.remove("none");
+  document.getElementById("audioInfo").textContent="長さ "+fmt(buf.duration)+" ／ 音程を検出できた区間 "+a.voiced+" / "+a.frames;
+  document.getElementById("pitchInfo").textContent="解析が終わりました。再生すると現在の音程が表示されます。";
+  document.getElementById("exportBtn").disabled=false;
+  document.title="波形動画メーカー powered by Kovex";
+  if(!state.title||state.title==="My Song"){ /* keep user title */ }
+  draw();
+  toast("音声を読み込み、解析が終わりました");
+ }).catch(function(){toast("そのファイルは読み込めませんでした（対応していない形式の可能性があります）");});
+}
+function loadImageFile(file,kind){
+ var url=URL.createObjectURL(file); var img=new Image();
+ img.onload=function(){
+  if(kind==="bg"){state.bgImg=img;document.getElementById("bgName").textContent=file.name;document.getElementById("bgName").classList.remove("none");document.getElementById("bgClear").disabled=false;}
+  else{state.jacketImg=img;document.getElementById("jacketName").textContent=file.name;document.getElementById("jacketName").classList.remove("none");document.getElementById("jacketClear").disabled=false;}
+  draw(); toast("画像を読み込みました");
+ };
+ img.onerror=function(){toast("画像を読み込めませんでした");};
+ img.src=url;
+}
+/* demo: C major scale rendered offline */
+function loadDemo(){
+ ensureCtx();
+ var sr=44100,dur=4,off=new OfflineAudioContext(1,sr*dur,sr);
+ var notes=[261.63,293.66,329.63,349.23,392.0,440.0,493.88,523.25];
+ notes.forEach(function(f,i){
+  var o=off.createOscillator();o.type="triangle";o.frequency.value=f;
+  var g=off.createGain();var t=i*0.5;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.7,t+0.03);g.gain.setValueAtTime(0.7,t+0.4);g.gain.linearRampToValueAtTime(0,t+0.48);
+  o.connect(g);g.connect(off.destination);o.start(t);o.stop(t+0.5);
+ });
+ off.startRendering().then(function(buf){
+  stopPlayback(); state.buffer=buf; state.fileName="デモ音源（ドレミ）"; state.duration=buf.duration; state.offset=0;
+  var a=analyze(buf); state.peaks=a.peaks; state.pitches=a.pitches;
+  var nm=document.getElementById("audioName"); nm.textContent="デモ音源（ドレミ）"; nm.classList.remove("none");
+  document.getElementById("audioInfo").textContent="長さ "+fmt(buf.duration)+" ／ 音程を検出できた区間 "+a.voiced+" / "+a.frames;
+  document.getElementById("exportBtn").disabled=false; draw();
+  toast("デモ音源を読み込みました。「▶ 再生」でお試しください");
+ });
+}
+/* ============ playback ============ */
+var stage=document.getElementById("stage"),sctx=stage.getContext("2d");
+function currentTime(){
+ if(!state.buffer)return 0;
+ if(state.playing)return Math.min(state.duration,state.offset+(actx.currentTime-state.startedAt));
+ return state.offset;
+}
+function startPlayback(from){
+ if(!state.buffer)return;
+ ensureCtx(); stopSource();
+ srcNode=actx.createBufferSource(); srcNode.buffer=state.buffer; srcNode.connect(masterGain);
+ srcNode.onended=function(){ if(state.playing&&currentTime()>=state.duration-0.05){onEnded();} };
+ state.offset=from; state.startedAt=actx.currentTime; state.playing=true;
+ try{srcNode.start(0,from);}catch(e){srcNode.start(0);}
+ document.getElementById("playBtn").textContent="⏸ 一時停止";
+ requestAnimationFrame(tick);
+}
+function stopSource(){ if(srcNode){ try{srcNode.onended=null;srcNode.stop();}catch(e){} srcNode=null; } }
+function stopPlayback(){
+ if(state.playing)state.offset=currentTime();
+ stopSource(); state.playing=false;
+ document.getElementById("playBtn").textContent="▶ 再生"; draw(); updateTimeUI();
+}
+function onEnded(){
+ state.playing=false; state.offset=0; stopSource();
+ document.getElementById("playBtn").textContent="▶ 再生";
+ if(state.exporting)finishExport();
+ draw(); updateTimeUI();
+}
+function tick(){
+ draw(); updateTimeUI();
+ if(state.playing)requestAnimationFrame(tick);
+}
+function updateTimeUI(){
+ var t=currentTime();
+ document.getElementById("timeLabel").textContent=fmt(t)+" / "+fmt(state.duration);
+ var sb=document.getElementById("seekBar");
+ if(state.duration>0)sb.value=Math.round(t/state.duration*1000);
+ if(state.pitches&&state.duration>0){
+  var idx=Math.min(state.pitches.length-1,Math.floor(t/state.duration*state.pitches.length));
+  var note=freqToNote(state.pitches[idx]);
+  document.getElementById("pitchNow").textContent=note?(note.en+"（"+note.ja+"）"):"—（無音／音程なし）";
+ }
+ if(state.exporting){
+  var pct=state.duration>0?Math.min(100,t/state.duration*100):0;
+  document.getElementById("exportProgress").value=pct;
+  document.getElementById("exportStatus").textContent="書き出し中です… "+Math.floor(pct)+"%（"+fmt(t)+" / "+fmt(state.duration)+"）このタブを開いたままにしてください。";
+ }
+}
+/* ============ drawing ============ */
+function roundRect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function coverDraw(c,img,W,H){var s=Math.max(W/img.width,H/img.height);var w=img.width*s,h=img.height*s;c.drawImage(img,(W-w)/2,(H-h)/2,w,h);}
+function draw(){
+ var size=RATIOS[state.ratio];
+ if(stage.width!==size[0]){stage.width=size[0];stage.height=size[1];}
+ drawFrame(sctx,stage.width,stage.height,currentTime());
+}
+function drawFrame(c,W,H,t){
+ var th=THEMES[state.theme];
+ var grad=c.createLinearGradient(0,0,W,H); grad.addColorStop(0,th.c1); grad.addColorStop(1,th.c2);
+ c.fillStyle=grad; c.fillRect(0,0,W,H);
+ if(state.bgImg){coverDraw(c,state.bgImg,W,H); c.fillStyle="rgba(0,0,0,"+state.dim+")"; c.fillRect(0,0,W,H);}
+ var portrait=H>W, small=Math.min(W,H);
+ var pad=small*0.07;
+ /* jacket */
+ var jSize=small*0.34, jx=pad, jy=pad;
+ if(state.jacketImg){
+  c.save(); roundRect(c,jx,jy,jSize,jSize,jSize*0.08); c.clip(); coverDrawAt(c,state.jacketImg,jx,jy,jSize,jSize); c.restore();
+  c.strokeStyle="rgba(255,255,255,.35)"; c.lineWidth=2; roundRect(c,jx,jy,jSize,jSize,jSize*0.08); c.stroke();
+ }
+ var tx=state.jacketImg?jx+jSize+pad*0.8:pad;
+ var maxTextW=W-tx-pad;
+ var base=(portrait?W*0.085:small*0.105)*state.fontScale;
+ c.fillStyle=state.textColor; c.textBaseline="top";
+ c.font="900 "+base+"px 'Zen Kaku Gothic New',sans-serif";
+ wrapText(c,state.title||"（タイトル未入力）",tx,jy,Math.max(120,maxTextW),base*1.25,2);
+ c.font="700 "+(base*0.42)+"px 'Zen Kaku Gothic New',sans-serif";
+ c.globalAlpha=0.85; c.fillText(state.sub||"",tx,jy+base*2.7,maxTextW); c.globalAlpha=1;
+ /* current note big label */
+ if(state.pitches&&state.duration>0){
+  var idx=Math.min(state.pitches.length-1,Math.floor(Math.max(0,t)/state.duration*state.pitches.length));
+  var note=freqToNote(state.pitches[idx]);
+  if(note){
+   c.font="900 "+(base*0.9)+"px 'JetBrains Mono',monospace"; c.fillStyle=state.accentColor;
+   c.fillText(note.en,pad,H*0.30);
+   c.font="700 "+(base*0.4)+"px 'Zen Kaku Gothic New',sans-serif"; c.fillStyle=state.textColor; c.globalAlpha=0.85;
+   c.fillText(note.ja,pad+base*2.1,H*0.30+base*0.45); c.globalAlpha=1;
+  }
+ }
+ /* waveform area */
+ var wy=H*0.46, wh=H*0.34, mid=wy+wh/2;
+ c.fillStyle="rgba(0,0,0,.28)"; roundRect(c,pad*0.5,wy-wh*0.14,W-pad,wh*1.28,18); c.fill();
+ if(state.peaks){
+  var n=state.peaks.length, bw=W-pad*1.0;
+  var prog=state.duration>0?t/state.duration:0;
+  if(state.waveStyle==="bar"){
+   var step=bw/n;
+   for(var i=0;i<n;i++){
+    var x=pad*0.5+i*step, h=Math.max(2,state.peaks[i]*wh);
+    c.fillStyle=(i/n<=prog)?state.accentColor:"rgba(255,255,255,.38)";
+    c.fillRect(x,mid-h/2,Math.max(1,step*0.7),h);
+   }
+  }else{
+   c.beginPath();
+   for(var i2=0;i2<n;i2++){var x2=pad*0.5+(i2/(n-1))*bw;var y2=mid-state.peaks[i2]*wh/2; if(i2===0)c.moveTo(x2,y2);else c.lineTo(x2,y2);}
+   for(var j=n-1;j>=0;j--){var x3=pad*0.5+(j/(n-1))*bw;c.lineTo(x3,mid+state.peaks[j]*wh/2);}
+   c.closePath(); c.fillStyle=hexA(state.accentColor,0.55); c.fill();
+   c.strokeStyle=state.accentColor; c.lineWidth=2; c.stroke();
+  }
+  /* pitch curve */
+  if(state.showPitch&&state.pitches){
+   c.beginPath(); var started=false, pn=state.pitches.length;
+   var minM=48,maxM=84;
+   for(var k=0;k<pn;k++){
+    var f=state.pitches[k]; if(!f){started=false;continue;}
+    var nt=freqToNote(f); if(!nt){started=false;continue;}
+    var mm=nt.midi; var ratio=(mm-minM)/(maxM-minM); ratio=Math.max(0,Math.min(1,ratio));
+    var px=pad*0.5+(k/(pn-1))*bw, py=wy+wh-(ratio*wh);
+    if(!started){c.moveTo(px,py);started=true;}else c.lineTo(px,py);
+   }
+   c.strokeStyle="#ffffff"; c.lineWidth=Math.max(2,W*0.0025); c.shadowColor=state.accentColor; c.shadowBlur=8; c.stroke(); c.shadowBlur=0;
+  }
+  /* playhead */
+  var hx=pad*0.5+prog*(W-pad);
+  c.fillStyle="#ffffff"; c.fillRect(hx,wy-wh*0.14,2,wh*1.28);
+ }else{
+  c.fillStyle="rgba(255,255,255,.75)"; c.font="700 "+(small*0.035)+"px 'Zen Kaku Gothic New',sans-serif"; c.textAlign="center";
+  c.fillText("音声を読み込むと、ここに波形と音程の曲線が表示されます",W/2,mid-small*0.02); c.textAlign="left";
+ }
+ /* progress + credit */
+ var py2=H-pad*0.75;
+ c.fillStyle="rgba(255,255,255,.25)"; c.fillRect(pad,py2,W-pad*2,5);
+ if(state.duration>0){c.fillStyle=state.accentColor; c.fillRect(pad,py2,(W-pad*2)*Math.min(1,t/state.duration),5);}
+ c.fillStyle="rgba(255,255,255,.65)"; c.font="700 "+(small*0.026)+"px 'JetBrains Mono',monospace";
+ c.fillText(fmt(t)+" / "+fmt(state.duration),pad,py2+12);
+ var credit="WAVE VIDEO MAKER — POWERED BY KOVEX";
+ c.fillText(credit,W-pad-c.measureText(credit).width,py2+12);
+}
+function coverDrawAt(c,img,x,y,w,h){var s=Math.max(w/img.width,h/img.height);var dw=img.width*s,dh=img.height*s;c.drawImage(img,x+(w-dw)/2,y+(h-dh)/2,dw,dh);}
+function wrapText(c,text,x,y,maxW,lh,maxLines){
+ var lines=[],cur="";
+ for(var i=0;i<text.length;i++){var test=cur+text[i]; if(c.measureText(test).width>maxW&&cur){lines.push(cur);cur=text[i]; if(lines.length>=maxLines)break;}else cur=test;}
+ if(cur&&lines.length<maxLines)lines.push(cur);
+ lines.forEach(function(l,idx){c.fillText(l,x,y+idx*lh,maxW);});
+ return lines.length;
+}
+function hexA(hex,a){var r=parseInt(hex.slice(1,3),16),g=parseInt(hex.slice(3,5),16),b=parseInt(hex.slice(5,7),16);return "rgba("+r+","+g+","+b+","+a+")";}
+/* ============ export ============ */
+var recorder=null,chunks=[],exportMime="",exportCancelled=false;
+function pickMime(){
+ var candidates=["video/mp4;codecs=avc1,mp4a.40.2","video/mp4","video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"];
+ for(var i=0;i<candidates.length;i++){if(window.MediaRecorder&&MediaRecorder.isTypeSupported(candidates[i]))return candidates[i];}
+ return "";
+}
+function startExport(){
+ if(!state.buffer||state.exporting)return;
+ if(!window.MediaRecorder||!stage.captureStream){toast("このブラウザは動画の書き出しに対応していません");return;}
+ ensureCtx();
+ exportCancelled=false; chunks=[]; exportMime=pickMime();
+ var canvasStream=stage.captureStream(30);
+ var tracks=canvasStream.getVideoTracks().concat(exportDest.stream.getAudioTracks());
+ var mixed=new MediaStream(tracks);
+ try{recorder=exportMime?new MediaRecorder(mixed,{mimeType:exportMime,videoBitsPerSecond:6000000,audioBitsPerSecond:192000}):new MediaRecorder(mixed);}
+ catch(e){toast("録画を開始できませんでした");return;}
+ recorder.ondataavailable=function(ev){if(ev.data&&ev.data.size>0)chunks.push(ev.data);};
+ recorder.onstop=function(){ if(!exportCancelled)downloadExport(); cleanupExportUI(); };
+ state.exporting=true;
+ document.getElementById("exportArea").hidden=false;
+ document.getElementById("cancelBtn").hidden=false;
+ document.getElementById("exportBtn").disabled=true;
+ document.getElementById("exportProgress").value=0;
+ recorder.start(500);
+ startPlayback(0);
+ toast("書き出しを開始しました（実時間で録画します）");
+}
+function finishExport(){ if(recorder&&recorder.state!=="inactive"){try{recorder.stop();}catch(e){}} }
+function cancelExport(){
+ exportCancelled=true;
+ if(state.playing)stopPlayback();
+ if(recorder&&recorder.state!=="inactive"){try{recorder.stop();}catch(e){}}
+ cleanupExportUI(); toast("書き出しをキャンセルしました");
+}
+function cleanupExportUI(){
+ state.exporting=false;
+ document.getElementById("exportArea").hidden=true;
+ document.getElementById("cancelBtn").hidden=true;
+ document.getElementById("exportBtn").disabled=!state.buffer;
+}
+function downloadExport(){
+ var type=exportMime?exportMime.split(";")[0]:"video/webm";
+ var ext=type.indexOf("mp4")>=0?"mp4":"webm";
+ var blob=new Blob(chunks,{type:type});
+ var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+ a.download=(state.title||"wave-video").replace(/[\\/:*?"<>|]/g,"_")+"."+ext;
+ document.body.appendChild(a); a.click(); a.remove();
+ setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+ toast("動画を保存しました（"+ext.toUpperCase()+"形式）");
+}
+/* ============ UI wiring ============ */
+function $(id){return document.getElementById(id);}
+$("audioPick").addEventListener("click",function(){$("audioFile").click();});
+$("audioFile").addEventListener("change",function(){if(this.files[0])loadAudioFile(this.files[0]); this.value="";});
+$("demoBtn").addEventListener("click",loadDemo);
+var dz=$("dropZone");
+["dragenter","dragover"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over");});});
+dz.addEventListener("drop",function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0]; if(f)loadAudioFile(f);});
+$("playBtn").addEventListener("click",function(){
+ if(!state.buffer){toast("先に音声を読み込んでください");return;}
+ if(state.playing)stopPlayback(); else startPlayback(state.offset>=state.duration?0:state.offset);
+});
+$("stopBtn").addEventListener("click",function(){stopPlayback(); state.offset=0; draw(); updateTimeUI();});
+$("seekBar").addEventListener("input",function(){
+ if(!state.buffer)return; var t=this.value/1000*state.duration;
+ if(state.playing)startPlayback(t); else {state.offset=t; draw(); updateTimeUI();}
+});
+$("waveStyle").addEventListener("change",function(){state.waveStyle=this.value; draw();});
+$("pitchToggle").addEventListener("click",function(){state.showPitch=!state.showPitch; this.setAttribute("aria-pressed",state.showPitch?"true":"false"); this.textContent="音程曲線："+(state.showPitch?"オン":"オフ"); draw();});
+$("ratioSel").addEventListener("change",function(){state.ratio=this.value; draw();});
+$("titleInput").addEventListener("input",function(){state.title=this.value; draw();});
+$("subInput").addEventListener("input",function(){state.sub=this.value; draw();});
+$("textColor").addEventListener("input",function(){state.textColor=this.value; draw();});
+$("accentColor").addEventListener("input",function(){state.accentColor=this.value; draw();});
+$("fontSizeRange").addEventListener("input",function(){state.fontScale=this.value/100; $("fontSizeVal").textContent=this.value+"%"; draw();});
+$("dimRange").addEventListener("input",function(){state.dim=this.value/100; $("dimVal").textContent=this.value+"%"; draw();});
+$("bgPick").addEventListener("click",function(){$("bgFile").click();});
+$("bgFile").addEventListener("change",function(){if(this.files[0])loadImageFile(this.files[0],"bg"); this.value="";});
+$("bgClear").addEventListener("click",function(){state.bgImg=null; $("bgName").textContent="未選択"; $("bgName").classList.add("none"); this.disabled=true; draw();});
+$("jacketPick").addEventListener("click",function(){$("jacketFile").click();});
+$("jacketFile").addEventListener("change",function(){if(this.files[0])loadImageFile(this.files[0],"jacket"); this.value="";});
+$("jacketClear").addEventListener("click",function(){state.jacketImg=null; $("jacketName").textContent="未選択"; $("jacketName").classList.add("none"); this.disabled=true; draw();});
+$("exportBtn").addEventListener("click",startExport);
+$("cancelBtn").addEventListener("click",cancelExport);
+$("thumbBtn").addEventListener("click",function(){
+ draw();
+ stage.toBlob(function(blob){
+  if(!blob){toast("サムネイルを保存できませんでした");return;}
+  var a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download=(state.title||"wave-video").replace(/[\\/:*?"<>|]/g,"_")+"-thumbnail.png";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast("サムネイルPNGを保存しました");
+ },"image/png");
+});
+/* theme swatches */
+var swWrap=$("themeSwatches");
+THEMES.forEach(function(th,i){
+ var b=document.createElement("button"); b.type="button"; b.className="swatch";
+ b.style.background="linear-gradient(135deg,"+th.c1+","+th.c2+")";
+ b.title=th.name; b.setAttribute("aria-label","テーマ："+th.name); b.setAttribute("aria-pressed",i===0?"true":"false");
+ b.addEventListener("click",function(){
+  state.theme=i; state.accentColor=th.accent; $("accentColor").value=th.accent;
+  var all=swWrap.querySelectorAll(".swatch"); for(var k=0;k<all.length;k++)all[k].setAttribute("aria-pressed","false");
+  b.setAttribute("aria-pressed","true"); draw();
+ });
+ swWrap.appendChild(b);
+});
+draw();
+</script>
+</body>
+</html>

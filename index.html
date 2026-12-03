@@ -376,6 +376,7 @@
       <a href="route-map-maker.html" target="_blank" rel="noopener">路線図メーカー</a>
       <a href="media-converter.html" target="_blank" rel="noopener">メディア変換</a>
       <a href="otomad-maker.html" target="_blank" rel="noopener">音MADメーカー</a>
+      <a href="wave-video-maker.html" target="_blank" rel="noopener">波形動画メーカー</a>
       <a href="#opensource">AI・OSS</a>
       <a href="#works">作品</a>
       <a href="#history">歩み</a>
@@ -494,6 +495,11 @@
           <span class="no">12</span>
           <h3>音MAD作成ツール<small>OTO MAD MAKER — POWERED BY KOVEX</small></h3>
           <p>BGMに合わせて声や効果音を打ち込み、音MADが簡単に作れるツールが <b>「音MADメーカー powered by Kovex」</b> です。鍵盤で音程（±12半音）を選んでサンプルをメロディのように鳴らす打ち込み、内蔵サンプルとデモパターン、マイク録音でのサンプル追加、BGM込みのWAV書き出しに対応しています。<a href="otomad-maker.html" target="_blank" rel="noopener">音MADメーカーを開く ↗</a></p>
+        </article>
+        <article class="pillar">
+          <span class="no">13</span>
+          <h3>波形動画メーカー<small>WAVE VIDEO MAKER — POWERED BY KOVEX</small></h3>
+          <p>音声を入れると波形と音程の曲線で見せ、タイトルや画像を重ねてそのまま動画にできるツールが <b>「波形動画メーカー powered by Kovex」</b> です。再生に同期して進む波形とピッチ曲線、現在の音程の音名表示、16:9／9:16／1:1の画面比率に対応し、書き出しもブラウザの中で完結します。<a href="wave-video-maker.html" target="_blank" rel="noopener">波形動画メーカーを開く ↗</a></p>
         </article>
       </div>
 
@@ -1138,6 +1144,55 @@
     </div>
   </section>
 
+  <!-- WAVE VIDEO MAKER -->
+  <section id="wavevideo" style="padding-top:8px">
+    <div class="wrap">
+      <div class="darkband">
+        <div class="sec-head" style="border-color:#39434F">
+          <div><span class="sec-num" style="color:#7DD3CE">14 — WAVE VIDEO MAKER</span><h2>波形動画メーカー powered by Kovex — 音を、波形と音程の動画にする簡単動画作成ツール</h2></div>
+          <p style="color:#B9C4CF">「音が、見える動画になる。」音声を入れるだけで、波形と音程の曲線が流れる動画が作れます。ver.1.0 公開中。</p>
+        </div>
+        <style>
+          .wv-box{border:1px solid #2E3946;border-radius:14px;background:#0D1420;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:18px 14px 10px}
+          .wv-box svg{width:100%;height:auto;display:block}
+          .wv-cap{color:#64748B;font-size:11px;text-align:right;padding:6px 4px 2px;font-family:"JetBrains Mono",monospace}
+        </style>
+        <div class="dark-grid">
+          <div>
+            <div class="tagrow"><span class="tag hot">● 公開中</span><span class="tag">インストール不要</span><span class="tag">無料</span></div>
+            <p style="color:#CBD5E1;margin:0;font-size:15px">波形動画メーカー powered by Kovex は、音声ファイルを読み込むと波形と音程（ピッチ）を自動で解析し、タイトルや画像を重ねて動画として書き出せる Kovex の作成ツールです。ファイルはサーバーへ送られず、作業はすべてブラウザの中で完結します。</p>
+            <ul class="feature-list">
+              <li><b>🌊 波形と音程を重ねて表示</b><span>音声の波形に、自己相関で推定した音程の曲線を重ねて表示します。再生中は再生位置に同期して進み、現在の音程は音名（例：C4／ド）でも分かります。</span></li>
+              <li><b>🖼️ タイトルと画像で仕上げる</b><span>タイトルやアーティスト名の入力、文字色・背景テーマ・文字サイズの調整に対応。背景画像とジャケット画像も入れられ、画像がなくてもグラデーション背景で成立します。</span></li>
+              <li><b>📐 3つの画面比率</b><span>16:9（1280×720）、9:16（720×1280）、1:1（960×960）を切り替えられ、投稿先に合わせた動画が作れます。サムネイルPNGの保存もできます。</span></li>
+              <li><b>🎬 音声入りで動画書き出し</b><span>映像と音声を一緒に実時間で録画して書き出します。対応ブラウザではMP4、それ以外ではWebM形式で保存されます。</span></li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+              <a class="btn btn-light" href="wave-video-maker.html" target="_blank" rel="noopener">波形動画メーカーを開く →</a>
+              <a class="btn" style="background:transparent;color:#fff;border-color:#475569" href="#otomad">音MADメーカーについて見る</a>
+            </div>
+          </div>
+          <div>
+            <div class="wv-box" role="img" aria-label="波形動画メーカーのイメージ。波形のバーの上に音程の曲線が重なっている図">
+              <svg viewBox="0 0 320 190" aria-hidden="true">
+                <g font-family="sans-serif">
+                  <rect x="10" y="14" width="300" height="162" rx="10" fill="#101B2A" stroke="#2E3946"/>
+                  <g fill="#22D3EE"><rect x="28" y="92" width="8" height="28" rx="2"/><rect x="44" y="80" width="8" height="52" rx="2"/><rect x="60" y="70" width="8" height="72" rx="2"/><rect x="76" y="84" width="8" height="44" rx="2"/><rect x="92" y="64" width="8" height="84" rx="2"/><rect x="108" y="78" width="8" height="56" rx="2"/><rect x="124" y="90" width="8" height="32" rx="2"/><rect x="140" y="74" width="8" height="64" rx="2"/><rect x="156" y="66" width="8" height="80" rx="2"/><rect x="172" y="82" width="8" height="48" rx="2"/><rect x="188" y="94" width="8" height="24" rx="2"/><rect x="204" y="76" width="8" height="60" rx="2"/><rect x="220" y="68" width="8" height="76" rx="2"/><rect x="236" y="86" width="8" height="40" rx="2"/><rect x="252" y="96" width="8" height="20" rx="2"/></g>
+                  <path d="M28 96 C70 60, 110 118, 150 74 S 230 58, 268 88" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+                  <text x="28" y="44" fill="#FFFFFF" font-size="16" font-weight="bold">My Song</text>
+                  <text x="28" y="64" fill="#8B98A5" font-size="11">Artist Name</text>
+                  <text x="236" y="44" fill="#22D3EE" font-size="15" font-weight="bold" font-family="monospace">C4</text>
+                </g>
+              </svg>
+              <div class="wv-cap">WAVE VIDEO MAKER — IMAGE</div>
+            </div>
+            <p style="color:#8B98A5;font-size:13px;margin-top:14px;line-height:1.7">波形動画メーカーは、Kovex の「届ける」を支える道具のひとつです。作った音を、そのまま見て楽しめる動画にして届けられる場所として育てていきます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <div class="wrap" style="padding-bottom:64px">
     <div class="cta-band">
@@ -1169,6 +1224,7 @@
         <a href="route-map-maker.html" target="_blank" rel="noopener">路線図メーカー ↗</a>
         <a href="media-converter.html" target="_blank" rel="noopener">メディア変換 ↗</a>
         <a href="otomad-maker.html" target="_blank" rel="noopener">音MADメーカー ↗</a>
+        <a href="wave-video-maker.html" target="_blank" rel="noopener">波形動画メーカー ↗</a>
         <a href="mailto:h47296440-muse@muse.ai">公式メール：h47296440-muse@muse.ai</a>
         <a href="https://github.com/Kovex-Codespace" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://huggingface.co/Kovex-Codespace" target="_blank" rel="noopener">Hugging Face ↗</a>
