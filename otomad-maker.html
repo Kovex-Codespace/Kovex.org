@@ -265,7 +265,7 @@
   <body>
     <div class="wrap">
       <div class="titlebar">
-        <h1>音MADメーカー <span class="ver">ver.1.8</span></h1>
+        <h1>音MADメーカー <span class="ver">ver.1.9</span></h1>
         <span class="by">powered by Kovex</span>
       </div>
 
@@ -278,9 +278,10 @@
           </div>
           <div class="ctl">
             <label for="bpmRange">テンポ BPM</label>
-            <input type="range" id="bpmRange" min="60" max="200" step="1" value="140" />
-            <input type="number" id="bpmNum" min="60" max="200" step="1" value="140" />
+            <input type="range" id="bpmRange" min="30" max="300" step="0.1" value="140" />
+            <input type="number" id="bpmNum" min="30" max="300" step="0.1" value="140" />
           </div>
+          <button class="mini-btn" id="tapBtn" type="button">タップで合わせる</button>
           <div class="ctl">
             <label for="masterVol">全体音量</label>
             <input type="range" id="masterVol" min="0" max="100" step="1" value="90" />
@@ -346,7 +347,7 @@
           <span class="hint" id="midiSingleInfo" hidden style="margin:0">オンのときは全トラック対象：同じ素材でレーンを自動で増やします</span>
           <button class="btn btn-primary" id="midiApply" type="button" style="min-width:0">グリッドに並べる</button>
         </div>
-        <p class="hint">MIDIのノートを16分音符に合わせて、選んだサンプルの行へ音程つきで配置します（基準は中央のド＝C4）。同じタイミングに重なった音（和音）は、通常モードでは複数音としてそのまま配置されます。曲のテンポ（BPM）も自動で取り込みます。小節数は最大16小節まで自動で広がり、長い曲は先頭16小節分までが対象で、選んだ行の既存の音は置き換わります。配置のあと、どの行にも音のない無音小節は自動でカット（削除して詰め）されます。<strong>「単一音モード」</strong>は、素材が1つしかないときのためのモードです。オンにして「並べるサンプル」で素材を1つ選ぶと、その同じ素材を使ったレーン（行）を自動で増やし、MIDIの和音の各音や、トラック／チャンネルが異なる別楽器の音を、それぞれ別のレーンに振り分けて配置します。たとえば3音の和音なら3レーンに分かれ、メロディとベースなど楽器が2つある曲なら楽器ごとにレーンが分かれるので、素材が1つでも音が重なって埋もれず、レーンごとに音量やミュート、カットも別々に調整できます。トラック選択は無効になり、全トラック・全チャンネルが対象になります。再度並べ直すと、前回このモードで自動作成したレーンは作り直されます。</p>
+        <p class="hint">MIDIのノートを16分音符に合わせて、選んだサンプルの行へ音程つきで配置します（基準は中央のド＝C4）。同じタイミングに重なった音（和音）は、通常モードでは複数音としてそのまま配置されます。曲のテンポ（BPM）も自動で取り込みます（途中でテンポが変わる曲では、いちばん長く使われているテンポを採用します）。小節数は最大999小節まで自動で広がり、選んだ行の既存の音は置き換わります。配置のあと、どの行にも音のない無音小節は自動でカット（削除して詰め）されます。<strong>「単一音モード」</strong>は、素材が1つしかないときのためのモードです。オンにして「並べるサンプル」で素材を1つ選ぶと、その同じ素材を使ったレーン（行）を自動で増やし、MIDIの和音の各音や、トラック／チャンネルが異なる別楽器の音を、それぞれ別のレーンに振り分けて配置します。たとえば3音の和音なら3レーンに分かれ、メロディとベースなど楽器が2つある曲なら楽器ごとにレーンが分かれるので、素材が1つでも音が重なって埋もれず、レーンごとに音量やミュート、カットも別々に調整できます。トラック選択は無効になり、全トラック・全チャンネルが対象になります。再度並べ直すと、前回このモードで自動作成したレーンは作り直されます。</p>
       </section>
 
       <!-- pitch -->
@@ -362,13 +363,13 @@
 
       <!-- sequencer -->
       <section class="card" aria-label="ステップシーケンサー">
-        <h2>ステップシーケンサー <span class="h2sub">1小節＝16ステップ（16分音符）・最大16小節</span></h2>
+        <h2>ステップシーケンサー <span class="h2sub">1小節＝16ステップ（16分音符）・最大999小節（実質無制限）</span></h2>
         <div class="seq-tools">
           <div class="bar-tabs" id="barTabs" role="group" aria-label="小節の切り替え"></div>
           <button class="mini-btn" id="addBar" type="button">＋ 小節</button>
           <button class="mini-btn" id="removeBar" type="button">− 小節</button>
           <button class="mini-btn" id="cutSilentBtn" type="button">無音小節をカット</button>
-          <span class="hint" id="barCountLabel" style="margin:0">全2小節 / 最大16小節</span>
+          <span class="hint" id="barCountLabel" style="margin:0">全2小節 / 最大999小節</span>
           <div class="spacer"></div>
           <button class="mini-btn" id="followBtn" type="button" aria-pressed="true">再生に追従</button>
           <button class="mini-btn" id="demoBtn" type="button">デモを読み込む</button>
@@ -407,15 +408,15 @@
         <ol>
           <li>「素材」でBGMの曲と、切り刻みたい声や音のファイルを追加します（自分の声は「録音して追加」でも入れられます）。</li>
           <li>素材はその場でカットできます。サンプルの行やBGMの「カット」ボタンから波形を表示し、使いたい部分だけを切り取ってください（「全体に戻す」で元に戻せます）。</li>
-          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。別の音程でもう一度タップすると和音として重ねられます。音程は実際の音の高さで鳴ります（サンプルの原音の高さを自動判定して合わせているため、ドを選べば本当にドの音になります）。判定がズレているときは各行の「音程調整」で補正できます（スライダーでも数字入力でも調整でき、範囲は±36半音＝±3オクターブまで。「−1オクターブ／＋1オクターブ」ボタンやオクターブ選択で、1・2オクターブ単位の大きな調整も簡単です）。行ごとの音量・ミュート・行クリアも使えます。小節は「＋ 小節」で最大16小節まで増やせます（5小節以上の長いフレーズも置けます）。どの行にも音のない小節は「無音小節をカット」で削除して詰められます。</li>
+          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。別の音程でもう一度タップすると和音として重ねられます。音程は実際の音の高さで鳴ります（サンプルの原音の高さを自動判定して合わせているため、ドを選べば本当にドの音になります）。判定がズレているときは各行の「音程調整」で補正できます（スライダーでも数字入力でも調整でき、範囲は±36半音＝±3オクターブまで。「−1オクターブ／＋1オクターブ」ボタンやオクターブ選択で、1・2オクターブ単位の大きな調整も簡単です）。行ごとの音量・ミュート・行クリアも使えます。小節は「＋ 小節」で最大999小節まで増やせます（実質無制限なので、長い曲でもそのまま置けます）。どの行にも音のない小節は「無音小節をカット」で削除して詰められます。</li>
           <li>メロディの打ち込みが面倒なときは「MIDI読み込み」が便利です。MIDIファイルを選んで「グリッドに並べる」を押すと、ノート（和音も含みます）とテンポが自動で配置され、無音小節は自動でカットされます。素材が1つだけのときは「単一音モード」をオンにしてください。同じ素材のレーンが自動で増え、和音の各音や別楽器（別トラック／別チャンネル）の音が別々のレーンに分かれて配置されます。</li>
-          <li>「▶ 再生」でBGMと一緒に確認します。テンポ（BPM）は曲に合わせて調整してください。</li>
+          <li>「▶ 再生」でBGMと一緒に確認します。テンポ（BPM）は30〜300の範囲で0.1単位まで細かく合わせられます。BGMと合わないと感じたら、「タップで合わせる」ボタンを曲のリズムに合わせて数回タップすると、耳で聞いた速さに合わせられます。</li>
           <li>できあがったら「WAVで書き出す」で保存します。動画と合わせたい場合は、動画編集アプリでこの音声を重ねてください。</li>
         </ol>
       </section>
 
       <footer>
-        音MADメーカー powered by Kovex — ver.1.8<br />
+        音MADメーカー powered by Kovex — ver.1.9<br />
         <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex公式サイト</a>で他のサービスも公開中です。
       </footer>
     </div>
@@ -459,7 +460,31 @@
       "use strict";
       /* ================= state ================= */
       var STEPS = 16;            // steps per bar
-      var MAX_BARS = 16;
+      var MAX_BARS = 999;        // 実質無制限。ステップ配列は小節数に応じて伸ばすので、未使用ぶんは確保しない
+      var BPM_MIN = 30;
+      var BPM_MAX = 300;
+      /* BPMは0.1単位まで扱う。整数に丸めると、たとえば128.5の曲が128や129に
+         なって再生するほど少しずつずれていくため。範囲も30〜300に広げ、
+         範囲外のテンポの曲が端の値に潰れて合わなくなるのを防ぐ。 */
+      function clampBpm(v) {
+        v = parseFloat(v);
+        if (isNaN(v)) { return null; }
+        v = Math.round(v * 10) / 10;
+        if (v < BPM_MIN) { v = BPM_MIN; }
+        if (v > BPM_MAX) { v = BPM_MAX; }
+        return v;
+      }
+      /* ステップ配列は「いまの小節数ぶん」だけ用意し、小節が増えたら伸ばす */
+      function blankSteps() {
+        var a = [];
+        for (var i = 0; i < STEPS * state.bars; i++) { a.push(null); }
+        return a;
+      }
+      function ensureSteps(s) {
+        var need = STEPS * state.bars;
+        while (s.steps.length < need) { s.steps.push(null); }
+      }
+      function growAllSteps() { state.samples.forEach(ensureSteps); }
       var state = {
         bpm: 140,
         master: 0.9,
@@ -690,8 +715,7 @@
         { kind: "beep",  name: "ピッ" }
       ];
       function addSample(name, buffer, builtin, baseFreq) {
-        var steps = [];
-        for (var i = 0; i < STEPS * MAX_BARS; i++) { steps.push(null); }
+        var steps = blankSteps();
         var s = { id: nextId++, name: name, buffer: buffer, builtin: !!builtin, vol: 0.9, muted: false, steps: steps, baseFreq: baseFreq || null, tune: 0 };
         state.samples.push(s);
         return s;
@@ -1050,6 +1074,7 @@
         }
       }
       function toggleCell(s, absStep, cellEl) {
+        ensureSteps(s);
         var ps = cellPitches(s.steps[absStep]).slice();
         var at = ps.indexOf(state.curPitch);
         if (at >= 0) {
@@ -1109,6 +1134,17 @@
         drawQueue.push({ step: step, time: when });
       }
       function schedulerTick() {
+        /* タブが裏に回る・端末がスリープするなどでタイマーが大きく遅れた場合、
+           遅れたステップを一気に詰めて鳴らすとテンポが崩れて聞こえ、流れ続ける
+           BGMとも位置がずれる。過ぎたステップは飛ばし、現在時刻に合わせ直す。 */
+        if (nextTime < ctx.currentTime - stepDur()) {
+          var skip = Math.ceil((ctx.currentTime + 0.05 - nextTime) / stepDur());
+          if (skip > 0) {
+            curStep = (curStep + skip) % totalSteps();
+            nextTime += skip * stepDur();
+            drawQueue = [];
+          }
+        }
         while (nextTime < ctx.currentTime + 0.12) {
           scheduleStep(curStep, nextTime);
           nextTime += stepDur();
@@ -1384,7 +1420,7 @@
         if (!keep.length) { keep = [0]; removed = state.bars - 1; }
         state.samples.forEach(function (s) {
           var next = [];
-          for (var i = 0; i < STEPS * MAX_BARS; i++) { next.push(null); }
+          for (var i = 0; i < STEPS * keep.length; i++) { next.push(null); }
           keep.forEach(function (oldBar, newBar) {
             for (var i = 0; i < STEPS; i++) {
               next[newBar * STEPS + i] = s.steps[oldBar * STEPS + i];
@@ -1426,7 +1462,8 @@
         if (hdrLen > 6) { pos += hdrLen - 6; }
         var tpq = (division & 0x8000) || !division ? 480 : division; // SMPTE形式は480で代用
         var tracks = [];
-        var tempo = null;
+        var tempoEvents = []; // {tick, bpm} テンポ変更も含め全件集める
+        var songEnd = 0;      // 全トラックを通しての最終tick（曲の長さの目安）
         for (var t = 0; t < ntrk && pos + 8 <= bytes.length; t++) {
           if (str4() !== "MTrk") { break; }
           var len = u32();
@@ -1445,7 +1482,7 @@
               var mlen = vlq(end);
               if (meta === 0x51 && mlen === 3 && pos + 3 <= end) {
                 var us = (bytes[pos] << 16) | (bytes[pos + 1] << 8) | bytes[pos + 2];
-                if (tempo === null && us > 0) { tempo = 60000000 / us; }
+                if (us > 0) { tempoEvents.push({ tick: tick, bpm: 60000000 / us }); }
               }
               pos += mlen;
               running = 0;
@@ -1471,7 +1508,31 @@
             }
           }
           pos = end;
+          if (tick > songEnd) { songEnd = tick; }
           if (notes.length) { tracks.push({ index: t, notes: notes }); }
+        }
+        /* 代表テンポの決定：先頭のテンポだけを採ると、イントロだけ別テンポの曲や
+           途中でテンポが変わる曲で BPM が合わなくなる。集めた全テンポ変更から、
+           「いちばん長く続いたテンポ」を代表値にする。 */
+        var tempo = null;
+        if (tempoEvents.length) {
+          var maxTick = songEnd;
+          tracks.forEach(function (tr) {
+            tr.notes.forEach(function (n) { if (n.tick > maxTick) { maxTick = n.tick; } });
+          });
+          tempoEvents.sort(function (a, b) { return a.tick - b.tick; });
+          var weight = {}; // BPM(0.1刻み) -> そのテンポが続いたtick数
+          for (var ei = 0; ei < tempoEvents.length; ei++) {
+            var ev = tempoEvents[ei];
+            var until = (ei + 1 < tempoEvents.length) ? tempoEvents[ei + 1].tick : Math.max(maxTick, ev.tick + tpq);
+            var wkey = Math.round(ev.bpm * 10) / 10;
+            weight[wkey] = (weight[wkey] || 0) + Math.max(0, until - ev.tick);
+          }
+          var bestW = -1;
+          Object.keys(weight).forEach(function (k) {
+            if (weight[k] > bestW) { bestW = weight[k]; tempo = parseFloat(k); }
+          });
+          if (tempo === null) { tempo = tempoEvents[0].bpm; }
         }
         return { tpq: tpq, tempo: tempo, tracks: tracks };
       }
@@ -1524,8 +1585,7 @@
       /* 単一音モード用：元サンプルと同じ素材（同じバッファ・原音判定・
          音程調整・音量）を使うレーンを1行作り、元サンプルの直後に差し込む。 */
       function createAutoLane(source, label) {
-        var steps = [];
-        for (var i = 0; i < STEPS * MAX_BARS; i++) { steps.push(null); }
+        var steps = blankSteps();
         var lane = {
           id: nextId++, name: label, buffer: source.buffer, builtin: false,
           vol: source.vol, muted: false, steps: steps,
@@ -1543,13 +1603,16 @@
       function applyMidiTempoAndBars(maxStep) {
         if (maxStep >= 0) {
           var need = Math.min(MAX_BARS, Math.floor(maxStep / STEPS) + 1);
-          if (need > state.bars) { state.bars = need; }
+          if (need > state.bars) { state.bars = need; growAllSteps(); }
         }
         if (midiData.tempo) {
-          var bpm = Math.max(60, Math.min(200, Math.round(midiData.tempo)));
-          state.bpm = bpm;
-          document.getElementById("bpmRange").value = bpm;
-          document.getElementById("bpmNum").value = bpm;
+          // 整数に丸めたり狭い範囲に潰したりせず、0.1単位のまま取り込む
+          var bpm = clampBpm(midiData.tempo);
+          if (bpm !== null) {
+            state.bpm = bpm;
+            document.getElementById("bpmRange").value = bpm;
+            document.getElementById("bpmNum").value = bpm;
+          }
         }
       }
       function clampMidiPitch(p) {
@@ -1890,13 +1953,31 @@
         var bpmRange = document.getElementById("bpmRange");
         var bpmNum = document.getElementById("bpmNum");
         function setBpm(v) {
-          v = Math.max(60, Math.min(200, Math.round(v) || 140));
-          state.bpm = v;
-          bpmRange.value = v;
-          bpmNum.value = v;
+          var b = clampBpm(v);
+          if (b === null) { bpmRange.value = state.bpm; bpmNum.value = state.bpm; return; }
+          state.bpm = b;
+          bpmRange.value = b;
+          bpmNum.value = b;
         }
-        bpmRange.addEventListener("input", function () { setBpm(parseInt(bpmRange.value, 10)); });
-        bpmNum.addEventListener("change", function () { setBpm(parseInt(bpmNum.value, 10)); });
+        bpmRange.addEventListener("input", function () { setBpm(parseFloat(bpmRange.value)); });
+        bpmNum.addEventListener("change", function () { setBpm(parseFloat(bpmNum.value)); });
+        /* タップテンポ：曲のリズムに合わせてタップし、平均間隔からBPMを決める。
+           整数では合わせ切れない曲も、0.1単位で耳に合わせて調整できる。 */
+        var tapTimes = [];
+        document.getElementById("tapBtn").addEventListener("click", function () {
+          var now = performance.now();
+          if (tapTimes.length && now - tapTimes[tapTimes.length - 1] > 2000) { tapTimes = []; }
+          tapTimes.push(now);
+          if (tapTimes.length > 6) { tapTimes.shift(); }
+          if (tapTimes.length >= 2) {
+            var sum = 0;
+            for (var ti = 1; ti < tapTimes.length; ti++) { sum += tapTimes[ti] - tapTimes[ti - 1]; }
+            setBpm(60000 / (sum / (tapTimes.length - 1)));
+            toast("タップで BPM " + state.bpm.toFixed(1) + " に合わせました（" + tapTimes.length + "回タップ）");
+          } else {
+            toast("曲のリズムに合わせて、もう数回タップしてください");
+          }
+        });
 
         document.getElementById("masterVol").addEventListener("input", function (e) {
           state.master = e.target.value / 100;
@@ -1963,7 +2044,7 @@
         document.getElementById("pitchReset").addEventListener("click", function () { setPitch(0); });
 
         document.getElementById("addBar").addEventListener("click", function () {
-          if (state.bars < MAX_BARS) { state.bars++; renderBarTabs(); }
+          if (state.bars < MAX_BARS) { state.bars++; growAllSteps(); renderBarTabs(); }
         });
         document.getElementById("removeBar").addEventListener("click", function () {
           if (state.bars > 1) {
