@@ -259,7 +259,7 @@
   <body>
     <div class="wrap">
       <div class="titlebar">
-        <h1>音MADメーカー <span class="ver">ver.1.1</span></h1>
+        <h1>音MADメーカー <span class="ver">ver.1.2</span></h1>
         <span class="by">powered by Kovex</span>
       </div>
 
@@ -307,7 +307,7 @@
               <button class="mini-btn" id="samplePick" type="button">＋ ファイルを追加</button>
               <button class="mini-btn" id="recBtn" type="button">● 録音して追加</button>
             </div>
-            <p class="hint">音声ファイルはもちろん、動画ファイルからも音だけを取り込めます。内蔵サンプル（ボイス「あ」・キック・スネア・ハット・ピッ）は最初から入っています。追加したサンプルは下のシーケンサーに行として並びます。</p>
+            <p class="hint">音声ファイルはもちろん、動画ファイルからも音だけを取り込めます。内蔵サンプル（ボイス「あ」・キック・スネア・ハット・ピッ）は最初から入っています。追加したサンプルは下のシーケンサーに行として並びます。音程のあるサンプルは原音の高さが自動で判定され、鍵盤で選んだ音程が実際の音程で鳴ります。</p>
           </div>
         </div>
       </section>
@@ -349,7 +349,7 @@
           <button class="mini-btn" id="pitchReset" type="button">±0 に戻す</button>
         </div>
         <div class="piano" id="piano" role="group" aria-label="音程を選ぶ鍵盤"></div>
-        <p class="hint">鍵盤で音程を選んでから、下のグリッドのマスをタップするとその音程で置けます。置いたマスをもう一度タップすると消え、別の音程でタップすると置き換わります。</p>
+        <p class="hint">鍵盤で音程を選んでから、下のグリッドのマスをタップするとその音程で置けます。置いたマスをもう一度タップすると消え、別の音程でタップすると置き換わります。音程は実際の音の高さです：サンプルの原音の高さを自動で判定しているので、ドを選べば本当にド（C4）の音で鳴ります（各行の「原音：○」バッジが判定結果です）。キックなどの打楽器は音程がないため、元の音を基準に上下します。</p>
       </section>
 
       <!-- sequencer -->
@@ -397,7 +397,7 @@
         <ol>
           <li>「素材」でBGMの曲と、切り刻みたい声や音のファイルを追加します（自分の声は「録音して追加」でも入れられます）。</li>
           <li>素材はその場でカットできます。サンプルの行やBGMの「カット」ボタンから波形を表示し、使いたい部分だけを切り取ってください（「全体に戻す」で元に戻せます）。</li>
-          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。行ごとの音量・ミュート・行クリアも使えます。</li>
+          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。音程は実際の音の高さで鳴ります（サンプルの原音の高さを自動判定して合わせているため、ドを選べば本当にドの音になります）。行ごとの音量・ミュート・行クリアも使えます。</li>
           <li>メロディの打ち込みが面倒なときは「MIDI読み込み」が便利です。MIDIファイルを選んで「グリッドに並べる」を押すと、ノートとテンポが自動で配置されます。</li>
           <li>「▶ 再生」でBGMと一緒に確認します。テンポ（BPM）は曲に合わせて調整してください。</li>
           <li>できあがったら「WAVで書き出す」で保存します。動画と合わせたい場合は、動画編集アプリでこの音声を重ねてください。</li>
@@ -405,7 +405,7 @@
       </section>
 
       <footer>
-        音MADメーカー powered by Kovex — ver.1.1<br />
+        音MADメーカー powered by Kovex — ver.1.2<br />
         <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex公式サイト</a>で他のサービスも公開中です。
       </footer>
     </div>
@@ -498,6 +498,87 @@
       }
       function rateOf(p) { return Math.pow(2, p / 12); }
 
+      /* ---- 実際の音程への較正 ----
+         鍵盤の「ド」は実際のド（C4＝約261.6Hz）として鳴らす。
+         サンプルの原音の周波数（baseFreq）を判定し、選んだ音程の周波数との
+         比で再生速度を決めることで、どのサンプルでも選んだ音が本物の音程になる。
+         音程のないサンプル（打楽器など）は baseFreq が null で、従来どおり
+         原音を基準に相対的に上下する。 */
+      var C4_FREQ = 261.6255653;
+      function noteFreq(p) { return C4_FREQ * Math.pow(2, p / 12); }
+      function rateFor(s, p) {
+        if (s && s.baseFreq) {
+          var r = noteFreq(p) / s.baseFreq;
+          if (r < 0.125) { r = 0.125; }
+          if (r > 8) { r = 8; }
+          return r;
+        }
+        return rateOf(p);
+      }
+      function nearestNoteName(freq) {
+        var midi = Math.round(69 + 12 * Math.log2(freq / 440));
+        return noteName(midi - 60);
+      }
+      /* 原音の基本周波数を自己相関で推定する（55〜1200Hz）。音程が
+         はっきりしない音（ノイズ・打楽器・無音など）は null を返す。 */
+      function detectBaseFreq(buf) {
+        try {
+          var data = buf.getChannelData(0);
+          var sr = buf.sampleRate;
+          var start = Math.min(data.length - 1, Math.floor(sr * 0.03));
+          var winLen = Math.min(Math.floor(sr * 0.4), data.length - start);
+          if (winLen < 1024) { return null; }
+          var factor = Math.max(1, Math.round(sr / 8000));
+          var n = Math.floor(winLen / factor);
+          if (n < 256) { return null; }
+          var x = new Float32Array(n);
+          var i, j;
+          for (i = 0; i < n; i++) {
+            var acc = 0;
+            var base = start + i * factor;
+            for (j = 0; j < factor; j++) { acc += data[base + j]; }
+            x[i] = acc / factor;
+          }
+          var rms = 0;
+          for (i = 0; i < n; i++) { rms += x[i] * x[i]; }
+          rms = Math.sqrt(rms / n);
+          if (rms < 0.008) { return null; }
+          var dsr = sr / factor;
+          var minLag = Math.max(2, Math.floor(dsr / 1200));
+          var maxLag = Math.min(n - 2, Math.ceil(dsr / 55));
+          if (maxLag <= minLag) { return null; }
+          var corrs = new Float32Array(maxLag + 2);
+          var bestCorr = 0;
+          for (var lag = minLag; lag <= maxLag; lag++) {
+            var num = 0, e1 = 0, e2 = 0;
+            var m = n - lag;
+            for (i = 0; i < m; i++) {
+              num += x[i] * x[i + lag];
+              e1 += x[i] * x[i];
+              e2 += x[i + lag] * x[i + lag];
+            }
+            var corr = num / Math.sqrt(e1 * e2 + 1e-12);
+            corrs[lag] = corr;
+            if (corr > bestCorr) { bestCorr = corr; }
+          }
+          if (bestCorr < 0.55) { return null; }
+          // オクターブ誤判定を避けるため、ピークに近い相関が最初に立つ周期を採る
+          var bestLag = -1;
+          for (lag = minLag; lag <= maxLag; lag++) {
+            if (corrs[lag] >= bestCorr * 0.92) { bestLag = lag; break; }
+          }
+          if (bestLag < 0) { return null; }
+          var shift = 0;
+          if (bestLag > minLag && bestLag < maxLag) {
+            var denom = corrs[bestLag - 1] - 2 * corrs[bestLag] + corrs[bestLag + 1];
+            if (denom !== 0) { shift = 0.5 * (corrs[bestLag - 1] - corrs[bestLag + 1]) / denom; }
+          }
+          var freq = dsr / (bestLag + shift);
+          if (freq < 40 || freq > 1400) { return null; }
+          return freq;
+        } catch (e) { return null; }
+      }
+
       /* ================= built-in samples ================= */
       function noiseBuffer(c, dur) {
         var len = Math.floor(c.sampleRate * dur);
@@ -583,19 +664,26 @@
         { kind: "hat",   name: "ハット" },
         { kind: "beep",  name: "ピッ" }
       ];
-      function addSample(name, buffer, builtin) {
+      function addSample(name, buffer, builtin, baseFreq) {
         var steps = [];
         for (var i = 0; i < STEPS * MAX_BARS; i++) { steps.push(null); }
-        var s = { id: nextId++, name: name, buffer: buffer, builtin: !!builtin, vol: 0.9, muted: false, steps: steps };
+        var s = { id: nextId++, name: name, buffer: buffer, builtin: !!builtin, vol: 0.9, muted: false, steps: steps, baseFreq: baseFreq || null };
         state.samples.push(s);
         return s;
       }
       function loadBuiltins() {
         var jobs = BUILTINS.map(function (b) {
-          return renderBuiltin(b.kind).then(function (buf) { return { name: b.name, buf: buf }; });
+          return renderBuiltin(b.kind).then(function (buf) {
+            // 打楽器（キック・スネア・ハット）は音程なしとして原音基準のまま。
+            // ボイスは原音（約196Hz＝ソ）を判定して較正し、ピッは合成周波数が既知。
+            var bf = null;
+            if (b.kind === "voice") { bf = detectBaseFreq(buf) || 196; }
+            else if (b.kind === "beep") { bf = 1568; }
+            return { name: b.name, buf: buf, bf: bf };
+          });
         });
         return Promise.all(jobs).then(function (results) {
-          results.forEach(function (r) { addSample(r.name, r.buf, true); });
+          results.forEach(function (r) { addSample(r.name, r.buf, true, r.bf); });
           renderTracks();
         });
       }
@@ -626,7 +714,7 @@
         var done = 0, failed = 0;
         list.forEach(function (f) {
           decodeFile(f).then(function (buf) {
-            addSample(stripExt(f.name) || f.name, buf, false);
+            addSample(stripExt(f.name) || f.name, buf, false, detectBaseFreq(buf));
             done++;
           }).catch(function () { failed++; }).then(function () {
             if (done + failed === list.length) {
@@ -767,6 +855,13 @@
             bd.className = "badge"; bd.textContent = "内蔵";
             nameRow.appendChild(bd);
           }
+          if (s.baseFreq) {
+            var pb = document.createElement("span");
+            pb.className = "badge";
+            pb.textContent = "原音：" + nearestNoteName(s.baseFreq);
+            pb.title = "このサンプルの原音はおよそ" + Math.round(s.baseFreq) + "Hzです。鍵盤で選んだ音程が実際の音程で鳴るよう自動で合わせています";
+            nameRow.appendChild(pb);
+          }
           var del = document.createElement("button");
           del.type = "button"; del.className = "icon-btn"; del.textContent = "×";
           del.setAttribute("aria-label", s.name + " を削除");
@@ -856,7 +951,7 @@
         ensureCtx();
         var src = ctx.createBufferSource();
         src.buffer = s.buffer;
-        src.playbackRate.value = rateOf(pitch);
+        src.playbackRate.value = rateFor(s, pitch);
         var g = ctx.createGain();
         g.gain.value = vol;
         src.connect(g); g.connect(masterGain);
@@ -880,7 +975,7 @@
           if (v === null || v === undefined || s.muted) { return; }
           var src = ctx.createBufferSource();
           src.buffer = s.buffer;
-          src.playbackRate.value = rateOf(v);
+          src.playbackRate.value = rateFor(s, v);
           var g = ctx.createGain();
           g.gain.value = s.vol;
           src.connect(g); g.connect(masterGain);
@@ -1027,7 +1122,7 @@
         recorder = null;
         blob.arrayBuffer().then(function (ab) { return ctx.decodeAudioData(ab); }).then(function (buf) {
           recCount++;
-          addSample("録音" + recCount, buf, false);
+          addSample("録音" + recCount, buf, false, detectBaseFreq(buf));
           renderTracks();
           toast("録音をサンプルに追加しました");
         }).catch(function () {
@@ -1093,7 +1188,7 @@
               if (v === null || v === undefined || s.muted) { return; }
               var src = off.createBufferSource();
               src.buffer = s.buffer;
-              src.playbackRate.value = rateOf(v);
+              src.playbackRate.value = rateFor(s, v);
               var g = off.createGain(); g.gain.value = s.vol;
               src.connect(g); g.connect(master);
               src.start(when);
@@ -1392,7 +1487,7 @@
         var s0 = parseFloat(trimStartEl.value), s1 = parseFloat(trimEndEl.value);
         var src = ctx.createBufferSource();
         src.buffer = buf;
-        if (trimTarget.kind === "sample") { src.playbackRate.value = rateOf(state.curPitch); }
+        if (trimTarget.kind === "sample") { src.playbackRate.value = rateFor(trimTarget.sample, state.curPitch); }
         var g = ctx.createGain();
         g.gain.value = 0.9;
         src.connect(g); g.connect(masterGain);
@@ -1438,8 +1533,12 @@
           state.bgm.buffer = sliced;
         } else {
           var s = trimTarget.sample;
-          if (!s.fullBuffer) { s.fullBuffer = buf; }
+          if (!s.fullBuffer) { s.fullBuffer = buf; s.fullBaseFreq = s.baseFreq; }
           s.buffer = sliced;
+          // 切り取った範囲で原音の音程を判定し直す（判定できなければ元の判定を維持）
+          var nf = detectBaseFreq(sliced);
+          if (nf) { s.baseFreq = nf; }
+          renderTracks();
         }
         closeTrimmer();
         toast("カットしました（" + fmtSec(sliced.duration) + "）。「全体に戻す」で元に戻せます");
@@ -1450,6 +1549,8 @@
           if (state.bgm.fullBuffer) { state.bgm.buffer = state.bgm.fullBuffer; }
         } else if (trimTarget.sample.fullBuffer) {
           trimTarget.sample.buffer = trimTarget.sample.fullBuffer;
+          trimTarget.sample.baseFreq = trimTarget.sample.fullBaseFreq || null;
+          renderTracks();
         }
         closeTrimmer();
         toast("全体に戻しました");
