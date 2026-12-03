@@ -259,7 +259,7 @@
   <body>
     <div class="wrap">
       <div class="titlebar">
-        <h1>音MADメーカー <span class="ver">ver.1.2</span></h1>
+        <h1>音MADメーカー <span class="ver">ver.1.3</span></h1>
         <span class="by">powered by Kovex</span>
       </div>
 
@@ -405,7 +405,7 @@
       </section>
 
       <footer>
-        音MADメーカー powered by Kovex — ver.1.2<br />
+        音MADメーカー powered by Kovex — ver.1.3<br />
         <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex公式サイト</a>で他のサービスも公開中です。
       </footer>
     </div>
@@ -1285,7 +1285,11 @@
               pos += mlen;
               running = 0;
             } else if (status === 0xF0 || status === 0xF7) {
-              pos += vlq(end);
+              // vlq() 自身も pos を進めるため、pos += vlq(end) と書くと
+              // 進んだ分が巻き戻って読み位置がずれ、以降の解析が壊れる。
+              // 必ず一度変数で受けてから加算する。
+              var slen = vlq(end);
+              pos += slen;
               running = 0;
             } else {
               var type = status & 0xF0;
