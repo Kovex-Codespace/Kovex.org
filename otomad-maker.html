@@ -175,6 +175,7 @@
       .ttune-row { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); font-weight: 700; flex-wrap: wrap; }
       .ttune-row input[type="range"] { flex: 1 1 110px; min-height: 30px; }
       .ttune-row input[type="number"] { width: 72px; min-height: 32px; padding: 2px 6px; font-size: 12.5px; }
+      .ttune-row select { min-height: 32px; padding: 2px 6px; font-size: 12.5px; }
       .ctl[hidden] { display: none; }
       .mute-btn {
         border: 1px solid var(--line); background: transparent; border-radius: 7px; font-size: 11px; font-weight: 700;
@@ -264,7 +265,7 @@
   <body>
     <div class="wrap">
       <div class="titlebar">
-        <h1>音MADメーカー <span class="ver">ver.1.6</span></h1>
+        <h1>音MADメーカー <span class="ver">ver.1.8</span></h1>
         <span class="by">powered by Kovex</span>
       </div>
 
@@ -341,14 +342,11 @@
               <option value="12">＋1オクターブ</option>
             </select>
           </div>
-          <button class="mini-btn" id="midiSingleToggle" type="button" aria-pressed="false">単一音程モード：オフ</button>
-          <div class="ctl" id="midiSingleCtl" hidden>
-            <label for="midiSinglePitchSel">使う音程</label>
-            <select id="midiSinglePitchSel"></select>
-          </div>
+          <button class="mini-btn" id="midiSingleToggle" type="button" aria-pressed="false">単一音モード：オフ</button>
+          <span class="hint" id="midiSingleInfo" hidden style="margin:0">オンのときは全トラック対象：同じ素材でレーンを自動で増やします</span>
           <button class="btn btn-primary" id="midiApply" type="button" style="min-width:0">グリッドに並べる</button>
         </div>
-        <p class="hint">MIDIのノートを16分音符に合わせて、選んだサンプルの行へ音程つきで配置します（基準は中央のド＝C4）。同じタイミングに重なった音（和音）は、複数音としてそのまま配置されます。曲のテンポ（BPM）も自動で取り込みます。小節数は最大16小節まで自動で広がり、長い曲は先頭16小節分までが対象で、選んだ行の既存の音は置き換わります。配置のあと、どの行にも音のない無音小節は自動でカット（削除して詰め）されます。打ち込み済みのメロディをそのまま音MADにできます。「単一音程モード」をオンにすると、MIDIの音の高さは使わず、すべての音を「使う音程」で選んだ1つの音程で配置します（リズムだけをそのまま使いたいときや、音程のない素材で鳴らしたいときに便利です。和音は1つの音にまとまります）。</p>
+        <p class="hint">MIDIのノートを16分音符に合わせて、選んだサンプルの行へ音程つきで配置します（基準は中央のド＝C4）。同じタイミングに重なった音（和音）は、通常モードでは複数音としてそのまま配置されます。曲のテンポ（BPM）も自動で取り込みます。小節数は最大16小節まで自動で広がり、長い曲は先頭16小節分までが対象で、選んだ行の既存の音は置き換わります。配置のあと、どの行にも音のない無音小節は自動でカット（削除して詰め）されます。<strong>「単一音モード」</strong>は、素材が1つしかないときのためのモードです。オンにして「並べるサンプル」で素材を1つ選ぶと、その同じ素材を使ったレーン（行）を自動で増やし、MIDIの和音の各音や、トラック／チャンネルが異なる別楽器の音を、それぞれ別のレーンに振り分けて配置します。たとえば3音の和音なら3レーンに分かれ、メロディとベースなど楽器が2つある曲なら楽器ごとにレーンが分かれるので、素材が1つでも音が重なって埋もれず、レーンごとに音量やミュート、カットも別々に調整できます。トラック選択は無効になり、全トラック・全チャンネルが対象になります。再度並べ直すと、前回このモードで自動作成したレーンは作り直されます。</p>
       </section>
 
       <!-- pitch -->
@@ -359,7 +357,7 @@
           <button class="mini-btn" id="pitchReset" type="button">±0 に戻す</button>
         </div>
         <div class="piano" id="piano" role="group" aria-label="音程を選ぶ鍵盤"></div>
-        <p class="hint">鍵盤で音程を選んでから、下のグリッドのマスをタップするとその音程で置けます。別の音程を選んでもう一度タップすると、そのマスに音が追加され、和音として一緒に鳴ります（同じ音程でタップすると、その音だけ消えます）。音程は実際の音の高さです：サンプルの原音の高さを自動で判定しているので、ドを選べば本当にド（C4）の音で鳴ります（各行の「原音：○」バッジが判定結果です）。判定が実際の音とズレていると感じたら、各行の「音程調整」で補正できます。スライダーのほか、数字を直接入力しても半音単位（0.1刻み・±12半音まで）で細かく合わせられます。キックなどの打楽器は音程がないため、元の音を基準に上下します。</p>
+        <p class="hint">鍵盤で音程を選んでから、下のグリッドのマスをタップするとその音程で置けます。別の音程を選んでもう一度タップすると、そのマスに音が追加され、和音として一緒に鳴ります（同じ音程でタップすると、その音だけ消えます）。音程は実際の音の高さです：サンプルの原音の高さを自動で判定しているので、ドを選べば本当にド（C4）の音で鳴ります（各行の「原音：○」バッジが判定結果です）。判定が実際の音とズレていると感じたら、各行の「音程調整」で補正できます。スライダーのほか、数字を直接入力しても半音単位（0.1刻み・±36半音＝±3オクターブまで）で細かく合わせられます。大きく動かしたいときは「−1オクターブ／＋1オクターブ」ボタンで12半音ずつ動かしたり、「オクターブ…」の選択から−3〜＋3オクターブ（1・2オクターブ単位など）を直接選んだりでき、12半音を超える補正も簡単です。キックなどの打楽器は音程がないため、元の音を基準に上下します。</p>
       </section>
 
       <!-- sequencer -->
@@ -409,15 +407,15 @@
         <ol>
           <li>「素材」でBGMの曲と、切り刻みたい声や音のファイルを追加します（自分の声は「録音して追加」でも入れられます）。</li>
           <li>素材はその場でカットできます。サンプルの行やBGMの「カット」ボタンから波形を表示し、使いたい部分だけを切り取ってください（「全体に戻す」で元に戻せます）。</li>
-          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。別の音程でもう一度タップすると和音として重ねられます。音程は実際の音の高さで鳴ります（サンプルの原音の高さを自動判定して合わせているため、ドを選べば本当にドの音になります）。判定がズレているときは各行の「音程調整」で補正できます（スライダーでも数字入力でも調整できます）。行ごとの音量・ミュート・行クリアも使えます。小節は「＋ 小節」で最大16小節まで増やせます（5小節以上の長いフレーズも置けます）。どの行にも音のない小節は「無音小節をカット」で削除して詰められます。</li>
-          <li>メロディの打ち込みが面倒なときは「MIDI読み込み」が便利です。MIDIファイルを選んで「グリッドに並べる」を押すと、ノート（和音も含みます）とテンポが自動で配置され、無音小節は自動でカットされます。リズムだけを使いたいときは「単一音程モード」をオンにすると、すべての音を選んだ1つの音程で配置できます。</li>
+          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。別の音程でもう一度タップすると和音として重ねられます。音程は実際の音の高さで鳴ります（サンプルの原音の高さを自動判定して合わせているため、ドを選べば本当にドの音になります）。判定がズレているときは各行の「音程調整」で補正できます（スライダーでも数字入力でも調整でき、範囲は±36半音＝±3オクターブまで。「−1オクターブ／＋1オクターブ」ボタンやオクターブ選択で、1・2オクターブ単位の大きな調整も簡単です）。行ごとの音量・ミュート・行クリアも使えます。小節は「＋ 小節」で最大16小節まで増やせます（5小節以上の長いフレーズも置けます）。どの行にも音のない小節は「無音小節をカット」で削除して詰められます。</li>
+          <li>メロディの打ち込みが面倒なときは「MIDI読み込み」が便利です。MIDIファイルを選んで「グリッドに並べる」を押すと、ノート（和音も含みます）とテンポが自動で配置され、無音小節は自動でカットされます。素材が1つだけのときは「単一音モード」をオンにしてください。同じ素材のレーンが自動で増え、和音の各音や別楽器（別トラック／別チャンネル）の音が別々のレーンに分かれて配置されます。</li>
           <li>「▶ 再生」でBGMと一緒に確認します。テンポ（BPM）は曲に合わせて調整してください。</li>
           <li>できあがったら「WAVで書き出す」で保存します。動画と合わせたい場合は、動画編集アプリでこの音声を重ねてください。</li>
         </ol>
       </section>
 
       <footer>
-        音MADメーカー powered by Kovex — ver.1.6<br />
+        音MADメーカー powered by Kovex — ver.1.8<br />
         <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex公式サイト</a>で他のサービスも公開中です。
       </footer>
     </div>
@@ -519,7 +517,11 @@
       var C4_FREQ = 261.6255653;
       function noteFreq(p) { return C4_FREQ * Math.pow(2, p / 12); }
       /* 音程調整（s.tune：半音単位の補正量）。推定した原音と実際の音が
-         ズレているとき、利用者が行ごとに手動で補正できる。 */
+         ズレているとき、利用者が行ごとに手動で補正できる。
+         範囲は ±36半音（±3オクターブ）。12半音を超える補正にも対応し、
+         オクターブ単位のボタン／選択でも簡単に合わせられる。 */
+      var TUNE_MIN = -36;
+      var TUNE_MAX = 36;
       function tuneText(t) {
         return (t > 0 ? "+" : "") + t.toFixed(1) + " 半音";
       }
@@ -527,8 +529,8 @@
         var corr = s && s.tune ? rateOf(s.tune) : 1;
         if (s && s.baseFreq) {
           var r = (noteFreq(p) / s.baseFreq) * corr;
-          if (r < 0.125) { r = 0.125; }
-          if (r > 8) { r = 8; }
+          if (r < 0.03125) { r = 0.03125; }
+          if (r > 32) { r = 32; }
           return r;
         }
         return rateOf(p) * corr;
@@ -880,6 +882,12 @@
             bd.className = "badge"; bd.textContent = "内蔵";
             nameRow.appendChild(bd);
           }
+          if (s.autoLane) {
+            var ab = document.createElement("span");
+            ab.className = "badge"; ab.textContent = "単一音レーン";
+            ab.title = "単一音モードで自動作成されたレーンです。素材は元のサンプルと同じです";
+            nameRow.appendChild(ab);
+          }
           if (s.baseFreq) {
             var pb = document.createElement("span");
             pb.className = "badge";
@@ -932,40 +940,78 @@
           var tuneLabel = document.createElement("span");
           tuneLabel.textContent = "音程調整";
           var tune = document.createElement("input");
-          tune.type = "range"; tune.min = "-12"; tune.max = "12"; tune.step = "0.1";
+          tune.type = "range"; tune.min = String(TUNE_MIN); tune.max = String(TUNE_MAX); tune.step = "0.1";
           tune.value = s.tune || 0;
           tune.setAttribute("aria-label", s.name + " の音程調整");
           var tuneNum = document.createElement("input");
-          tuneNum.type = "number"; tuneNum.min = "-12"; tuneNum.max = "12"; tuneNum.step = "0.1";
+          tuneNum.type = "number"; tuneNum.min = String(TUNE_MIN); tuneNum.max = String(TUNE_MAX); tuneNum.step = "0.1";
           tuneNum.value = s.tune || 0;
           tuneNum.setAttribute("aria-label", s.name + " の音程調整（数字で入力）");
           var tuneUnit = document.createElement("span");
           tuneUnit.textContent = "半音";
+          // オクターブ単位のクイック設定：−3〜＋3オクターブを直接選べる
+          var tuneOct = document.createElement("select");
+          tuneOct.setAttribute("aria-label", s.name + " の音程調整（オクターブで設定）");
+          var octChoices = [
+            { v: "", label: "オクターブ…" },
+            { v: "-36", label: "−3オクターブ" },
+            { v: "-24", label: "−2オクターブ" },
+            { v: "-12", label: "−1オクターブ" },
+            { v: "0", label: "±0（原音）" },
+            { v: "12", label: "＋1オクターブ" },
+            { v: "24", label: "＋2オクターブ" },
+            { v: "36", label: "＋3オクターブ" }
+          ];
+          octChoices.forEach(function (c) {
+            var o = document.createElement("option");
+            o.value = c.v; o.textContent = c.label;
+            tuneOct.appendChild(o);
+          });
+          function syncOctSel() {
+            var v = s.tune || 0;
+            tuneOct.value = (v % 12 === 0 && v >= TUNE_MIN && v <= TUNE_MAX) ? String(v) : "";
+          }
           function setTune(v, fromNum) {
             v = parseFloat(v);
             if (isNaN(v)) { v = 0; }
-            if (v < -12) { v = -12; }
-            if (v > 12) { v = 12; }
+            if (v < TUNE_MIN) { v = TUNE_MIN; }
+            if (v > TUNE_MAX) { v = TUNE_MAX; }
             v = Math.round(v * 10) / 10;
             s.tune = v;
             tune.value = v;
             if (!fromNum) { tuneNum.value = v; }
+            syncOctSel();
           }
           tune.addEventListener("input", function () { setTune(tune.value, false); });
           tuneNum.addEventListener("input", function () {
             if (tuneNum.value === "" || tuneNum.value === "-" || tuneNum.value === ".") { return; }
             setTune(tuneNum.value, true);
           });
-          tuneNum.addEventListener("change", function () { tuneNum.value = s.tune; });
+          tuneNum.addEventListener("change", function () { tuneNum.value = s.tune; syncOctSel(); });
+          tuneOct.addEventListener("change", function () {
+            if (tuneOct.value !== "") { setTune(parseFloat(tuneOct.value), false); }
+          });
           var tuneReset = document.createElement("button");
           tuneReset.type = "button"; tuneReset.className = "mute-btn"; tuneReset.textContent = "0に戻す";
           tuneReset.setAttribute("aria-label", s.name + " の音程調整を0に戻す");
           tuneReset.addEventListener("click", function () { setTune(0, false); });
+          var octDown = document.createElement("button");
+          octDown.type = "button"; octDown.className = "mute-btn"; octDown.textContent = "−1オクターブ";
+          octDown.setAttribute("aria-label", s.name + " の音程調整を1オクターブ下げる");
+          octDown.addEventListener("click", function () { setTune((s.tune || 0) - 12, false); });
+          var octUp = document.createElement("button");
+          octUp.type = "button"; octUp.className = "mute-btn"; octUp.textContent = "＋1オクターブ";
+          octUp.setAttribute("aria-label", s.name + " の音程調整を1オクターブ上げる");
+          octUp.addEventListener("click", function () { setTune((s.tune || 0) + 12, false); });
+          syncOctSel();
           tuneRow.appendChild(tuneLabel);
           tuneRow.appendChild(tune);
           tuneRow.appendChild(tuneNum);
           tuneRow.appendChild(tuneUnit);
           tuneRow.appendChild(tuneReset);
+          tuneRow.appendChild(octDown);
+          tuneRow.appendChild(octUp);
+          tuneRow.appendChild(tuneOct);
           head.appendChild(tuneRow);
           row.appendChild(head);
 
@@ -1355,7 +1401,7 @@
 
       /* ================= MIDI import ================= */
       var midiData = null;
-      var midiSingle = false; // 単一音程モード：すべての音を選んだ1つの音程で配置する
+      var midiSingle = false; // 単一音モード：同じ素材でレーンを自動で増やし、和音・別楽器を別レーンに振り分ける
       function parseMidi(arrayBuffer) {
         var bytes = new Uint8Array(arrayBuffer);
         var pos = 0;
@@ -1415,7 +1461,7 @@
               if (type === 0x90 || type === 0x80) {
                 if (pos + 2 > end) { break; }
                 var note = u8(); var vel = u8();
-                if (type === 0x90 && vel > 0) { notes.push({ tick: tick, note: note }); }
+                if (type === 0x90 && vel > 0) { notes.push({ tick: tick, note: note, channel: status & 0x0F }); }
               } else if (type === 0xC0 || type === 0xD0) {
                 pos += 1;
               } else {
@@ -1475,34 +1521,26 @@
           }
         }
       }
-      function applyMidi() {
-        if (!midiData) { toast("まずMIDIファイルを選んでください"); return; }
-        var tr = midiData.tracks[parseInt(document.getElementById("midiTrackSel").value, 10) || 0];
-        var s = findSample(parseInt(document.getElementById("midiSampleSel").value, 10));
-        if (!tr || !s) { toast("並べる先のサンプルがありません"); return; }
-        var shift = parseInt(document.getElementById("midiShiftSel").value, 10) || 0;
-        var singlePitch = parseInt(document.getElementById("midiSinglePitchSel").value, 10) || 0;
-        for (var i = 0; i < s.steps.length; i++) { s.steps[i] = null; }
-        var ticksPerStep = midiData.tpq / 4;
-        var placed = 0, over = 0, maxStep = -1;
-        var sorted = tr.notes.slice().sort(function (a, b) { return a.tick - b.tick; });
-        // 同じステップに重なる音は和音としてまとめる
-        var byStep = {};
-        sorted.forEach(function (n) {
-          var st = Math.round(n.tick / ticksPerStep);
-          if (st >= STEPS * MAX_BARS) { over++; return; }
-          // 単一音程モードではMIDIの音の高さを使わず、すべて同じ音程にする
-          var pitch = midiSingle ? singlePitch : n.note - 60 + shift;
-          if (pitch > 24) { pitch = 24; }
-          if (pitch < -24) { pitch = -24; }
-          if (!byStep[st]) { byStep[st] = []; }
-          if (byStep[st].indexOf(pitch) < 0) { byStep[st].push(pitch); placed++; }
-          if (st > maxStep) { maxStep = st; }
-        });
-        Object.keys(byStep).forEach(function (k) {
-          var ps = byStep[k].slice().sort(function (a, b) { return a - b; });
-          s.steps[parseInt(k, 10)] = ps.length === 1 ? ps[0] : ps;
-        });
+      /* 単一音モード用：元サンプルと同じ素材（同じバッファ・原音判定・
+         音程調整・音量）を使うレーンを1行作り、元サンプルの直後に差し込む。 */
+      function createAutoLane(source, label) {
+        var steps = [];
+        for (var i = 0; i < STEPS * MAX_BARS; i++) { steps.push(null); }
+        var lane = {
+          id: nextId++, name: label, buffer: source.buffer, builtin: false,
+          vol: source.vol, muted: false, steps: steps,
+          baseFreq: source.baseFreq || null, tune: source.tune || 0,
+          autoLane: true, laneSourceId: source.id
+        };
+        if (source.fullBuffer) { lane.fullBuffer = source.fullBuffer; lane.fullBaseFreq = source.fullBaseFreq; }
+        var idx = state.samples.indexOf(source);
+        // 既に作られた同じ元の自動レーンの後ろに並べる
+        var insertAt = idx + 1;
+        while (insertAt < state.samples.length && state.samples[insertAt].autoLane && state.samples[insertAt].laneSourceId === source.id) { insertAt++; }
+        state.samples.splice(insertAt, 0, lane);
+        return lane;
+      }
+      function applyMidiTempoAndBars(maxStep) {
         if (maxStep >= 0) {
           var need = Math.min(MAX_BARS, Math.floor(maxStep / STEPS) + 1);
           if (need > state.bars) { state.bars = need; }
@@ -1513,12 +1551,132 @@
           document.getElementById("bpmRange").value = bpm;
           document.getElementById("bpmNum").value = bpm;
         }
+      }
+      function clampMidiPitch(p) {
+        if (p > 24) { return 24; }
+        if (p < -24) { return -24; }
+        return p;
+      }
+      function applyMidi() {
+        if (!midiData) { toast("まずMIDIファイルを選んでください"); return; }
+        var s = findSample(parseInt(document.getElementById("midiSampleSel").value, 10));
+        if (!s) { toast("並べる先のサンプルがありません"); return; }
+        var shift = parseInt(document.getElementById("midiShiftSel").value, 10) || 0;
+        var ticksPerStep = midiData.tpq / 4;
+        if (midiSingle) { applyMidiSingleMode(s, shift, ticksPerStep); return; }
+        var tr = midiData.tracks[parseInt(document.getElementById("midiTrackSel").value, 10) || 0];
+        if (!tr) { toast("並べる先のサンプルがありません"); return; }
+        for (var i = 0; i < s.steps.length; i++) { s.steps[i] = null; }
+        var placed = 0, over = 0, maxStep = -1;
+        var sorted = tr.notes.slice().sort(function (a, b) { return a.tick - b.tick; });
+        // 同じステップに重なる音は和音としてまとめる
+        var byStep = {};
+        sorted.forEach(function (n) {
+          var st = Math.round(n.tick / ticksPerStep);
+          if (st >= STEPS * MAX_BARS) { over++; return; }
+          var pitch = clampMidiPitch(n.note - 60 + shift);
+          if (!byStep[st]) { byStep[st] = []; }
+          if (byStep[st].indexOf(pitch) < 0) { byStep[st].push(pitch); placed++; }
+          if (st > maxStep) { maxStep = st; }
+        });
+        Object.keys(byStep).forEach(function (k) {
+          var ps = byStep[k].slice().sort(function (a, b) { return a - b; });
+          s.steps[parseInt(k, 10)] = ps.length === 1 ? ps[0] : ps;
+        });
+        applyMidiTempoAndBars(maxStep);
         var cut = cutSilentBars();
         setViewBar(0);
         var msg = "「" + s.name + "」の行に" + placed + "音を並べました";
-        if (midiSingle) { msg += "（単一音程モード：すべて" + pitchText(singlePitch) + "）"; }
         if (cut) { msg += "（無音小節" + cut + "つをカットしました）"; }
         if (over) { msg += "（" + MAX_BARS + "小節を超えた" + over + "音は省略しました）"; }
+        toast(msg);
+      }
+      /* 単一音モード：素材は選んだ1つだけ。全トラック・全チャンネルを対象に、
+         「楽器（トラック×チャンネル）」ごとにグループ化し、グループ内の和音は
+         同時発音数の分だけレーンを増やして1音ずつ振り分ける。
+         レーン1＝元サンプルの行、レーン2以降＝同じ素材の自動レーン。 */
+      function applyMidiSingleMode(source, shift, ticksPerStep) {
+        // 前回このモードで作った自動レーンは作り直す（増え続けないように）
+        state.samples = state.samples.filter(function (x) {
+          return !(x.autoLane && x.laneSourceId === source.id);
+        });
+        // グループ化：key = トラック番号:チャンネル
+        var groupOrder = [];
+        var groups = {}; // key -> {label, byStep:{step->[pitch]}, maxPoly, noteCount}
+        var over = 0, maxStep = -1, totalNotes = 0;
+        midiData.tracks.forEach(function (tr) {
+          tr.notes.forEach(function (n) {
+            var ch = (n.channel === undefined || n.channel === null) ? 0 : n.channel;
+            var key = tr.index + ":" + ch;
+            if (!groups[key]) {
+              groups[key] = { trackIndex: tr.index, channel: ch, byStep: {}, maxPoly: 0 };
+              groupOrder.push(key);
+            }
+            var g = groups[key];
+            var st = Math.round(n.tick / ticksPerStep);
+            if (st >= STEPS * MAX_BARS) { over++; return; }
+            var pitch = clampMidiPitch(n.note - 60 + shift);
+            if (!g.byStep[st]) { g.byStep[st] = []; }
+            if (g.byStep[st].indexOf(pitch) < 0) {
+              g.byStep[st].push(pitch);
+              totalNotes++;
+              if (g.byStep[st].length > g.maxPoly) { g.maxPoly = g.byStep[st].length; }
+            }
+            if (st > maxStep) { maxStep = st; }
+          });
+        });
+        if (!totalNotes) { toast("配置できる音がありませんでした"); renderTracks(); return; }
+        groupOrder.forEach(function (k) {
+          var g = groups[k];
+          Object.keys(g.byStep).forEach(function (sk) {
+            g.byStep[sk].sort(function (a, b) { return a - b; });
+          });
+          if (!g.maxPoly) { g.maxPoly = 1; }
+        });
+        var totalLanes = 0;
+        groupOrder.forEach(function (k) { totalLanes += groups[k].maxPoly; });
+        // レーンを用意する（先頭レーンは元サンプルの行を再利用）
+        for (var i = 0; i < source.steps.length; i++) { source.steps[i] = null; }
+        var lanes = [source];
+        var multiGroup = groupOrder.length > 1;
+        var laneNo = 1;
+        groupOrder.forEach(function (k, gi) {
+          var g = groups[k];
+          for (var v = 0; v < g.maxPoly; v++) {
+            if (gi === 0 && v === 0) { continue; }
+            laneNo++;
+            var label;
+            if (multiGroup && g.maxPoly > 1) {
+              label = source.name + "（楽器" + (gi + 1) + "・和音" + (v + 1) + "）";
+            } else if (multiGroup) {
+              label = source.name + "（楽器" + (gi + 1) + "）";
+            } else {
+              label = source.name + "（和音" + (v + 1) + "）";
+            }
+            lanes.push(createAutoLane(source, label));
+          }
+        });
+        // 各グループの各ボイスを対応レーンへ配置（1マス1音）
+        var laneIdx = 0, placed = 0;
+        groupOrder.forEach(function (k) {
+          var g = groups[k];
+          for (var v = 0; v < g.maxPoly; v++) {
+            var lane = lanes[laneIdx++];
+            if (!lane) { continue; }
+            Object.keys(g.byStep).forEach(function (sk) {
+              var ps = g.byStep[sk];
+              if (v < ps.length) { lane.steps[parseInt(sk, 10)] = ps[v]; placed++; }
+            });
+          }
+        });
+        applyMidiTempoAndBars(maxStep);
+        var cut = cutSilentBars();
+        setViewBar(0);
+        renderTracks();
+        var msg = "単一音モード：「" + source.name + "」と同じ素材で" + lanes.length + "レーンに" + placed + "音を並べました";
+        if (multiGroup) { msg += "（楽器" + groupOrder.length + "パートを振り分け）"; }
+        if (cut) { msg += "（無音小節" + cut + "つをカット）"; }
+        if (over) { msg += "（" + MAX_BARS + "小節を超えた" + over + "音は省略）"; }
         toast(msg);
       }
 
@@ -1777,21 +1935,17 @@
           e.target.value = "";
         });
         document.getElementById("midiApply").addEventListener("click", applyMidi);
-        // 単一音程モード：使う音程の選択肢（−12〜+12）を用意し、オン／オフを切り替える
-        var singleSel = document.getElementById("midiSinglePitchSel");
-        for (var sp = -12; sp <= 12; sp++) {
-          var sop = document.createElement("option");
-          sop.value = sp;
-          sop.textContent = pitchText(sp);
-          if (sp === 0) { sop.selected = true; }
-          singleSel.appendChild(sop);
-        }
+        // 単一音モード：同じ素材でレーンを自動作成するモードのオン／オフ。
+        // オン時は全トラック対象になるため、トラック選択を無効化する。
         var singleToggle = document.getElementById("midiSingleToggle");
         singleToggle.addEventListener("click", function () {
           midiSingle = !midiSingle;
           singleToggle.setAttribute("aria-pressed", midiSingle ? "true" : "false");
-          singleToggle.textContent = midiSingle ? "単一音程モード：オン" : "単一音程モード：オフ";
-          document.getElementById("midiSingleCtl").hidden = !midiSingle;
+          singleToggle.textContent = midiSingle ? "単一音モード：オン" : "単一音モード：オフ";
+          var info = document.getElementById("midiSingleInfo");
+          if (info) { info.hidden = !midiSingle; }
+          var trackSel = document.getElementById("midiTrackSel");
+          if (trackSel) { trackSel.disabled = midiSingle; }
         });
         refreshMidiTargets();
 
