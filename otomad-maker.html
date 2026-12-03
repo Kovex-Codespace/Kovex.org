@@ -176,6 +176,25 @@
       .ttune-row input[type="range"] { flex: 1 1 110px; min-height: 30px; }
       .ttune-row input[type="number"] { width: 72px; min-height: 32px; padding: 2px 6px; font-size: 12.5px; }
       .ttune-row select { min-height: 32px; padding: 2px 6px; font-size: 12.5px; }
+      input[type="text"] {
+        border: 1px solid var(--line); border-radius: 8px; background: var(--surface);
+        padding: 6px 10px; font-weight: 700; min-height: 38px; min-width: 0;
+      }
+      .bulk-tune-box { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin-bottom: 12px; background: var(--surface-2); }
+      .bulk-tune-box h3, .save-tune-box h3 { font-size: 13.5px; font-weight: 900; margin: 0 0 8px; }
+      .bulk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 12px; color: var(--muted); font-weight: 700; }
+      .bulk-row input[type="range"] { flex: 1 1 180px; min-height: 34px; }
+      .bulk-row input[type="number"] { width: 76px; min-height: 34px; }
+      .bulk-row select { min-height: 34px; }
+      .save-tune-box { border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface); }
+      .preset-list { display: grid; gap: 8px; margin-top: 10px; }
+      .preset-item {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+        border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; background: var(--surface);
+      }
+      .preset-item .pname { font-weight: 900; font-size: 13.5px; word-break: break-all; }
+      .preset-item .pmeta { font-size: 12px; color: var(--muted); font-weight: 700; }
+      .preset-item .spacer { flex: 1; }
       .ctl[hidden] { display: none; }
       .mute-btn {
         border: 1px solid var(--line); background: transparent; border-radius: 7px; font-size: 11px; font-weight: 700;
@@ -265,7 +284,7 @@
   <body>
     <div class="wrap">
       <div class="titlebar">
-        <h1>音MADメーカー <span class="ver">ver.1.9</span></h1>
+        <h1>音MADメーカー <span class="ver">ver.2.0</span></h1>
         <span class="by">powered by Kovex</span>
       </div>
 
@@ -361,6 +380,59 @@
         <p class="hint">鍵盤で音程を選んでから、下のグリッドのマスをタップするとその音程で置けます。別の音程を選んでもう一度タップすると、そのマスに音が追加され、和音として一緒に鳴ります（同じ音程でタップすると、その音だけ消えます）。音程は実際の音の高さです：サンプルの原音の高さを自動で判定しているので、ドを選べば本当にド（C4）の音で鳴ります（各行の「原音：○」バッジが判定結果です）。判定が実際の音とズレていると感じたら、各行の「音程調整」で補正できます。スライダーのほか、数字を直接入力しても半音単位（0.1刻み・±36半音＝±3オクターブまで）で細かく合わせられます。大きく動かしたいときは「−1オクターブ／＋1オクターブ」ボタンで12半音ずつ動かしたり、「オクターブ…」の選択から−3〜＋3オクターブ（1・2オクターブ単位など）を直接選んだりでき、12半音を超える補正も簡単です。キックなどの打楽器は音程がないため、元の音を基準に上下します。</p>
       </section>
 
+      <!-- tune save & bulk -->
+      <section class="card" aria-label="音程調整の保存と一括調整">
+        <h2>音程調整の保存・一括調整 <span class="h2sub">補正を保存して、その状態からすべての音をまとめて調節できます</span></h2>
+
+        <div class="bulk-tune-box">
+          <h3>すべての音を一括で音程調節</h3>
+          <div class="bulk-row">
+            <span>一括調整</span>
+            <input type="range" id="globalTuneRange" min="-36" max="36" step="0.1" value="0" aria-label="すべての音の一括音程調整" />
+            <input type="number" id="globalTuneNum" min="-36" max="36" step="0.1" value="0" aria-label="すべての音の一括音程調整（数字で入力）" />
+            <span>半音</span>
+            <button class="mute-btn" id="globalTuneReset" type="button">0に戻す</button>
+            <button class="mute-btn" id="globalOctDown" type="button">−1オクターブ</button>
+            <button class="mute-btn" id="globalOctUp" type="button">＋1オクターブ</button>
+            <select id="globalTuneOct" aria-label="一括音程調整（オクターブで設定）">
+              <option value="">オクターブ…</option>
+              <option value="-36">−3オクターブ</option>
+              <option value="-24">−2オクターブ</option>
+              <option value="-12">−1オクターブ</option>
+              <option value="0">±0（原音）</option>
+              <option value="12">＋1オクターブ</option>
+              <option value="24">＋2オクターブ</option>
+              <option value="36">＋3オクターブ</option>
+            </select>
+          </div>
+          <div class="mat-row">
+            <span class="file-name" id="globalTuneInfo">一括調整：±0.0 半音（各行の補正にそのまま上乗せされます）</span>
+          </div>
+          <div class="mat-row">
+            <button class="mini-btn" id="bakeGlobalBtn" type="button">一括調整を各行の補正に反映する</button>
+            <span class="hint" style="margin:0">反映すると一括調整は0に戻り、各行の「音程調整」に加算されます（±36半音で収まるよう調整されます）</span>
+          </div>
+          <p class="hint">各行で補正した「音程調整」はそのまま残ります。一括調整は、その補正の上に全サンプル共通で上乗せされるため、保存した補正を崩さずに全体だけを半音単位（0.1刻み・±36半音＝±3オクターブまで）で上げ下げできます。試聴・再生・WAV書き出しのすべてに反映されます。</p>
+        </div>
+
+        <div class="save-tune-box">
+          <h3>補正した音程調整を保存</h3>
+          <div class="mat-row" style="margin-top:0">
+            <input type="text" id="presetNameInput" placeholder="保存名（例：ボイス補正セット1）" aria-label="保存する補正の名前" style="flex:1 1 200px" />
+            <button class="mini-btn" id="saveTunePresetBtn" type="button">現在の補正を保存</button>
+          </div>
+          <div class="mat-row">
+            <button class="mini-btn" id="exportTuneBtn" type="button">ファイルに保存（JSON）</button>
+            <button class="mini-btn" id="importTuneBtn" type="button">ファイルから読み込む</button>
+            <span class="hint" style="margin:0">ページを閉じても残したいときは、ファイルに保存してください</span>
+          </div>
+          <div class="preset-list" id="tunePresetList">
+            <p class="hint" style="margin:0">まだ保存された補正はありません。各行の「音程調整」を合わせたら、「現在の補正を保存」を押してください。</p>
+          </div>
+          <p class="hint">保存されるのは、各サンプルの「音程調整」の値（サンプル名ごと）と一括調整の値です。保存した補正は「適用」でいつでも呼び出せ、その状態からさらに一括調整で全体を調節できます。ファイルに保存した場合は、別の日や別の端末でも「ファイルから読み込む」で同じ補正を復元できます。</p>
+        </div>
+      </section>
+
       <!-- sequencer -->
       <section class="card" aria-label="ステップシーケンサー">
         <h2>ステップシーケンサー <span class="h2sub">1小節＝16ステップ（16分音符）・最大999小節（実質無制限）</span></h2>
@@ -408,7 +480,7 @@
         <ol>
           <li>「素材」でBGMの曲と、切り刻みたい声や音のファイルを追加します（自分の声は「録音して追加」でも入れられます）。</li>
           <li>素材はその場でカットできます。サンプルの行やBGMの「カット」ボタンから波形を表示し、使いたい部分だけを切り取ってください（「全体に戻す」で元に戻せます）。</li>
-          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。別の音程でもう一度タップすると和音として重ねられます。音程は実際の音の高さで鳴ります（サンプルの原音の高さを自動判定して合わせているため、ドを選べば本当にドの音になります）。判定がズレているときは各行の「音程調整」で補正できます（スライダーでも数字入力でも調整でき、範囲は±36半音＝±3オクターブまで。「−1オクターブ／＋1オクターブ」ボタンやオクターブ選択で、1・2オクターブ単位の大きな調整も簡単です）。行ごとの音量・ミュート・行クリアも使えます。小節は「＋ 小節」で最大999小節まで増やせます（実質無制限なので、長い曲でもそのまま置けます）。どの行にも音のない小節は「無音小節をカット」で削除して詰められます。</li>
+          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。別の音程でもう一度タップすると和音として重ねられます。音程は実際の音の高さで鳴ります（サンプルの原音の高さを自動判定して合わせているため、ドを選べば本当にドの音になります）。判定がズレているときは各行の「音程調整」で補正できます（スライダーでも数字入力でも調整でき、範囲は±36半音＝±3オクターブまで。「−1オクターブ／＋1オクターブ」ボタンやオクターブ選択で、1・2オクターブ単位の大きな調整も簡単です）。行ごとの音量・ミュート・行クリアも使えます。合わせた補正は「音程調整の保存・一括調整」で名前を付けて保存でき（ファイルに保存すればページを閉じても残ります）、保存した状態のまま「一括調整」で全サンプルの音をまとめて半音単位で上げ下げできます。一括調整を各行の補正に取り込みたいときは「一括調整を各行の補正に反映する」を押してください。小節は「＋ 小節」で最大999小節まで増やせます（実質無制限なので、長い曲でもそのまま置けます）。どの行にも音のない小節は「無音小節をカット」で削除して詰められます。</li>
           <li>メロディの打ち込みが面倒なときは「MIDI読み込み」が便利です。MIDIファイルを選んで「グリッドに並べる」を押すと、ノート（和音も含みます）とテンポが自動で配置され、無音小節は自動でカットされます。素材が1つだけのときは「単一音モード」をオンにしてください。同じ素材のレーンが自動で増え、和音の各音や別楽器（別トラック／別チャンネル）の音が別々のレーンに分かれて配置されます。</li>
           <li>「▶ 再生」でBGMと一緒に確認します。テンポ（BPM）は30〜300の範囲で0.1単位まで細かく合わせられます。BGMと合わないと感じたら、「タップで合わせる」ボタンを曲のリズムに合わせて数回タップすると、耳で聞いた速さに合わせられます。</li>
           <li>できあがったら「WAVで書き出す」で保存します。動画と合わせたい場合は、動画編集アプリでこの音声を重ねてください。</li>
@@ -416,7 +488,7 @@
       </section>
 
       <footer>
-        音MADメーカー powered by Kovex — ver.1.9<br />
+        音MADメーカー powered by Kovex — ver.2.0<br />
         <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex公式サイト</a>で他のサービスも公開中です。
       </footer>
     </div>
@@ -455,6 +527,7 @@
     <input type="file" id="bgmFile" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.mp4,.webm,.mov,.m4v" hidden />
     <input type="file" id="sampleFile" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.mp4,.webm,.mov,.m4v" multiple hidden />
     <input type="file" id="midiFile" accept=".mid,.midi,audio/midi,audio/x-midi" hidden />
+    <input type="file" id="tuneFile" accept=".json,application/json" hidden />
 
     <script>
       "use strict";
@@ -494,7 +567,9 @@
         curPitch: 0,
         samples: [],             // {id,name,buffer,builtin,vol,muted,steps:[64]}
         bgm: { buffer: null, name: "", vol: 0.7, on: true },
-        repeat: 2
+        repeat: 2,
+        globalTune: 0,
+        tunePresets: []
       };
       var nextId = 1;
 
@@ -551,7 +626,8 @@
         return (t > 0 ? "+" : "") + t.toFixed(1) + " 半音";
       }
       function rateFor(s, p) {
-        var corr = s && s.tune ? rateOf(s.tune) : 1;
+        var effTune = (s && s.tune ? s.tune : 0) + (state.globalTune || 0);
+        var corr = effTune ? rateOf(effTune) : 1;
         if (s && s.baseFreq) {
           var r = (noteFreq(p) / s.baseFreq) * corr;
           if (r < 0.03125) { r = 0.03125; }
@@ -559,6 +635,168 @@
           return r;
         }
         return rateOf(p) * corr;
+      }
+      /* ---- 音程調整の保存・一括調整 ----
+         各行の補正（s.tune）はサンプルごとに保存でき、一括調整
+         （state.globalTune）は保存した補正の上に全サンプル共通で
+         上乗せされる。保存は名前付きプリセット（ページ内）と
+         JSONファイル（ダウンロード／読み込み）の両方に対応する。 */
+      function clampTune(v) {
+        v = parseFloat(v);
+        if (isNaN(v)) { return 0; }
+        v = Math.round(v * 10) / 10;
+        if (v < TUNE_MIN) { v = TUNE_MIN; }
+        if (v > TUNE_MAX) { v = TUNE_MAX; }
+        return v;
+      }
+      function tuneSnapshot(name) {
+        return {
+          name: name || "",
+          savedAt: new Date().toISOString(),
+          globalTune: state.globalTune || 0,
+          tunes: state.samples.map(function (s) {
+            return { name: s.name, tune: s.tune || 0 };
+          })
+        };
+      }
+      function applyTuneSnapshot(snap, silent) {
+        if (!snap || !Array.isArray(snap.tunes)) { return 0; }
+        var byName = {};
+        snap.tunes.forEach(function (t) {
+          if (t && typeof t.name === "string") { byName[t.name] = clampTune(t.tune); }
+        });
+        var applied = 0;
+        state.samples.forEach(function (s) {
+          if (Object.prototype.hasOwnProperty.call(byName, s.name)) {
+            s.tune = byName[s.name];
+            applied++;
+          } else if (s.autoLane) {
+            // 単一音モードの自動レーンは「元サンプル名（…）」という名前のため、元サンプルの補正を引き継ぐ
+            var keys = Object.keys(byName);
+            for (var ki = 0; ki < keys.length; ki++) {
+              if (s.name.indexOf(keys[ki] + "（") === 0) { s.tune = byName[keys[ki]]; applied++; break; }
+            }
+          }
+        });
+        setGlobalTune(typeof snap.globalTune === "number" ? snap.globalTune : 0);
+        renderTracks();
+        if (!silent) {
+          toast(applied ? "補正を適用しました（" + applied + "件のサンプル）" : "今のサンプルに一致する補正がありませんでした");
+        }
+        return applied;
+      }
+      function renderTunePresets() {
+        var list = document.getElementById("tunePresetList");
+        if (!list) { return; }
+        list.innerHTML = "";
+        if (!state.tunePresets.length) {
+          var p = document.createElement("p");
+          p.className = "hint";
+          p.style.margin = "0";
+          p.textContent = "まだ保存された補正はありません。各行の「音程調整」を合わせたら、「現在の補正を保存」を押してください。";
+          list.appendChild(p);
+          return;
+        }
+        state.tunePresets.forEach(function (preset, idx) {
+          var item = document.createElement("div");
+          item.className = "preset-item";
+          var nm = document.createElement("span");
+          nm.className = "pname"; nm.textContent = preset.name;
+          var meta = document.createElement("span");
+          meta.className = "pmeta";
+          var nonZero = preset.tunes.filter(function (t) { return t.tune; }).length;
+          var when = "";
+          try { when = new Date(preset.savedAt).toLocaleString("ja-JP"); } catch (e) {}
+          meta.textContent = preset.tunes.length + "件中 " + nonZero + "件に補正あり ／ 一括 " + tuneText(preset.globalTune || 0) + (when ? " ／ " + when : "");
+          var sp = document.createElement("span"); sp.className = "spacer";
+          var applyBtn = document.createElement("button");
+          applyBtn.type = "button"; applyBtn.className = "mini-btn"; applyBtn.textContent = "適用";
+          applyBtn.setAttribute("aria-label", preset.name + " を適用");
+          applyBtn.addEventListener("click", function () { applyTuneSnapshot(preset); });
+          var delBtn = document.createElement("button");
+          delBtn.type = "button"; delBtn.className = "mini-btn"; delBtn.textContent = "削除";
+          delBtn.setAttribute("aria-label", preset.name + " を削除");
+          delBtn.addEventListener("click", function () {
+            state.tunePresets.splice(idx, 1);
+            renderTunePresets();
+            toast("保存した補正「" + preset.name + "」を削除しました");
+          });
+          item.appendChild(nm); item.appendChild(meta); item.appendChild(sp);
+          item.appendChild(applyBtn); item.appendChild(delBtn);
+          list.appendChild(item);
+        });
+      }
+      function setGlobalTune(v) {
+        var val = clampTune(v);
+        state.globalTune = val;
+        var range = document.getElementById("globalTuneRange");
+        var num = document.getElementById("globalTuneNum");
+        var oct = document.getElementById("globalTuneOct");
+        var info = document.getElementById("globalTuneInfo");
+        if (range) { range.value = val; }
+        if (num && document.activeElement !== num) { num.value = val; }
+        if (oct) { oct.value = (val % 12 === 0 && val >= TUNE_MIN && val <= TUNE_MAX) ? String(val) : ""; }
+        if (info) { info.textContent = "一括調整：" + tuneText(val) + "（各行の補正にそのまま上乗せされます）"; }
+        return val;
+      }
+      function bakeGlobalTune() {
+        var g = state.globalTune || 0;
+        if (!g) { toast("一括調整が0のため、反映するものがありません"); return; }
+        state.samples.forEach(function (s) { s.tune = clampTune((s.tune || 0) + g); });
+        setGlobalTune(0);
+        var num = document.getElementById("globalTuneNum");
+        if (num) { num.value = 0; }
+        renderTracks();
+        toast("一括調整（" + tuneText(g) + "）を各行の補正に反映しました");
+      }
+      function exportTunesToFile() {
+        var payload = {
+          type: "otomad-tune-presets",
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          current: tuneSnapshot("現在の補正"),
+          presets: state.tunePresets
+        };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "otomad-tune-presets.json";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        toast("音程調整をファイルに保存しました");
+      }
+      function importTunesFromFile(file) {
+        file.text().then(function (text) {
+          var data;
+          try { data = JSON.parse(text); } catch (e) { data = null; }
+          if (!data || (data.type !== "otomad-tune-presets" && !data.current && !Array.isArray(data.presets) && !Array.isArray(data.tunes))) {
+            toast("音程調整のファイルとして読み取れませんでした");
+            return;
+          }
+          var count = 0;
+          if (Array.isArray(data.presets)) {
+            data.presets.forEach(function (pr) {
+              if (pr && Array.isArray(pr.tunes)) {
+                state.tunePresets.push({
+                  name: pr.name || ("読み込んだ補正 " + (state.tunePresets.length + 1)),
+                  savedAt: pr.savedAt || new Date().toISOString(),
+                  globalTune: clampTune(pr.globalTune || 0),
+                  tunes: pr.tunes.map(function (t) { return { name: String(t.name || ""), tune: clampTune(t.tune || 0) }; })
+                });
+                count++;
+              }
+            });
+          }
+          var snap = data.current || (Array.isArray(data.tunes) ? data : null);
+          if (snap) { applyTuneSnapshot(snap, true); }
+          renderTunePresets();
+          toast("ファイルを読み込みました" + (count ? "（保存済み補正 " + count + "件を追加）" : "") + (snap ? "。現在の補正にも適用しました" : ""));
+        }).catch(function () {
+          toast("ファイルを読み込めませんでした");
+        });
       }
       /* 1マスに置かれた音を取り出す。単音は数値、和音は数値の配列で保持する。 */
       function cellPitches(v) {
@@ -2042,6 +2280,53 @@
         trimModal.addEventListener("click", function (e) { if (e.target === trimModal) { closeTrimmer(); } });
 
         document.getElementById("pitchReset").addEventListener("click", function () { setPitch(0); });
+
+        // 音程調整の保存・一括調整
+        var gtRange = document.getElementById("globalTuneRange");
+        var gtNum = document.getElementById("globalTuneNum");
+        var gtOct = document.getElementById("globalTuneOct");
+        if (gtRange) { gtRange.addEventListener("input", function () { setGlobalTune(parseFloat(gtRange.value)); }); }
+        if (gtNum) {
+          gtNum.addEventListener("input", function () {
+            if (gtNum.value === "" || gtNum.value === "-" || gtNum.value === ".") { return; }
+            setGlobalTune(parseFloat(gtNum.value));
+          });
+          gtNum.addEventListener("change", function () { gtNum.value = state.globalTune; });
+        }
+        if (gtOct) { gtOct.addEventListener("change", function () { if (gtOct.value !== "") { setGlobalTune(parseFloat(gtOct.value)); if (gtNum) { gtNum.value = state.globalTune; } } }); }
+        var gtReset = document.getElementById("globalTuneReset");
+        if (gtReset) { gtReset.addEventListener("click", function () { setGlobalTune(0); if (gtNum) { gtNum.value = 0; } }); }
+        var gtDown = document.getElementById("globalOctDown");
+        if (gtDown) { gtDown.addEventListener("click", function () { setGlobalTune((state.globalTune || 0) - 12); if (gtNum) { gtNum.value = state.globalTune; } }); }
+        var gtUp = document.getElementById("globalOctUp");
+        if (gtUp) { gtUp.addEventListener("click", function () { setGlobalTune((state.globalTune || 0) + 12); if (gtNum) { gtNum.value = state.globalTune; } }); }
+        var bakeBtn = document.getElementById("bakeGlobalBtn");
+        if (bakeBtn) { bakeBtn.addEventListener("click", bakeGlobalTune); }
+        var savePresetBtn = document.getElementById("saveTunePresetBtn");
+        if (savePresetBtn) {
+          savePresetBtn.addEventListener("click", function () {
+            var nameInput = document.getElementById("presetNameInput");
+            var name = nameInput && nameInput.value ? nameInput.value.trim() : "";
+            if (!name) { name = "補正 " + (state.tunePresets.length + 1); }
+            state.tunePresets.push(tuneSnapshot(name));
+            if (nameInput) { nameInput.value = ""; }
+            renderTunePresets();
+            toast("音程調整「" + name + "」を保存しました。この状態から一括調整もできます");
+          });
+        }
+        var exportTuneBtn = document.getElementById("exportTuneBtn");
+        if (exportTuneBtn) { exportTuneBtn.addEventListener("click", exportTunesToFile); }
+        var importTuneBtn = document.getElementById("importTuneBtn");
+        var tuneFileInput = document.getElementById("tuneFile");
+        if (importTuneBtn && tuneFileInput) {
+          importTuneBtn.addEventListener("click", function () { tuneFileInput.click(); });
+          tuneFileInput.addEventListener("change", function (e) {
+            if (e.target.files && e.target.files[0]) { importTunesFromFile(e.target.files[0]); }
+            e.target.value = "";
+          });
+        }
+        setGlobalTune(0);
+        renderTunePresets();
 
         document.getElementById("addBar").addEventListener("click", function () {
           if (state.bars < MAX_BARS) { state.bars++; growAllSteps(); renderBarTabs(); }
