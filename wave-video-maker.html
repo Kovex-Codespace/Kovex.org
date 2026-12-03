@@ -71,7 +71,7 @@ footer a{color:var(--accent);font-weight:700}
 <body>
 <div class="wrap">
   <div class="titlebar">
-    <h1>波形動画メーカー <span class="ver">ver.1.0</span></h1>
+    <h1>波形動画メーカー <span class="ver">ver.1.1</span></h1>
     <span class="by">powered by Kovex</span>
     <span class="en">WAVE VIDEO MAKER — POWERED BY KOVEX</span>
   </div>
@@ -109,6 +109,8 @@ footer a{color:var(--accent);font-weight:700}
       <div class="ctl"><label for="waveStyle">波形スタイル</label>
         <select id="waveStyle"><option value="bar" selected>バー波形</option><option value="line">ライン波形</option></select></div>
       <button class="mini-btn" id="pitchToggle" type="button" aria-pressed="true">音程曲線：オン</button>
+      <div class="ctl"><label for="noiseSel">雑音除去</label>
+        <select id="noiseSel"><option value="weak">弱（小さな音も拾う）</option><option value="standard" selected>標準</option><option value="strong">強（雑音をしっかり除く）</option></select></div>
       <div class="ctl"><label for="ratioSel">画面比率</label>
         <select id="ratioSel"><option value="16:9" selected>16:9（1280×720）</option><option value="9:16">9:16（720×1280）</option><option value="1:1">1:1（960×960）</option></select></div>
     </div>
@@ -159,7 +161,7 @@ footer a{color:var(--accent);font-weight:700}
   <section class="card howto" aria-label="使い方">
     <h2>使い方</h2>
     <ol>
-      <li>音声ファイル（または音声入りの動画ファイル）をドラッグ＆ドロップするか、「ファイルを選ぶ」から読み込みます。波形と音程の解析が自動で始まります。</li>
+      <li>音声ファイル（または音声入りの動画ファイル）をドラッグ＆ドロップするか、「ファイルを選ぶ」から読み込みます。波形と音程の解析が自動で始まります。音程が雑音を拾ってしまうときは、「雑音除去」を「強」に変えると解析し直します（逆に、小さな音の音程が消えてしまうときは「弱」がおすすめです）。</li>
       <li>タイトルやアーティスト名を入力し、テーマ・文字色・波形の色を選びます。お好みで背景画像とジャケット画像も入れられます。</li>
       <li>画面比率（16:9／9:16／1:1）と波形スタイルを選び、「▶ 再生」でプレビューを確認します。再生中は現在の音程が音名（例：C4／ド）でも表示されます。</li>
       <li>問題なければ「動画を書き出す」を押します。実時間で録画が進み、終わると動画ファイルがダウンロードされます。途中で止めたいときは「書き出しをキャンセル」を押してください。</li>
@@ -167,7 +169,7 @@ footer a{color:var(--accent);font-weight:700}
     </ol>
   </section>
 
-  <footer>波形動画メーカー powered by Kovex — ver.1.0<br />
+  <footer>波形動画メーカー powered by Kovex — ver.1.1<br />
   <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex公式サイト</a>で他のサービスも公開中です。</footer>
 </div>
 <div id="toast" role="status"></div>
@@ -190,7 +192,7 @@ var state={
  buffer:null,fileName:"",duration:0,peaks:null,pitches:null,
  title:"My Song",sub:"",textColor:"#ffffff",accentColor:"#22d3ee",fontScale:1,
  theme:0,bgImg:null,jacketImg:null,dim:0.45,
- waveStyle:"bar",showPitch:true,ratio:"16:9",
+ waveStyle:"bar",showPitch:true,ratio:"16:9",noiseLevel:"standard",
  playing:false,offset:0,startedAt:0,exporting:false
 };
 var NOTE_EN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
@@ -217,41 +219,154 @@ function ensureCtx(){
 var toastTimer=null;
 function toast(m){var el=document.getElementById("toast");el.textContent=m;el.classList.add("show");if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},3400);}
 function fmt(t){if(!isFinite(t)||t<0)t=0;var m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s;}
-/* ============ pitch detection (autocorrelation) ============ */
-function detectPitchFrame(data,sr){
- var n=data.length,rms=0,i;
- for(i=0;i<n;i++)rms+=data[i]*data[i];
- rms=Math.sqrt(rms/n); if(rms<0.01)return 0;
- var minLag=Math.max(2,Math.floor(sr/1000)),maxLag=Math.min(n-2,Math.ceil(sr/60));
- if(maxLag<=minLag)return 0;
- var bestCorr=0,corrs=new Float32Array(maxLag+2),lag;
- for(lag=minLag;lag<=maxLag;lag++){
-  var num=0,e1=0,e2=0,m=n-lag;
-  for(i=0;i<m;i++){num+=data[i]*data[i+lag];e1+=data[i]*data[i];e2+=data[i+lag]*data[i+lag];}
-  var c=num/Math.sqrt(e1*e2+1e-12); corrs[lag]=c; if(c>bestCorr)bestCorr=c;
+/* ============ pitch detection (YIN + noise gating) ver.1.1 ============ */
+/* PITCH_CORE_START */
+var NOISE_PRESETS={
+ weak:{absRms:0.006,relRms:0.12,relPeak:0.015,yinThresh:0.22,fallbackCmnd:0.45,minConf:0.55,medianWin:3,minSeg:1,gapFill:2},
+ standard:{absRms:0.012,relRms:0.22,relPeak:0.03,yinThresh:0.15,fallbackCmnd:0.35,minConf:0.70,medianWin:3,minSeg:2,gapFill:2},
+ strong:{absRms:0.02,relRms:0.35,relPeak:0.05,yinThresh:0.10,fallbackCmnd:0.25,minConf:0.82,medianWin:5,minSeg:3,gapFill:1}
+};
+function getNoisePreset(k){return NOISE_PRESETS[k]||NOISE_PRESETS.standard;}
+function detectPitchFrame(data,sr,preset,stats){
+ var n=data.length,i;
+ /* preprocessing: DC offset removal + Hann window */
+ var mean=0; for(i=0;i<n;i++)mean+=data[i]; mean/=n;
+ var x=new Float32Array(n),rms=0,peak=0;
+ for(i=0;i<n;i++){
+  var d0=data[i]-mean, w=0.5-0.5*Math.cos(2*Math.PI*i/(n-1));
+  x[i]=d0*w; var a=Math.abs(d0); if(a>peak)peak=a; rms+=d0*d0;
  }
- if(bestCorr<0.55)return 0;
- var bestLag=-1;
- for(lag=minLag;lag<=maxLag;lag++){if(corrs[lag]>=bestCorr*0.92){bestLag=lag;break;}}
- if(bestLag<0)return 0;
+ rms=Math.sqrt(rms/n);
+ /* noise gate: absolute + relative (to whole-file RMS / peak) thresholds */
+ var rmsThresh=preset.absRms;
+ if(stats)rmsThresh=Math.max(rmsThresh,stats.rms*preset.relRms,stats.peak*preset.relPeak*0.5);
+ if(rms<rmsThresh||peak<=0)return 0;
+ var minLag=Math.max(2,Math.floor(sr/1000)),maxLag=Math.min(Math.floor(n/2),Math.ceil(sr/60));
+ if(maxLag<=minLag)return 0;
+ var W=n-maxLag,tau,j;
+ /* YIN difference function */
+ var d=new Float32Array(maxLag+1);
+ for(tau=1;tau<=maxLag;tau++){
+  var sum=0;
+  for(j=0;j<W;j++){var df=x[j]-x[j+tau]; sum+=df*df;}
+  d[tau]=sum;
+ }
+ /* cumulative mean normalized difference (CMND) */
+ var cmnd=new Float32Array(maxLag+1); cmnd[0]=1;
+ var run=0;
+ for(tau=1;tau<=maxLag;tau++){run+=d[tau]; cmnd[tau]=run>0?d[tau]*tau/run:1;}
+ /* pick first local minimum below threshold (suppresses octave errors);
+    otherwise fall back to the global minimum only if it is clear enough */
+ var chosen=-1;
+ for(tau=minLag;tau<maxLag;tau++){
+  if(cmnd[tau]<preset.yinThresh){
+   while(tau+1<=maxLag&&cmnd[tau+1]<cmnd[tau])tau++;
+   chosen=tau; break;
+  }
+ }
+ var bestCmnd=Infinity,bestTau=-1;
+ for(tau=minLag;tau<=maxLag;tau++){if(cmnd[tau]<bestCmnd){bestCmnd=cmnd[tau];bestTau=tau;}}
+ if(chosen<0){
+  if(bestCmnd<=preset.fallbackCmnd)chosen=bestTau; else return 0;
+ }
+ /* confidence gate: noise has weak periodicity, so reject unclear frames */
+ var conf=1-cmnd[chosen];
+ if(conf<preset.minConf)return 0;
+ /* parabolic interpolation for sub-sample period precision */
  var shift=0;
- if(bestLag>minLag&&bestLag<maxLag){var d=corrs[bestLag-1]-2*corrs[bestLag]+corrs[bestLag+1];if(d!==0)shift=0.5*(corrs[bestLag-1]-corrs[bestLag+1])/d;}
- var f=sr/(bestLag+shift);
+ if(chosen>minLag&&chosen<maxLag){
+  var den=cmnd[chosen-1]-2*cmnd[chosen]+cmnd[chosen+1];
+  if(den!==0){shift=0.5*(cmnd[chosen-1]-cmnd[chosen+1])/den; if(shift>1)shift=1; if(shift<-1)shift=-1;}
+ }
+ var f=sr/(chosen+shift);
  return (f>=50&&f<=1200)?f:0;
 }
+function fToMidiF(f){return 69+12*Math.log2(f/440);}
+function midiToF(m){return 440*Math.pow(2,(m-69)/12);}
+function medianArr(a){
+ if(!a.length)return 0;
+ var b=a.slice().sort(function(x,y){return x-y;});
+ var m=b.length>>1; return b.length%2?b[m]:(b[m-1]+b[m])/2;
+}
+function postProcessPitches(pitches,preset){
+ var n=pitches.length,out=new Float32Array(pitches),i,k;
+ /* 1) octave correction against the local median of neighbouring voiced frames */
+ for(i=0;i<n;i++){
+  if(!out[i])continue;
+  var neigh=[];
+  for(k=Math.max(0,i-3);k<Math.min(n,i+4);k++){if(k!==i&&out[k]>0)neigh.push(fToMidiF(out[k]));}
+  if(neigh.length>=2){
+   var med=medianArr(neigh),cur=fToMidiF(out[i]),diff=cur-med;
+   if(Math.abs(Math.abs(diff)-12)<=1.2){
+    var folded=diff>0?out[i]/2:out[i]*2;
+    if(Math.abs(fToMidiF(folded)-med)<Math.abs(diff))out[i]=folded;
+   }
+  }
+ }
+ /* 2) median filter in the log-frequency domain (removes isolated outliers) */
+ var win=preset.medianWin,half=win>>1,medArr=new Float32Array(out);
+ for(i=0;i<n;i++){
+  if(!out[i])continue;
+  var vals=[];
+  for(k=Math.max(0,i-half);k<Math.min(n,i+half+1);k++){if(out[k]>0)vals.push(fToMidiF(out[k]));}
+  medArr[i]=vals.length>=2?midiToF(medianArr(vals)):out[i];
+ }
+ out=medArr;
+ /* 3) drop voiced segments that are too short (treated as noise blips) */
+ var segStart=-1;
+ function flushSeg(end){
+  if(segStart>=0&&end-segStart<preset.minSeg){for(var q=segStart;q<end;q++)out[q]=0;}
+  segStart=-1;
+ }
+ for(i=0;i<n;i++){if(out[i]>0){if(segStart<0)segStart=i;}else flushSeg(i);}
+ flushSeg(n);
+ /* 4) fill very short unvoiced gaps between similar pitches (log interpolation) */
+ i=0;
+ while(i<n){
+  if(out[i]===0){
+   var gs=i; while(i<n&&out[i]===0)i++; var ge=i,gapLen=ge-gs;
+   if(gs>0&&ge<n&&gapLen<=preset.gapFill){
+    var f1=out[gs-1],f2=out[ge];
+    if(Math.abs(fToMidiF(f1)-fToMidiF(f2))<=2){
+     var m1=fToMidiF(f1),m2=fToMidiF(f2);
+     for(var g=gs;g<ge;g++){var tt=(g-gs+1)/(gapLen+1); out[g]=midiToF(m1+(m2-m1)*tt);}
+    }
+   }
+  }else i++;
+ }
+ /* 5) light smoothing where neighbouring frames are already stable */
+ var sm=new Float32Array(out);
+ for(i=1;i<n-1;i++){
+  if(out[i]>0&&out[i-1]>0&&out[i+1]>0){
+   var c0=fToMidiF(out[i]);
+   if(Math.abs(fToMidiF(out[i-1])-c0)<1&&Math.abs(fToMidiF(out[i+1])-c0)<1){
+    sm[i]=midiToF((fToMidiF(out[i-1])+2*c0+fToMidiF(out[i+1]))/4);
+   }
+  }
+ }
+ return sm;
+}
+/* PITCH_CORE_END */
 function analyze(buffer){
  var ch=buffer.getChannelData(0),sr=buffer.sampleRate,dur=buffer.duration;
+ var preset=getNoisePreset(state.noiseLevel);
+ /* whole-file stats for the relative noise gate */
+ var gPeak=0,gSum=0,i;
+ for(i=0;i<ch.length;i++){var av=Math.abs(ch[i]); if(av>gPeak)gPeak=av; gSum+=ch[i]*ch[i];}
+ var stats={peak:gPeak,rms:Math.sqrt(gSum/Math.max(1,ch.length))};
  var buckets=Math.max(200,Math.min(1600,Math.floor(dur*20)));
  var peaks=new Float32Array(buckets),per=Math.floor(ch.length/buckets);
- for(var b=0;b<buckets;b++){var mx=0,s=b*per;for(var i=0;i<per;i+=4){var v=Math.abs(ch[s+i]);if(v>mx)mx=v;}peaks[b]=mx;}
- var frames=Math.max(50,Math.min(1200,Math.floor(dur*10)));
+ for(var b=0;b<buckets;b++){var mx=0,s=b*per;for(var j=0;j<per;j+=4){var v=Math.abs(ch[s+j]);if(v>mx)mx=v;}peaks[b]=mx;}
+ var frames=Math.max(50,Math.min(1200,Math.floor(dur*20)));
  var win=2048,hop=Math.floor(ch.length/frames);
- var pitches=new Float32Array(frames),frame=new Float32Array(win),voiced=0;
+ var raw=new Float32Array(frames),frame=new Float32Array(win);
  for(var f=0;f<frames;f++){
   var st=Math.min(ch.length-win,f*hop);
-  for(var j=0;j<win;j++)frame[j]=ch[st+j]||0;
-  var p=detectPitchFrame(frame,sr); pitches[f]=p; if(p>0)voiced++;
+  for(var jj=0;jj<win;jj++)frame[jj]=ch[st+jj]||0;
+  raw[f]=detectPitchFrame(frame,sr,preset,stats);
  }
+ var pitches=postProcessPitches(raw,preset),voiced=0;
+ for(var q=0;q<frames;q++)if(pitches[q]>0)voiced++;
  return {peaks:peaks,pitches:pitches,voiced:voiced,frames:frames};
 }
 /* ============ loading ============ */
@@ -518,6 +633,14 @@ $("seekBar").addEventListener("input",function(){
 });
 $("waveStyle").addEventListener("change",function(){state.waveStyle=this.value; draw();});
 $("pitchToggle").addEventListener("click",function(){state.showPitch=!state.showPitch; this.setAttribute("aria-pressed",state.showPitch?"true":"false"); this.textContent="音程曲線："+(state.showPitch?"オン":"オフ"); draw();});
+$("noiseSel").addEventListener("change",function(){
+ state.noiseLevel=this.value;
+ if(state.buffer){
+  var a=analyze(state.buffer); state.peaks=a.peaks; state.pitches=a.pitches;
+  document.getElementById("audioInfo").textContent="長さ "+fmt(state.duration)+" ／ 音程を検出できた区間 "+a.voiced+" / "+a.frames;
+  draw(); toast("雑音除去の強さを変えて、解析し直しました");
+ }
+});
 $("ratioSel").addEventListener("change",function(){state.ratio=this.value; draw();});
 $("titleInput").addEventListener("input",function(){state.title=this.value; draw();});
 $("subInput").addEventListener("input",function(){state.sub=this.value; draw();});
