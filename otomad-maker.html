@@ -259,7 +259,7 @@
   <body>
     <div class="wrap">
       <div class="titlebar">
-        <h1>音MADメーカー <span class="ver">ver.1.3</span></h1>
+        <h1>音MADメーカー <span class="ver">ver.1.4</span></h1>
         <span class="by">powered by Kovex</span>
       </div>
 
@@ -338,7 +338,7 @@
           </div>
           <button class="btn btn-primary" id="midiApply" type="button" style="min-width:0">グリッドに並べる</button>
         </div>
-        <p class="hint">MIDIのノートを16分音符に合わせて、選んだサンプルの行へ音程つきで配置します（基準は中央のド＝C4）。曲のテンポ（BPM）も自動で取り込みます。長い曲は先頭4小節分までが対象で、選んだ行の既存の音は置き換わります。打ち込み済みのメロディをそのまま音MADにできます。</p>
+        <p class="hint">MIDIのノートを16分音符に合わせて、選んだサンプルの行へ音程つきで配置します（基準は中央のド＝C4）。曲のテンポ（BPM）も自動で取り込みます。小節数は最大16小節まで自動で広がり、長い曲は先頭16小節分までが対象で、選んだ行の既存の音は置き換わります。打ち込み済みのメロディをそのまま音MADにできます。</p>
       </section>
 
       <!-- pitch -->
@@ -354,11 +354,12 @@
 
       <!-- sequencer -->
       <section class="card" aria-label="ステップシーケンサー">
-        <h2>ステップシーケンサー <span class="h2sub">1小節＝16ステップ（16分音符）</span></h2>
+        <h2>ステップシーケンサー <span class="h2sub">1小節＝16ステップ（16分音符）・最大16小節</span></h2>
         <div class="seq-tools">
           <div class="bar-tabs" id="barTabs" role="group" aria-label="小節の切り替え"></div>
           <button class="mini-btn" id="addBar" type="button">＋ 小節</button>
           <button class="mini-btn" id="removeBar" type="button">− 小節</button>
+          <span class="hint" id="barCountLabel" style="margin:0">全2小節 / 最大16小節</span>
           <div class="spacer"></div>
           <button class="mini-btn" id="followBtn" type="button" aria-pressed="true">再生に追従</button>
           <button class="mini-btn" id="demoBtn" type="button">デモを読み込む</button>
@@ -397,7 +398,7 @@
         <ol>
           <li>「素材」でBGMの曲と、切り刻みたい声や音のファイルを追加します（自分の声は「録音して追加」でも入れられます）。</li>
           <li>素材はその場でカットできます。サンプルの行やBGMの「カット」ボタンから波形を表示し、使いたい部分だけを切り取ってください（「全体に戻す」で元に戻せます）。</li>
-          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。音程は実際の音の高さで鳴ります（サンプルの原音の高さを自動判定して合わせているため、ドを選べば本当にドの音になります）。行ごとの音量・ミュート・行クリアも使えます。</li>
+          <li>鍵盤で音程を選び、シーケンサーのマスをタップして音を置きます。音程は実際の音の高さで鳴ります（サンプルの原音の高さを自動判定して合わせているため、ドを選べば本当にドの音になります）。行ごとの音量・ミュート・行クリアも使えます。小節は「＋ 小節」で最大16小節まで増やせます（5小節以上の長いフレーズも置けます）。</li>
           <li>メロディの打ち込みが面倒なときは「MIDI読み込み」が便利です。MIDIファイルを選んで「グリッドに並べる」を押すと、ノートとテンポが自動で配置されます。</li>
           <li>「▶ 再生」でBGMと一緒に確認します。テンポ（BPM）は曲に合わせて調整してください。</li>
           <li>できあがったら「WAVで書き出す」で保存します。動画と合わせたい場合は、動画編集アプリでこの音声を重ねてください。</li>
@@ -405,7 +406,7 @@
       </section>
 
       <footer>
-        音MADメーカー powered by Kovex — ver.1.3<br />
+        音MADメーカー powered by Kovex — ver.1.4<br />
         <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex公式サイト</a>で他のサービスも公開中です。
       </footer>
     </div>
@@ -449,7 +450,7 @@
       "use strict";
       /* ================= state ================= */
       var STEPS = 16;            // steps per bar
-      var MAX_BARS = 4;
+      var MAX_BARS = 16;
       var state = {
         bpm: 140,
         master: 0.9,
@@ -812,6 +813,8 @@
         }
         document.getElementById("addBar").disabled = state.bars >= MAX_BARS;
         document.getElementById("removeBar").disabled = state.bars <= 1;
+        var barLabel = document.getElementById("barCountLabel");
+        if (barLabel) { barLabel.textContent = "全" + state.bars + "小節 / 最大" + MAX_BARS + "小節"; }
       }
       function setViewBar(bar) {
         state.viewBar = bar;
@@ -1388,7 +1391,7 @@
         }
         setViewBar(0);
         var msg = "「" + s.name + "」の行に" + placed + "音を並べました";
-        if (over) { msg += "（4小節を超えた" + over + "音は省略しました）"; }
+        if (over) { msg += "（" + MAX_BARS + "小節を超えた" + over + "音は省略しました）"; }
         toast(msg);
       }
 
