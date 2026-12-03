@@ -377,6 +377,7 @@
       <a href="media-converter.html" target="_blank" rel="noopener">メディア変換</a>
       <a href="otomad-maker.html" target="_blank" rel="noopener">音MADメーカー</a>
       <a href="wave-video-maker.html" target="_blank" rel="noopener">波形動画メーカー</a>
+      <a href="melody-to-midi.html" target="_blank" rel="noopener">MIDI変換メーカー</a>
       <a href="application.html">アプリ一覧</a>
       <a href="#opensource">AI・OSS</a>
       <a href="#works">作品</a>
@@ -501,6 +502,11 @@
           <span class="no">13</span>
           <h3>波形動画メーカー<small>WAVE VIDEO MAKER — POWERED BY KOVEX</small></h3>
           <p>音声を入れると波形と音程の曲線で見せ、タイトルや画像を重ねてそのまま動画にできるツールが <b>「波形動画メーカー powered by Kovex」</b> です。再生に同期して進む波形とピッチ曲線、現在の音程の音名表示、16:9／9:16／1:1の画面比率に対応し、書き出しもブラウザの中で完結します。<a href="wave-video-maker.html" target="_blank" rel="noopener">波形動画メーカーを開く ↗</a></p>
+        </article>
+        <article class="pillar">
+          <span class="no">14</span>
+          <h3>MIDI変換メーカー<small>MELODY TO MIDI — POWERED BY KOVEX</small></h3>
+          <p>発車メロディなどの音源を入れると、音程を解析してMIDIに変換できるツールが <b>「MIDI変換メーカー powered by Kovex」</b> です。単音／和音の2つの検出モード、感度や最小ノート長などの調整、ピアノロールでの確認、楽器プリセットつきのMIDI書き出しに対応し、変換はブラウザの中で完結します。<a href="melody-to-midi.html" target="_blank" rel="noopener">MIDI変換メーカーを開く ↗</a></p>
         </article>
       </div>
 
@@ -1194,6 +1200,54 @@
     </div>
   </section>
 
+  <!-- MELODY TO MIDI -->
+  <section id="melodytomidi" style="padding-top:8px">
+    <div class="wrap">
+      <div class="darkband">
+        <div class="sec-head" style="border-color:#39434F">
+          <div><span class="sec-num" style="color:#7DD3CE">15 — MELODY TO MIDI</span><h2>MIDI変換メーカー powered by Kovex — 発車メロディなどの音源を、MIDIに変換するツール</h2></div>
+          <p style="color:#B9C4CF">「聴いたメロディが、そのままMIDIになる。」音源を入れるだけで音程を解析し、打ち込みに使えるMIDIファイルに変換できます。ver.1.0 公開中。</p>
+        </div>
+        <style>
+          .mm-box{border:1px solid #2E3946;border-radius:14px;background:#0D1420;box-shadow:0 14px 34px rgba(0,0,0,.35);padding:18px 14px 10px}
+          .mm-box svg{width:100%;height:auto;display:block}
+          .mm-cap{color:#64748B;font-size:11px;text-align:right;padding:6px 4px 2px;font-family:"JetBrains Mono",monospace}
+        </style>
+        <div class="dark-grid">
+          <div>
+            <div class="tagrow"><span class="tag hot">● 公開中</span><span class="tag">インストール不要</span><span class="tag">無料</span></div>
+            <p style="color:#CBD5E1;margin:0;font-size:15px">MIDI変換メーカー powered by Kovex は、発車メロディをはじめとする音源ファイルを読み込むと音程を自動で解析し、標準MIDIファイル（SMF）に変換できる Kovex の作成ツールです。ファイルはサーバーへ送られず、作業はすべてブラウザの中で完結します。</p>
+            <ul class="feature-list">
+              <li><b>🎹 単音／和音の2モード検出</b><span>単音モードは自己相関とスペクトルピークの併用でメロディを追い、和音モードはスペクトルのピーク検出と倍音の抑制で、発車メロディに多い和音や重なり音を複数のノートとして拾います。</span></li>
+              <li><b>🎚️ できるだけ似せるための調整</b><span>感度、最小ノート長、ノイズゲート、音域フィルタを調整でき、短いブレの除去と同音の結合でノートを整えます。ベロシティは元の音量から反映され、BPMと量子化で拍にもそろえられます。</span></li>
+              <li><b>👀 ピアノロールで確認・聴き比べ</b><span>変換結果はピアノロールとノート一覧で確認でき、元音源と変換後ノートを再生位置つきで聴き比べられます。楽器プリセット（オルゴール／ピアノ／シンセなど）はMIDIのプログラム番号にも反映されます。</span></li>
+              <li><b>💾 標準MIDIファイルで書き出し</b><span>テンポ、プログラムチェンジ、ベロシティ、和音（同時ノート）に対応したSMFを、そのままダウンロードできます。作曲や打ち込み、音MADメーカーなどへの素材づくりに使えます。</span></li>
+            </ul>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px">
+              <a class="btn btn-light" href="melody-to-midi.html" target="_blank" rel="noopener">MIDI変換メーカーを開く →</a>
+              <a class="btn" style="background:transparent;color:#fff;border-color:#475569" href="#wavevideo">波形動画メーカーについて見る</a>
+            </div>
+          </div>
+          <div>
+            <div class="mm-box" role="img" aria-label="MIDI変換メーカーのイメージ。音符がピアノロールのノートに変換されている図">
+              <svg viewBox="0 0 320 190" aria-hidden="true">
+                <g font-family="sans-serif">
+                  <rect x="10" y="14" width="300" height="162" rx="10" fill="#101B2A" stroke="#2E3946"/>
+                  <g fill="#22D3EE"><rect x="28" y="118" width="34" height="12" rx="3"/><rect x="70" y="96" width="34" height="12" rx="3"/><rect x="112" y="74" width="34" height="12" rx="3"/><rect x="112" y="118" width="34" height="12" rx="3"/><rect x="154" y="96" width="52" height="12" rx="3"/><rect x="214" y="52" width="34" height="12" rx="3"/><rect x="214" y="96" width="34" height="12" rx="3"/><rect x="256" y="74" width="40" height="12" rx="3"/></g>
+                  <g stroke="#2E3946"><line x1="20" y1="62" x2="300" y2="62"/><line x1="20" y1="84" x2="300" y2="84"/><line x1="20" y1="106" x2="300" y2="106"/><line x1="20" y1="128" x2="300" y2="128"/><line x1="20" y1="150" x2="300" y2="150"/></g>
+                  <text x="28" y="44" fill="#FFFFFF" font-size="15" font-weight="bold">MELODY → MIDI</text>
+                  <text x="196" y="44" fill="#22D3EE" font-size="13" font-weight="bold" font-family="monospace">.mid</text>
+                </g>
+              </svg>
+              <div class="mm-cap">MELODY TO MIDI — IMAGE</div>
+            </div>
+            <p style="color:#8B98A5;font-size:13px;margin-top:14px;line-height:1.7">MIDI変換メーカーは、Kovex の「作る」を支える道具のひとつです。駅で聴いたメロディを、その場で打ち込み素材に変えられる場所として育てていきます。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- CTA -->
   <div class="wrap" style="padding-bottom:64px">
     <div class="cta-band">
@@ -1226,6 +1280,7 @@
         <a href="media-converter.html" target="_blank" rel="noopener">メディア変換 ↗</a>
         <a href="otomad-maker.html" target="_blank" rel="noopener">音MADメーカー ↗</a>
         <a href="wave-video-maker.html" target="_blank" rel="noopener">波形動画メーカー ↗</a>
+        <a href="melody-to-midi.html" target="_blank" rel="noopener">MIDI変換メーカー ↗</a>
         <a href="application.html">アプリ一覧</a>
         <a href="mailto:h47296440-muse@muse.ai">公式メール：h47296440-muse@muse.ai</a>
         <a href="https://github.com/Kovex-Codespace" target="_blank" rel="noopener">GitHub ↗</a>

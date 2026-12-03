@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<link rel="icon" href="data:," />
+<title>MIDI変換メーカー powered by Kovex</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#0d1116;--surface:#161c23;--surface2:#1e2732;--ink:#eef1f4;--muted:#98a1ac;--line:#2a333e;--accent:#ff4a1c;--teal:#2ec4b6;--cyan:#22d3ee;--danger:#e5484d;--shadow:0 10px 28px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.65;font-size:15px}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px}
+.wrap{max-width:1100px;margin:0 auto;padding:14px 14px 44px}
+.titlebar{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;padding:8px 2px 14px}
+.titlebar h1{font-size:25px;font-weight:900;margin:0}
+.titlebar .ver{font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:2px 10px}
+.titlebar .by{color:var(--muted);font-size:13px;font-weight:700}
+.titlebar .en{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card h2{font-size:16px;font-weight:900;margin:0 0 10px}
+.card h2 .sub{font-size:12px;font-weight:500;color:var(--muted);margin-left:8px}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:10px;padding:6px 14px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{border-color:var(--muted)}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;min-width:110px;font-size:16px}
+.btn[disabled]{opacity:.45;cursor:default}
+.mini-btn{border:1px solid var(--line);background:var(--surface2);border-radius:8px;padding:4px 12px;font-weight:700;font-size:13px;min-height:36px;display:inline-flex;align-items:center;gap:5px}
+.mini-btn[disabled]{opacity:.45;cursor:default}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:8px}
+.ctl{display:flex;align-items:center;gap:8px}
+.ctl label{font-size:12.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.ctl output{font-weight:900;min-width:3.6em;text-align:right;font-variant-numeric:tabular-nums}
+input[type=range]{accent-color:var(--accent);width:130px;min-height:36px}
+input[type=number]{border:1px solid var(--line);border-radius:8px;background:#0b0e12;padding:6px 8px;font-weight:700;width:5.2em}
+select{border:1px solid var(--line);border-radius:8px;background:#0b0e12;padding:6px 8px;font-weight:700}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:26px 16px;text-align:center;background:#0b0e12;transition:border-color .2s,background .2s}
+.drop.over{border-color:var(--cyan);background:#12202a}
+.drop b{font-size:17px}
+.file-name{font-size:13px;font-weight:700;word-break:break-all}
+.file-name.none{color:var(--muted);font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.roll-wrap{background:#000;border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+#roll{display:block;background:#0b0e12}
+.seek-row{display:flex;align-items:center;gap:10px;margin-top:10px}
+.seek-row input[type=range]{flex:1;width:auto}
+.time-label{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+progress{width:100%;height:14px;accent-color:var(--accent)}
+table.notes{width:100%;border-collapse:collapse;font-size:13px}
+table.notes th,table.notes td{border-bottom:1px solid var(--line);padding:4px 8px;text-align:left;font-variant-numeric:tabular-nums}
+table.notes th{color:var(--muted);font-size:12px}
+.notes-scroll{max-height:300px;overflow-y:auto}
+.howto ol{margin:0;padding-left:1.4em}.howto li{margin-bottom:5px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:8px 0 0}
+footer a{color:var(--accent);font-weight:700}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#eef1f4;color:#0d1116;font-weight:700;font-size:13.5px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.stat{font-weight:900}.stat span{color:var(--cyan)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="titlebar">
+    <h1>MIDI変換メーカー <span class="ver">ver.1.0</span></h1>
+    <span class="by">powered by Kovex</span>
+    <span class="en">MELODY TO MIDI — POWERED BY KOVEX</span>
+  </div>
+
+  <section class="card" aria-label="音源の読み込み">
+    <h2>1. 音源を入れる <span class="sub">発車メロディなどの音源を読み込むと、音程を解析してMIDIに変換します</span></h2>
+    <div class="drop" id="dropZone">
+      <b>ここに音源ファイルをドラッグ＆ドロップ</b>
+      <p class="hint" style="margin-top:4px">MP3／WAV／M4A／OGG に対応しています。動画ファイル（MP4／WebM）の音声も使えます。<br>ファイルはサーバーへ送られません。解析もMIDIづくりも、すべてお使いのブラウザの中で完結します。</p>
+      <div class="row" style="justify-content:center">
+        <button class="btn btn-primary" id="audioPick" type="button" style="min-width:0">ファイルを選ぶ</button>
+        <button class="mini-btn" id="demoBtn" type="button">デモ音源（発車メロディ風）で試す</button>
+      </div>
+    </div>
+    <div class="row">
+      <span class="file-name none" id="audioName">未選択</span>
+      <span class="hint" id="audioInfo" style="margin:0"></span>
+    </div>
+  </section>
+
+  <section class="card" aria-label="解析の設定">
+    <h2>2. 解析の設定 <span class="sub">発車メロディのような電子音は「和音モード」がおすすめです。設定を変えると自動で再解析します</span></h2>
+    <div class="row" style="margin-top:0">
+      <div class="ctl"><label for="modeSel">検出モード</label>
+        <select id="modeSel"><option value="poly" selected>和音モード（複数音）</option><option value="mono">単音モード（メロディのみ）</option></select></div>
+      <div class="ctl"><label for="sensRange">感度</label><input type="range" id="sensRange" min="10" max="95" step="1" value="45" /><output id="sensVal">45</output></div>
+      <div class="ctl"><label for="gateRange">ノイズゲート</label><input type="range" id="gateRange" min="-70" max="-15" step="1" value="-45" /><output id="gateVal">-45dB</output></div>
+      <div class="ctl"><label for="minDurRange">最小ノート長</label><input type="range" id="minDurRange" min="30" max="300" step="10" value="80" /><output id="minDurVal">80ms</output></div>
+    </div>
+    <div class="row">
+      <div class="ctl"><label for="lowSel">最低音</label><select id="lowSel"></select></div>
+      <div class="ctl"><label for="highSel">最高音</label><select id="highSel"></select></div>
+      <div class="ctl"><label for="bpmInput">BPM（量子化用）</label><input type="number" id="bpmInput" min="30" max="300" step="1" value="100" /></div>
+      <div class="ctl"><label for="quantSel">量子化</label>
+        <select id="quantSel"><option value="0" selected>なし</option><option value="8">8分音符</option><option value="16">16分音符</option><option value="8t">8分3連符</option><option value="16t">16分3連符</option></select></div>
+      <div class="ctl"><label for="instSel">楽器（MIDIプログラム）</label>
+        <select id="instSel">
+          <option value="10" selected>オルゴール（10）</option>
+          <option value="0">ピアノ（0）</option>
+          <option value="4">エレクトリックピアノ（4）</option>
+          <option value="80">シンセリード（80）</option>
+          <option value="48">ストリングス（48）</option>
+          <option value="73">フルート（73）</option>
+        </select></div>
+    </div>
+    <div class="row">
+      <button class="btn btn-primary" id="analyzeBtn" type="button" disabled>♪ 解析してMIDIに変換</button>
+      <span class="stat" id="noteStat">ノート数：<span>0</span></span>
+      <span class="hint" id="analyzeInfo" style="margin:0">音源を読み込むと解析できます。</span>
+    </div>
+    <div id="analyzeArea" hidden style="margin-top:10px"><progress id="analyzeProgress" value="0" max="100"></progress></div>
+  </section>
+
+  <section class="card" aria-label="プレビュー">
+    <h2>3. プレビュー <span class="sub">ピアノロールで変換結果を確認できます。元音源と変換後ノートの再生位置が連動します</span></h2>
+    <div class="roll-wrap"><canvas id="roll" width="1068" height="360"></canvas></div>
+    <div class="seek-row">
+      <button class="btn" id="origPlayBtn" type="button">▶ 元音源</button>
+      <button class="btn btn-primary" id="notePlayBtn" type="button">▶ 変換後ノート</button>
+      <button class="btn" id="stopBtn" type="button">■ 停止</button>
+      <input type="range" id="seekBar" min="0" max="1000" step="1" value="0" aria-label="再生位置" />
+      <span class="time-label" id="timeLabel">0:00 / 0:00</span>
+    </div>
+    <div class="notes-scroll" style="margin-top:10px">
+      <table class="notes" aria-label="ノート一覧">
+        <thead><tr><th>#</th><th>音名</th><th>MIDIノート</th><th>開始（秒）</th><th>長さ（秒）</th><th>ベロシティ</th></tr></thead>
+        <tbody id="noteTable"><tr><td colspan="6" style="color:var(--muted)">まだノートがありません。解析するとここに一覧が表示されます。</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-label="MIDIの書き出し">
+    <h2>4. MIDIを書き出す <span class="sub">標準MIDIファイル（SMF）として保存します</span></h2>
+    <div class="row" style="margin-top:0">
+      <button class="btn btn-primary" id="exportBtn" type="button" disabled>⬇ MIDIファイルを保存</button>
+      <span class="hint" id="exportInfo" style="margin:0">テンポ・プログラムチェンジ・ベロシティ・和音（同時ノート）に対応しています。</span>
+    </div>
+  </section>
+
+  <section class="card howto" aria-label="使い方">
+    <h2>使い方</h2>
+    <ol>
+      <li>発車メロディなどの音源ファイル（または音声入りの動画ファイル）をドラッグ＆ドロップするか、「ファイルを選ぶ」から読み込みます。まず試したいときは「デモ音源（発車メロディ風）」がおすすめです。</li>
+      <li>和音が鳴る音源は「和音モード」、単旋律だけの音源は「単音モード」を選びます。余計な音を拾うときは感度を下げる／ノイズゲートを上げる、短い誤検出が多いときは最小ノート長を長くすると改善します。</li>
+      <li>「解析してMIDIに変換」を押すと、約15msごとの細かい解析で音程を拾い、短いブレの除去と同音の結合（平滑化）をしてノート化します。ベロシティは元の音量から反映されます。</li>
+      <li>ピアノロールとノート一覧で結果を確認し、「▶ 変換後ノート」で聴き比べます。楽器プリセットはMIDIのプログラム番号にもそのまま反映されます。</li>
+      <li>問題なければ「MIDIファイルを保存」を押します。BPMと量子化を設定しておくと、ノートの開始位置と長さが拍にそろったMIDIになります。</li>
+    </ol>
+    <p class="hint">※ 音源の録音状態や残響によっては、元の演奏と完全に同じにはならない場合があります。設定を調整しながら何度か解析し直すのが、できるだけ似せるコツです。</p>
+  </section>
+
+  <footer>MIDI変換メーカー powered by Kovex — ver.1.0<br />
+  <a href="https://kovex-org.onrender.com" target="_blank" rel="noopener">Kovex公式サイト</a>で他のサービスも公開中です。</footer>
+</div>
+<div id="toast" role="status"></div>
+<input type="file" id="audioFile" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.m4a,.aac,.ogg,.opus,.flac,.mp4,.webm,.mov,.m4v" hidden />
+
+<script>
+"use strict";
+/*__CORE_START__*/
+/* ===== 解析・MIDI生成のコアロジック（ブラウザ／Node検証で共用） ===== */
+var NOTE_EN=["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+var NOTE_JA=["ド","ド#","レ","レ#","ミ","ファ","ファ#","ソ","ソ#","ラ","ラ#","シ"];
+function midiToFreq(m){return 440*Math.pow(2,(m-69)/12);}
+function freqToMidiFloat(f){return 69+12*Math.log2(f/440);}
+function noteName(m){var pc=((m%12)+12)%12;var oct=Math.floor(m/12)-1;return {en:NOTE_EN[pc]+oct,ja:NOTE_JA[pc]+oct,midi:m};}
+/* インプレースFFT（ビット反転あり）で magnitude スペクトルを返す */
+function fftMag(frame){
+  var n=frame.length,re=new Float64Array(n),im=new Float64Array(n),i,j,k;
+  for(i=0;i<n;i++){var w=0.5*(1-Math.cos(2*Math.PI*i/(n-1)));re[i]=frame[i]*w;}
+  for(i=1,j=0;i<n;i++){
+    var bit=n>>1;
+    for(;j&bit;bit>>=1)j^=bit;
+    j^=bit;
+    if(i<j){var tr=re[i];re[i]=re[j];re[j]=tr;var ti=im[i];im[i]=im[j];im[j]=ti;}
+  }
+  for(var len=2;len<=n;len<<=1){
+    var ang=-2*Math.PI/len,half=len>>1;
+    for(var base=0;base<n;base+=len){
+      for(k=0;k<half;k++){
+        var wr=Math.cos(ang*k),wi=Math.sin(ang*k);
+        var a=base+k,b=a+half;
+        var xr=re[b]*wr-im[b]*wi,xi=re[b]*wi+im[b]*wr;
+        re[b]=re[a]-xr;im[b]=im[a]-xi;re[a]+=xr;im[a]+=xi;
+      }
+    }
+  }
+  var mag=new Float64Array(n/2);
+  for(i=0;i<n/2;i++)mag[i]=Math.sqrt(re[i]*re[i]+im[i]*im[i]);
+  return mag;
+}
+function frameRms(frame){var s=0;for(var i=0;i<frame.length;i++)s+=frame[i]*frame[i];return Math.sqrt(s/frame.length);}
+/* 単音：自己相関＋スペクトルピーク併用 */
+function detectMono(frame,sr,minMidi,maxMidi){
+  var n=frame.length,rms=frameRms(frame);
+  if(rms<0.008)return 0;
+  var fMin=midiToFreq(minMidi),fMax=midiToFreq(maxMidi);
+  var minLag=Math.max(2,Math.floor(sr/fMax)),maxLag=Math.min(n-2,Math.ceil(sr/fMin));
+  if(maxLag<=minLag)return 0;
+  var bestCorr=0,corrs=new Float32Array(maxLag+2),lag,i;
+  for(lag=minLag;lag<=maxLag;lag++){
+    var num=0,e1=0,e2=0,m=n-lag;
+    for(i=0;i<m;i++){num+=frame[i]*frame[i+lag];e1+=frame[i]*frame[i];e2+=frame[i+lag]*frame[i+lag];}
+    var c=num/Math.sqrt(e1*e2+1e-12);corrs[lag]=c;if(c>bestCorr)bestCorr=c;
+  }
+  var fAuto=0;
+  if(bestCorr>=0.55){
+    var bestLag=-1;
+    for(lag=minLag;lag<=maxLag;lag++){if(corrs[lag]>=bestCorr*0.92){bestLag=lag;break;}}
+    if(bestLag>0){
+      var shift=0;
+      if(bestLag>minLag&&bestLag<maxLag){var d=corrs[bestLag-1]-2*corrs[bestLag]+corrs[bestLag+1];if(d!==0)shift=0.5*(corrs[bestLag-1]-corrs[bestLag+1])/d;}
+      fAuto=sr/(bestLag+shift);
+    }
+  }
+  var mag=fftMag(frame);
+  var binHz=sr/n,peakBin=-1,peakVal=0;
+  for(i=Math.max(1,Math.floor(fMin/binHz));i<Math.min(mag.length,Math.ceil(fMax/binHz));i++){
+    if(mag[i]>peakVal){peakVal=mag[i];peakBin=i;}
+  }
+  var fSpec=peakBin>0?peakBin*binHz:0;
+  var f=0;
+  if(fAuto&&fSpec){
+    var diff=Math.abs(freqToMidiFloat(fAuto)-freqToMidiFloat(fSpec));
+    f=(diff<=1.0)?fAuto:fSpec; /* 近ければ自己相関（補間つき）を優先、大きく外れたらスペクトルピーク */
+  }else f=fAuto||fSpec;
+  if(!f)return 0;
+  var midi=Math.round(freqToMidiFloat(f));
+  return (midi>=minMidi&&midi<=maxMidi)?midi:0;
+}
+/* 和音：スペクトルピーク＋倍音抑制 */
+function detectPoly(frame,sr,minMidi,maxMidi,sens){
+  var n=frame.length;
+  var mag=fftMag(frame);
+  var binHz=sr/n;
+  var loBin=Math.max(2,Math.floor(midiToFreq(minMidi)/binHz));
+  var hiBin=Math.min(mag.length-2,Math.ceil(midiToFreq(maxMidi)*1.02/binHz));
+  var maxVal=0,i;
+  for(i=loBin;i<=hiBin;i++)if(mag[i]>maxVal)maxVal=mag[i];
+  if(maxVal<=0)return [];
+  var thresh=maxVal*(1.05-sens); /* sens 0..1：高いほど拾う */
+  var peaks=[];
+  for(i=loBin+1;i<hiBin;i++){
+    if(mag[i]>thresh&&mag[i]>=mag[i-1]&&mag[i]>mag[i+1])peaks.push({bin:i,val:mag[i]});
+  }
+  peaks.sort(function(a,b){return b.val-a.val;});
+  var accepted=[];
+  for(var p=0;p<peaks.length;p++){
+    var f=peaks[p].bin*binHz,midi=Math.round(freqToMidiFloat(f));
+    if(midi<minMidi||midi>maxMidi)continue;
+    var dup=false,harm=false,q;
+    for(q=0;q<accepted.length;q++){
+      if(accepted[q].midi===midi){dup=true;break;}
+      /* 既採用の低音の倍音（2倍・3倍・4倍）で、音量が元より小さいものは抑制 */
+      var ratio=f/accepted[q].freq;
+      var r2=Math.round(ratio);
+      if(r2>=2&&r2<=4&&Math.abs(ratio-r2)<0.04&&peaks[p].val<accepted[q].val*0.75){harm=true;break;}
+    }
+    if(dup||harm)continue;
+    accepted.push({midi:midi,freq:f,val:peaks[p].val});
+    if(accepted.length>=8)break;
+  }
+  var out=accepted.map(function(a){return a.midi;});
+  out.sort(function(a,b){return a-b;});
+  return out;
+}
+/* フレーム列→ノート列（平滑化：短いブレ除去・同音の小さな隙間の結合・最小長） */
+function framesToNotes(frames,hopSec,opt){
+  /* frames: [{t, midis:[..], vel:0..1}] */
+  var minDur=opt.minDur,gapMerge=Math.max(hopSec*2,opt.gapMerge||0.07);
+  var active={},notes=[];
+  function close(midi,endT){
+    var a=active[midi];if(!a)return;delete active[midi];
+    var dur=endT-a.start;
+    if(dur>=minDur)notes.push({midi:+midi,start:a.start,dur:dur,vel:a.vel});
+  }
+  frames.forEach(function(fr){
+    var present={};
+    fr.midis.forEach(function(m){
+      present[m]=true;
+      if(!active[m])active[m]={start:fr.t,vel:fr.vel,last:fr.t};
+      else{active[m].last=fr.t;if(fr.vel>active[m].vel)active[m].vel=fr.vel;}
+    });
+    Object.keys(active).forEach(function(m){
+      if(!present[m]&&(fr.t-active[m].last)>gapMerge)close(m,active[m].last+hopSec);
+    });
+  });
+  var lastT=frames.length?frames[frames.length-1].t+hopSec:0;
+  Object.keys(active).forEach(function(m){close(m,active[m].last+hopSec>lastT?lastT:active[m].last+hopSec);});
+  notes.sort(function(a,b){return a.start-b.start||a.midi-b.midi;});
+  return notes;
+}
+function quantizeNotes(notes,bpm,quant){
+  if(!quant||quant==="0")return notes;
+  var beat=60/bpm,grid;
+  if(quant==="8")grid=beat/2;else if(quant==="16")grid=beat/4;
+  else if(quant==="8t")grid=beat/3;else if(quant==="16t")grid=beat/6;
+  else return notes;
+  return notes.map(function(nt){
+    var s=Math.round(nt.start/grid)*grid;
+    var e=Math.round((nt.start+nt.dur)/grid)*grid;
+    if(e<=s)e=s+grid;
+    return {midi:nt.midi,start:s,dur:e-s,vel:nt.vel};
+  });
+}
+function vlq(v){var buf=[v&0x7f];v>>=7;while(v>0){buf.unshift((v&0x7f)|0x80);v>>=7;}return buf;}
+function buildMidi(notes,opt){
+  var ppq=480,bpm=opt.bpm||100,program=(opt.program==null?10:opt.program);
+  var mpq=Math.round(60000000/bpm);
+  var evs=[];
+  evs.push({tick:0,ord:0,bytes:[0xff,0x51,0x03,(mpq>>16)&0xff,(mpq>>8)&0xff,mpq&0xff]});
+  evs.push({tick:0,ord:1,bytes:[0xc0,program&0x7f]});
+  notes.forEach(function(nt){
+    var st=Math.round(nt.start*ppq*bpm/60);
+    var en=Math.round((nt.start+nt.dur)*ppq*bpm/60);
+    var vel=Math.max(1,Math.min(127,Math.round(nt.vel*127)));
+    evs.push({tick:st,ord:3,bytes:[0x90,nt.midi&0x7f,vel]});
+    evs.push({tick:Math.max(en,st+1),ord:2,bytes:[0x80,nt.midi&0x7f,0]});
+  });
+  evs.sort(function(a,b){return a.tick-b.tick||a.ord-b.ord;});
+  var track=[],last=0;
+  evs.forEach(function(ev){
+    var d=ev.tick-last;last=ev.tick;
+    track=track.concat(vlq(Math.max(0,d)),ev.bytes);
+  });
+  track=track.concat([0x00,0xff,0x2f,0x00]);
+  var bytes=[0x4d,0x54,0x68,0x64,0,0,0,6,0,0,0,1,(ppq>>8)&0xff,ppq&0xff,
+             0x4d,0x54,0x72,0x6b,(track.length>>>24)&0xff,(track.length>>>16)&0xff,(track.length>>>8)&0xff,track.length&0xff].concat(track);
+  return new Uint8Array(bytes);
+}
+function parseMidiNotes(bytes){
+  /* 検証用：SMFを読み、ノートオン/オフ・テンポ・プログラムを返す */
+  function u32(o){return ((bytes[o]<<24)|(bytes[o+1]<<16)|(bytes[o+2]<<8)|bytes[o+3])>>>0;}
+  function u16(o){return (bytes[o]<<8)|bytes[o+1];}
+  var ppq=u16(12),pos=14,notes=[],tempo=null,program=null;
+  var fmt=u16(10),ntrk=u16(10+2-2+2); /* header: format@10? see below */
+  /* header layout: MThd(4) len(4) format(2) ntrk(2) div(2) => format at 8, ntrk 10, div 12 */
+  fmt=u16(8);ntrk=u16(10);ppq=u16(12);
+  pos=14;
+  for(var t=0;t<ntrk;t++){
+    var len=u32(pos+4),p=pos+8,end=p+len,tick=0,active={};
+    var status=0;
+    function readVlq(){var v=0;while(true){var b=bytes[p++];v=(v<<7)|(b&0x7f);if(!(b&0x80))break;}return v;}
+    while(p<end){
+      tick+=readVlq();
+      var b=bytes[p];
+      if(b&0x80){status=b;p++;}
+      if(status===0xff){
+        var type=bytes[p++];var ml=readVlq();
+        if(type===0x51)tempo=(bytes[p]<<16)|(bytes[p+1]<<8)|bytes[p+2];
+        p+=ml;
+        if(type===0x2f)break;
+      }else if(status===0xf0||status===0xf7){var sl=readVlq();p+=sl;}
+      else{
+        var hi=status&0xf0;
+        if(hi===0xc0||hi===0xd0){var d1=bytes[p++];if(hi===0xc0)program=d1;if(hi===0xd0)p++;}
+        else{
+          var n1=bytes[p++],n2=bytes[p++];
+          if(hi===0x90&&n2>0)active[n1]={tick:tick,vel:n2};
+          else if(hi===0x80||(hi===0x90&&n2===0)){
+            if(active[n1]){notes.push({midi:n1,startTick:active[n1].tick,durTick:tick-active[n1].tick,vel:active[n1].vel});delete active[n1];}
+          }
+        }
+      }
+    }
+    pos=end;
+  }
+  notes.sort(function(a,b){return a.startTick-b.startTick||a.midi-b.midi;});
+  return {notes:notes,tempo:tempo,program:program,ppq:ppq,format:fmt};
+}
+/*__CORE_END__*/
+</script>
+<script>
+"use strict";
+function $(id){return document.getElementById(id);}
+var AC=window.AudioContext||window.webkitAudioContext;
+var actx=null,master=null;
+function ensureCtx(){if(!actx){actx=new AC();master=actx.createGain();master.gain.value=0.9;master.connect(actx.destination);}if(actx.state==="suspended")actx.resume();return actx;}
+var toastTimer=null;
+function toast(m){var el=$("toast");el.textContent=m;el.classList.add("show");if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},3400);}
+function fmt(t){if(!isFinite(t)||t<0)t=0;var m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+(s<10?"0":"")+s;}
+var state={buffer:null,fileName:"",baseName:"melody",duration:0,notes:[],playing:null,offset:0,startedAt:0,playMode:null,scheduled:[]};
+/* note range selects */
+(function(){
+  var low=$("lowSel"),high=$("highSel");
+  for(var m=24;m<=96;m++){var nm=noteName(m);low.add(new Option(nm.en+"（"+nm.ja+"）",m));high.add(new Option(nm.en+"（"+nm.ja+"）",m));}
+  low.value="36";high.value="96";
+})();
+function settings(){
+  return {mode:$("modeSel").value,sens:$("sensRange").value/100,gateDb:+$("gateRange").value,
+    minDur:$("minDurRange").value/1000,low:+$("lowSel").value,high:+$("highSel").value,
+    bpm:Math.max(30,Math.min(300,+$("bpmInput").value||100)),quant:$("quantSel").value,program:+$("instSel").value};
+}
+/* ===== load ===== */
+function setBuffer(buf,name,base){
+  stopAll();state.buffer=buf;state.fileName=name;state.baseName=base||"melody";state.duration=buf.duration;state.offset=0;state.notes=[];
+  var nm=$("audioName");nm.textContent=name;nm.classList.remove("none");
+  $("audioInfo").textContent="長さ "+fmt(buf.duration)+" ／ サンプルレート "+buf.sampleRate+"Hz";
+  $("analyzeBtn").disabled=false;$("analyzeInfo").textContent="「解析してMIDIに変換」を押してください。";
+  drawRoll();updateTable();updateTimeUI();
+}
+function loadAudioFile(file){
+  ensureCtx();
+  file.arrayBuffer().then(function(ab){return actx.decodeAudioData(ab);}).then(function(buf){
+    setBuffer(buf,file.name,file.name.replace(/\.[^.]+$/,""));
+    toast("音源を読み込みました");
+  }).catch(function(){toast("そのファイルは読み込めませんでした（対応していない形式の可能性があります）");});
+}
+/* デモ：発車メロディ風（電子音の和音つき短いフレーズを合成） */
+function loadDemo(){
+  ensureCtx();
+  var sr=44100,seq=[
+    {t:0.0,notes:[76,83],d:0.42},{t:0.45,notes:[79,83],d:0.42},{t:0.9,notes:[81,88],d:0.42},
+    {t:1.35,notes:[79,86],d:0.42},{t:1.8,notes:[76,83],d:0.85},{t:2.7,notes:[72,79],d:0.42},
+    {t:3.15,notes:[74,81],d:0.42},{t:3.6,notes:[76,83],d:1.1}];
+  var dur=5.0,off=new OfflineAudioContext(1,sr*dur,sr);
+  seq.forEach(function(ev){
+    ev.notes.forEach(function(m){
+      var f=midiToFreq(m);
+      [1,2].forEach(function(h){
+        var o=off.createOscillator();o.type="sine";o.frequency.value=f*h;
+        var g=off.createGain();var peak=h===1?0.32:0.07;
+        g.gain.setValueAtTime(0,ev.t);g.gain.linearRampToValueAtTime(peak,ev.t+0.015);
+        g.gain.exponentialRampToValueAtTime(0.001,ev.t+ev.d);
+        o.connect(g);g.connect(off.destination);o.start(ev.t);o.stop(ev.t+ev.d+0.05);
+      });
+    });
+  });
+  off.startRendering().then(function(buf){
+    setBuffer(buf,"デモ音源（発車メロディ風）","departure-melody-demo");
+    toast("デモ音源を読み込みました。そのまま解析してお試しください");
+  });
+}
+/* ===== analyze ===== */
+function analyze(){
+  if(!state.buffer)return;
+  var st=settings();
+  var buf=state.buffer,sr=buf.sampleRate;
+  var ch0=buf.getChannelData(0),ch1=buf.numberOfChannels>1?buf.getChannelData(1):null;
+  var win=4096,hop=Math.round(sr*0.015);
+  var gate=Math.pow(10,st.gateDb/20);
+  var frames=[],frame=new Float32Array(win);
+  var total=Math.max(1,Math.floor((ch0.length-win)/hop));
+  $("analyzeArea").hidden=false;
+  var idx=0;
+  function chunk(){
+    var end=Math.min(total,idx+120);
+    for(;idx<end;idx++){
+      var s=idx*hop;
+      for(var j=0;j<win;j++){var v=ch0[s+j]||0;if(ch1)v=(v+(ch1[s+j]||0))/2;frame[j]=v;}
+      var rms=frameRms(frame);
+      var t=s/sr;
+      if(rms<gate){frames.push({t:t,midis:[],vel:0});continue;}
+      var vel=Math.max(0.15,Math.min(1,rms*1.6));
+      if(st.mode==="mono"){var m=detectMono(frame,sr,st.low,st.high);frames.push({t:t,midis:m?[m]:[],vel:vel});}
+      else frames.push({t:t,midis:detectPoly(frame,sr,st.low,st.high,st.sens),vel:vel});
+    }
+    $("analyzeProgress").value=Math.round(idx/total*100);
+    if(idx<total){setTimeout(chunk,0);return;}
+    var notes=framesToNotes(frames,hop/sr,{minDur:st.minDur,gapMerge:0.07});
+    notes=quantizeNotes(notes,st.bpm,st.quant);
+    state.notes=notes;
+    $("analyzeArea").hidden=true;
+    $("noteStat").innerHTML="ノート数：<span>"+notes.length+"</span>";
+    $("analyzeInfo").textContent="解析が終わりました。モード："+(st.mode==="poly"?"和音":"単音")+"／BPM "+st.bpm+"／量子化 "+(st.quant==="0"?"なし":st.quant);
+    $("exportBtn").disabled=notes.length===0;
+    drawRoll();updateTable();updateTimeUI();
+    toast("解析が終わりました："+notes.length+" ノート");
+  }
+  chunk();
+}
+/* ===== piano roll ===== */
+var roll=$("roll"),rctx=roll.getContext("2d");
+function rollGeom(){
+  var dur=Math.max(state.duration,1);
+  var lo=127,hi=0;
+  state.notes.forEach(function(n){if(n.midi<lo)lo=n.midi;if(n.midi>hi)hi=n.midi;});
+  if(hi<lo){lo=48;hi=84;}
+  lo=Math.max(0,lo-3);hi=Math.min(127,hi+3);
+  return {dur:dur,lo:lo,hi:hi,W:roll.width,H:roll.height,pxPerSec:roll.width/dur,rowH:roll.height/(hi-lo+1)};
+}
+function drawRoll(){
+  var g=rollGeom(),c=rctx,W=g.W,H=g.H;
+  c.fillStyle="#0b0e12";c.fillRect(0,0,W,H);
+  for(var m=g.lo;m<=g.hi;m++){
+    var y=H-(m-g.lo+1)*g.rowH;
+    var pc=m%12,isBlack=(pc===1||pc===3||pc===6||pc===8||pc===10);
+    c.fillStyle=(pc===0)?"#16202b":(isBlack?"#0e141b":"#0b0e12");
+    c.fillRect(0,y,W,g.rowH);
+    c.strokeStyle="#1d2835";c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke();
+    if(m%12===0){c.fillStyle="#98a1ac";c.font="10px 'JetBrains Mono',monospace";c.fillText(noteName(m).en,4,y+g.rowH-3);}
+  }
+  var sec;
+  c.strokeStyle="#223041";
+  for(sec=0;sec<=g.dur;sec++){var x=sec*g.pxPerSec;c.beginPath();c.moveTo(x,0);c.lineTo(x,H);c.stroke();}
+  state.notes.forEach(function(n){
+    var x=n.start*g.pxPerSec,w=Math.max(3,n.dur*g.pxPerSec),y=H-(n.midi-g.lo+1)*g.rowH;
+    c.fillStyle="#22d3ee";c.fillRect(x,y+1,w,g.rowH-2);
+    c.fillStyle="rgba(255,74,28,.85)";c.fillRect(x,y+1,2,g.rowH-2);
+  });
+  var t=currentTime();
+  if(state.duration>0){var hx=t*g.pxPerSec;c.fillStyle="#ffffff";c.fillRect(hx,0,2,H);}
+  if(!state.buffer){c.fillStyle="#98a1ac";c.font="14px sans-serif";c.fillText("音源を読み込んで解析すると、ここにピアノロールが表示されます",24,32);}
+}
+function updateTable(){
+  var tb=$("noteTable");
+  if(!state.notes.length){tb.innerHTML='<tr><td colspan="6" style="color:var(--muted)">まだノートがありません。解析するとここに一覧が表示されます。</td></tr>';return;}
+  tb.innerHTML=state.notes.map(function(n,i){
+    var nm=noteName(n.midi);
+    return "<tr><td>"+(i+1)+"</td><td>"+nm.en+"（"+nm.ja+"）</td><td>"+n.midi+"</td><td>"+n.start.toFixed(2)+"</td><td>"+n.dur.toFixed(2)+"</td><td>"+Math.round(n.vel*127)+"</td></tr>";
+  }).join("");
+}
+/* ===== playback ===== */
+var srcNode=null;
+function currentTime(){
+  if(!state.buffer)return 0;
+  if(state.playing)return Math.min(state.duration,state.offset+(actx.currentTime-state.startedAt));
+  return state.offset;
+}
+function playOriginal(from){
+  stopAll();ensureCtx();
+  srcNode=actx.createBufferSource();srcNode.buffer=state.buffer;srcNode.connect(master);
+  srcNode.onended=function(){if(state.playing==="orig"&&currentTime()>=state.duration-0.05){state.playing=null;state.offset=0;syncBtns();drawRoll();updateTimeUI();}};
+  state.offset=from;state.startedAt=actx.currentTime;state.playing="orig";
+  try{srcNode.start(0,from);}catch(e){srcNode.start(0);}
+  syncBtns();requestAnimationFrame(tick);
+}
+function noteOsc(midi,t0,dur,vel,wave){
+  var o=actx.createOscillator();o.type=wave;o.frequency.value=midiToFreq(midi);
+  var g=actx.createGain();
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(0.28*vel,t0+0.012);
+  g.gain.setValueAtTime(0.28*vel,Math.max(t0+0.012,t0+dur-0.05));
+  g.gain.linearRampToValueAtTime(0,t0+dur);
+  o.connect(g);g.connect(master);o.start(t0);o.stop(t0+dur+0.05);
+  return {o:o,g:g};
+}
+function playNotes(from){
+  stopAll();ensureCtx();
+  var prog=+$("instSel").value;
+  var wave=(prog===10)?"sine":(prog===80)?"square":(prog===48)?"sawtooth":"triangle";
+  var t0=actx.currentTime+0.06;
+  state.scheduled=[];
+  state.notes.forEach(function(n){
+    if(n.start+n.dur<from)return;
+    var s=Math.max(0,n.start-from),d=n.dur-Math.max(0,from-n.start);
+    if(d<=0)return;
+    state.scheduled.push(noteOsc(n.midi,t0+s,d,n.vel,wave));
+  });
+  state.offset=from;state.startedAt=actx.currentTime;state.playing="notes";
+  syncBtns();requestAnimationFrame(tick);
+  var remain=(state.duration-from)*1000+200;
+  setTimeout(function(){if(state.playing==="notes"){state.playing=null;state.offset=0;syncBtns();drawRoll();updateTimeUI();}},remain);
+}
+function stopAll(){
+  if(state.playing&&actx)state.offset=currentTime();
+  if(srcNode){try{srcNode.onended=null;srcNode.stop();}catch(e){}srcNode=null;}
+  state.scheduled.forEach(function(s){try{s.o.stop();}catch(e){}});
+  state.scheduled=[];state.playing=null;syncBtns();
+}
+function syncBtns(){
+  $("origPlayBtn").textContent=(state.playing==="orig")?"⏸ 元音源":"▶ 元音源";
+  $("notePlayBtn").textContent=(state.playing==="notes")?"⏸ 変換後ノート":"▶ 変換後ノート";
+}
+function tick(){drawRoll();updateTimeUI();if(state.playing)requestAnimationFrame(tick);}
+function updateTimeUI(){
+  var t=currentTime();
+  $("timeLabel").textContent=fmt(t)+" / "+fmt(state.duration);
+  if(state.duration>0)$("seekBar").value=Math.round(t/state.duration*1000);
+}
+/* ===== export ===== */
+function exportMidi(){
+  if(!state.notes.length)return;
+  var st=settings();
+  var bytes=buildMidi(state.notes,{bpm:st.bpm,program:st.program});
+  var blob=new Blob([bytes],{type:"audio/midi"});
+  var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download=state.baseName+".mid";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},4000);
+  toast("MIDIファイルを保存しました（"+state.notes.length+" ノート）");
+}
+/* ===== wiring ===== */
+$("audioPick").addEventListener("click",function(){$("audioFile").click();});
+$("audioFile").addEventListener("change",function(){if(this.files[0])loadAudioFile(this.files[0]);this.value="";});
+$("demoBtn").addEventListener("click",loadDemo);
+var dz=$("dropZone");
+["dragenter","dragover"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("over");});});
+["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("over");});});
+dz.addEventListener("drop",function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)loadAudioFile(f);});
+[["sensRange","sensVal",""],["gateRange","gateVal","dB"],["minDurRange","minDurVal","ms"]].forEach(function(pair){
+  $(pair[0]).addEventListener("input",function(){$(pair[1]).textContent=this.value+pair[2];});
+});
+$("analyzeBtn").addEventListener("click",analyze);
+["modeSel","lowSel","highSel","quantSel"].forEach(function(id){$(id).addEventListener("change",function(){if(state.buffer&&state.notes.length)analyze();});});
+$("origPlayBtn").addEventListener("click",function(){
+  if(!state.buffer){toast("先に音源を読み込んでください");return;}
+  if(state.playing==="orig"){stopAll();drawRoll();updateTimeUI();}else playOriginal(state.offset>=state.duration?0:state.offset);
+});
+$("notePlayBtn").addEventListener("click",function(){
+  if(!state.notes.length){toast("先に解析してください");return;}
+  if(state.playing==="notes"){stopAll();drawRoll();updateTimeUI();}else playNotes(state.offset>=state.duration?0:state.offset);
+});
+$("stopBtn").addEventListener("click",function(){stopAll();state.offset=0;drawRoll();updateTimeUI();});
+$("seekBar").addEventListener("input",function(){
+  if(!state.buffer)return;var t=this.value/1000*state.duration;var mode=state.playing;
+  if(mode==="orig")playOriginal(t);else if(mode==="notes")playNotes(t);
+  else{state.offset=t;drawRoll();updateTimeUI();}
+});
+$("exportBtn").addEventListener("click",exportMidi);
+drawRoll();
+</script>
+</body>
+</html>
