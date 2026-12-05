@@ -338,6 +338,15 @@
     #introSkip { bottom:238px; }
     #gearHud { font-size:12.5px; }
   }
+  /* ---------- 追加要素（船・四季の大陸・Kovex連携・釣り） ---------- */
+  .fishbar { position:relative; height:22px; background:#0a0a55; border:2px solid #fff; border-radius:3px; margin:10px 0 4px; overflow:hidden; }
+  .fishzone { position:absolute; top:0; bottom:0; background:rgba(67,224,90,.55); }
+  .fishmark { position:absolute; top:0; bottom:0; width:4px; margin-left:-2px; background:#ffd94d; }
+  .kxinput { width:100%; padding:9px 10px; margin:4px 0; border:2px solid #4a5a94; border-radius:3px; background:#0d1330; color:#fff; font-size:15px; font-family:inherit; -webkit-user-select:text; user-select:text; touch-action:manipulation; }
+  .kxmsg { font-size:13px; line-height:1.6; margin-top:8px; white-space:pre-line; }
+  .kxok { color:#8fe89f; } .kxng { color:#ff9a9a; }
+  #kxTitle { margin-top:10px; font-size:13px; color:#274b73; font-weight:700; line-height:1.7; }
+  .kx-badge { display:inline-block; background:#ffd94d; color:#5a3c00; border-radius:3px; padding:1px 8px; font-weight:800; font-size:12px; margin-left:6px; }
 </style>
 </head>
 <body>
@@ -349,6 +358,8 @@
       <button class="bgmbtn" id="mapBtn">マップ ON</button>
       <button class="bgmbtn" id="qBtn">画質：高</button>
       <button class="bgmbtn" id="bgmBtn">♪ BGM ON</button>
+      <button class="bgmbtn" id="saveBtn">セーブ</button>
+      <button class="bgmbtn" id="kxBtn">Kovex連携</button>
       <input type="range" id="bgmVol" min="0" max="100" value="50" aria-label="BGM音量" />
     </div>
   </div>
@@ -400,8 +411,10 @@
         <div class="spr kai"></div><div class="spr luna"></div><div class="spr poko"></div><div class="spr leon"></div>
       </div>
       <button class="bigbtn" id="startBtn" disabled>よみこみ中…</button>
+      <button class="subbtn" id="continueBtn" disabled>つづきから</button>
       <button class="subbtn" id="opBtn">オープニングをみる</button>
-      <div class="title-note">移動：矢印キー / WASD / 画面の方向ボタン<br />カメラ回転：Q / Eキー（またはフィールドのボタン）<br />住人のそばで決定ボタン（Z / Enter / 画面の「決定」）を押すと話せます。<br />最初はカイ1人。仲間を集めてから、四方の祠で季節の歯車を集めよう。<br />物語は第8章＋終章まで。北の山の洞窟や、東の廃空港などのダンジョンも待っている。<br />村には宿屋と道具屋があります。BGMと画質は上のボタン、ミニマップは「マップ」ボタン（Mキー）で切り替えできます。<br />戦闘は場所で背景が変わります。敵には「弱点の季節」があり、会心の一撃も出ます。「モンスター図鑑」ボタンで倒した魔物の弱点を確認できます。<br />岩壁や扉・倒木・壊れた橋など、進めない場所があります。近づいて調べると必要なものが分かり、道具や条件をそろえると開きます。</div>
+      <div id="kxTitle"></div>
+      <div class="title-note">移動：矢印キー / WASD / 画面の方向ボタン<br />カメラ回転：Q / Eキー（またはフィールドのボタン）<br />住人のそばで決定ボタン（Z / Enter / 画面の「決定」）を押すと話せます。<br />最初はカイ1人。仲間を集めてから、四方の祠で季節の歯車を集めよう。<br />物語は第8章＋終章まで。北の山の洞窟や、東の廃空港などのダンジョンも待っている。<br />村には宿屋と道具屋があります。BGMと画質は上のボタン、ミニマップは「マップ」ボタン（Mキー）で切り替えできます。<br />戦闘は場所で背景が変わります。敵には「弱点の季節」があり、会心の一撃も出ます。「モンスター図鑑」ボタンで倒した魔物の弱点を確認できます。<br />岩壁や扉・倒木・壊れた橋など、進めない場所があります。近づいて調べると必要なものが分かり、道具や条件をそろえると開きます。<br />歯車を集めた先には、港町・船での航海・四季の大陸をめぐる第9〜13章の冒険が待っています。南の街道の先が港町です。<br />「Kovex連携」ボタンからKovex IDでログインすると、初回特典・クラウドセーブ・限定エリア「Kovexタワー」が使えます（ログインしなくても本編は最後まで遊べます）。</div>
     </div>
 
     <div id="overScreen" class="overlay hidden">
@@ -429,6 +442,7 @@
       <button class="cambtn" id="camL">⟲ カメラを左へ</button>
       <button class="cambtn" id="camR">カメラを右へ ⟳</button>
       <button class="cambtn" id="dexBtn">モンスター図鑑</button>
+      <button class="cambtn" id="fishBtn">つり</button>
     </div>
     <div class="touchrow">
       <div class="dpad" id="dpad">
@@ -455,6 +469,9 @@
   </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
 <script>
 "use strict";
 /* ================= 素材読み込み ================= */
@@ -790,7 +807,7 @@ const FIELD_MAP = [
   "T..........##......T..T..TLLLLLLLL....TT",
   "TFF..F....T.#......T..T..LLLLLLL....T..T",
   "TF..F..F..T.#..T....T2.T...T..T...T...TT",
-  "TTTTTTTTTTT#TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  "TTTTTTTTTTTPTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 ];
 /* ============ 洞窟ダンジョン 20×14 ============
    R=岩壁 .=床 ,=エンカウント床 B=宝箱 M=中ボス（踏むと戦闘） X=出口（南） Y=出口（北）
@@ -808,7 +825,7 @@ const CAVE_MAP = [
   "RR.RRRRRRRR.GBRRRRRR",
   "RR.RRRRRRRR..RRRRRRR",
   "RR..,...........RRRR",
-  "R..,...RRRRRR......R",
+  "R..,...RRRRRR...B..R",
   "R..,...RRRRRR.,..B.R",
   "R.X....RRRRRR......R",
   "RRRRRRRRRRRRRRRRRRRR"
@@ -848,11 +865,12 @@ const LOC_BLOCKED = {
 };
 function setLoc(id){
   loc = id;
-  MAP = id === 'field' ? FIELD_MAP : id === 'cave' ? CAVE_MAP : AIR_MAP;
+  MAP = locMapOf(id);
   COLS = MAP[0].length; ROWS = MAP.length;
 }
 function tileAt(cx, cy){
   if(cx<0||cy<0||cx>=COLS||cy>=ROWS) return 'R';
+  const hk = tileHook(cx, cy); if(hk) return hk;
   const gid = GATE_TILES[loc + ',' + cx + ',' + cy];
   if(gid){ const g = GATE_BY_ID[gid]; return gateState[gid] ? g.openCh : g.ch; }
   if(loc === 'field'){
@@ -1084,7 +1102,9 @@ function storyProgress(){
   if(gearCount() >= 4 && story.airTruth) t = 6;
   if(story.towerTruth) t = 7;
   if(story.shadowDown) t = 8;
-  if(bossDefeated) t = 9;
+  if(story.shadowDown && (story.bellKnown || story.metShipwright || ship.built)) t = 9;
+  if(story.bell) t = 10 + Math.min(continentsRestored(), 3);
+  if(bossDefeated) t = 14;
   setChapter(t);
   updateObjective();
 }
@@ -1097,7 +1117,7 @@ function updateGearHud(){
 function updateObjective(){
   const el = $('objectiveText'); if(!el) return;
   const n = gearCount();
-  if(bossDefeated) el.textContent = '王国に季節が戻った！ 村や街の住人たちと話して、戻った季節を確かめよう。';
+  if(bossDefeated) el.textContent = '王国に季節が戻った！ 村や街の住人たちと話して、戻った季節を確かめよう。港町の「試練の塔」では、季節の番人の真の姿に挑める。';
   else if(party.length < 4){
     const missing = PARTY_DEF.filter(d=>!isJoined(d.id)).map(d=>d.name).join('・');
     el.textContent = `仲間を集めよう（あと${4 - party.length}人：${missing}）。ルーナは森の村、ポコは西の森、レオンは東への街道にいる。${story.talkedElder ? '' : '村の長老エルダの話も聞いてみよう。'}`;
@@ -1108,7 +1128,9 @@ function updateObjective(){
   else if(n < 4) el.textContent = `真実を知った。残りの「季節の歯車」を集めよう（現在 ${n}/4）。四方の祠をめぐろう。`;
   else if(!story.towerTruth) el.textContent = '歯車が4つそろった！ 北東の街の「時計塔」で、番人の真実を確かめよう。';
   else if(!story.shadowDown) el.textContent = '時計塔の真実を知った。北の祠へ向かおう。扉の前では「番人の影」が待ち受けている…！';
-  else el.textContent = '「番人の影」を退けた！ 北の祠で季節の番人との最終決戦へ！';
+  else if(!story.bell) el.textContent = bellObjective();
+  else if(continentsRestored() < 4) el.textContent = 'オケージョンの鐘を手に入れた！ 船で四季の大陸をめぐり、各大陸の祭壇に歯車をはめて季節を巡らせよう（残り ' + remainingContinents() + '）。';
+  else el.textContent = '四季の大陸に季節が巡った！ 北の祠で季節の番人との最終決戦へ！';
 }
 
 /* ================= Canvas ================= */
@@ -1515,7 +1537,7 @@ function selectFaces(geo, cx, cz, r){
 }
 function locGeo(id){
   if(!GEO[id]){
-    GEO[id] = indexFaces(id === 'field' ? buildKingdom() : id === 'cave' ? buildCave() : buildAirport());
+    GEO[id] = indexFaces(id === 'field' ? buildKingdom() : id === 'cave' ? buildCave() : id === 'airport' ? buildAirport() : buildGenericLoc(id));
   }
   return GEO[id];
 }
@@ -1839,9 +1861,7 @@ function tryMove(dir, dist){
   const nx = player.x + DV[dir][0]*dist, ny = player.y + DV[dir][1]*dist;
   const feet = [[nx-13, ny-4],[nx+13, ny-4],[nx-13, ny+2],[nx+13, ny+2]];
   if(feet.some(p=>isBlockedPx(p[0],p[1])) || nx<16 || nx>COLS*TILE-16 || ny<30 || ny>ROWS*TILE-2) return false;
-  if(loc === 'field'){
-    for(const n of NPCS){ if(n.gone) continue; if(Math.abs(nx - n.x) < 24 && Math.abs(ny - n.y) < 20) return false; }
-  }
+  for(const n of NPCS){ if(n.gone || (n.loc || 'field') !== loc) continue; if(Math.abs(nx - n.x) < 24 && Math.abs(ny - n.y) < 20) return false; }
   player.x = nx; player.y = ny;
   return true;
 }
@@ -1916,7 +1936,7 @@ function adjTileHas(tx, ty, ch){
   return tileAt(tx+1,ty)===ch || tileAt(tx-1,ty)===ch || tileAt(tx,ty+1)===ch || tileAt(tx,ty-1)===ch;
 }
 function adjPortal(tx, ty){
-  const chs = ['D','E','A'];
+  const chs = ['D','E','A','P'];
   for(let i=0;i<chs.length;i++) if(adjTileHas(tx, ty, chs[i])) return chs[i];
   return null;
 }
@@ -1952,7 +1972,7 @@ function stepMove(stepDt){
   player.moving = !!d;
   if(!d){ player.frame = 0; return; }
   player.dir = d;
-  const moved = movePlayer(d, WALK_SPEED * stepDt);
+  const moved = movePlayer(d, speedNow() * stepDt);
   if(moved > 0){
     player.walkDist += moved;
     player.frame = WALK_SEQ[Math.floor(player.walkDist / WALK_FRAME_DIST) % 4];
@@ -1973,6 +1993,8 @@ function updateField(dt){
     if(warpGrace > 0) warpGrace--;
     if(mode !== 'field') return;
     const here = tileAt(tx, ty);
+    if(NEW_LOC_SET[loc]){ handleNewLoc(tx, ty, here); return; }
+    checkAmbient();
     /* ---------- 洞窟 ---------- */
     if(loc === 'cave'){
       /* 未使用エリア：四方を岩壁に囲まれ、通常の移動では到達できない。
@@ -2066,6 +2088,19 @@ function updateField(dt){
         startDialogue(NEED_TOWER_LINES, ()=>{ eventBusy = false; });
       } else if(!story.shadowDown){
         startDialogue(SHADOW_PRE_LINES, ()=>{ triggerEncounter({ kind:'shadow' }); });
+      } else if(!story.bell){
+        SND.seal();
+        player.y = NORTH_POS.y; trail = [];
+        if(!story.bellKnown){
+          story.bellKnown = true;
+          startDialogue(BELL_FOUND_LINES, ()=>{ eventBusy = false; storyProgress(); });
+        } else {
+          startDialogue(BELL_NEED_LINES, ()=>{ eventBusy = false; });
+        }
+      } else if(continentsRestored() < 4){
+        SND.seal();
+        player.y = NORTH_POS.y; trail = [];
+        startDialogue(CONTINENT_NEED_LINES, ()=>{ eventBusy = false; });
       } else {
         startDialogue(PRE_BOSS_LINES, ()=>{ triggerEncounter({ kind:'boss' }); });
       }
@@ -2108,6 +2143,7 @@ function setQuality(q){
 /* ゲートや木材の山など、状態で見た目が変わる小物は毎フレーム動的に描く。
    ジオメトリの再構築が不要になり、開閉の切り替えも一瞬で済み、描画量も増えない。 */
 function pushGateProps(faces, px, pz){
+  pushDynamicProps(faces, px, pz);
   const R2 = (cullRadius + 160) * (cullRadius + 160);
   function near(tx, ty){ const dx = tx*TILE + TILE/2 - px, dz = ty*TILE + TILE/2 - pz; return dx*dx + dz*dz < R2; }
   if(loc === 'cave'){
@@ -2175,7 +2211,7 @@ function pushGateProps(faces, px, pz){
 const fieldChars = []; // 使い回し用
 function drawField3D(){
   const isCave = loc === 'cave';
-  const pal = isCave ? PAL_CAVE : PALS['春'];
+  const pal = locPalObj();
   const FW = fCan.width, FH = fCan.height;
   skyGrad(fx2, FW, FH, pal);
   /* 導入イベント中は introCam がカメラとカリング中心を上書きする（村のパン／時計塔のカットアウェイ用） */
@@ -2200,6 +2236,7 @@ function drawField3D(){
   }
   const sprs = [];
   for(let i=0;i<fieldChars.length;i++){
+    if(loc === 'sea') break; // 海上では船を描くため、キャラクターのビルボードは出さない
     const c = fieldChars[i];
     faces.push(shadowFace(c.x, c.y));
     const img = IMG[c.mem.walk];
@@ -2207,11 +2244,12 @@ function drawField3D(){
     const row = DIR_ROW[worldToScreenDir(c.dir)] || 0;
     sprs.push({ img:img, sx:(player.moving ? (c.frame||0) : 0)*16, sy:row*26, sw:16, sh:26, x:c.x, z:c.y, h:80, alpha:1 });
   }
-  if(loc === 'field'){
+  {
     const cull2 = (cullRadius + 120) * (cullRadius + 120);
     for(let i=0;i<NPCS.length;i++){
       const n = NPCS[i];
       if(n.gone) continue;
+      if((n.loc || 'field') !== loc) continue;
       const dx = n.x - px, dy = n.y - pz;
       if(dx*dx + dy*dy > cull2) continue; // 画面外のNPCは描かない
       faces.push(shadowFace(n.x, n.y));
@@ -2220,7 +2258,7 @@ function drawField3D(){
   }
   /* 霧のfarはカリング半径以内に収める。farの方が遠いと、カリングで消える
      地形が霧に隠れる前に突然消え、遠景がポップして見えるため。 */
-  render3D(fx2, FW, FH, camF, faces, sprs, pal, isCave ? 'cave' : '春', isCave ? { near:cullRadius*0.4, far:cullRadius*0.95 } : { near:cullRadius*0.5, far:cullRadius*0.97 });
+  render3D(fx2, FW, FH, camF, faces, sprs, pal, locPalName(), locFog());
   ctx.clearRect(0,0,cv.width,cv.height);
   ctx.drawImage(fCan, 0, 0, cv.width, cv.height);
 }
@@ -2228,6 +2266,7 @@ function drawField3D(){
 /* ================= ミニマップ（低頻度更新・タイル単位の簡易マップ） ================= */
 let mapOn = true, mapLastDraw = 0, mapLastKey = '';
 function mmColor(t){
+  const hc = mmHook(t); if(hc) return hc;
   switch(t){
     case 'T': return '#2e6b24'; case 'R': return '#707a88'; case 'H': return '#c46a4a';
     case 'C': return '#9aa3b5'; case 'S': return '#7d3fc4';
@@ -2273,7 +2312,7 @@ function drawMinimap(now){
   g.font = 'bold 10px sans-serif'; g.textAlign = 'left';
   g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.8)';
   const hereCh = tileAt(Math.floor(player.x/TILE), Math.floor(player.y/TILE));
-  const label = (loc === 'cave' && (hereCh === 'Z' || hereCh === '!')) ? 'なぞのばしょ' : loc === 'field' ? 'セレナディア' : loc === 'cave' ? '北の山の洞窟' : '廃空港';
+  const label = locLabelJP(hereCh);
   g.strokeText(label, 5, H - 5);
   g.fillStyle = 'rgba(255,255,255,.9)';
   g.fillText(label, 5, H - 5);
@@ -2389,8 +2428,8 @@ const NPCS = [
         { name:'長老エルダ', text:'お主らはセレナディアの英雄じゃ。本当にありがとう。' }
       ];
       if(gearCount() >= 4) return [
-        { name:'長老エルダ', text:'歯車が4つそろったのじゃな！ 北の祠の封印は解けておるはずじゃ。' },
-        { name:'長老エルダ', text:'季節の番人は手強いぞ。わしの祈りで回復してやろう。臨む前にまた声をかけるのじゃ。' },
+        { name:'長老エルダ', text: story.bell ? '四季の大陸にも季節が巡り始めたそうじゃな。あとは北の祠で、番人を助けてやるだけじゃ。' : '歯車が4つそろったのじゃな！ じゃが北の祠の封印には、もう1つ「オケージョンの鐘」が要るそうじゃ。' },
+        { name:'長老エルダ', text: story.bell ? '季節の番人は手強いぞ。わしの祈りで回復してやろう。臨む前にまた声をかけるのじゃ。' : '鐘は海底神殿に沈んでおるという。南の街道の先の港町で船を造ってもらい、海へ出るのじゃ。わしの祈りで回復してやろう。' },
         { name:'', text:'（エルダの祈りで、パーティ全員のHPとMPが回復した！）' }
       ];
       if(!story.talkedElder){
@@ -2471,7 +2510,7 @@ const NPCS = [
       if(bossDefeated) return [ { name:'巫女ユキ', text:'北の祠は静かになりました。四季の歯車は今も、静かに時を刻んでいます。' } ];
       if(story.shadowDown) return [ { name:'巫女ユキ', text:'影は退けました。あとは祠の扉の先で、番人その人が待っています。…どうか、無事に帰ってきてください。' } ];
       if(story.towerTruth) return [ { name:'巫女ユキ', text:'時計塔の真実を知ったのですね。祠の扉に近づけば、「番人の影」が姿を現すはずです。心の備えを。' } ];
-      if(gearCount() >= 4) return [ { name:'巫女ユキ', text:'歯車はそろいました。ですが扉はまだ開きません。東の廃空港と時計塔で、番人の真実を確かめてください。' } ];
+      if(gearCount() >= 4) return [ { name:'巫女ユキ', text: story.bell ? '鐘の音が、かすかに聞こえます…。四季の大陸で季節を巡らせれば、扉は開くはずです。' : '歯車はそろいました。ですが扉はまだ開きません。東の廃空港と時計塔で真実を確かめ、さらに海底神殿の「オケージョンの鐘」が必要だと伝えられています。' } ];
       return [
         { name:'巫女ユキ', text:'私は祠の巫女ユキ。北の祠の封印は、四季の歯車が4つそろわなければ解けません。' },
         { name:'巫女ユキ', text:'現在の歯車は ' + gearCount() + 'つ。四方の祠の守護者を鎮め、歯車を集めてください。' }
@@ -2566,9 +2605,8 @@ const NPCS = [
 ];
 NPCS.forEach(n=>{ n.x = n.tx*TILE + TILE/2; n.y = n.ty*TILE + TILE - 6; });
 function nearestNPC(){
-  if(loc !== 'field') return null;
   let best = null, bd = 62;
-  NPCS.forEach(n=>{ if(n.gone) return; const d = Math.hypot(player.x - n.x, player.y - n.y); if(d < bd){ bd = d; best = n; } });
+  NPCS.forEach(n=>{ if(n.gone || (n.loc || 'field') !== loc) return; const d = Math.hypot(player.x - n.x, player.y - n.y); if(d < bd){ bd = d; best = n; } });
   return best;
 }
 function afterJoin(){
@@ -2895,7 +2933,7 @@ function triggerEncounter(opts){
   cg.drawImage(cv, 0, 0);
   if(dlg){ clearInterval(dlg.timer); dlg = null; }
   $('dlgWin').classList.add('hidden');
-  trans = { t0: performance.now(), kind: opts.kind, key: opts.key || null, zone: opts.zone || null,
+  trans = { t0: performance.now(), kind: opts.kind, key: opts.key || null, zone: opts.zone || null, opts: opts,
             dur: opts.kind === 'boss' ? 2100 : (opts.kind === 'guardian' ? 1500 : 1150) };
   mode = 'transition';
   if(opts.kind === 'boss'){ SND.gong(); setTimeout(()=>{ if(mode==='transition') SND.swirl(); }, 600); }
@@ -2904,7 +2942,7 @@ function triggerEncounter(opts){
 function drawTransition(now){
   if(!trans) return;
   const t = (now - trans.t0) / trans.dur;
-  if(t >= 1){ const tr = trans; trans = null; startBattleFor(tr); return; }
+  if(t >= 1){ const tr = trans; trans = null; startBattleFor(tr.opts || tr); return; }
   const W = cv.width, H = cv.height;
   if(trans.kind === 'boss'){
     const shakeA = t < 0.7 ? 8 : 2;
@@ -2951,7 +2989,7 @@ let particles = [];
 function startBattleFor(opts){
   mode = 'battle';
   const kind = opts.kind;
-  BGM.play(kind === 'random' || kind === 'rescue' || kind === 'glitch' ? 'battle' : 'boss');
+  BGM.play(opts.bgm || (kind === 'random' || kind === 'rescue' || kind === 'glitch' || kind === 'named' ? 'battle' : 'boss'));
   let enemies;
   if(kind === 'boss'){
     enemies = [{ ...ENEMY_DEF.boss, key:'boss', hp:ENEMY_DEF.boss.hp, maxhp:ENEMY_DEF.boss.hp }];
@@ -2964,6 +3002,10 @@ function startBattleFor(opts){
   } else if(kind === 'glitch'){
     const d = GLITCH_MOB;
     enemies = [{ ...d, key:'glitchmob', hp:d.hp, maxhp:d.hp }];
+  } else if(kind === 'named'){
+    const d = NEW_ENEMIES[opts.defKey];
+    enemies = [{ ...d, key:opts.defKey, hp:d.hp, maxhp:d.hp }];
+    if(opts.extraEnemies) opts.extraEnemies.forEach(k2=>{ const d2 = NEW_ENEMIES[k2] || ENEMY_DEF[k2]; if(d2) enemies.push({ ...d2, key:k2, hp:d2.hp, maxhp:d2.hp }); });
   } else if(kind === 'rescue'){
     enemies = ['slime','slime','kedama'].map(k=>{ const d = ENEMY_DEF[k]; return { ...d, key:k, hp:d.hp, maxhp:d.hp }; });
   } else if(opts.zone === 'cave'){
@@ -2977,6 +3019,8 @@ function startBattleFor(opts){
     const pool = ['golem','mushroom','mushroom','kedama'];
     const n = Math.random() < 0.5 ? 2 : 1;
     for(let i=0;i<n;i++){ const k = pool[Math.floor(Math.random()*pool.length)]; const d = ENEMY_DEF[k]; enemies.push({ ...d, key:k, hp:d.hp, maxhp:d.hp }); }
+  } else if(opts.zone && ZONE_POOLS[opts.zone]){
+    enemies = pickZonePool(opts.zone);
   } else if(opts.zone === 'snow'){
     enemies = [];
     const pool = ['golem','golem','kedama','kedama','mushroom'];
@@ -3013,7 +3057,8 @@ function startBattleFor(opts){
   if(loc === 'cave') scene = 'cave';
   else if(loc === 'airport') scene = 'airport';
   else if(opts.zone === 'snow' || (kind === 'guardian' && opts.key === 'winter')) scene = 'snow';
-  B = { enemies, isBoss: kind==='boss', kind:kind, shrineKey: opts.key || null, scene:scene,
+  if(opts.scene) scene = opts.scene;
+  B = { enemies, isBoss: kind==='boss' || !!opts.isBoss, kind:kind, shrineKey: opts.key || null, scene:scene, winKey: opts.winKey || null, zoneKey: opts.zone || null,
         noEscape: kind !== 'random' && kind !== 'glitch', season:'春', actions:[], selIdx:0, phase:'command',
         atkFrame:{}, flash:{}, lunge:{}, turn:0, t0: performance.now() };
   /* モンスター図鑑に記録（テスト用データは記録しない） */
@@ -3045,7 +3090,7 @@ function startBattleFor(opts){
   } else {
     msg = enemies.map(e=>e.name).join(' と ') + ' が あらわれた！';
   }
-  setMsg(msg);
+  setMsg(opts.msg || msg);
   renderStatus(-1);
   setTimeout(()=>{ if(mode==='battle') nextCommand(); }, kind === 'boss' ? 1800 : 1300);
 }
@@ -3356,8 +3401,9 @@ async function executeTurn(){
 }
 async function winBattle(){
   B.phase = 'win';
+  countKills(B.enemies, B.zoneKey);
   const mult = B.season==='秋' ? 1.5 : 1;
-  const total = Math.round(B.enemies.reduce((s,e)=>s+e.exp,0) * mult);
+  const total = Math.round(B.enemies.reduce((s,e)=>s+e.exp,0) * mult * (KOVEX.emblem ? 1.2 : 1));
   const each = Math.max(1, Math.round(total / Math.max(1, aliveParty().length)));
   const gtotal = B.enemies.reduce((s,e)=>s+(e.gold||0),0);
   gold += gtotal;
@@ -3370,6 +3416,7 @@ async function winBattle(){
   const kind = B.kind, shrineKey = B.shrineKey;
   if(kind === 'boss'){
     bossDefeated = true;
+    recordClearCloud();
     B = null;
     BGM.play('field');
     $('gearHud').classList.remove('hidden');
@@ -3407,6 +3454,10 @@ async function winBattle(){
     endBattleToField();
     storyProgress();
     startDialogue(SHADOW_POST_LINES, ()=>{ eventBusy = false; lastTileKey = ''; });
+  } else if(kind === 'named'){
+    const wk = B.winKey;
+    endBattleToField();
+    onNamedWin(wk);
   } else if(kind === 'glitch'){
     endBattleToField();
     eventBusy = false;
@@ -3432,7 +3483,7 @@ async function loseBattle(){
 }
 function endBattleToField(){
   mode = 'field'; B = null;
-  BGM.play(loc === 'cave' ? 'dungeon' : 'field');
+  playAmbient();
   $('gearHud').classList.remove('hidden');
   $('battleUI').classList.add('hidden');
   $('seasonBadge').classList.add('hidden');
@@ -3468,6 +3519,7 @@ function drawBattle(now){
   if(scene === 'cave'){ pal = caveBattlePal(season); palName = 'caveB:' + season; faces = CAVE_BATTLE_FACES; fog = { near:380, far:1150 }; }
   else if(scene === 'airport'){ pal = airBattlePal(season); palName = 'airB:' + season; faces = AIR_BATTLE_FACES; fog = { near:750, far:1900 }; }
   else if(scene === 'snow'){ pal = snowBattlePal(season); palName = 'snow:' + season; faces = BATTLE_FACES; fog = { near:650, far:1700 }; }
+  else if(scene === 'sea'){ pal = seaBattlePal(season); palName = 'seaB:' + season; faces = BATTLE_FACES; fog = { near:650, far:1700 }; }
   else { pal = PALS[season]; palName = season; faces = BATTLE_FACES; fog = { near:650, far:1700 }; }
   skyGrad(ctx, cv.width, cv.height, pal);
   const camB = { px: Math.sin(now/2800)*14, py: 168 + Math.sin(now/2100)*5, pz: 470, tx: 0, ty: 30, tz: -120, f: 500 };
@@ -3947,7 +3999,7 @@ $('startBtn').addEventListener('click', ()=>{
   if(!assetsReady) return;
   ac(); SND.decide();
   OPTHEME.fadeOutStop(); // オープニングテーマをフェードアウトして既存BGMへ引き継ぐ
-  BGM.play('field');
+  playAmbient();
   $('titleScreen').classList.add('hidden');
   $('fieldUI').classList.remove('hidden');
   $('gearHud').classList.remove('hidden');
@@ -3960,7 +4012,7 @@ $('opBtn').addEventListener('click', ()=>{ ac(); SND.decide(); startOpening(); }
 $('retryBtn').addEventListener('click', ()=>{
   SND.decide();
   setLoc('field');
-  BGM.play('field');
+  playAmbient();
   party.forEach(p=>{ p.hp = p.maxhp; p.mp = p.maxmp; });
   player.x = START_POS.x; player.y = START_POS.y; player.dir = 'down';
   trail = []; bossBusy = false; eventBusy = false; graceTiles = 5; lastTileKey = '';
@@ -3991,7 +4043,7 @@ $('bgmBtn').addEventListener('click', ()=>{
   OPTHEME.applyVol(); // オープニングテーマにもミュートを反映
   if(m) return;
   if(mode === 'opening' || mode === 'title'){ OPTHEME.play(false); return; }
-  if(!BGM.name && mode !== 'battle' && mode !== 'over') BGM.play('field');
+  if(!BGM.name && mode !== 'battle' && mode !== 'over') playAmbient();
 });
 $('bgmVol').addEventListener('input', e=>{ BGM.init(); BGM.setVol(e.target.value / 100); OPTHEME.applyVol(); });
 /* 最初のユーザー操作でフィールドBGMを開始（自動再生制限対策） */
@@ -4000,7 +4052,7 @@ function bgmKick(){
   BGM.init();
   /* オープニング〜タイトル画面の間はチップチューンBGMを鳴らさず、オープニングテーマを優先する */
   if(mode === 'opening' || mode === 'title'){ OPTHEME.play(false); return; }
-  if(!BGM.name && mode !== 'battle' && mode !== 'over') BGM.play('field');
+  if(!BGM.name && mode !== 'battle' && mode !== 'over') playAmbient();
 }
 window.addEventListener('pointerdown', bgmKick);
 window.addEventListener('keydown', bgmKick);
@@ -4011,6 +4063,1705 @@ loadAll();
 OPTHEME.init(); // オープニングテーマをページ表示直後から先読みする（初回タップで即鳴らすため）
 renderPartyLine();
 requestAnimationFrame(loop);
+
+/* 新BGMデータ：ユーザーのMIDI由来ノートデータ（FIELD=航海／Walk=フィールド／Town=街／Cave=洞窟）を
+   [開始秒, 長さ秒, MIDIノート, velocity, 楽器キー] のイベント列へ変換したもの */
+const MIDI_SONGS = {
+  sea: { bpm:120, sec:40.0, events:[[0.0,0.95,74,76,"strings"],[0.0,0.95,69,80,"horn"],[0.0,0.225,62,70,"harp"],[0.0,0.45,38,96,"timpani"],[0.0,1.9,38,92,"bass"],[0.25,0.225,69,72,"harp"],[0.5,0.225,76,76,"harp"],[0.75,0.225,78,78,"harp"],[1.0,0.95,76,80,"strings"],[1.0,0.95,69,82,"horn"],[1.0,0.225,81,80,"harp"],[1.25,0.225,78,76,"harp"],[1.5,0.225,76,74,"harp"],[1.75,0.225,69,72,"harp"],[2.0,0.95,78,84,"strings"],[2.0,0.95,71,84,"horn"],[2.0,0.225,62,72,"harp"],[2.0,0.45,38,98,"timpani"],[2.0,0.95,38,94,"bass"],[2.25,0.225,67,74,"harp"],[2.5,0.225,71,76,"harp"],[2.75,0.225,74,78,"harp"],[3.0,0.45,79,88,"strings"],[3.0,0.95,69,86,"horn"],[3.0,0.225,73,78,"harp"],[3.0,0.45,33,100,"timpani"],[3.0,0.95,38,94,"bass"],[3.25,0.225,69,74,"harp"],[3.5,0.45,76,84,"strings"],[3.5,0.225,67,72,"harp"],[3.5,0.45,33,104,"timpani"],[3.75,0.225,64,70,"harp"],[4.0,0.35,78,110,"trumpet"],[4.0,0.95,74,86,"strings"],[4.0,0.95,69,88,"horn"],[4.0,0.225,62,72,"harp"],[4.0,0.45,38,108,"timpani"],[4.0,0.95,38,98,"bass"],[4.25,0.225,66,74,"harp"],[4.375,0.11,79,108,"trumpet"],[4.5,0.45,81,114,"trumpet"],[4.5,0.225,69,76,"harp"],[4.75,0.225,74,78,"harp"],[5.0,0.35,83,116,"trumpet"],[5.0,0.95,79,90,"strings"],[5.0,0.95,74,92,"horn"],[5.0,0.225,62,72,"harp"],[5.0,0.95,38,98,"bass"],[5.25,0.225,67,74,"harp"],[5.375,0.11,81,112,"trumpet"],[5.5,0.225,79,110,"trumpet"],[5.5,0.225,71,76,"harp"],[5.75,0.225,78,108,"trumpet"],[5.75,0.225,74,78,"harp"],[6.0,0.35,76,108,"trumpet"],[6.0,0.95,76,86,"strings"],[6.0,0.95,69,88,"horn"],[6.0,0.225,61,72,"harp"],[6.0,0.45,33,104,"timpani"],[6.0,0.95,37,98,"bass"],[6.25,0.225,64,74,"harp"],[6.375,0.11,78,110,"trumpet"],[6.5,0.45,81,116,"trumpet"],[6.5,0.225,69,76,"harp"],[6.75,0.225,64,74,"harp"],[7.0,0.7,78,112,"trumpet"],[7.0,0.95,74,84,"strings"],[7.0,0.45,74,90,"horn"],[7.0,0.225,59,72,"harp"],[7.0,0.95,35,98,"bass"],[7.25,0.225,66,74,"harp"],[7.5,0.225,69,86,"horn"],[7.5,0.225,71,76,"harp"],[7.75,0.225,74,90,"horn"],[7.75,0.225,74,78,"harp"],[8.0,0.35,79,112,"trumpet"],[8.0,0.95,71,86,"strings"],[8.0,0.95,71,90,"horn"],[8.0,0.225,55,72,"harp"],[8.0,0.45,31,108,"timpani"],[8.0,0.95,31,98,"bass"],[8.25,0.225,62,74,"harp"],[8.375,0.11,81,114,"trumpet"],[8.5,0.45,83,118,"trumpet"],[8.5,0.225,67,76,"harp"],[8.75,0.225,71,78,"harp"],[9.0,0.35,80,114,"trumpet"],[9.0,0.95,76,90,"strings"],[9.0,0.95,71,92,"horn"],[9.0,0.225,56,72,"harp"],[9.0,0.95,32,100,"bass"],[9.25,0.225,62,74,"harp"],[9.375,0.11,81,116,"trumpet"],[9.5,0.45,83,120,"trumpet"],[9.5,0.225,64,76,"harp"],[9.75,0.225,71,78,"harp"],[10.0,0.45,81,116,"trumpet"],[10.0,0.95,74,88,"strings"],[10.0,0.95,74,92,"horn"],[10.0,0.225,57,72,"harp"],[10.0,0.45,33,108,"timpani"],[10.0,0.95,33,100,"bass"],[10.25,0.225,62,74,"harp"],[10.5,0.225,76,108,"trumpet"],[10.5,0.225,64,76,"harp"],[10.75,0.225,79,112,"trumpet"],[10.75,0.225,67,76,"harp"],[11.0,0.35,78,112,"trumpet"],[11.0,0.95,73,86,"strings"],[11.0,0.95,73,90,"horn"],[11.0,0.225,57,72,"harp"],[11.0,0.45,33,106,"timpani"],[11.0,0.95,33,98,"bass"],[11.25,0.225,61,74,"harp"],[11.375,0.11,76,106,"trumpet"],[11.5,0.45,69,104,"trumpet"],[11.5,0.225,64,76,"harp"],[11.5,0.45,33,108,"timpani"],[11.75,0.225,67,76,"harp"],[12.0,0.35,74,108,"trumpet"],[12.0,0.95,69,84,"strings"],[12.0,0.95,66,86,"horn"],[12.0,0.225,62,72,"harp"],[12.0,0.45,38,108,"timpani"],[12.0,0.95,38,98,"bass"],[12.25,0.225,66,74,"harp"],[12.375,0.11,76,110,"trumpet"],[12.5,0.45,78,114,"trumpet"],[12.5,0.225,69,76,"harp"],[12.75,0.225,74,78,"harp"],[13.0,0.35,76,110,"trumpet"],[13.0,0.95,70,86,"strings"],[13.0,0.95,70,90,"horn"],[13.0,0.225,61,72,"harp"],[13.0,0.95,37,98,"bass"],[13.25,0.225,66,74,"harp"],[13.375,0.11,78,112,"trumpet"],[13.5,0.45,73,110,"trumpet"],[13.5,0.225,70,76,"harp"],[13.75,0.225,64,74,"harp"],[14.0,0.35,74,110,"trumpet"],[14.0,0.95,71,88,"strings"],[14.0,0.95,66,88,"horn"],[14.0,0.225,59,72,"harp"],[14.0,0.45,35,106,"timpani"],[14.0,0.95,35,98,"bass"],[14.25,0.225,66,74,"harp"],[14.375,0.11,78,114,"trumpet"],[14.5,0.45,83,120,"trumpet"],[14.5,0.225,71,76,"harp"],[14.75,0.225,74,78,"harp"],[15.0,0.35,84,122,"trumpet"],[15.0,0.95,72,90,"strings"],[15.0,0.95,66,88,"horn"],[15.0,0.225,57,72,"harp"],[15.0,0.45,38,108,"timpani"],[15.0,0.95,38,100,"bass"],[15.25,0.225,64,74,"harp"],[15.375,0.11,83,116,"trumpet"],[15.5,0.45,81,116,"trumpet"],[15.5,0.225,69,76,"harp"],[15.75,0.225,72,78,"harp"],[16.0,0.35,83,118,"trumpet"],[16.0,0.95,74,90,"strings"],[16.0,0.95,74,92,"horn"],[16.0,0.225,55,72,"harp"],[16.0,0.45,31,108,"timpani"],[16.0,0.95,31,100,"bass"],[16.25,0.225,62,74,"harp"],[16.375,0.11,81,114,"trumpet"],[16.5,0.45,79,114,"trumpet"],[16.5,0.225,67,76,"harp"],[16.75,0.225,71,78,"harp"],[17.0,0.35,82,118,"trumpet"],[17.0,0.95,70,88,"strings"],[17.0,0.95,74,92,"horn"],[17.0,0.225,55,72,"harp"],[17.0,0.95,31,98,"bass"],[17.25,0.225,62,74,"harp"],[17.375,0.11,81,114,"trumpet"],[17.5,0.45,79,114,"trumpet"],[17.5,0.225,67,76,"harp"],[17.75,0.225,70,78,"harp"],[18.0,0.35,78,114,"trumpet"],[18.0,0.95,69,86,"strings"],[18.0,0.95,74,92,"horn"],[18.0,0.225,57,72,"harp"],[18.0,0.45,33,108,"timpani"],[18.0,0.95,33,98,"bass"],[18.25,0.225,62,74,"harp"],[18.375,0.11,79,114,"trumpet"],[18.5,0.45,81,118,"trumpet"],[18.5,0.225,66,76,"harp"],[18.75,0.225,62,74,"harp"],[19.0,0.45,76,112,"trumpet"],[19.0,0.95,67,84,"strings"],[19.0,0.45,73,88,"horn"],[19.0,0.225,57,72,"harp"],[19.0,0.45,33,106,"timpani"],[19.0,0.95,33,98,"bass"],[19.25,0.225,61,74,"harp"],[19.5,0.225,69,86,"horn"],[19.5,0.225,64,76,"harp"],[19.5,0.45,33,110,"timpani"],[19.75,0.225,77,92,"horn"],[19.75,0.225,69,78,"harp"],[20.0,0.45,82,120,"trumpet"],[20.0,0.95,74,90,"strings"],[20.0,0.95,74,94,"horn"],[20.0,0.15,58,74,"harp"],[20.0,0.45,34,112,"timpani"],[20.0,0.95,34,102,"bass"],[20.166,0.15,62,76,"harp"],[20.334,0.15,65,78,"harp"],[20.5,0.225,77,112,"trumpet"],[20.5,0.15,62,76,"harp"],[20.666,0.15,65,78,"harp"],[20.75,0.225,74,108,"trumpet"],[20.834,0.15,70,80,"harp"],[21.0,0.35,77,114,"trumpet"],[21.0,0.95,77,92,"strings"],[21.0,0.95,74,94,"horn"],[21.0,0.15,65,78,"harp"],[21.0,0.95,41,98,"bass"],[21.166,0.15,70,80,"harp"],[21.334,0.15,65,78,"harp"],[21.375,0.11,79,114,"trumpet"],[21.5,0.45,82,120,"trumpet"],[21.5,0.15,62,76,"harp"],[21.666,0.15,65,78,"harp"],[21.834,0.15,62,76,"harp"],[22.0,0.45,84,122,"trumpet"],[22.0,0.95,76,92,"strings"],[22.0,0.95,76,96,"horn"],[22.0,0.15,60,74,"harp"],[22.0,0.45,36,114,"timpani"],[22.0,0.95,36,102,"bass"],[22.166,0.15,64,76,"harp"],[22.334,0.15,67,78,"harp"],[22.5,0.225,79,114,"trumpet"],[22.5,0.15,64,76,"harp"],[22.666,0.15,67,78,"harp"],[22.75,0.225,76,110,"trumpet"],[22.834,0.15,72,80,"harp"],[23.0,0.35,79,116,"trumpet"],[23.0,0.95,79,94,"strings"],[23.0,0.95,76,96,"horn"],[23.0,0.15,67,78,"harp"],[23.0,0.95,43,98,"bass"],[23.166,0.15,72,80,"harp"],[23.334,0.15,67,78,"harp"],[23.375,0.11,81,116,"trumpet"],[23.5,0.45,84,122,"trumpet"],[23.5,0.15,64,76,"harp"],[23.666,0.15,67,78,"harp"],[23.834,0.15,64,76,"harp"],[24.0,0.45,81,120,"trumpet"],[24.0,0.95,77,94,"strings"],[24.0,0.95,72,94,"horn"],[24.0,0.15,53,74,"harp"],[24.0,0.45,29,114,"timpani"],[24.0,0.95,29,102,"bass"],[24.166,0.15,60,76,"harp"],[24.334,0.15,65,78,"harp"],[24.5,0.225,84,122,"trumpet"],[24.5,0.15,69,80,"harp"],[24.666,0.15,65,78,"harp"],[24.75,0.225,81,116,"trumpet"],[24.834,0.15,60,76,"harp"],[25.0,0.35,77,114,"trumpet"],[25.0,0.95,74,90,"strings"],[25.0,0.95,69,90,"horn"],[25.0,0.15,62,76,"harp"],[25.0,0.95,38,100,"bass"],[25.166,0.15,65,78,"harp"],[25.334,0.15,69,80,"harp"],[25.375,0.11,79,114,"trumpet"],[25.5,0.45,81,118,"trumpet"],[25.5,0.15,74,82,"harp"],[25.666,0.15,69,78,"harp"],[25.834,0.15,65,76,"harp"],[26.0,0.35,82,120,"trumpet"],[26.0,0.95,74,90,"strings"],[26.0,0.95,74,94,"horn"],[26.0,0.15,58,76,"harp"],[26.0,0.45,34,114,"timpani"],[26.0,0.95,34,102,"bass"],[26.166,0.15,62,78,"harp"],[26.334,0.15,65,80,"harp"],[26.375,0.11,81,116,"trumpet"],[26.5,0.225,79,114,"trumpet"],[26.5,0.15,70,82,"harp"],[26.666,0.15,65,78,"harp"],[26.75,0.225,77,112,"trumpet"],[26.834,0.15,62,76,"harp"],[27.0,0.45,76,114,"trumpet"],[27.0,0.95,73,92,"strings"],[27.0,0.95,73,94,"horn"],[27.0,0.15,57,76,"harp"],[27.0,0.45,33,114,"timpani"],[27.0,0.95,33,102,"bass"],[27.166,0.15,61,78,"harp"],[27.334,0.15,64,80,"harp"],[27.5,0.225,81,118,"trumpet"],[27.5,0.15,69,82,"harp"],[27.5,0.1,33,102,"timpani"],[27.625,0.1,33,106,"timpani"],[27.666,0.15,64,78,"harp"],[27.75,0.225,85,124,"trumpet"],[27.75,0.1,33,112,"timpani"],[27.834,0.15,61,76,"harp"],[27.875,0.1,33,118,"timpani"],[28.0,0.45,86,126,"trumpet"],[28.0,0.95,78,96,"strings"],[28.0,0.95,69,94,"horn"],[28.0,0.225,62,78,"harp"],[28.0,0.45,38,118,"timpani"],[28.0,0.95,38,104,"bass"],[28.25,0.225,66,80,"harp"],[28.5,0.225,81,118,"trumpet"],[28.5,0.225,69,82,"harp"],[28.75,0.225,78,114,"trumpet"],[28.75,0.225,74,84,"harp"],[29.0,0.35,76,114,"trumpet"],[29.0,0.95,76,94,"strings"],[29.0,0.95,69,94,"horn"],[29.0,0.225,61,78,"harp"],[29.0,0.95,37,102,"bass"],[29.25,0.225,64,80,"harp"],[29.375,0.11,81,118,"trumpet"],[29.5,0.45,85,124,"trumpet"],[29.5,0.225,69,82,"harp"],[29.75,0.225,76,84,"harp"],[30.0,0.35,86,126,"trumpet"],[30.0,0.95,78,96,"strings"],[30.0,0.95,71,96,"horn"],[30.0,0.225,59,78,"harp"],[30.0,0.45,35,114,"timpani"],[30.0,0.95,35,102,"bass"],[30.25,0.225,66,80,"harp"],[30.375,0.11,83,120,"trumpet"],[30.5,0.45,78,116,"trumpet"],[30.5,0.225,71,82,"harp"],[30.75,0.225,74,84,"harp"],[31.0,0.35,81,120,"trumpet"],[31.0,0.95,73,92,"strings"],[31.0,0.95,69,92,"horn"],[31.0,0.225,57,78,"harp"],[31.0,0.95,33,100,"bass"],[31.25,0.225,66,80,"harp"],[31.375,0.11,78,114,"trumpet"],[31.5,0.45,73,112,"trumpet"],[31.5,0.225,69,82,"harp"],[31.75,0.225,73,84,"harp"],[32.0,0.35,83,122,"trumpet"],[32.0,0.95,79,96,"strings"],[32.0,0.95,74,96,"horn"],[32.0,0.225,55,78,"harp"],[32.0,0.45,31,116,"timpani"],[32.0,0.95,31,102,"bass"],[32.25,0.225,62,80,"harp"],[32.375,0.11,79,116,"trumpet"],[32.5,0.225,74,112,"trumpet"],[32.5,0.225,67,82,"harp"],[32.75,0.225,79,116,"trumpet"],[32.75,0.225,71,84,"harp"],[33.0,0.35,81,120,"trumpet"],[33.0,0.95,78,94,"strings"],[33.0,0.95,69,92,"horn"],[33.0,0.225,54,78,"harp"],[33.0,0.95,30,102,"bass"],[33.25,0.225,62,80,"harp"],[33.375,0.11,78,114,"trumpet"],[33.5,0.45,74,114,"trumpet"],[33.5,0.225,66,82,"harp"],[33.75,0.225,69,84,"harp"],[34.0,0.225,79,116,"trumpet"],[34.0,0.95,79,96,"strings"],[34.0,0.95,71,94,"horn"],[34.0,0.225,52,78,"harp"],[34.0,0.45,40,116,"timpani"],[34.0,0.95,28,102,"bass"],[34.25,0.225,83,120,"trumpet"],[34.25,0.225,59,80,"harp"],[34.5,0.45,86,126,"trumpet"],[34.5,0.225,67,82,"harp"],[34.75,0.225,71,84,"harp"],[35.0,0.35,85,124,"trumpet"],[35.0,0.95,76,94,"strings"],[35.0,0.95,69,92,"horn"],[35.0,0.225,57,78,"harp"],[35.0,0.45,33,114,"timpani"],[35.0,0.95,33,102,"bass"],[35.25,0.225,64,80,"harp"],[35.375,0.11,83,118,"trumpet"],[35.5,0.45,81,118,"trumpet"],[35.5,0.225,67,82,"harp"],[35.5,0.45,33,116,"timpani"],[35.75,0.225,73,84,"harp"],[36.0,0.95,86,124,"trumpet"],[36.0,0.95,78,96,"strings"],[36.0,0.95,69,92,"horn"],[36.0,0.225,62,78,"harp"],[36.0,0.45,38,116,"timpani"],[36.0,0.95,38,102,"bass"],[36.25,0.225,69,80,"harp"],[36.5,0.225,78,82,"harp"],[36.75,0.225,74,80,"harp"],[37.0,0.45,79,92,"strings"],[37.0,0.45,71,90,"horn"],[37.0,0.225,62,76,"harp"],[37.0,0.45,38,106,"timpani"],[37.0,0.95,38,98,"bass"],[37.25,0.225,67,78,"harp"],[37.5,0.45,74,88,"strings"],[37.5,0.45,67,86,"horn"],[37.5,0.225,71,80,"harp"],[37.75,0.225,67,76,"harp"],[38.0,0.45,76,86,"strings"],[38.0,0.95,69,86,"horn"],[38.0,0.225,62,74,"harp"],[38.0,0.45,38,100,"timpani"],[38.0,0.95,38,94,"bass"],[38.25,0.225,69,76,"harp"],[38.5,0.45,78,88,"strings"],[38.5,0.225,74,78,"harp"],[38.75,0.225,69,74,"harp"],[39.0,0.45,79,88,"strings"],[39.0,0.95,69,82,"horn"],[39.0,0.225,57,72,"harp"],[39.0,0.45,33,94,"timpani"],[39.0,0.95,33,90,"bass"],[39.25,0.225,64,74,"harp"],[39.5,0.45,76,82,"strings"],[39.5,0.225,67,74,"harp"],[39.75,0.225,73,72,"harp"]] },
+  field: { bpm:124, sec:30.968, events:[[0.0,0.218,71,106,"trumpet"],[0.0,0.218,68,86,"flute"],[0.0,0.871,64,72,"strings"],[0.0,0.106,64,78,"pizz"],[0.0,0.203,40,96,"bass"],[0.242,0.218,76,110,"trumpet"],[0.242,0.218,71,90,"flute"],[0.242,0.106,68,76,"pizz"],[0.484,0.435,80,116,"trumpet"],[0.484,0.435,76,94,"flute"],[0.484,0.106,71,80,"pizz"],[0.484,0.203,47,88,"bass"],[0.726,0.106,68,76,"pizz"],[0.968,0.218,78,112,"trumpet"],[0.968,0.218,75,90,"flute"],[0.968,0.871,68,74,"strings"],[0.968,0.106,64,78,"pizz"],[0.968,0.203,40,94,"bass"],[1.21,0.218,76,108,"trumpet"],[1.21,0.218,71,86,"flute"],[1.21,0.106,68,76,"pizz"],[1.452,0.435,71,106,"trumpet"],[1.452,0.218,68,84,"flute"],[1.452,0.106,71,80,"pizz"],[1.452,0.203,44,90,"bass"],[1.694,0.218,71,88,"flute"],[1.694,0.106,68,76,"pizz"],[1.935,0.218,73,108,"trumpet"],[1.935,0.218,69,88,"flute"],[1.935,0.871,69,76,"strings"],[1.935,0.106,69,78,"pizz"],[1.935,0.203,33,96,"bass"],[2.177,0.218,76,112,"trumpet"],[2.177,0.218,73,92,"flute"],[2.177,0.106,73,80,"pizz"],[2.419,0.435,81,118,"trumpet"],[2.419,0.435,76,96,"flute"],[2.419,0.106,76,82,"pizz"],[2.419,0.203,40,88,"bass"],[2.661,0.106,73,78,"pizz"],[2.903,0.218,80,114,"trumpet"],[2.903,0.218,76,92,"flute"],[2.903,0.871,66,74,"strings"],[2.903,0.106,71,80,"pizz"],[2.903,0.203,35,96,"bass"],[3.145,0.218,78,110,"trumpet"],[3.145,0.218,75,90,"flute"],[3.145,0.106,75,80,"pizz"],[3.387,0.435,71,108,"trumpet"],[3.387,0.218,78,92,"flute"],[3.387,0.106,78,82,"pizz"],[3.387,0.203,39,90,"bass"],[3.629,0.218,81,96,"flute"],[3.629,0.106,75,78,"pizz"],[3.871,0.339,80,114,"trumpet"],[3.871,0.435,83,96,"flute"],[3.871,0.871,76,78,"strings"],[3.871,0.106,64,78,"pizz"],[3.871,0.203,40,96,"bass"],[4.113,0.106,68,76,"pizz"],[4.234,0.106,81,114,"trumpet"],[4.355,0.435,83,120,"trumpet"],[4.355,0.106,71,80,"pizz"],[4.355,0.203,47,88,"bass"],[4.597,0.106,68,76,"pizz"],[4.839,0.218,81,114,"trumpet"],[4.839,0.435,85,98,"flute"],[4.839,0.871,76,78,"strings"],[4.839,0.106,64,78,"pizz"],[4.839,0.203,40,94,"bass"],[5.081,0.218,80,112,"trumpet"],[5.081,0.106,69,78,"pizz"],[5.323,0.218,78,110,"trumpet"],[5.323,0.106,73,80,"pizz"],[5.323,0.203,47,88,"bass"],[5.565,0.218,76,108,"trumpet"],[5.565,0.106,69,76,"pizz"],[5.806,0.339,78,112,"trumpet"],[5.806,0.435,87,100,"flute"],[5.806,0.871,75,76,"strings"],[5.806,0.106,64,78,"pizz"],[5.806,0.203,40,94,"bass"],[6.048,0.106,66,76,"pizz"],[6.169,0.106,80,114,"trumpet"],[6.29,0.435,81,118,"trumpet"],[6.29,0.106,71,80,"pizz"],[6.29,0.203,47,88,"bass"],[6.532,0.106,66,76,"pizz"],[6.774,0.677,80,116,"trumpet"],[6.774,0.435,83,94,"flute"],[6.774,0.871,76,78,"strings"],[6.774,0.106,64,78,"pizz"],[6.774,0.203,40,96,"bass"],[7.016,0.106,68,76,"pizz"],[7.258,0.106,76,88,"flute"],[7.258,0.106,71,80,"pizz"],[7.258,0.203,39,90,"bass"],[7.379,0.106,78,90,"flute"],[7.5,0.218,80,94,"flute"],[7.5,0.106,68,76,"pizz"],[7.742,0.218,76,110,"trumpet"],[7.742,0.435,80,94,"flute"],[7.742,0.871,76,78,"strings"],[7.742,0.106,61,78,"pizz"],[7.742,0.203,37,96,"bass"],[7.984,0.218,80,114,"trumpet"],[7.984,0.106,68,78,"pizz"],[8.226,0.435,85,122,"trumpet"],[8.226,0.106,73,80,"pizz"],[8.226,0.203,44,88,"bass"],[8.468,0.106,68,78,"pizz"],[8.71,0.339,83,118,"trumpet"],[8.71,0.435,78,92,"flute"],[8.71,0.871,75,76,"strings"],[8.71,0.106,59,76,"pizz"],[8.71,0.203,35,94,"bass"],[8.952,0.106,66,78,"pizz"],[9.073,0.106,81,114,"trumpet"],[9.194,0.435,80,114,"trumpet"],[9.194,0.106,71,80,"pizz"],[9.194,0.203,42,88,"bass"],[9.435,0.106,66,76,"pizz"],[9.677,0.339,81,118,"trumpet"],[9.677,0.435,85,98,"flute"],[9.677,0.871,73,76,"strings"],[9.677,0.106,57,76,"pizz"],[9.677,0.203,33,96,"bass"],[9.919,0.106,64,78,"pizz"],[10.04,0.106,80,114,"trumpet"],[10.161,0.435,78,112,"trumpet"],[10.161,0.106,69,80,"pizz"],[10.161,0.203,40,88,"bass"],[10.403,0.106,64,76,"pizz"],[10.645,0.435,83,120,"trumpet"],[10.645,0.435,87,100,"flute"],[10.645,0.871,75,78,"strings"],[10.645,0.106,59,78,"pizz"],[10.645,0.203,35,96,"bass"],[10.887,0.106,66,78,"pizz"],[11.129,0.218,78,112,"trumpet"],[11.129,0.106,71,80,"pizz"],[11.129,0.203,32,90,"bass"],[11.371,0.218,80,114,"trumpet"],[11.371,0.106,66,76,"pizz"],[11.613,0.339,81,118,"trumpet"],[11.613,0.435,85,98,"flute"],[11.613,0.871,76,80,"strings"],[11.613,0.106,57,78,"pizz"],[11.613,0.203,33,96,"bass"],[11.855,0.106,64,78,"pizz"],[11.976,0.106,83,118,"trumpet"],[12.097,0.435,85,122,"trumpet"],[12.097,0.106,69,80,"pizz"],[12.097,0.203,40,88,"bass"],[12.339,0.106,64,76,"pizz"],[12.581,0.339,82,120,"trumpet"],[12.581,0.435,85,98,"flute"],[12.581,0.871,78,82,"strings"],[12.581,0.106,58,78,"pizz"],[12.581,0.203,34,98,"bass"],[12.823,0.106,64,78,"pizz"],[12.944,0.106,83,120,"trumpet"],[13.065,0.435,85,124,"trumpet"],[13.065,0.106,66,80,"pizz"],[13.065,0.203,42,92,"bass"],[13.306,0.106,73,82,"pizz"],[13.548,0.435,83,120,"trumpet"],[13.548,0.435,87,100,"flute"],[13.548,0.871,75,80,"strings"],[13.548,0.106,59,78,"pizz"],[13.548,0.203,35,98,"bass"],[13.79,0.106,66,78,"pizz"],[14.032,0.218,78,112,"trumpet"],[14.032,0.106,71,82,"pizz"],[14.032,0.203,42,90,"bass"],[14.274,0.218,83,118,"trumpet"],[14.274,0.106,66,78,"pizz"],[14.516,0.677,80,116,"trumpet"],[14.516,0.435,83,94,"flute"],[14.516,0.871,76,80,"strings"],[14.516,0.106,64,78,"pizz"],[14.516,0.203,40,96,"bass"],[14.758,0.106,68,78,"pizz"],[15.0,0.106,76,88,"flute"],[15.0,0.106,71,80,"pizz"],[15.0,0.203,44,90,"bass"],[15.121,0.106,78,90,"flute"],[15.242,0.218,80,94,"flute"],[15.242,0.106,68,78,"pizz"],[15.484,0.339,81,118,"trumpet"],[15.484,0.435,85,98,"flute"],[15.484,0.871,76,80,"strings"],[15.484,0.106,66,78,"pizz"],[15.484,0.203,30,96,"bass"],[15.726,0.106,69,78,"pizz"],[15.847,0.106,80,114,"trumpet"],[15.968,0.435,78,112,"trumpet"],[15.968,0.106,75,82,"pizz"],[15.968,0.203,35,92,"bass"],[16.21,0.106,69,78,"pizz"],[16.452,0.339,83,120,"trumpet"],[16.452,0.435,87,100,"flute"],[16.452,0.871,78,82,"strings"],[16.452,0.106,68,80,"pizz"],[16.452,0.203,32,96,"bass"],[16.694,0.106,71,80,"pizz"],[16.815,0.106,81,116,"trumpet"],[16.935,0.435,80,116,"trumpet"],[16.935,0.106,77,82,"pizz"],[16.935,0.203,37,92,"bass"],[17.177,0.106,71,78,"pizz"],[17.419,0.218,78,112,"trumpet"],[17.419,0.218,81,94,"flute"],[17.419,0.871,76,80,"strings"],[17.419,0.106,66,78,"pizz"],[17.419,0.203,30,96,"bass"],[17.661,0.218,80,114,"trumpet"],[17.661,0.218,83,96,"flute"],[17.661,0.106,69,78,"pizz"],[17.903,0.218,81,118,"trumpet"],[17.903,0.218,85,98,"flute"],[17.903,0.106,73,82,"pizz"],[17.903,0.203,37,90,"bass"],[18.145,0.218,83,120,"trumpet"],[18.145,0.218,87,100,"flute"],[18.145,0.106,69,78,"pizz"],[18.387,0.435,83,122,"trumpet"],[18.387,0.435,87,100,"flute"],[18.387,0.871,75,80,"strings"],[18.387,0.106,59,78,"pizz"],[18.387,0.203,35,98,"bass"],[18.629,0.106,66,78,"pizz"],[18.871,0.106,78,90,"flute"],[18.871,0.106,69,80,"pizz"],[18.871,0.203,39,92,"bass"],[18.992,0.106,80,92,"flute"],[19.113,0.106,81,96,"flute"],[19.113,0.106,75,82,"pizz"],[19.234,0.106,83,100,"flute"],[19.355,0.218,76,114,"trumpet"],[19.355,0.218,80,96,"flute"],[19.355,0.871,76,84,"strings"],[19.355,0.106,64,80,"pizz"],[19.355,0.203,40,100,"bass"],[19.597,0.218,80,118,"trumpet"],[19.597,0.218,83,98,"flute"],[19.597,0.106,68,80,"pizz"],[19.839,0.435,83,122,"trumpet"],[19.839,0.435,88,104,"flute"],[19.839,0.106,71,84,"pizz"],[19.839,0.203,47,92,"bass"],[20.081,0.106,68,80,"pizz"],[20.323,0.435,86,126,"trumpet"],[20.323,0.435,90,106,"flute"],[20.323,0.871,78,86,"strings"],[20.323,0.106,62,82,"pizz"],[20.323,0.203,38,100,"bass"],[20.565,0.106,66,82,"pizz"],[20.806,0.218,81,118,"trumpet"],[20.806,0.218,86,100,"flute"],[20.806,0.106,69,84,"pizz"],[20.806,0.203,45,92,"bass"],[21.048,0.218,78,114,"trumpet"],[21.048,0.218,81,96,"flute"],[21.048,0.106,66,80,"pizz"],[21.29,0.339,81,118,"trumpet"],[21.29,0.339,85,98,"flute"],[21.29,0.871,76,84,"strings"],[21.29,0.106,61,80,"pizz"],[21.29,0.203,37,100,"bass"],[21.532,0.106,64,80,"pizz"],[21.653,0.106,83,120,"trumpet"],[21.653,0.106,87,100,"flute"],[21.774,0.435,85,124,"trumpet"],[21.774,0.435,88,104,"flute"],[21.774,0.106,69,84,"pizz"],[21.774,0.203,45,92,"bass"],[22.016,0.106,64,80,"pizz"],[22.258,0.339,83,120,"trumpet"],[22.258,0.339,87,100,"flute"],[22.258,0.871,75,82,"strings"],[22.258,0.106,59,80,"pizz"],[22.258,0.203,35,98,"bass"],[22.5,0.106,66,80,"pizz"],[22.621,0.106,81,116,"trumpet"],[22.621,0.106,85,96,"flute"],[22.742,0.435,78,114,"trumpet"],[22.742,0.435,83,94,"flute"],[22.742,0.106,71,84,"pizz"],[22.742,0.203,39,92,"bass"],[22.984,0.106,66,80,"pizz"],[23.226,0.218,80,116,"trumpet"],[23.226,0.218,76,92,"flute"],[23.226,0.871,76,84,"strings"],[23.226,0.106,64,80,"pizz"],[23.226,0.203,40,100,"bass"],[23.468,0.218,83,120,"trumpet"],[23.468,0.218,80,96,"flute"],[23.468,0.106,68,80,"pizz"],[23.71,0.435,88,127,"trumpet"],[23.71,0.435,83,100,"flute"],[23.71,0.106,71,84,"pizz"],[23.71,0.203,47,92,"bass"],[23.952,0.106,68,80,"pizz"],[24.194,0.339,85,122,"trumpet"],[24.194,0.339,88,104,"flute"],[24.194,0.871,76,84,"strings"],[24.194,0.106,61,80,"pizz"],[24.194,0.203,37,100,"bass"],[24.435,0.106,68,80,"pizz"],[24.556,0.106,83,118,"trumpet"],[24.556,0.106,87,100,"flute"],[24.677,0.435,80,116,"trumpet"],[24.677,0.435,85,98,"flute"],[24.677,0.106,73,84,"pizz"],[24.677,0.203,44,92,"bass"],[24.919,0.106,68,80,"pizz"],[25.161,0.339,81,118,"trumpet"],[25.161,0.339,85,98,"flute"],[25.161,0.871,76,82,"strings"],[25.161,0.106,57,80,"pizz"],[25.161,0.203,33,98,"bass"],[25.403,0.106,64,80,"pizz"],[25.524,0.106,80,114,"trumpet"],[25.524,0.106,83,96,"flute"],[25.645,0.218,78,114,"trumpet"],[25.645,0.218,81,94,"flute"],[25.645,0.106,69,84,"pizz"],[25.645,0.203,40,90,"bass"],[25.887,0.218,81,118,"trumpet"],[25.887,0.218,85,98,"flute"],[25.887,0.106,64,80,"pizz"],[26.129,0.339,80,116,"trumpet"],[26.129,0.339,83,96,"flute"],[26.129,0.871,75,80,"strings"],[26.129,0.106,59,80,"pizz"],[26.129,0.203,35,98,"bass"],[26.371,0.106,66,80,"pizz"],[26.492,0.106,78,112,"trumpet"],[26.492,0.106,81,94,"flute"],[26.613,0.435,75,110,"trumpet"],[26.613,0.435,78,92,"flute"],[26.613,0.106,71,84,"pizz"],[26.613,0.203,39,92,"bass"],[26.855,0.106,75,82,"pizz"],[27.097,0.919,76,116,"trumpet"],[27.097,0.435,80,94,"flute"],[27.097,0.871,71,78,"strings"],[27.097,0.106,64,78,"pizz"],[27.097,0.203,40,98,"bass"],[27.339,0.106,68,78,"pizz"],[27.581,0.435,83,96,"flute"],[27.581,0.106,71,80,"pizz"],[27.581,0.203,47,90,"bass"],[27.823,0.106,68,78,"pizz"],[28.065,0.218,81,94,"flute"],[28.065,0.871,73,80,"strings"],[28.065,0.106,64,78,"pizz"],[28.065,0.203,40,96,"bass"],[28.306,0.218,85,98,"flute"],[28.306,0.106,69,80,"pizz"],[28.548,0.435,83,96,"flute"],[28.548,0.106,73,82,"pizz"],[28.548,0.203,40,92,"bass"],[28.79,0.106,69,78,"pizz"],[29.032,0.218,78,112,"trumpet"],[29.032,0.218,81,94,"flute"],[29.032,0.871,73,78,"strings"],[29.032,0.106,66,78,"pizz"],[29.032,0.203,30,96,"bass"],[29.274,0.218,81,116,"trumpet"],[29.274,0.218,85,98,"flute"],[29.274,0.106,69,78,"pizz"],[29.516,0.435,85,120,"trumpet"],[29.516,0.435,88,102,"flute"],[29.516,0.106,73,80,"pizz"],[29.516,0.203,37,90,"bass"],[29.758,0.106,69,78,"pizz"],[30.0,0.218,71,108,"trumpet"],[30.0,0.218,75,88,"flute"],[30.0,0.871,71,76,"strings"],[30.0,0.106,59,78,"pizz"],[30.0,0.203,35,96,"bass"],[30.242,0.218,75,110,"trumpet"],[30.242,0.218,78,90,"flute"],[30.242,0.106,66,78,"pizz"],[30.484,0.218,78,112,"trumpet"],[30.484,0.218,81,92,"flute"],[30.484,0.106,69,80,"pizz"],[30.484,0.203,39,92,"bass"],[30.726,0.218,69,108,"trumpet"],[30.726,0.218,78,88,"flute"],[30.726,0.106,75,80,"pizz"]] },
+  town: { bpm:112, sec:34.286, events:[[0.0,0.118,76,92,"flute"],[0.0,0.118,72,80,"oboe"],[0.0,0.964,64,62,"strings"],[0.0,0.171,48,86,"bassoon"],[0.268,0.118,79,96,"flute"],[0.268,0.118,76,84,"oboe"],[0.268,0.096,67,74,"pizz"],[0.536,0.241,84,100,"flute"],[0.536,0.241,79,86,"oboe"],[0.536,0.171,43,80,"bassoon"],[0.804,0.118,76,82,"oboe"],[0.804,0.096,64,74,"pizz"],[1.071,0.118,83,96,"flute"],[1.071,0.118,74,82,"oboe"],[1.071,0.964,62,60,"strings"],[1.071,0.171,47,84,"bassoon"],[1.339,0.118,79,92,"flute"],[1.339,0.118,71,78,"oboe"],[1.339,0.096,67,74,"pizz"],[1.607,0.118,74,88,"flute"],[1.607,0.118,67,76,"oboe"],[1.607,0.171,43,80,"bassoon"],[1.875,0.118,71,80,"oboe"],[1.875,0.096,62,74,"pizz"],[2.143,0.118,76,92,"flute"],[2.143,0.118,72,80,"oboe"],[2.143,0.964,64,62,"strings"],[2.143,0.171,48,86,"bassoon"],[2.411,0.118,72,88,"flute"],[2.411,0.118,67,76,"oboe"],[2.411,0.096,67,74,"pizz"],[2.679,0.241,81,98,"flute"],[2.679,0.241,72,82,"oboe"],[2.679,0.171,41,84,"bassoon"],[2.946,0.096,69,76,"pizz"],[3.214,0.241,79,94,"flute"],[3.214,0.118,76,84,"oboe"],[3.214,0.964,62,60,"strings"],[3.214,0.171,43,84,"bassoon"],[3.482,0.118,72,80,"oboe"],[3.482,0.096,67,74,"pizz"],[3.75,0.118,74,88,"flute"],[3.75,0.118,71,78,"oboe"],[3.75,0.171,43,80,"bassoon"],[4.018,0.118,71,86,"flute"],[4.018,0.118,67,76,"oboe"],[4.018,0.096,65,74,"pizz"],[4.286,0.118,72,88,"flute"],[4.286,0.118,67,76,"oboe"],[4.286,0.964,64,62,"strings"],[4.286,0.171,48,86,"bassoon"],[4.554,0.118,76,92,"flute"],[4.554,0.118,72,80,"oboe"],[4.554,0.096,67,74,"pizz"],[4.821,0.241,79,96,"flute"],[4.821,0.241,76,84,"oboe"],[4.821,0.171,40,82,"bassoon"],[5.089,0.096,64,74,"pizz"],[5.357,0.118,81,98,"flute"],[5.357,0.118,77,86,"oboe"],[5.357,0.964,65,62,"strings"],[5.357,0.171,41,86,"bassoon"],[5.625,0.118,79,94,"flute"],[5.625,0.118,76,82,"oboe"],[5.625,0.096,69,76,"pizz"],[5.893,0.241,77,92,"flute"],[5.893,0.241,74,82,"oboe"],[5.893,0.171,45,82,"bassoon"],[6.161,0.096,65,74,"pizz"],[6.429,0.118,76,92,"flute"],[6.429,0.118,72,80,"oboe"],[6.429,0.964,65,62,"strings"],[6.429,0.171,38,84,"bassoon"],[6.696,0.118,74,88,"flute"],[6.696,0.118,69,78,"oboe"],[6.696,0.096,65,74,"pizz"],[6.964,0.118,71,86,"flute"],[6.964,0.118,67,76,"oboe"],[6.964,0.171,43,84,"bassoon"],[7.232,0.118,74,88,"flute"],[7.232,0.118,71,78,"oboe"],[7.232,0.096,67,74,"pizz"],[7.5,0.375,72,92,"flute"],[7.5,0.241,64,76,"oboe"],[7.5,0.964,64,60,"strings"],[7.5,0.171,48,86,"bassoon"],[7.768,0.241,67,78,"oboe"],[7.768,0.096,64,74,"pizz"],[8.036,0.118,71,80,"oboe"],[8.036,0.171,43,82,"bassoon"],[8.304,0.118,74,82,"oboe"],[8.304,0.096,67,74,"pizz"],[8.571,0.118,76,92,"flute"],[8.571,0.118,72,80,"oboe"],[8.571,0.964,64,62,"strings"],[8.571,0.171,48,86,"bassoon"],[8.839,0.118,79,96,"flute"],[8.839,0.118,76,84,"oboe"],[8.839,0.096,67,74,"pizz"],[9.107,0.241,84,100,"flute"],[9.107,0.241,79,86,"oboe"],[9.107,0.171,43,82,"bassoon"],[9.375,0.096,64,74,"pizz"],[9.643,0.118,83,98,"flute"],[9.643,0.118,74,82,"oboe"],[9.643,0.964,64,62,"strings"],[9.643,0.171,47,84,"bassoon"],[9.911,0.118,81,94,"flute"],[9.911,0.118,72,80,"oboe"],[9.911,0.096,68,76,"pizz"],[10.179,0.241,80,94,"flute"],[10.179,0.241,71,80,"oboe"],[10.179,0.171,40,82,"bassoon"],[10.446,0.096,64,74,"pizz"],[10.714,0.118,81,96,"flute"],[10.714,0.118,72,82,"oboe"],[10.714,0.964,64,62,"strings"],[10.714,0.171,45,84,"bassoon"],[10.982,0.118,79,92,"flute"],[10.982,0.118,71,78,"oboe"],[10.982,0.096,64,74,"pizz"],[11.25,0.241,76,90,"flute"],[11.25,0.241,72,82,"oboe"],[11.25,0.171,40,80,"bassoon"],[11.518,0.096,69,76,"pizz"],[11.786,0.118,79,94,"flute"],[11.786,0.118,70,80,"oboe"],[11.786,0.964,64,62,"strings"],[11.786,0.171,43,84,"bassoon"],[12.054,0.118,77,90,"flute"],[12.054,0.118,69,78,"oboe"],[12.054,0.096,67,74,"pizz"],[12.321,0.241,76,88,"flute"],[12.321,0.241,67,78,"oboe"],[12.321,0.171,48,82,"bassoon"],[12.589,0.096,70,76,"pizz"],[12.857,0.118,77,92,"flute"],[12.857,0.118,69,78,"oboe"],[12.857,0.964,65,62,"strings"],[12.857,0.171,41,84,"bassoon"],[13.125,0.118,79,94,"flute"],[13.125,0.118,70,80,"oboe"],[13.125,0.096,69,76,"pizz"],[13.393,0.241,81,98,"flute"],[13.393,0.241,72,84,"oboe"],[13.393,0.171,48,82,"bassoon"],[13.661,0.096,65,74,"pizz"],[13.929,0.118,81,96,"flute"],[13.929,0.118,72,82,"oboe"],[13.929,0.964,66,64,"strings"],[13.929,0.171,42,86,"bassoon"],[14.196,0.118,79,92,"flute"],[14.196,0.118,71,80,"oboe"],[14.196,0.096,69,76,"pizz"],[14.464,0.241,78,92,"flute"],[14.464,0.241,69,80,"oboe"],[14.464,0.171,38,82,"bassoon"],[14.732,0.096,66,74,"pizz"],[15.0,0.118,79,94,"flute"],[15.0,0.118,71,80,"oboe"],[15.0,0.964,65,62,"strings"],[15.0,0.171,43,84,"bassoon"],[15.268,0.118,77,90,"flute"],[15.268,0.118,69,78,"oboe"],[15.268,0.096,67,74,"pizz"],[15.536,0.118,74,88,"flute"],[15.536,0.118,67,76,"oboe"],[15.536,0.171,43,80,"bassoon"],[15.804,0.118,71,86,"flute"],[15.804,0.118,65,74,"oboe"],[15.804,0.096,65,74,"pizz"],[16.071,0.482,72,92,"flute"],[16.071,0.241,64,76,"oboe"],[16.071,0.964,64,62,"strings"],[16.071,0.171,48,86,"bassoon"],[16.339,0.241,67,78,"oboe"],[16.339,0.096,64,74,"pizz"],[16.607,0.118,72,82,"oboe"],[16.607,0.171,43,80,"bassoon"],[16.875,0.118,76,84,"oboe"],[16.875,0.096,67,74,"pizz"],[17.143,0.375,81,98,"flute"],[17.143,0.375,72,82,"oboe"],[17.143,0.964,65,64,"strings"],[17.143,0.171,41,86,"bassoon"],[17.411,0.096,69,76,"pizz"],[17.545,0.118,79,94,"flute"],[17.545,0.118,71,78,"oboe"],[17.679,0.241,77,92,"flute"],[17.679,0.241,69,78,"oboe"],[17.679,0.171,48,82,"bassoon"],[17.946,0.096,65,74,"pizz"],[18.214,0.118,79,94,"flute"],[18.214,0.118,71,80,"oboe"],[18.214,0.964,65,64,"strings"],[18.214,0.171,41,86,"bassoon"],[18.482,0.118,81,96,"flute"],[18.482,0.118,74,82,"oboe"],[18.482,0.096,67,74,"pizz"],[18.75,0.241,83,100,"flute"],[18.75,0.241,67,78,"oboe"],[18.75,0.171,41,84,"bassoon"],[19.018,0.096,62,72,"pizz"],[19.286,0.375,79,96,"flute"],[19.286,0.375,71,80,"oboe"],[19.286,0.964,64,62,"strings"],[19.286,0.171,40,84,"bassoon"],[19.554,0.096,67,74,"pizz"],[19.688,0.118,77,92,"flute"],[19.688,0.118,69,78,"oboe"],[19.821,0.241,76,90,"flute"],[19.821,0.241,67,76,"oboe"],[19.821,0.171,47,82,"bassoon"],[20.089,0.096,64,74,"pizz"],[20.357,0.118,72,88,"flute"],[20.357,0.118,69,78,"oboe"],[20.357,0.964,64,62,"strings"],[20.357,0.171,45,84,"bassoon"],[20.625,0.118,74,90,"flute"],[20.625,0.118,71,80,"oboe"],[20.625,0.096,64,74,"pizz"],[20.893,0.241,76,92,"flute"],[20.893,0.241,72,82,"oboe"],[20.893,0.171,40,80,"bassoon"],[21.161,0.096,69,76,"pizz"],[21.429,0.118,77,92,"flute"],[21.429,0.118,69,78,"oboe"],[21.429,0.964,65,62,"strings"],[21.429,0.171,38,84,"bassoon"],[21.696,0.118,76,90,"flute"],[21.696,0.118,67,76,"oboe"],[21.696,0.096,65,74,"pizz"],[21.964,0.241,74,88,"flute"],[21.964,0.241,65,76,"oboe"],[21.964,0.171,45,80,"bassoon"],[22.232,0.096,69,76,"pizz"],[22.5,0.118,79,94,"flute"],[22.5,0.118,71,80,"oboe"],[22.5,0.964,65,62,"strings"],[22.5,0.171,43,84,"bassoon"],[22.768,0.118,77,90,"flute"],[22.768,0.118,69,78,"oboe"],[22.768,0.096,67,74,"pizz"],[23.036,0.241,74,88,"flute"],[23.036,0.241,67,76,"oboe"],[23.036,0.171,38,80,"bassoon"],[23.304,0.096,65,74,"pizz"],[23.571,0.241,76,92,"flute"],[23.571,0.241,72,80,"oboe"],[23.571,0.964,64,62,"strings"],[23.571,0.171,48,86,"bassoon"],[23.839,0.118,79,94,"flute"],[23.839,0.118,76,84,"oboe"],[23.839,0.096,67,74,"pizz"],[24.107,0.241,84,100,"flute"],[24.107,0.241,79,86,"oboe"],[24.107,0.171,43,82,"bassoon"],[24.375,0.096,64,74,"pizz"],[24.643,0.241,82,98,"flute"],[24.643,0.241,79,86,"oboe"],[24.643,0.964,64,64,"strings"],[24.643,0.171,48,86,"bassoon"],[24.911,0.118,79,92,"flute"],[24.911,0.118,76,82,"oboe"],[24.911,0.096,67,74,"pizz"],[25.179,0.241,76,90,"flute"],[25.179,0.241,70,80,"oboe"],[25.179,0.171,43,82,"bassoon"],[25.446,0.096,70,76,"pizz"],[25.714,0.375,81,98,"flute"],[25.714,0.375,72,82,"oboe"],[25.714,0.964,65,64,"strings"],[25.714,0.171,41,86,"bassoon"],[25.982,0.096,69,76,"pizz"],[26.116,0.118,77,92,"flute"],[26.116,0.118,69,78,"oboe"],[26.25,0.241,72,88,"flute"],[26.25,0.241,69,78,"oboe"],[26.25,0.171,48,82,"bassoon"],[26.518,0.096,65,74,"pizz"],[26.786,0.375,80,96,"flute"],[26.786,0.375,72,82,"oboe"],[26.786,0.964,65,64,"strings"],[26.786,0.171,41,86,"bassoon"],[27.054,0.096,68,76,"pizz"],[27.188,0.118,77,90,"flute"],[27.188,0.118,68,76,"oboe"],[27.321,0.241,72,86,"flute"],[27.321,0.241,68,76,"oboe"],[27.321,0.171,48,82,"bassoon"],[27.589,0.096,65,74,"pizz"],[27.857,0.118,79,94,"flute"],[27.857,0.118,76,84,"oboe"],[27.857,0.964,64,62,"strings"],[27.857,0.171,43,84,"bassoon"],[28.125,0.118,76,90,"flute"],[28.125,0.118,72,80,"oboe"],[28.125,0.096,67,74,"pizz"],[28.393,0.118,73,90,"flute"],[28.393,0.118,69,78,"oboe"],[28.393,0.171,45,84,"bassoon"],[28.661,0.118,76,92,"flute"],[28.661,0.118,73,82,"oboe"],[28.661,0.096,67,74,"pizz"],[28.929,0.118,77,94,"flute"],[28.929,0.118,74,82,"oboe"],[28.929,0.964,65,62,"strings"],[28.929,0.171,38,84,"bassoon"],[29.196,0.118,74,90,"flute"],[29.196,0.118,69,78,"oboe"],[29.196,0.096,65,74,"pizz"],[29.464,0.118,71,88,"flute"],[29.464,0.118,67,76,"oboe"],[29.464,0.171,43,84,"bassoon"],[29.732,0.118,74,90,"flute"],[29.732,0.118,71,78,"oboe"],[29.732,0.096,67,74,"pizz"],[30.0,0.241,72,92,"flute"],[30.0,0.118,64,76,"oboe"],[30.0,0.964,64,62,"strings"],[30.0,0.171,48,86,"bassoon"],[30.268,0.118,67,78,"oboe"],[30.268,0.096,64,74,"pizz"],[30.536,0.241,72,82,"oboe"],[30.536,0.171,43,82,"bassoon"],[30.804,0.118,67,78,"oboe"],[30.804,0.096,67,74,"pizz"],[31.071,0.118,81,96,"flute"],[31.071,0.118,77,84,"oboe"],[31.071,0.964,65,62,"strings"],[31.071,0.171,48,86,"bassoon"],[31.339,0.118,77,92,"flute"],[31.339,0.118,72,80,"oboe"],[31.339,0.096,69,76,"pizz"],[31.607,0.241,76,92,"flute"],[31.607,0.241,72,80,"oboe"],[31.607,0.171,48,84,"bassoon"],[31.875,0.096,67,74,"pizz"],[32.143,0.118,77,92,"flute"],[32.143,0.118,74,82,"oboe"],[32.143,0.964,65,62,"strings"],[32.143,0.171,38,84,"bassoon"],[32.411,0.118,74,88,"flute"],[32.411,0.118,69,78,"oboe"],[32.411,0.096,65,74,"pizz"],[32.679,0.118,69,86,"flute"],[32.679,0.118,65,76,"oboe"],[32.679,0.171,45,80,"bassoon"],[32.946,0.118,72,88,"flute"],[32.946,0.118,69,78,"oboe"],[32.946,0.096,69,76,"pizz"],[33.214,0.118,71,88,"flute"],[33.214,0.118,67,78,"oboe"],[33.214,0.964,65,62,"strings"],[33.214,0.171,43,84,"bassoon"],[33.482,0.118,74,90,"flute"],[33.482,0.118,71,80,"oboe"],[33.482,0.096,67,74,"pizz"],[33.75,0.118,79,94,"flute"],[33.75,0.118,74,82,"oboe"],[33.75,0.171,43,82,"bassoon"],[34.018,0.118,77,92,"flute"],[34.018,0.118,74,82,"oboe"],[34.018,0.096,65,74,"pizz"]] },
+  dungeon: { bpm:104, sec:36.923, events:[[0.0,0.144,55,78,"pizz"],[0.0,2.192,55,78,"horn"],[0.0,1.096,31,94,"bass"],[0.288,0.144,58,76,"pizz"],[0.577,0.144,62,80,"pizz"],[0.865,0.144,66,82,"pizz"],[1.154,0.144,67,84,"pizz"],[1.154,1.096,31,92,"bass"],[1.442,0.144,66,80,"pizz"],[1.731,0.144,62,78,"pizz"],[2.019,0.144,58,76,"pizz"],[2.308,1.096,62,68,"strings"],[2.308,0.144,55,78,"pizz"],[2.308,1.096,62,82,"horn"],[2.308,1.096,31,94,"bass"],[2.596,0.144,58,76,"pizz"],[2.885,0.144,62,80,"pizz"],[3.173,0.144,65,80,"pizz"],[3.462,0.519,63,70,"strings"],[3.462,0.144,63,80,"pizz"],[3.462,1.096,66,84,"horn"],[3.462,1.096,31,92,"bass"],[3.75,0.144,60,78,"pizz"],[4.038,0.519,60,68,"strings"],[4.038,0.144,57,76,"pizz"],[4.327,0.144,60,78,"pizz"],[4.615,0.808,74,92,"oboe"],[4.615,1.096,70,74,"strings"],[4.615,0.144,55,78,"pizz"],[4.615,1.096,55,80,"horn"],[4.615,1.096,31,94,"bass"],[4.904,0.144,58,76,"pizz"],[5.192,0.144,62,80,"pizz"],[5.481,0.26,70,86,"oboe"],[5.481,0.144,66,82,"pizz"],[5.769,0.519,67,84,"oboe"],[5.769,0.519,74,76,"strings"],[5.769,0.144,67,82,"pizz"],[5.769,1.096,31,92,"bass"],[6.058,0.144,62,78,"pizz"],[6.346,0.519,70,72,"strings"],[6.346,0.144,58,76,"pizz"],[6.346,0.519,62,82,"horn"],[6.635,0.144,55,74,"pizz"],[6.923,0.404,75,94,"oboe"],[6.923,1.096,67,72,"strings"],[6.923,0.144,55,78,"pizz"],[6.923,1.096,60,82,"horn"],[6.923,1.096,31,94,"bass"],[7.212,0.144,60,80,"pizz"],[7.356,0.127,74,90,"oboe"],[7.5,0.519,72,88,"oboe"],[7.5,0.144,63,82,"pizz"],[7.788,0.144,67,84,"pizz"],[8.077,0.519,78,96,"oboe"],[8.077,1.096,69,74,"strings"],[8.077,0.144,66,82,"pizz"],[8.077,1.096,31,94,"bass"],[8.365,0.144,62,78,"pizz"],[8.654,0.144,60,76,"pizz"],[8.654,0.519,57,80,"horn"],[8.942,0.144,57,74,"pizz"],[9.231,0.808,79,98,"oboe"],[9.231,1.096,70,76,"strings"],[9.231,0.144,51,78,"pizz"],[9.231,1.096,55,82,"horn"],[9.231,1.096,39,94,"bass"],[9.519,0.144,55,76,"pizz"],[9.808,0.144,58,80,"pizz"],[10.096,0.26,75,92,"oboe"],[10.096,0.144,63,82,"pizz"],[10.385,0.519,76,94,"oboe"],[10.385,1.096,67,74,"strings"],[10.385,0.144,64,82,"pizz"],[10.385,1.096,58,84,"horn"],[10.385,1.096,40,96,"bass"],[10.673,0.144,61,80,"pizz"],[10.962,0.519,73,90,"oboe"],[10.962,0.144,58,78,"pizz"],[11.25,0.144,55,76,"pizz"],[11.538,1.096,74,92,"oboe"],[11.538,1.096,66,74,"strings"],[11.538,0.144,50,78,"pizz"],[11.538,1.096,57,82,"horn"],[11.538,1.096,38,96,"bass"],[11.827,0.144,54,76,"pizz"],[12.115,0.144,57,80,"pizz"],[12.404,0.144,60,82,"pizz"],[12.692,0.519,69,74,"strings"],[12.692,0.144,62,82,"pizz"],[12.692,0.519,62,84,"horn"],[12.692,1.096,38,94,"bass"],[12.981,0.144,60,80,"pizz"],[13.269,0.519,72,76,"strings"],[13.269,0.144,57,78,"pizz"],[13.269,0.519,60,82,"horn"],[13.558,0.144,54,76,"pizz"],[13.846,0.404,75,94,"oboe"],[13.846,1.096,67,74,"strings"],[13.846,0.144,60,80,"pizz"],[13.846,1.096,60,84,"horn"],[13.846,1.096,36,96,"bass"],[14.135,0.144,63,80,"pizz"],[14.279,0.127,77,96,"oboe"],[14.423,0.519,79,100,"oboe"],[14.423,0.144,67,84,"pizz"],[14.712,0.144,63,80,"pizz"],[15.0,0.404,74,92,"oboe"],[15.0,1.096,67,74,"strings"],[15.0,0.144,59,80,"pizz"],[15.0,1.096,59,84,"horn"],[15.0,1.096,35,96,"bass"],[15.288,0.144,62,80,"pizz"],[15.433,0.127,75,94,"oboe"],[15.577,0.519,77,96,"oboe"],[15.577,0.144,67,84,"pizz"],[15.865,0.144,62,80,"pizz"],[16.154,0.404,77,96,"oboe"],[16.154,1.096,70,76,"strings"],[16.154,0.144,58,80,"pizz"],[16.154,1.096,62,86,"horn"],[16.154,1.096,34,96,"bass"],[16.442,0.144,62,80,"pizz"],[16.587,0.127,75,92,"oboe"],[16.731,0.519,74,90,"oboe"],[16.731,0.144,65,84,"pizz"],[17.019,0.144,62,80,"pizz"],[17.308,0.404,75,94,"oboe"],[17.308,1.096,67,74,"strings"],[17.308,0.144,57,80,"pizz"],[17.308,1.096,63,86,"horn"],[17.308,1.096,33,96,"bass"],[17.596,0.144,60,80,"pizz"],[17.74,0.127,74,90,"oboe"],[17.885,0.519,72,88,"oboe"],[17.885,0.144,63,82,"pizz"],[18.173,0.144,67,84,"pizz"],[18.462,0.404,75,94,"oboe"],[18.462,1.096,68,74,"strings"],[18.462,0.144,56,80,"pizz"],[18.462,1.096,60,84,"horn"],[18.462,1.096,32,98,"bass"],[18.75,0.144,60,80,"pizz"],[18.894,0.127,72,90,"oboe"],[19.038,0.519,68,86,"oboe"],[19.038,0.144,63,84,"pizz"],[19.327,0.144,60,80,"pizz"],[19.615,0.404,78,96,"oboe"],[19.615,1.096,69,76,"strings"],[19.615,0.144,57,80,"pizz"],[19.615,1.096,60,84,"horn"],[19.615,1.096,38,96,"bass"],[19.904,0.144,60,80,"pizz"],[20.048,0.127,75,92,"oboe"],[20.192,0.519,74,90,"oboe"],[20.192,0.144,66,84,"pizz"],[20.481,0.144,62,80,"pizz"],[20.769,1.096,70,88,"oboe"],[20.769,1.096,74,76,"strings"],[20.769,0.144,55,80,"pizz"],[20.769,1.096,55,82,"horn"],[20.769,1.096,31,96,"bass"],[21.058,0.144,58,78,"pizz"],[21.346,0.144,62,82,"pizz"],[21.635,0.144,58,78,"pizz"],[21.923,0.519,72,74,"strings"],[21.923,0.144,54,78,"pizz"],[21.923,0.519,66,86,"horn"],[21.923,1.096,38,94,"bass"],[22.212,0.144,57,80,"pizz"],[22.5,0.519,69,72,"strings"],[22.5,0.144,60,82,"pizz"],[22.5,0.519,62,84,"horn"],[22.788,0.144,62,84,"pizz"],[23.077,0.404,79,98,"oboe"],[23.077,1.096,70,78,"strings"],[23.077,0.144,55,80,"pizz"],[23.077,1.096,62,86,"horn"],[23.077,1.096,31,98,"bass"],[23.365,0.144,58,80,"pizz"],[23.51,0.127,81,100,"oboe"],[23.654,0.519,82,104,"oboe"],[23.654,0.144,62,84,"pizz"],[23.942,0.144,66,86,"pizz"],[24.231,0.404,81,100,"oboe"],[24.231,1.096,72,80,"strings"],[24.231,0.144,69,86,"pizz"],[24.231,1.096,63,88,"horn"],[24.231,1.096,31,96,"bass"],[24.519,0.144,66,84,"pizz"],[24.663,0.127,78,96,"oboe"],[24.808,0.519,75,94,"oboe"],[24.808,0.144,63,82,"pizz"],[25.096,0.144,60,80,"pizz"],[25.385,0.404,77,98,"oboe"],[25.385,1.096,74,80,"strings"],[25.385,0.144,55,80,"pizz"],[25.385,1.096,65,88,"horn"],[25.385,1.096,31,98,"bass"],[25.673,0.144,56,80,"pizz"],[25.817,0.127,74,92,"oboe"],[25.962,0.519,68,88,"oboe"],[25.962,0.144,62,84,"pizz"],[26.25,0.144,65,86,"pizz"],[26.538,0.404,79,100,"oboe"],[26.538,1.096,70,78,"strings"],[26.538,0.144,55,80,"pizz"],[26.538,1.096,64,88,"horn"],[26.538,1.096,31,98,"bass"],[26.827,0.144,58,82,"pizz"],[26.971,0.127,76,94,"oboe"],[27.115,0.519,73,92,"oboe"],[27.115,0.144,61,84,"pizz"],[27.404,0.144,64,86,"pizz"],[27.692,0.404,75,96,"oboe"],[27.692,1.096,67,76,"strings"],[27.692,0.144,51,80,"pizz"],[27.692,1.096,63,88,"horn"],[27.692,1.096,39,98,"bass"],[27.981,0.144,55,80,"pizz"],[28.125,0.127,79,98,"oboe"],[28.269,0.519,82,104,"oboe"],[28.269,0.144,58,84,"pizz"],[28.558,0.144,63,86,"pizz"],[28.846,0.404,79,98,"oboe"],[28.846,1.096,70,78,"strings"],[28.846,0.144,67,86,"pizz"],[28.846,1.096,67,90,"horn"],[28.846,1.096,40,100,"bass"],[29.135,0.144,64,84,"pizz"],[29.279,0.127,76,94,"oboe"],[29.423,0.519,73,92,"oboe"],[29.423,0.144,61,82,"pizz"],[29.712,0.144,58,80,"pizz"],[30.0,0.404,74,94,"oboe"],[30.0,1.096,67,76,"strings"],[30.0,0.144,50,80,"pizz"],[30.0,1.096,67,88,"horn"],[30.0,1.096,38,98,"bass"],[30.288,0.144,55,80,"pizz"],[30.433,0.127,79,98,"oboe"],[30.577,0.519,81,100,"oboe"],[30.577,0.144,57,82,"pizz"],[30.865,0.144,60,84,"pizz"],[31.154,1.096,78,96,"oboe"],[31.154,1.096,69,78,"strings"],[31.154,0.144,62,84,"pizz"],[31.154,1.096,62,86,"horn"],[31.154,1.096,38,96,"bass"],[31.442,0.144,60,82,"pizz"],[31.731,0.144,57,80,"pizz"],[32.019,0.144,54,78,"pizz"],[32.308,1.096,79,94,"oboe"],[32.308,1.096,70,74,"strings"],[32.308,0.144,55,78,"pizz"],[32.308,1.096,62,82,"horn"],[32.308,1.096,31,94,"bass"],[32.596,0.144,58,76,"pizz"],[32.885,0.144,62,80,"pizz"],[33.173,0.144,66,82,"pizz"],[33.462,1.096,74,72,"strings"],[33.462,0.144,67,82,"pizz"],[33.462,1.096,58,80,"horn"],[33.462,1.096,31,92,"bass"],[33.75,0.144,66,78,"pizz"],[34.038,0.144,62,76,"pizz"],[34.327,0.144,58,74,"pizz"],[34.615,1.096,72,68,"strings"],[34.615,0.144,55,76,"pizz"],[34.615,1.096,57,78,"horn"],[34.615,1.096,31,92,"bass"],[34.904,0.144,57,76,"pizz"],[35.192,0.144,60,78,"pizz"],[35.481,0.144,66,80,"pizz"],[35.769,1.096,69,64,"strings"],[35.769,0.144,62,78,"pizz"],[35.769,1.096,62,78,"horn"],[35.769,1.096,31,90,"bass"],[36.058,0.144,60,76,"pizz"],[36.346,0.144,58,74,"pizz"],[36.635,0.144,57,74,"pizz"]] },
+};
+
+const PORT_MAP = [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "T...........X............T",
+  "T...HH...HH....HH....K.Y.T",
+  "T...HH...HH....HH........T",
+  "T..........###...........T",
+  "T..........###...........T",
+  "T..........###...........T",
+  "T..........###...........T",
+  "T.....F....###...........T",
+  "T..........###.....F.....T",
+  "T..........###...........T",
+  "T..........###...........T",
+  "T..........###...........T",
+  "T......F...###....F......T",
+  "T..........###...........T",
+  "T..........###...........T",
+  "T########################T",
+  "TwwwwwwwwwwwDwwwwwwwwwwwwT",
+  "TwwwwwwwwwwwwwwwwwwwwwwwwT",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTT"
+];
+const SEA_MAP = [
+  "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+  "LwwwwwwwwwwwwwwwwwwwwwLLLwwwwwwwwwwwwwwwwwwwwL",
+  "LwwwwwwwwwwwwwwwwwwwwwLDLwwwwwwwwwwwwwwwwwwwwL",
+  "LwwwwwwwwwwwwwwwwwwwwIIIIIwwwwwwwwwwwwwwwwwwwL",
+  "LwwwwLBLwwwwwwwwwwwwwwLTLwwwwwwwwwwwwwwwwwwwwL",
+  "LwwwwwLwwwwwwwwwwwwwwwLLLwwwwwwwwwwwwLBLwwwwwL",
+  "LwLLwwwwwwwwwwLwwwwwwwLLLwwwwwwwwwwwwwLwwwwwwL",
+  "LwwDLwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LwLLwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LwwwwwwwwwwwwwwwwwwwLwwwwwwwwwwwwwwwwwwwwwLLwL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwLDwwL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwLLwL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwLwwwwwwwwwwwwwwL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwLwwwwwwwwL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSL",
+  "LSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LwwwwwwwLHLwwwwwwwwwwwwwwwwwwwwwwwwLBLwwwwwwwL",
+  "LwwwwwwwLw.wwwwwwLwwwwwwwwwwGwwwwwwwLwwwwwwwwL",
+  "LwwwwwwwLBLwwwwwWwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LwwwwwwwwwwwwwwLwwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwLwwwwwwwwwwwL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LwwwwwwwwwwwLwwwwwwwwwwwwwwwwwwwwwwwwwwwwwLLwL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwLDwwL",
+  "LwwwwwwwwwwwwwwwwwwwLwwwwwwwwwwwwwwwwwwwwwLLwL",
+  "LwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LLLwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwLwwwwwwwwwwwL",
+  "LLLDwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LLLLLwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwL",
+  "LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL"
+];
+const HARU_MAP = [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TRRRRRRRRRRRRRARRRRRRRRRRRRT",
+  "TR.B....................B.RT",
+  "TR.......T.........T......RT",
+  "TR............M...........RT",
+  "TR........................RT",
+  "TR......F...........F.....RT",
+  "TRRRRRRRRRRRRR.RRRRRRRRRRRRT",
+  "T.............#............T",
+  "T...,.....,...#....,.......T",
+  "T.......,.....#.,......,...T",
+  "T.....,.......#......,.....T",
+  "T.............#............T",
+  "T....HH.......#.....HH.....T",
+  "T....HH.......#.....HH.....T",
+  "T.............#............T",
+  "T..F......F...#...F.....F..T",
+  "T.............#............T",
+  "T.............D............T",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+];
+const NATSU_MAP = [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TRRRRRRRRRRRRRARRRRRRRRRRRRT",
+  "TR.B....................B.RT",
+  "TR........................RT",
+  "TR............M...........RT",
+  "TR........................RT",
+  "TR........................RT",
+  "TRRRRRRRRRRRRR.RRRRRRRRRRRRT",
+  "T.............#............T",
+  "T...,.....,...#..sssssssss.T",
+  "T..T....,.....#.,sssssssss.T",
+  "T.....,.......#..sssssssss.T",
+  "T.............#............T",
+  "T....HH.......#.....HH.....T",
+  "T....HH.......#.....HH.....T",
+  "T.sssssssss...#............T",
+  "T.sssssssss...#.........T..T",
+  "T.sssssssss...#............T",
+  "T.............D............T",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+];
+const AKI_MAP = [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TRRRRRRRRRRRRRARRRRRRRRRRRRT",
+  "TR.B....................B.RT",
+  "TR......T...........T.....RT",
+  "TR............M...........RT",
+  "TR...,....................RT",
+  "TR........................RT",
+  "TRRRRRRRRRRRRR.RRRRRRRRRRRRT",
+  "T.............#............T",
+  "T...,.....,...#....,.......T",
+  "T.......,.....#.,......,...T",
+  "T.....,.......#......,.....T",
+  "T.............#............T",
+  "T....HH.......#.....HH.....T",
+  "T....HH.......#.....HH.....T",
+  "T.............#............T",
+  "T...F.........#....F.......T",
+  "T..........F..#........F...T",
+  "T.............D............T",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+];
+const FUYU_MAP = [
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+  "TRRRRRRRRRRRRRARRRRRRRRRRRRT",
+  "TR.B....................B.RT",
+  "TR........................RT",
+  "TR....T.......M.......T...RT",
+  "TR........................RT",
+  "TR........................RT",
+  "TRRRRRRRRRRRRR.RRRRRRRRRRRRT",
+  "T.............#............T",
+  "T...,.....,...#....,....R..T",
+  "T.......,.....#.,......RPR.T",
+  "T.....,.......#......,.....T",
+  "T.............#............T",
+  "T....HH.......#.....HH.....T",
+  "T....HH.......#.....HH.....T",
+  "T.............#............T",
+  "T.............#............T",
+  "T.............#............T",
+  "T.............D............T",
+  "TTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+];
+const TEMPLE_MAP = [
+  "RRRRRRRRRRRRRRRRRRRRRR",
+  "R..........A.........R",
+  "R..................B.R",
+  "R..Q.......M.........R",
+  "R....................R",
+  "R....,..........,....R",
+  "R.....R......,.R.....R",
+  "R....................R",
+  "R.........R.R........R",
+  "R....................R",
+  "R.....R........R.....R",
+  "R........,...........R",
+  "R....,..........,....R",
+  "R.B..................R",
+  "R..........X.........R",
+  "RRRRRRRRRRRRRRRRRRRRRR"
+];
+const WRECK_MAP = [
+  "KKKKKKKKKKKKKKKKKKKK",
+  "K..................K",
+  "K.B................K",
+  "K.........M........K",
+  "K..................K",
+  "K....K........K....K",
+  "K..................K",
+  "K........K.K.......K",
+  "K..................K",
+  "K....K........K....K",
+  "K..................K",
+  "K................B.K",
+  "K.........X........K",
+  "KKKKKKKKKKKKKKKKKKKK"
+];
+const ICECAVE_MAP = [
+  "RRRRRRRRRRRRRRRRRR",
+  "R................R",
+  "R...............BR",
+  "R........M.......R",
+  "R................R",
+  "R....R......R....R",
+  "R................R",
+  "R................R",
+  "R....R......R....R",
+  "R.B..............R",
+  "R........X.......R",
+  "RRRRRRRRRRRRRRRRRR"
+];
+const KTOWER_MAP = [
+  "KKKKKKKKKKKKKKKK",
+  "K..............K",
+  "K.......B......K",
+  "K.....,........K",
+  "K..............K",
+  "KKKKKKKKKKKK.KKK",
+  "K..............K",
+  "K.........,....K",
+  "K..............K",
+  "KKK.KKKKKKKKKKKK",
+  "K..............K",
+  "K....,.........K",
+  "K..............K",
+  "KKKKKKKKKKKK.KKK",
+  "K..............K",
+  "K.........,....K",
+  "K..............K",
+  "KKK.KKKKKKKKKKKK",
+  "K....,.........K",
+  "K..............K",
+  "K.......X......K",
+  "KKKKKKKKKKKKKKKK"
+];
+const TRIAL_MAP = [
+  "KKKKKKKKKKKKKKKK",
+  "K..............K",
+  "K..............K",
+  "K.......M......K",
+  "K..............K",
+  "K...........B..K",
+  "K..............K",
+  "K..............K",
+  "KGGGGGGGGGGGGGGK",
+  "K..............K",
+  "K.......M......K",
+  "K..............K",
+  "K..............K",
+  "K..............K",
+  "KGGGGGGGGGGGGGGK",
+  "K..............K",
+  "K.......M......K",
+  "K..............K",
+  "K..B...........K",
+  "K..............K",
+  "K.......X......K",
+  "KKKKKKKKKKKKKKKK"
+];
+/* ================================================================
+   追加コンテンツ（第9〜13章・船・四季の大陸・Kovex ID連携・寄り道要素）
+   既存のシステムには手を入れず、ここで定義したフック関数と
+   データ追加（NPC・宝箱・図鑑など）で拡張している。
+   ================================================================ */
+
+/* ================= 新BGMエンジン（MIDI由来ノートデータのスケジューラ） =================
+   割り当て：sea=航海（FIELD）／field=地上・大陸（Walk）／town=町・村（Town）／dungeon=洞窟（Cave）。
+   既存のBGM ON/OFF・音量（BGM.master）と連動し、ループ再生する。 */
+const INS = {
+  trumpet:{ wave:'square',   vol:0.105 },
+  flute:  { wave:'sine',     vol:0.13  },
+  oboe:   { wave:'triangle', vol:0.13  },
+  bassoon:{ wave:'triangle', vol:0.115 },
+  horn:   { wave:'triangle', vol:0.085 },
+  strings:{ wave:'triangle', vol:0.055 },
+  harp:   { wave:'triangle', vol:0.10, pluck:0.30 },
+  pizz:   { wave:'triangle', vol:0.11, pluck:0.22 },
+  bass:   { wave:'sine',     vol:0.17  },
+  timpani:{ wave:'sine',     vol:0.20, drum:true }
+};
+const MBGM = {
+  cur:null, timer:null, events:[], loopSec:0, loopStart:0, idx:0,
+  has(name){ return typeof MIDI_SONGS !== 'undefined' && !!MIDI_SONGS[name]; },
+  play(name){
+    const s = MIDI_SONGS[name]; if(!s) return;
+    if(this.cur === name && this.timer) return;
+    this.stop();
+    BGM.init(); const c = ac(); if(!c || !BGM.master) return;
+    this.cur = name; this.events = s.events; this.loopSec = s.sec; this.idx = 0;
+    this.loopStart = c.currentTime + 0.07;
+    const self = this;
+    this.timer = setInterval(()=>self.schedule(), 42);
+  },
+  stop(){ if(this.timer){ clearInterval(this.timer); this.timer = null; } this.cur = null; },
+  schedule(){
+    const c = ac(); if(!c || !this.events.length) return;
+    const ahead = c.currentTime + 0.16;
+    let guard = 0;
+    while(guard++ < 500){
+      const ev = this.events[this.idx];
+      const t = this.loopStart + ev[0];
+      if(t > ahead) break;
+      if(t >= c.currentTime - 0.03) this.note(t, ev);
+      this.idx++;
+      if(this.idx >= this.events.length){ this.idx = 0; this.loopStart += this.loopSec; }
+    }
+  },
+  note(t, ev){
+    const c = ac(); if(!c || !BGM.master) return;
+    const ins = INS[ev[4]] || INS.strings;
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = ins.wave;
+    const f = midiHz(ev[2]);
+    o.frequency.setValueAtTime(f, t);
+    const peak = ins.vol * (0.35 + 0.65 * (ev[3] / 127));
+    let dur = ev[1];
+    if(ins.drum){ o.frequency.exponentialRampToValueAtTime(Math.max(30, f * 0.5), t + 0.14); dur = Math.max(dur, 0.22); }
+    if(ins.pluck) dur = Math.min(dur, ins.pluck);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0011, peak), t + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.001, t + Math.max(0.05, dur * 0.96));
+    o.connect(g); g.connect(BGM.master);
+    o.start(t); o.stop(t + Math.max(0.06, dur) + 0.03);
+  }
+};
+/* 既存BGMへの振り分け：新曲はMBGM、戦闘・ボス等の従来曲は既存シーケンサー */
+const _bgmPlayOrig = BGM.play.bind(BGM);
+const _bgmStopOrig = BGM.stop.bind(BGM);
+BGM.play = function(name){
+  if(name === 'cave') name = 'dungeon'; // 洞窟は新曲（Cave）のスケジューラへ
+  if(MBGM.has(name)){
+    if(BGM.name === name && MBGM.cur === name) return;
+    _bgmStopOrig(false);
+    MBGM.play(name);
+    BGM.name = name;
+    return;
+  }
+  MBGM.stop();
+  _bgmPlayOrig(name);
+};
+BGM.stop = function(clearName){ MBGM.stop(); _bgmStopOrig(clearName); };
+
+/* ================= 新ロケーションの登録 ================= */
+const CONTINENTS = { haru:'spring', natsu:'summer', aki:'autumn', fuyu:'winter' };
+const CONTINENT_NAME = { spring:'春の大陸', summer:'夏の大陸', autumn:'秋の大陸', winter:'冬の大陸' };
+const NEW_LOC_SET = { port:1, sea:1, haru:1, natsu:1, aki:1, fuyu:1, temple:1, wreck:1, icecave:1, ktower:1, trial:1 };
+function locMapOf(id){
+  if(id === 'field') return FIELD_MAP;
+  if(id === 'cave') return CAVE_MAP;
+  if(id === 'airport') return AIR_MAP;
+  return { port:PORT_MAP, sea:SEA_MAP, haru:HARU_MAP, natsu:NATSU_MAP, aki:AKI_MAP, fuyu:FUYU_MAP, temple:TEMPLE_MAP, wreck:WRECK_MAP, icecave:ICECAVE_MAP, ktower:KTOWER_MAP, trial:TRIAL_MAP }[id];
+}
+LOC_BLOCKED.port = { 'T':1, 'H':1, 'K':1, 'Y':1, 'D':1, 'w':1 };
+LOC_BLOCKED.sea = { 'L':1, 'D':1, 'T':1, 'W':1, 'B':1, 'H':1, 'S':1, 'I':1, 'G':1 };
+['haru','natsu','aki','fuyu'].forEach(k=>{ LOC_BLOCKED[k] = { 'T':1, 'H':1, 'R':1, 'A':1, 'B':1, 'P':1 }; });
+LOC_BLOCKED.temple = { 'R':1, 'B':1, 'Q':1, 'A':1 };
+LOC_BLOCKED.wreck = { 'K':1, 'B':1 };
+LOC_BLOCKED.icecave = { 'R':1, 'B':1 };
+LOC_BLOCKED.ktower = { 'K':1, 'B':1 };
+LOC_BLOCKED.trial = { 'K':1, 'B':1, 'G':1 };
+LOC_BLOCKED.field['P'] = 1;
+PORTALS.P = { to:'port', spawn:{ tx:12, ty:2 }, bgm:'town', toast:'港町ミナトに着いた' };
+
+/* 状態で姿を変えるタイル（嵐の海域・流氷・試練の塔の扉） */
+function tileHook(cx, cy){
+  const t = MAP[cy] && MAP[cy][cx];
+  if(loc === 'sea'){
+    if(t === 'S' && story.lighthouse) return 'w';
+    if(t === 'I' && ship.ice) return 'w';
+  }
+  if(loc === 'trial' && t === 'G'){
+    if(cy === 14 && story.trialStage >= 1) return '.';
+    if(cy === 8 && story.trialStage >= 2) return '.';
+  }
+  return null;
+}
+
+/* ================= 新ロケーションのパレット ================= */
+const PAL_SEA = Object.assign({}, PAL_BASE, { sky:['#3a7bd8','#bfe8ff'], fog:'#bfe8ff' });
+const PAL_TEMPLE = Object.assign({}, PAL_CAVE, { sky:['#020610','#06182e'], fog:'#04101f', rock:'#2e4a66', stone:'#4a6a8a', grassA:'#274b63', grassB:'#224257', ground:'#274b63', ground2:'#224257', tallgrass:'#1d3a4e' });
+const PAL_WRECK = Object.assign({}, PAL_CAVE, { sky:['#050608','#10131a'], fog:'#0a0c10', rock:'#4a3b2c', stone:'#6a5638' });
+const PAL_ICE = Object.assign({}, PAL_CAVE, { sky:['#0a1420','#274b63'], fog:'#a8cdea', rock:'#7d99b5', stone:'#a8cdea', grassA:'#cfe0ea', grassB:'#bfd4e2', ground:'#cfe0ea', ground2:'#bfd4e2', tallgrass:'#aec6d6' });
+const PAL_KT = Object.assign({}, PAL_BASE, { sky:['#141033','#2c1e5e'], fog:'#2c1e5e', wall:'#4a3a8a', stone:'#6a5ab0', roof:'#ffd94d', grassA:'#3a2f66', grassB:'#342a5c', tallgrass:'#2c2450', road:'#574a8a', ground:'#3a2f66', ground2:'#342a5c' });
+const PAL_TRIAL = Object.assign({}, PAL_BASE, { sky:['#1a0505','#3d0d0d'], fog:'#3d0d0d', wall:'#5e2a2a', stone:'#7d4a3a', roof:'#8a2a1f', grassA:'#4a2c2c', grassB:'#422626', tallgrass:'#3a2020', road:'#6a4a3a', ground:'#4a2c2c', ground2:'#422626' });
+function locPalObj(){
+  switch(loc){
+    case 'cave': return PAL_CAVE;
+    case 'sea': return PAL_SEA;
+    case 'temple': return PAL_TEMPLE;
+    case 'wreck': return PAL_WRECK;
+    case 'icecave': return PAL_ICE;
+    case 'ktower': return PAL_KT;
+    case 'trial': return PAL_TRIAL;
+    case 'natsu': return PALS['夏'];
+    case 'aki': return PALS['秋'];
+    case 'fuyu': return PALS['冬'];
+    default: return PALS['春'];
+  }
+}
+function locPalName(){
+  switch(loc){
+    case 'cave': return 'cave'; case 'sea': return 'seapal'; case 'temple': return 'temple';
+    case 'wreck': return 'wreck'; case 'icecave': return 'icecave'; case 'ktower': return 'ktower';
+    case 'trial': return 'trial'; case 'natsu': return '夏'; case 'aki': return '秋'; case 'fuyu': return '冬';
+    default: return '春';
+  }
+}
+function locFog(){
+  if(loc === 'cave' || loc === 'temple' || loc === 'wreck' || loc === 'icecave') return { near:cullRadius*0.4, far:cullRadius*0.95 };
+  return { near:cullRadius*0.5, far:cullRadius*0.97 };
+}
+function seaBattlePal(s){ return Object.assign({}, PAL_BASE, { sky:['#3a7bd8','#bfe8ff'], ground:'#2e6fd8', ground2:'#2a66c8', fog:'#bfe8ff' }); }
+
+/* ================= ミニマップ拡張 ================= */
+function mmHook(t){
+  if(loc === 'sea') return { 'w':'#2e6fd8', 'L':'#63b245', 'S':'#3a4a6b', 'I':'#bfe3ff', 'D':'#b08954', 'T':'#7d3fc4', 'W':'#8a5a33', 'B':'#ffd94d', 'H':'#ffe9a0', 'G':'#9aa3b5' }[t] || null;
+  if(loc === 'port') return { 'w':'#2e6fd8', 'D':'#b08954', 'K':'#7d3fc4', 'Y':'#b5452f', 'X':'#4fe3ff' }[t] || null;
+  if(CONTINENTS[loc]) return { 'R':'#707a88', 'A':'#ffd94d', 'P':'#ff9040', 'D':'#b08954', 's':'#dec084' }[t] || null;
+  if(loc === 'temple' || loc === 'wreck' || loc === 'icecave' || loc === 'ktower' || loc === 'trial'){
+    return { '.':'#565e68', ',':'#424953', 'M':'#ff5252', 'X':'#4fe3ff', 'Q':'#3a8fe0', 'A':'#ffd94d', 'G':'#b5452f', 'R':'#707a88', 'K':'#8d99ae', 'B':'#ffd94d' }[t] || null;
+  }
+  if(loc === 'field' && t === 'P') return '#ff9040';
+  return null;
+}
+function locLabelJP(hereCh){
+  if(loc === 'cave' && (hereCh === 'Z' || hereCh === '!')) return 'なぞのばしょ';
+  const names = { field:'セレナディア', cave:'北の山の洞窟', airport:'廃空港', port:'港町ミナト', sea:'セレナディアの海', haru:'春の大陸', natsu:'夏の大陸', aki:'秋の大陸', fuyu:'冬の大陸', temple:'海底神殿', wreck:'沈没船', icecave:'氷の洞窟', ktower:'Kovexタワー', trial:'試練の塔' };
+  return names[loc] || 'セレナディア';
+}
+
+/* ================= BGMの場面判定 ================= */
+function inTownZone(){
+  const tx = Math.floor(player.x/TILE), ty = Math.floor(player.y/TILE);
+  if(loc === 'field'){
+    if(tx <= 11 && ty >= 19) return true;
+    if(tx >= 27 && ty <= 9) return true;
+    if(tx >= 13 && tx <= 20 && ty >= 18 && ty <= 24) return true;
+    return false;
+  }
+  if(CONTINENTS[loc]) return ty >= 12;
+  return false;
+}
+function ambientName(){
+  if(loc === 'sea') return 'sea';
+  if(loc === 'cave' || loc === 'temple' || loc === 'wreck' || loc === 'icecave' || loc === 'ktower' || loc === 'trial') return 'dungeon';
+  if(loc === 'port') return 'town';
+  if(loc === 'field' || CONTINENTS[loc]) return inTownZone() ? 'town' : 'field';
+  return 'field';
+}
+function playAmbient(){
+  if(mode === 'battle' || mode === 'transition' || mode === 'opening' || mode === 'title' || mode === 'gate') return;
+  BGM.play(ambientName());
+}
+function checkAmbient(){ if(mode === 'field') playAmbient(); }
+function speedNow(){
+  if(loc === 'sea') return WALK_SPEED * (ship.speed ? 1.55 : 1.12);
+  return WALK_SPEED;
+}
+function isNight(){ const h = new Date().getHours(); return h >= 19 || h < 5; }
+
+/* ================= 新ロケーションの汎用ジオメトリ ================= */
+const LOC_STYLE = { port:'port', sea:'sea', haru:'continent', natsu:'continent', aki:'continent', fuyu:'continent', temple:'dungeon', wreck:'wreck', icecave:'dungeon', ktower:'tower', trial:'tower' };
+function buildGenericLoc(id){
+  const map = locMapOf(id), style = LOC_STYLE[id], F = [];
+  const W = map[0].length, H = map.length;
+  if(style === 'port' || style === 'sea' || style === 'continent'){
+    F.push(...coneFaces(-500,-6,-600,300,90,420,7,0.4,'rock'));
+    F.push(...coneFaces(W*TILE+400,-6,-700,340,100,460,7,1.1,'rock'));
+    F.push(...cloudFaces(300,470,-800));
+    F.push(...cloudFaces(1100,500,-600));
+  }
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+    const t = map[y][x], px = x*TILE, pz = y*TILE, cx = px + TILE/2, cz = pz + TILE/2;
+    let role;
+    if(style === 'sea') role = (t === 'L' || t === 'D') ? 'grassA' : 'water';
+    else if(style === 'dungeon' || style === 'wreck' || style === 'tower') role = (t === ',') ? 'tallgrass' : (t === 'Q') ? 'water' : (t === 'M' || t === 'X') ? 'road' : (((x+y)%2===0) ? 'grassA' : 'grassB');
+    else role = (t === '#') ? 'road' : (t === ',') ? 'tallgrass' : (t === 'w') ? 'water' : (t === 's') ? 'soil' : (((x+y)%2===0) ? 'grassA' : 'grassB');
+    F.push(mkFace([V(px,0,pz+TILE),V(px+TILE,0,pz+TILE),V(px+TILE,0,pz),V(px,0,pz)], role));
+    if(t === 'T' && style !== 'sea'){ F.push(...buildTree(cx, cz, 0.92 + hash2(x*3,y*7)*0.25)); continue; }
+    if(t === 'L' && style === 'sea'){
+      F.push(...boxFaces(cx,0,cz,58,7,58,'grassA','grassA'));
+      if(hash2(x*7,y*3) > 0.55) F.push(...buildTree(cx, cz, 0.8));
+      continue;
+    }
+    if(t === 'R'){ F.push(...boxFaces(cx,0,cz,56,66,56,'rock','rock')); if(hash2(x*3,y*7) > 0.5) F.push(...coneFaces(cx,66,cz,15,2,20,5,hash2(x,y)*3,'rock')); continue; }
+    if(t === 'K'){ F.push(...boxFaces(cx,0,cz,56,52,56,'wall','stone')); continue; }
+    if(t === 'H' && style === 'sea'){
+      F.push(...boxFaces(cx,0,cz,26,120,26,'snow','snow'));
+      F.push(...boxFaces(cx,120,cz,36,16,36,'dark','dark'));
+      F.push(flatQuad(cx-7,124,cx+7,133,cz+18.5,'gold'));
+      continue;
+    }
+    if(t === 'H'){
+      if((x===0 || map[y][x-1] !== 'H') && (y===0 || map[y-1][x] !== 'H')){
+        const hx = px + TILE, hz = pz + TILE;
+        F.push(...boxFaces(hx,0,hz,92,58,92,'wall','wall'));
+        F.push(...prismFaces(hx,58,hz,106,42,106,'roof','wall'));
+        F.push(...boxFaces(hx,0,hz+47,18,30,4,'trunk','trunk'));
+        F.push(flatQuad(hx-34,30,hx-18,44,hz+46.5,'gold'));
+        F.push(flatQuad(hx+18,30,hx+34,44,hz+46.5,'gold'));
+      }
+      continue;
+    }
+    if(t === 'B'){ F.push(...buildChest(cx, cz)); continue; }
+    if(t === 'Q'){ F.push(...coneFaces(px+9,0,pz+9,6,2,12,5,0.4,'stone')); F.push(...coneFaces(px+45,0,pz+43,6,2,10,5,1.2,'stone')); continue; }
+    if(t === 'D'){
+      F.push(...boxFaces(cx,2,cz,58,5,58,'trunk','trunk'));
+      F.push(...boxFaces(cx-22,0,cz-22,7,16,7,'trunk','trunk'));
+      F.push(...boxFaces(cx+22,0,cz+22,7,16,7,'trunk','trunk'));
+      continue;
+    }
+    if(t === 'A'){ F.push(...buildMiniShrine(cx, cz, id === 'haru' ? 'flower' : id === 'natsu' ? 'leaf' : id === 'aki' ? 'roof' : id === 'fuyu' ? 'snow' : 'stone')); continue; }
+    if(t === 'T' && style === 'sea'){
+      F.push(...boxFaces(cx-22,0,cz,12,64,12,'stone','stone'));
+      F.push(...boxFaces(cx+22,0,cz,12,64,12,'stone','stone'));
+      F.push(...boxFaces(cx,54,cz,60,12,14,'stone','stone'));
+      F.push(flatQuad(cx-10,57,cx+10,61,cz+7.5,'gold'));
+      continue;
+    }
+    if(t === 'W' && style === 'sea'){
+      F.push(...boxFaces(cx,0,cz,50,16,30,'trunk','trunk'));
+      F.push(...boxFaces(cx-6,10,cz,10,44,10,'trunk','trunk'));
+      F.push(...boxFaces(cx-6,44,cz+8,26,4,20,'snow','snow'));
+      continue;
+    }
+    if(t === 'P'){
+      F.push(...boxFaces(cx,0,cz,52,46,24,'rock','rock'));
+      F.push(flatQuad(cx-15,3,cx+15,36,cz+13,'dark'));
+      continue;
+    }
+    if(t === 'X'){ F.push(mkFace([V(px+10,1,pz+44),V(px+44,1,pz+44),V(px+44,1,pz+10),V(px+10,1,pz+10)],'gold')); continue; }
+    if(t === 'M'){ F.push(...coneFaces(cx-18,0,cz,7,1,26,5,0.3,'stone')); F.push(...coneFaces(cx+18,0,cz,7,1,26,5,1.2,'stone')); continue; }
+    if(t === ',' && style !== 'sea'){
+      F.push(...coneFaces(px+16,0,pz+34,5,0.5,13+hash2(x*7,y)*9,5,hash2(x*7,y)*3,'leaf'));
+      F.push(...coneFaces(px+38,0,pz+16,4,0.5,10+hash2(x,y*3)*8,5,hash2(x,y*9)*3,'leaf2'));
+      continue;
+    }
+    if(t === 'F'){ F.push(mkFace([V(px+14,1,pz+30),V(px+26,1,pz+30),V(px+26,1,pz+18),V(px+14,1,pz+18)],'flower')); continue; }
+    if(t === '.' && (style === 'port' || style === 'continent') && hash2(x*13,y*17) > 0.88){
+      F.push(mkFace([V(px+14,1,pz+30),V(px+26,1,pz+30),V(px+26,1,pz+18),V(px+14,1,pz+18)],'flower'));
+      continue;
+    }
+  }
+  if(id === 'port'){
+    const kx = 21*TILE + TILE/2, kz = 2*TILE + TILE/2;
+    F.push(...boxFaces(kx,0,kz,44,150,44,'wall','wall'));
+    F.push(...coneFaces(kx,150,kz,34,4,26,4,Math.PI/4,'shrineRoof'));
+    F.push(flatQuad(kx-10,52,kx+10,72,kz+22.5,'gold'));
+    const tx2 = 23*TILE + TILE/2, tz2 = 2*TILE + TILE/2;
+    F.push(...boxFaces(tx2,0,tz2,44,150,44,'stone','stone'));
+    F.push(...coneFaces(tx2,150,tz2,34,4,26,4,Math.PI/4,'roof'));
+    F.push(flatQuad(tx2-10,52,tx2+10,72,tz2+22.5,'dark'));
+  }
+  return F;
+}
+
+/* 状態で見た目が変わる小物（船・嵐・流氷・幽霊船・試練の扉・港への看板） */
+function pushDynamicProps(faces, px, pz){
+  const R2 = (cullRadius + 160) * (cullRadius + 160);
+  function near(tx, ty){ const dx = tx*TILE + TILE/2 - px, dz = ty*TILE + TILE/2 - pz; return dx*dx + dz*dz < R2; }
+  if(loc === 'field'){
+    if(near(11, 27)){
+      const cx = 11*TILE + TILE/2, cz = 27*TILE + TILE/2;
+      faces.push(...boxFaces(cx-16,0,cz,6,30,6,'trunk','trunk'));
+      faces.push(...boxFaces(cx-16,26,cz,34,14,4,'trunk','trunk'));
+    }
+    return;
+  }
+  if(loc === 'trial'){
+    for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){
+      if(MAP[y][x] !== 'G' || !near(x,y)) continue;
+      const open = (y === 14 && story.trialStage >= 1) || (y === 8 && story.trialStage >= 2);
+      if(!open){
+        const cx = x*TILE + TILE/2, cz = y*TILE + TILE/2;
+        faces.push(...boxFaces(cx,0,cz,56,52,56,'stone','stone'));
+        faces.push(flatQuad(cx-12,14,cx+12,34,cz+28.6,'gold'));
+      }
+    }
+    return;
+  }
+  if(loc !== 'sea') return;
+  /* 船（プレイヤー）。Kovex IDログイン中は帆に金の紋章が入る */
+  faces.push(shadowFace(player.x, player.y));
+  const sx = player.x, sz = player.y;
+  faces.push(...boxFaces(sx,2,sz,44,10,20,'trunk','trunk'));
+  faces.push(...boxFaces(sx,10,sz,36,6,16,'trunk','trunk'));
+  faces.push(...boxFaces(sx-2,12,sz,5,52,5,'trunk','trunk'));
+  faces.push(...boxFaces(sx-2,30,sz+3,26,30,3,'snow','snow'));
+  if(ship.ice) faces.push(...boxFaces(sx+20,0,sz,10,8,16,'stone','stone'));
+  if(typeof KOVEX !== 'undefined' && KOVEX.user){
+    faces.push(flatQuad(sx-8,36,sx+4,48,sz+4.6,'gold'));
+    faces.push(flatQuad(sx-8,24,sx+4,30,sz+4.6,'gold'));
+  }
+  if(!story.lighthouse){
+    for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){
+      if(MAP[y][x] !== 'S' || !near(x,y)) continue;
+      const cx = x*TILE + TILE/2, cz = y*TILE + TILE/2;
+      faces.push(...coneFaces(cx,0,cz,26,8,34 + hash2(x,y)*14,6,hash2(x*3,y)*3,'dark'));
+    }
+  }
+  if(!ship.ice){
+    for(let y=0;y<ROWS;y++) for(let x=0;x<COLS;x++){
+      if(MAP[y][x] !== 'I' || !near(x,y)) continue;
+      const cx = x*TILE + TILE/2, cz = y*TILE + TILE/2;
+      faces.push(...boxFaces(cx,0,cz,50,7,50,'snow','snow'));
+    }
+  }
+  if(isNight() && near(28, 21)){
+    const gx = 28*TILE + TILE/2, gz = 21*TILE + TILE/2;
+    faces.push(...boxFaces(gx,2,gz,52,14,24,'dark','dark'));
+    faces.push(...boxFaces(gx-2,14,gz,5,58,5,'dark','dark'));
+    faces.push(...boxFaces(gx-2,34,gz+3,30,34,3,'snow','snow'));
+  }
+}
+
+
+/* ================= 物語状態の拡張（第9〜13章） ================= */
+Object.assign(story, {
+bell:false, bellKnown:false, lighthouse:false, metShipwright:false,
+continents:{ spring:false, summer:false, autumn:false, winter:false},
+quests:{}, kills:{}, equips:{},
+trialStage:0, trueDown:false, ghostDown:false, title2:false,
+boss_temple:false, boss_wreck:false, boss_icecave:false,
+mid_haru:false, mid_natsu:false, mid_aki:false, mid_fuyu:false
+});
+CHAPTER_NAMES[9] = '第9章「船と海の章」';
+CHAPTER_NAMES.push('第10章「春の大陸」', '第11章「夏の大陸」', '第12章「秋の大陸」', '第13章「冬の大陸」', '終章「エピローグ」');
+const ship = { built:false, wood:false, sail:false, compass:false, speed:false, figurehead:false, ice:false};
+function continentsRestored(){ return Object.keys(story.continents).filter(k=>story.continents[k]).length;}
+function remainingContinents(){ return ['spring','summer','autumn','winter'].filter(k=>!story.continents[k]).map(k=>CONTINENT_NAME[k]).join('・');}
+function bellObjective(){
+if(!story.metShipwright) return '北の祠の封印には「オケージョンの鐘」が必要だ。鐘は海底神殿に沈んでいるという。南の街道の先にある港町ミナトで、船を造ってもらおう。';
+if(!ship.built){
+const miss = [];
+if(!ship.wood) miss.push('丈夫な木材（村の大工ガント）');
+if(!ship.sail) miss.push('帆布（港町の帆布屋・400G）');
+if(!ship.compass) miss.push('風読みの羅針盤（北の山の洞窟の宝箱）');
+return '船大工ガルドの船造り。材料を集めよう：' + miss.join('、') + '。';
+}
+if(!story.lighthouse) return '船が完成した！ 海へ出航し、灯台の島で灯台に火を灯そう。嵐の海域の先に海底神殿がある。';
+return '嵐が晴れた！ 海の北の海底神殿で「オケージョンの鐘」を取り戻そう。船の強化は港町のガルドに相談できる。冬の大陸へは強化船首が必要だ。';
+}
+
+/* ================= 新モンスター ================= */
+const NEW_ENEMIES = {
+umislime:{ name:'海スライム', img:'slime', hp:58, atk:14, def:3, exp:34, gold:26, scale:2.2, weak:'夏'},
+tako:{ name:'大ダコ', img:'golem', hp:96, atk:17, def:6, exp:52, gold:40, scale:2.4, weak:'春', ai:'charge'},
+yureisenin:{ name:'幽霊船員', img:'kedama', hp:66, atk:16, def:4, exp:48, gold:44, scale:2.2, weak:'夏'},
+shinkaigyo:{ name:'深海魚', img:'slime', hp:84, atk:18, def:5, exp:56, gold:38, scale:2.3, weak:'春'},
+hanamon:{ name:'花モンスター', img:'mushroom', hp:88, atk:17, def:5, exp:54, gold:42, scale:2.3, weak:'冬', ai:'heal'},
+sabaku:{ name:'砂ゴーレム', img:'golem', hp:120, atk:19, def:9, exp:66, gold:48, scale:2.5, weak:'冬', ai:'charge'},
+hinotokage:{ name:'火トカゲ', img:'slime', hp:80, atk:19, def:4, exp:58, gold:40, scale:2.2, weak:'冬'},
+kirikinoko:{ name:'霧キノコ', img:'mushroom', hp:104, atk:18, def:6, exp:62, gold:46, scale:2.4, weak:'夏', ai:'heal'},
+ochiba:{ name:'落ち葉ケーダマ', img:'kedama', hp:72, atk:17, def:3, exp:60, gold:52, scale:2.2, fast:true, weak:'春', ai:'call'},
+yukidaruma:{ name:'雪だるま魔物', img:'kedama', hp:98, atk:18, def:6, exp:64, gold:44, scale:2.4, weak:'夏'},
+korigolem:{ name:'氷ゴーレム改', img:'golem', hp:132, atk:20, def:10, exp:74, gold:52, scale:2.5, weak:'夏', ai:'charge'},
+metal:{ name:'メタルケーダマ', img:'kedama', hp:30, atk:15, def:14, exp:160, gold:60, scale:2.0, fast:true, weak:'春'},
+deepboss:{ name:'深海の番人', img:'boss', hp:340, atk:22, def:9, exp:320, gold:600, scale:1.5, weak:'春'},
+ghostcap:{ name:'幽霊船長', img:'golem', hp:260, atk:21, def:8, exp:300, gold:550, scale:2.8, weak:'夏'},
+wreckcap:{ name:'沈没船の船長', img:'golem', hp:230, atk:20, def:8, exp:260, gold:480, scale:2.7, weak:'春'},
+iceboss:{ name:'氷窟の主', img:'golem', hp:280, atk:22, def:11, exp:300, gold:520, scale:2.9, weak:'夏', ai:'charge'},
+harumid:{ name:'花園の番人', img:'mushroom', hp:190, atk:19, def:6, exp:200, gold:300, scale:2.9, weak:'冬', ai:'heal'},
+natsumid:{ name:'灼熱の番人', img:'golem', hp:215, atk:21, def:8, exp:230, gold:340, scale:2.9, weak:'冬', ai:'charge'},
+akimid:{ name:'霧の番人', img:'kedama', hp:200, atk:20, def:5, exp:250, gold:360, scale:3.0, fast:true, weak:'春', ai:'call'},
+fuyumid:{ name:'吹雪の番人', img:'golem', hp:240, atk:22, def:10, exp:280, gold:400, scale:3.0, weak:'夏', ai:'charge'},
+alt_spring:{ name:'春の祭壇守護者', img:'mushroom', hp:250, atk:21, def:7, exp:300, gold:400, scale:3.0, weak:'冬', ai:'heal'},
+alt_summer:{ name:'夏の祭壇守護者', img:'golem', hp:280, atk:23, def:9, exp:340, gold:450, scale:3.0, weak:'冬', ai:'charge'},
+alt_autumn:{ name:'秋の祭壇守護者', img:'kedama', hp:265, atk:22, def:6, exp:380, gold:500, scale:3.2, fast:true, weak:'春', ai:'call'},
+alt_winter:{ name:'冬の祭壇守護者', img:'golem', hp:310, atk:24, def:11, exp:430, gold:550, scale:3.1, weak:'夏', ai:'charge'},
+trial1:{ name:'試練の番人・壱', img:'golem', hp:300, atk:23, def:10, exp:350, gold:300, scale:3.0, weak:'冬', ai:'charge'},
+trial2:{ name:'試練の番人・弐', img:'boss', hp:360, atk:25, def:10, exp:450, gold:400, scale:1.45, weak:'春'},
+trueboss:{ name:'季節の番人の真の姿', img:'boss', hp:560, atk:28, def:12, exp:1200, gold:2000, scale:1.7, weak:null}
+};
+const ZONE_POOLS = {
+sea:{ pool:['umislime','umislime','tako','yureisenin'], two:0.5},
+haru:{ pool:['hanamon','hanamon','slime','ochiba'], two:0.5},
+natsu:{ pool:['sabaku','hinotokage','hinotokage','mushroom'], two:0.5},
+aki:{ pool:['kirikinoko','ochiba','ochiba','mushroom'], two:0.5},
+fuyu:{ pool:['yukidaruma','korigolem','korigolem','golem'], two:0.5},
+temple:{ pool:['shinkaigyo','shinkaigyo','yureisenin','tako'], two:0.55},
+wreck:{ pool:['yureisenin','yureisenin','umislime'], two:0.45},
+icecave:{ pool:['korigolem','yukidaruma','golem'], two:0.5},
+ktower:{ pool:['metal','metal','ochiba','kirikinoko'], two:0.4}
+};
+function pickZonePool(zone){
+const z = ZONE_POOLS[zone]; const out = [];
+const n = Math.random() < z.two? 2: 1;
+for(let i=0;i<n;i++){
+const k = z.pool[Math.floor(Math.random()*z.pool.length)];
+const d = NEW_ENEMIES[k] || ENEMY_DEF[k];
+out.push({...d, key:k, hp:d.hp, maxhp:d.hp});
+}
+return out;
+}
+Object.keys(NEW_ENEMIES).forEach(k=>{ WEAK_OF[k] = NEW_ENEMIES[k].weak;});
+DEX_DEF.push(
+{ key:'umislime', name:'海スライム', desc:'海に棲むスライム。塩水で体が青く透けている。'},
+{ key:'tako', name:'大ダコ', desc:'船を襲う巨大なタコ。力をためてからの一撃に注意。'},
+{ key:'yureisenin', name:'幽霊船員', desc:'沈んだ船の船員の霊。海や沈没船に現れる。'},
+{ key:'shinkaigyo', name:'深海魚', desc:'海底神殿の深みに棲む、光る目を持つ魚。'},
+{ key:'hanamon', name:'花モンスター', desc:'春の大陸の花が魔物化したもの。胞子で仲間を回復する。'},
+{ key:'sabaku', name:'砂ゴーレム', desc:'夏の大陸の砂漠に眠る砂の巨人。防御が固い。'},
+{ key:'hinotokage', name:'火トカゲ', desc:'灼熱の大地を這うトカゲ。冬の季節に弱い。'},
+{ key:'kirikinoko', name:'霧キノコ', desc:'秋の大陸の霧に潜むキノコ。胞子で回復することがある。'},
+{ key:'ochiba', name:'落ち葉ケーダマ', desc:'落ち葉をまとったケーダマ。仲間を呼ぶことがある。'},
+{ key:'yukidaruma', name:'雪だるま魔物', desc:'冬の大陸の雪が命を持った魔物。夏に弱い。'},
+{ key:'korigolem', name:'氷ゴーレム改', desc:'氷ゴーレムの強化種。力をためた一撃は強烈。'},
+{ key:'metal', name:'メタルケーダマ', desc:'Kovexタワーに棲む金属のケーダマ。固いが経験値がとても多い。'},
+{ key:'deepboss', name:'深海の番人', desc:'海底神殿でオケージョンの鐘を守る番人。'},
+{ key:'ghostcap', name:'幽霊船長', desc:'夜の海に現れる幽霊船の船長。夏の光に弱い。'},
+{ key:'wreckcap', name:'沈没船の船長', desc:'沈没船と運命をともにした船長の霊。'},
+{ key:'iceboss', name:'氷窟の主', desc:'冬の大陸の氷の洞窟の主。夏に弱い。'},
+{ key:'harumid', name:'花園の番人', desc:'春の大陸のダンジョンの番人。'},
+{ key:'natsumid', name:'灼熱の番人', desc:'夏の大陸のダンジョンの番人。'},
+{ key:'akimid', name:'霧の番人', desc:'秋の大陸のダンジョンの番人。'},
+{ key:'fuyumid', name:'吹雪の番人', desc:'冬の大陸のダンジョンの番人。'},
+{ key:'alt_spring', name:'春の祭壇守護者', desc:'春の大陸の祭壇を守る者。'},
+{ key:'alt_summer', name:'夏の祭壇守護者', desc:'夏の大陸の祭壇を守る者。'},
+{ key:'alt_autumn', name:'秋の祭壇守護者', desc:'秋の大陸の祭壇を守る者。'},
+{ key:'alt_winter', name:'冬の祭壇守護者', desc:'冬の大陸の祭壇を守る者。'},
+{ key:'trial1', name:'試練の番人・壱', desc:'試練の塔の第一の番人。'},
+{ key:'trial2', name:'試練の番人・弐', desc:'試練の塔の第二の番人。'},
+{ key:'trueboss', name:'季節の番人の真の姿', desc:'試練の塔の最奥に眠る、番人の真の力の姿。'}
+);
+
+/* ================= 宝箱・回復ポイントの追加 ================= */
+keyItems.compass = false;
+KEYITEM_NAME.compass = '風読みの羅針盤';
+CHESTS.push(
+{ loc:'cave', tx:16, ty:10, keyItem:'compass', done:false},
+{ loc:'sea', tx:9, ty:22, gold:300, done:false},
+{ loc:'sea', tx:36, ty:20, gold:350, done:false},
+{ loc:'sea', tx:38, ty:5, item:'water', n:3, done:false},
+{ loc:'sea', tx:6, ty:4, gold:500, done:false},
+{ loc:'haru', tx:3, ty:2, gold:220, done:false}, { loc:'haru', tx:24, ty:2, item:'herb', n:3, done:false},
+{ loc:'natsu', tx:3, ty:2, gold:240, done:false}, { loc:'natsu', tx:24, ty:2, item:'water', n:2, done:false},
+{ loc:'aki', tx:3, ty:2, gold:260, done:false}, { loc:'aki', tx:24, ty:2, item:'herb', n:3, done:false},
+{ loc:'fuyu', tx:3, ty:2, gold:280, done:false}, { loc:'fuyu', tx:24, ty:2, item:'water', n:2, done:false},
+{ loc:'temple', tx:19, ty:2, gold:400, done:false}, { loc:'temple', tx:2, ty:13, item:'water', n:2, done:false},
+{ loc:'wreck', tx:2, ty:2, gold:450, done:false}, { loc:'wreck', tx:17, ty:11, item:'herb', n:3, done:false},
+{ loc:'icecave', tx:2, ty:9, gold:380, done:false},
+{ loc:'trial', tx:3, ty:18, gold:600, done:false}, { loc:'trial', tx:12, ty:5, item:'water', n:3, done:false}
+);
+HEAL_POINTS.push({ loc:'temple', tx:3, ty:3, msg:'海底神殿の泉の水を飲んだ！ パーティのHPとMPが全回復した！'});
+/* 装備が手に入る特別な宝箱 */
+const SPECIAL_CHESTS = [
+{ loc:'icecave', tx:16, ty:2, done:false, name:'こおりのつるぎ', atk:2, def:0},
+{ loc:'ktower', tx:8, ty:2, done:false, name:'Kovexブレード', atk:3, def:0}
+];
+function applyEquip(name, atk, def){
+if(story.equips[name]) return;
+story.equips[name] = true;
+party.forEach(p=>{ p.atk += atk; p.def += def;});
+}
+function specialChestAdjacent(tx, ty){
+for(const c of SPECIAL_CHESTS){
+if(c.loc!== loc || c.done) continue;
+if(Math.abs(tx - c.tx) + Math.abs(ty - c.ty) === 1) return c;
+}
+return null;
+}
+function openSpecialChest(c){
+eventBusy = true; c.done = true;
+applyEquip(c.name, c.atk, c.def);
+SND.fanfare(); renderPartyLine();
+startDialogue([
+{ name:'', text:'宝箱を開けた！'},
+{ name:'', text:'「' + c.name + '」を 手に入れた！ 装備の力が、パーティ全員に宿った！'}
+], ()=>{ eventBusy = false;});
+}
+
+/* ================= 追加イベントの台本 ================= */
+const BELL_FOUND_LINES = [
+{ name:'', text:'北の祠の扉。4つの歯車が共鳴し、封印が――解けかけて、止まった。'},
+{ name:'ルーナ', text:'あと1つ、何かが足りない…。扉の紋章を見て。「鐘」の形が刻まれているわ。'},
+{ name:'レオン', text:'「オケージョンの鐘」か。言い伝えでは、鐘は海に沈んだ古代の神殿にあるという。'},
+{ name:'カイ', text:'海底神殿か…。行くには船がいるな。南の街道の先に港町があるはずだ。港町で船を造ってもらおう！'},
+{ name:'ポコ', text:'船だって！？ わくわくしてきたぞ！'}
+];
+const BELL_NEED_LINES = [
+{ name:'', text:'北の祠の扉には「鐘」の紋章が刻まれている。封印を解くには「オケージョンの鐘」が必要だ。'},
+{ name:'', text:'（鐘は海底神殿に沈んでいる。港町で船を造り、海へ出よう）'}
+];
+const CONTINENT_NEED_LINES = [
+{ name:'', text:'扉の紋章が、四つの大陸の形に光っている…。'},
+{ name:'ルーナ', text:'世界に季節を巡らせるには、四季の大陸それぞれの祭壇で、季節を巡らせる必要があるみたい。'},
+{ name:'カイ', text:'船で四つの大陸をめぐろう。残りは ' + remainingContinents() + ' だ。'}
+];
+const LIGHTHOUSE_LINES = [
+{ name:'', text:'古い灯台だ。灯火の油壺に、まだ油が残っている。'},
+{ name:'カイ', text:'火を灯してみよう。…点いた！'},
+{ name:'', text:'灯台の光が、嵐の海域をまっすぐに照らした。渦巻いていた暗雲が、みるみる晴れていく…！'}
+];
+const GHOST_LINES = [
+{ name:'', text:'霧の中から、朽ちた帆船が静かに近づいてくる…！'},
+{ name:'幽霊船長', text:'フハハ…我が船に近づくとは、よい度胸だ。宝が欲しくば、この船長を倒してみせよ！'}
+];
+const GHOST_DAY_LINES = [
+{ name:'', text:'霧の中に、大きな船の影が見える…。だが近づくと、霧に溶けて消えてしまった。'},
+{ name:'', text:'（幽霊船は夜にだけ姿を現すという。19時〜5時の間に来てみよう）'}
+];
+const BELL_GET_LINES = [
+{ name:'', text:'祭壇に、静かに鐘が置かれている。これが「オケージョンの鐘」…！'},
+{ name:'ルーナ', text:'鐘が小さく震えている。まるで、鳴らされる時を待っているみたい。'},
+{ name:'カイ', text:'よし、この鐘を持って四季の大陸へ。各地の祭壇で季節を巡らせれば、北の祠の封印が解けるはずだ！'},
+{ name:'', text:'「オケージョンの鐘」を 手に入れた！'}
+];
+const DEEP_CLEAR_LINES = [
+{ name:'', text:'深海の番人は静かに退き、神殿の最奥への道を開けた。'},
+{ name:'レオン', text:'あの奥に、鐘の気配がする…！'}
+];
+const MID_LINES = {
+haru: [ { name:'', text:'花園の奥。花の香りとともに、番人が姿を現した…！'}, { name:'花園の番人', text:'祭壇に近づく者は、この花園を通すわけにはいかぬ！'}],
+natsu: [ { name:'', text:'灼熱の間。熱気の向こうに、番人が立ちはだかる…！'}, { name:'灼熱の番人', text:'干ばつの大地を守るのが我が務め。退くわけにはいかぬ！'}],
+aki: [ { name:'', text:'霧の間。霧が渦巻き、番人の姿を形作る…！'}, { name:'霧の番人', text:'霧に迷う者よ…祭壇は、この霧の果てにある。'}],
+fuyu: [ { name:'', text:'吹雪の間。凍てつく風の中、番人が待ち構えている…！'}, { name:'吹雪の番人', text:'凍った海を渡ってきたか…。だが祭壇は渡さん！'}]
+};
+const ALTAR_PRE_LINES = {
+spring: [ { name:'', text:'春の祭壇。カイは「春の歯車」を、祭壇のくぼみにそっとはめた。'}, { name:'？？？', text:'歯車を巡らせる資格、試させてもらおう…！'}],
+summer: [ { name:'', text:'夏の祭壇。カイは「夏の歯車」を、祭壇のくぼみにそっとはめた。'}, { name:'？？？', text:'灼熱の試練、受けてみよ…！'}],
+autumn: [ { name:'', text:'秋の祭壇。カイは「秋の歯車」を、祭壇のくぼみにそっとはめた。'}, { name:'？？？', text:'霧の試練、くぐり抜けられるかな…！'}],
+winter: [ { name:'', text:'冬の祭壇。カイは「冬の歯車」を、祭壇のくぼみにそっとはめた。'}, { name:'？？？', text:'極寒の試練、耐えてみせよ…！'}]
+};
+const ALTAR_POST_LINES = {
+spring: [ { name:'', text:'祭壇の歯車が回り始め、花々が一斉にほどけていく。増えすぎた花は静かに散り、春の大陸に次の季節への風が吹いた！'}, { name:'ルーナ', text:'見て…町の方から、歓声が聞こえるわ。'}],
+summer: [ { name:'', text:'祭壇の歯車が回り始め、空に雲が戻ってきた。恵みの雨が、乾いた大地を潤していく…！'}, { name:'ポコ', text:'雨だー！ これで畑も助かるね！'}],
+autumn: [ { name:'', text:'祭壇の歯車が回り始め、深い霧が晴れていく。紅葉の向こうに、青空が見えた！'}, { name:'レオン', text:'霧が晴れれば、旅人も戻ってくるだろう。'}],
+winter: [ { name:'', text:'祭壇の歯車が回り始め、凍っていた海がゆっくりと解けていく。港に、船の帆が見えた…！'}, { name:'カイ', text:'これで四季の大陸、全部に季節が巡ったはずだ！'}]
+};
+const TRIAL_LINES = [
+[ { name:'', text:'試練の塔・第一の間。番人の声が響く。'}, { name:'試練の番人', text:'季節を取り戻した者よ。その力、試させてもらおう！'}],
+[ { name:'', text:'試練の塔・第二の間。さらに強い気配が満ちている。'}, { name:'試練の番人', text:'よくぞここまで来た。だが真の姿は、この先だ…！'}],
+[ { name:'', text:'試練の塔・最上階。静寂の中、圧倒的な気配が目覚める…！'}, { name:'？？？', text:'我は季節の番人の「真の姿」。止まった時間の中で眠り続けていた、本当の力だ。'}, { name:'カイ', text:'来るぞ…！ 全力で戦おう！'}]
+];
+const TRUEBOSS_CLEAR_LINES = [
+{ name:'', text:'季節の番人の真の姿は、静かに微笑んで消えていった。'},
+{ name:'？？？', text:'見事だ、候の戦士たちよ。その力、確かに受け取った…。'},
+{ name:'', text:'試練の塔を制覇した！ 称号「真の候の戦士」を得た！'}
+];
+
+/* ================= NPCの追加 ================= */
+function addNPC(def){ def.x = def.tx*TILE + TILE/2; def.y = def.ty*TILE + TILE - 6; NPCS.push(def); return def;}
+/* 村の少年タロウ（配達クエストの届け先） */
+addNPC({ name:'タロウ', loc:'field', tx:10, ty:24, img:makeVillager('#39b6ff','#5a3a1e','#ffd9b8',null),
+lines(){
+if(story.quests.q_letter === 1) return [
+{ name:'タロウ', text:'わあ、港町のお姉ちゃんからのお手紙だ！ ありがとう、お兄ちゃんたち！'},
+{ name:'', text:'（手紙を届けた！ 港町のクエスト受付に報告しよう）'}
+];
+if(bossDefeated) return [ { name:'タロウ', text:'祭りの準備、ぼくも手伝ってるんだ！ 楽しみだなあ。'}];
+return [ { name:'タロウ', text:'ぼくタロウ。港町にいるお姉ちゃんに手紙を書いたんだ。届くといいなあ。'}];
+},
+after(){ if(story.quests.q_letter === 1){ story.quests.q_letter = 2; SND.decide(); showToast('配達完了！ 受付に報告しよう', 3000);}}
+});
+/* 港町ミナトの住人 */
+addNPC({ name:'宿屋の主人', loc:'port', tx:4, ty:4, shop:'inn', img:makeVillager('#b5452f','#5a3a1e','#f2c79b','#dec084'),
+lines(){ return [ { name:'宿屋の主人', text:'ようこそ港町の宿屋へ。船旅の疲れを癒やしていきなさい。'}];}});
+addNPC({ name:'道具屋の店主', loc:'port', tx:9, ty:4, shop:'item', img:makeVillager('#2e8f6e','#274b73','#e0aa72',null),
+lines(){ return [ { name:'道具屋の店主', text:'いらっしゃい。航海の支度なら、やくそうを多めに持っていくといいよ。'}];}});
+addNPC({ name:'船大工ガルド', loc:'port', tx:15, ty:4, img:makeVillager('#b08954','#3a2c18','#e0aa72','#274b73'),
+lines(){
+if(ship.built) return [
+{ name:'船大工ガルド', text:'船「オケージョン号」は元気か？ 強化の相談なら、いつでも乗るぜ。'},
+{ name:'', text:'（船の強化メニューを開きます）'}
+];
+if(gearCount() < 4) return [
+{ name:'船大工ガルド', text:'俺は船大工のガルド。湖の橋の大工ガントは弟だ。'},
+{ name:'船大工ガルド', text:'海の向こうには四季の大陸があるんだが、嵐と流氷で近づけねえ話だ。…あんたら、歯車を集めている戦士さんかい？ 4つ集まったら、また来な。船の話をしよう。'}
+];
+if(!story.metShipwright){
+story.metShipwright = true;
+return [
+{ name:'船大工ガルド', text:'歯車が4つ集まったって？ じゃあ話は早い。北の祠の封印には「オケージョンの鐘」が要る。その鐘は、海底神殿に沈んでいる。'},
+{ name:'船大工ガルド', text:'神殿へ行くには船が要る。俺が造ってやるが、材料が3つ必要だ。'},
+{ name:'船大工ガルド', text:'「丈夫な木材」は弟のガントが持っている。「帆布」は港の帆布屋で買える。「風読みの羅針盤」は、北の山の洞窟の宝箱に眠っているはずだ。'},
+{ name:'船大工ガルド', text:'3つそろったら、また来てくれ。立派な船を造ってやる！'}
+];
+}
+const miss = [];
+if(!ship.wood) miss.push('丈夫な木材');
+if(!ship.sail) miss.push('帆布');
+if(!ship.compass) miss.push('風読みの羅針盤');
+if(miss.length) return [
+{ name:'船大工ガルド', text:'材料はそろったか？ あと ' + miss.join('、') + ' が必要だ。'},
+{ name:'船大工ガルド', text:'木材は弟ガント、帆布は帆布屋、羅針盤は北の山の洞窟の宝箱だ。'}
+];
+return [
+{ name:'船大工ガルド', text:'おお、材料が全部そろったな！ よし、腕によりをかけて造るぞ…！'},
+{ name:'', text:'――トントン、カンカン。やがて、立派な船が完成した！'},
+{ name:'船大工ガルド', text:'船名は「オケージョン号」だ！ 港の桟橋から出航できる。海底神殿は嵐の海域の先…まず灯台の島で、灯台に火を灯すといい。'}
+];
+},
+after(){
+if(story.metShipwright) storyProgress();
+if(ship.built){ openShipPanel(); return;}
+if(story.metShipwright && ship.wood && ship.sail && ship.compass && gearCount() >= 4){
+ship.built = true;
+SND.fanfare();
+showToast('船「オケージョン号」が完成した！', 3600);
+storyProgress();
+}
+}
+});
+addNPC({ name:'帆布屋', loc:'port', tx:18, ty:4, img:makeVillager('#e86a8a','#274b73','#ffd9b8',null),
+lines(){
+if(ship.sail) return [ { name:'帆布屋', text:'この前買ってくれた帆布、いい船になったかい？ 風をよく受ける布だよ。'}];
+if(!story.metShipwright) return [ { name:'帆布屋', text:'いらっしゃい、帆布屋だよ。船の帆に使う丈夫な布を売っているんだ。1枚 400ゴールドだよ。'}];
+return [
+{ name:'帆布屋', text:'ガルドさんの船の帆かい？ いい布があるよ。1枚 400ゴールドだ。'},
+{ name:'', text: gold >= 400? '（400ゴールド払って「帆布」を買います）': '（ゴールドが足りない…）'}
+];
+},
+after(){
+if(story.metShipwright &&!ship.sail && gold >= 400){
+gold -= 400; ship.sail = true; SND.decide(); renderPartyLine();
+showToast('「帆布」を手に入れた！', 3000);
+}
+}
+});
+addNPC({ name:'クエスト受付', loc:'port', tx:12, ty:6, img:makeVillager('#2e8f6e','#e8e8e8','#f2c79b','#dec084'),
+lines(){ return [ { name:'クエスト受付', text:'冒険者ギルドの受付です。頼みごと（クエスト）を紹介しています。報酬も出ますよ。'}];},
+after(){ openQuestPanel();}
+});
+addNPC({ name:'港の老人', loc:'port', tx:6, ty:10, img:makeVillager('#7d3fc4','#e8e8e8','#f2c79b',null),
+lines(){
+if(bossDefeated) return [
+{ name:'港の老人', text:'季節が戻って、港にも船が戻ってきたわい。祭りの日は、この港から花火が上がるそうじゃ。'},
+{ name:'港の老人', text:'あんたらの船旅の話、若い衆が目を輝かせて聞いておったぞ。'}
+];
+if(story.bell) return [ { name:'港の老人', text:'鐘を取り戻したそうじゃな！ あとは四季の大陸じゃ。各地の祭壇で季節を巡らせておやり。'}];
+if(ship.built) return [ { name:'港の老人', text:'いい船ができたのう。嵐の海域は、灯台の火が消えてからずっと通れんかったんじゃ。灯台の島は港の北西じゃよ。'}];
+return [
+{ name:'港の老人', text:'この港町ミナトは、昔は四季の大陸との交易で栄えたんじゃ。'},
+{ name:'港の老人', text:'季節が止まってからは嵐がひどくなってのう…。灯台の火も、もう何年も灯っておらん。'}
+];
+}
+});
+addNPC({ name:'船乗りミオ', loc:'port', tx:20, ty:15, img:makeVillager('#39b6ff','#8a5a2a','#ffd9b8','#b5452f'),
+lines(){
+if(!ship.built) return [ { name:'船乗りミオ', text:'あたしは船乗りのミオ。船ができたら、海の話なら何でも聞いて。灯台の島、嵐の海域、夜の幽霊船…ね。'}];
+return [
+{ name:'船乗りミオ', text:'海の話？ 灯台の島は港の北西。嵐の帯を抜けた北が、神殿と大陸のある海域だよ。'},
+{ name:'船乗りミオ', text:'釣りは船の上でもできるよ。「つり」ボタンで竿を出してみて。夜の海には幽霊船が出るって噂もあるけどね…。'}
+];
+}
+});
+/* 灯台守（灯台の島） */
+addNPC({ name:'灯台守', loc:'sea', tx:10, ty:21, img:makeVillager('#dec084','#e8e8e8','#e0aa72',null),
+lines(){
+if(story.quests.q_lamp === 1) return [
+{ name:'灯台守', text:'おお、灯台の油！ 港の受付から届けてくれたのか。ありがとう！'},
+{ name:'', text:'（灯台の油を渡した！ 港町の受付に報告しよう）'}
+];
+if(story.lighthouse) return [ { name:'灯台守', text:'灯台の火は、あんたが灯してくれたんだ。嵐が晴れて、船が通れるようになったよ。'}];
+return [ { name:'灯台守', text:'灯台守だ。灯台のそばに近づけば、火を灯せるはずだ。嵐の海域を晴らすには、この火が要るんだ。'}];
+},
+after(){ if(story.quests.q_lamp === 1){ story.quests.q_lamp = 2; SND.decide(); showToast('配達完了！ 受付に報告しよう', 3000);}}
+});
+/* 四季の大陸の住人 */
+const CONTINENT_NPC_INFO = {
+haru:{ town:'花畑の町', v1:['花守りサクラ','花が増えすぎて、町が埋もれかけているの…。北のダンジョンの先の祭壇に歯車をはめれば、季節が巡って花も落ち着くはず。','見て！ 花が静かに散り始めたの。季節が巡ってくれたのね、ありがとう！'],
+v2:['花畑の老人','わしの若い頃は、この大陸にも四季があったんじゃ。止まった春は、美しいが寂しいものじゃよ。','おお、風の匂いが変わった…。懐かしい、巡る季節の匂いじゃ。']},
+natsu:{ town:'砂浜の町', v1:['水汲みアオ','干ばつで井戸が枯れかけているんだ…。北の祭壇に歯車をはめれば、雨が戻るって言い伝えがあるよ。','雨だ！ 雨が戻ってきた！ あんたらのおかげだよ！'],
+v2:['夏祭りの娘','夏祭りの準備はできているのに、季節が止まって開催できないの。今年こそ、祭りを開きたいな。','雲が出てきたね。祭りの頃には、きっと恵みの雨も上がっているはず！']},
+aki:{ town:'紅葉の町', v1:['霧見の青年','深い霧で、町の外は真っ白だ。北の祭壇に歯車をはめれば、霧が晴れるというけれど…。','霧が晴れた！ 向こうの山まで見えるよ。ありがとう！'],
+v2:['収穫ババ','実りが腐らず終わらないのは、一見よいようで不気味なんじゃ。巡るからこそ、実りは尊いんじゃよ。','霧が晴れて、畑の色が戻ったわい。これで収穫祭ができるのう。']},
+fuyu:{ town:'雪の町', v1:['港番の青年','海が凍って、港が閉ざされたままなんだ。船が来ないと、町は干上がっちまう。北の祭壇が頼りだよ。','海が解けた！ 港に船が戻ってくるぞ！'],
+v2:['雪遊びの子','雪はいつも通りなんだけど、春が来ないのはつまんないや。北の氷の洞窟には、主がいるって噂だよ。','なんだか雪がやわらかくなった気がする！ 春が近づいてるのかな。']}
+};
+Object.keys(CONTINENT_NPC_INFO).forEach(locId=>{
+const info = CONTINENT_NPC_INFO[locId], key = CONTINENTS[locId];
+addNPC({ name:'宿屋の主人', loc:locId, tx:5, ty:15, shop:'inn', img:makeVillager('#b5452f','#5a3a1e','#f2c79b','#dec084'),
+lines(){ return [ { name:'宿屋の主人', text:'ようこそ' + info.town + 'の宿屋へ。ゆっくりしていきなさい。'}];}});
+addNPC({ name:'道具屋の店主', loc:locId, tx:20, ty:15, shop:'item', img:makeVillager('#2e8f6e','#274b73','#e0aa72',null),
+lines(){ return [ { name:'道具屋の店主', text:'いらっしゃい。北のダンジョンは魔物が強いよ。支度は万全にね。'}];}});
+addNPC({ name:info.v1[0], loc:locId, tx:11, ty:16, img:makeVillager('#e86a8a','#8a5a2a','#ffd9b8',null),
+lines(){ return [ { name:info.v1[0], text: story.continents[key]? info.v1[2]: info.v1[1]}];}});
+addNPC({ name:info.v2[0], loc:locId, tx:17, ty:12, img:makeVillager('#63b245','#3a2c18','#e0aa72','#dec084'),
+lines(){ return [ { name:info.v2[0], text: story.continents[key]? info.v2[2]: info.v2[1]}];}});
+});
+/* Kovexタワーの番人 */
+addNPC({ name:'タワーの番人', loc:'ktower', tx:6, ty:19, img:makeVillager('#4a3a8a','#e8e8e8','#f2c79b',null),
+lines(){ return [
+{ name:'タワーの番人', text:'ここはKovexタワー。Kovex IDの冒険者だけが入れる、修行の塔だ。'},
+{ name:'タワーの番人', text:'金属のケーダマは防御が固いが、倒せば経験値がたっぷりもらえる。最上階の宝箱には、ここでしか手に入らない剣が眠っているぞ。'}
+];}});
+/* 大工ガントに「丈夫な木材」の受け渡しを追加（既存の会話はそのまま活かす） */
+(function(){
+const gant = NPCS.find(n=>n.name === '大工ガント');
+if(!gant) return;
+const origLines = gant.lines.bind(gant);
+const origAfter = gant.after? gant.after.bind(gant): null;
+function shipWoodReady(){ return story.metShipwright &&!ship.wood && gearCount() >= 4 && gateState.bridge;}
+gant.lines = function(){
+if(shipWoodReady()) return [
+{ name:'大工ガント', text:'おお、港町の兄貴から話は聞いたぞ。船に使う「丈夫な木材」なら、俺の倉庫にいいのがある！'},
+{ name:'大工ガント', text:'橋の修理を手伝ってもらった恩もある。持っていきな！'},
+{ name:'', text:'「丈夫な木材」を 手に入れた！'}
+];
+return origLines();
+};
+gant.after = function(){
+if(origAfter) origAfter();
+if(shipWoodReady()){ ship.wood = true; SND.fanfare(); renderPartyLine(); showToast('「丈夫な木材」を手に入れた！', 3000);}
+};
+})();
+
+/* ================= 新ロケーションのタイルイベント ================= */
+const LATCH = {};
+function adjRise(id, isAdj){
+if(isAdj){ if(LATCH[id]) return false; LATCH[id] = true; return true;}
+LATCH[id] = false; return false;
+}
+function adjHas(tx, ty, ch){ return tileAt(tx+1,ty)===ch || tileAt(tx-1,ty)===ch || tileAt(tx,ty+1)===ch || tileAt(tx,ty-1)===ch;}
+function warpTo(toLoc, tx, ty, bgmName, toastMsg){
+doWarp(()=>{
+setLoc(toLoc);
+const p = tileCenter(tx, ty);
+player.x = p.x; player.y = p.y; trail = [];
+if(bgmName) BGM.play(bgmName); else playAmbient();
+if(toastMsg) showToast(toastMsg);
+mapLastKey = '';
+});
+}
+const SEA_DOCKS = [
+{ tx:3, ty:31, to:'port', sx:12, sy:16, toast:'港町ミナトに戻った'},
+{ tx:42, ty:10, to:'haru', sx:14, sy:17, toast:'春の大陸に上陸した！'},
+{ tx:3, ty:7, to:'aki', sx:14, sy:17, toast:'秋の大陸に上陸した！'},
+{ tx:42, ty:27, to:'natsu', sx:14, sy:17, toast:'夏の大陸に上陸した！'},
+{ tx:23, ty:2, to:'fuyu', sx:14, sy:17, toast:'冬の大陸に上陸した！'}
+];
+function seaEncRate(){ return ship.figurehead? 0.10: 0.20;}
+function seaTileLogic(tx, ty, here){
+checkAmbient();
+if(eventBusy) return;
+const sc = specialChestAdjacent(tx, ty);
+if(sc){ openSpecialChest(sc); return;}
+const cc = chestAdjacent(tx, ty);
+if(cc){ openChest(cc); return;}
+const dock = SEA_DOCKS.find(d=> Math.abs(tx - d.tx) + Math.abs(ty - d.ty) === 1);
+if(adjRise('seaDock',!!dock)){
+if(dock){ warpTo(dock.to, dock.sx, dock.sy, null, dock.toast); return;}
+}
+if(adjRise('lighthouse', adjHas(tx, ty, 'H'))){
+if(!story.lighthouse){
+eventBusy = true;
+startDialogue(LIGHTHOUSE_LINES, ()=>{ story.lighthouse = true; eventBusy = false; SND.fanfare(); showToast('灯台に火が灯り、嵐の海域が晴れた！', 3600); storyProgress();});
+} else showToast('灯台の火が、航路を照らしている');
+return;
+}
+if(adjRise('templeGate', adjHas(tx, ty, 'T'))){ warpTo('temple', 11, 13, 'dungeon', '海底神殿に入った…'); return;}
+if(adjRise('wreckGate', adjHas(tx, ty, 'W'))){ warpTo('wreck', 10, 11, 'dungeon', '沈没船にもぐりこんだ…'); return;}
+if(adjRise('ghostShip', adjHas(tx, ty, 'G'))){
+if(story.ghostDown){ showToast('幽霊船は静かに揺れている'); return;}
+eventBusy = true;
+if(isNight()){
+startDialogue(GHOST_LINES, ()=>{ triggerEncounter({ kind:'named', defKey:'ghostcap', winKey:'ghost', bgm:'boss', scene:'sea', isBoss:true, msg:'幽霊船長 が あらわれた！\n夜の海に、亡霊船長の笑い声が響く！'});});
+} else {
+startDialogue(GHOST_DAY_LINES, ()=>{ eventBusy = false;});
+}
+return;
+}
+if(graceTiles === 0 && here === 'w' && Math.random() < seaEncRate()) triggerEncounter({ kind:'random', zone:'sea', scene:'sea'});
+}
+function portTileLogic(tx, ty, here){
+checkAmbient();
+if(here === 'X' && warpGrace === 0){ warpTo('field', 11, 26, null, 'セレナディアに戻った'); return;}
+if(eventBusy) return;
+if(adjRise('board', adjHas(tx, ty, 'D'))){
+if(ship.built) warpTo('sea', 4, 30, 'sea', '出航した！');
+else { eventBusy = true; startDialogue([ { name:'', text:'桟橋だ。まだ船がない。船大工ガルドに船を造ってもらおう。'}], ()=>{ eventBusy = false;});}
+return;
+}
+if(adjRise('ktowerGate', adjHas(tx, ty, 'K'))){
+if(KOVEX.user) warpTo('ktower', 8, 19, 'dungeon', 'Kovexタワーに入った');
+else { eventBusy = true; startDialogue([ { name:'', text:'「Kovexタワー」――Kovex IDでログインした冒険者だけが入れる塔だ。'}, { name:'', text:'（画面上の「Kovex連携」ボタン、またはタイトル画面からログインできます）'}], ()=>{ eventBusy = false;});}
+return;
+}
+if(adjRise('trialGate', adjHas(tx, ty, 'Y'))){
+if(bossDefeated) warpTo('trial', 8, 19, 'dungeon', '試練の塔に入った');
+else { eventBusy = true; startDialogue([ { name:'', text:'「試練の塔」――強い封印がかかっている。季節を取り戻した後に、挑戦できるようだ。'}], ()=>{ eventBusy = false;});}
+return;
+}
+}
+function altarEvent(locId){
+const key = CONTINENTS[locId];
+if(story.continents[key]){ showToast('祭壇では季節が静かに巡っている'); return;}
+if(!story.gears[key]){
+eventBusy = true;
+startDialogue([ { name:'', text:'季節の祭壇だ。対応する「' + SHRINE_INFO[key].gearName + '」を持っていないと、儀式は行えない。'}], ()=>{ eventBusy = false;});
+return;
+}
+eventBusy = true;
+startDialogue(ALTAR_PRE_LINES[key], ()=>{ triggerEncounter({ kind:'named', defKey:'alt_' + key, winKey:'altar_' + key, bgm:'boss', isBoss:true, msg: NEW_ENEMIES['alt_' + key].name + ' が あらわれた！\n祭壇の守護者が、歯車の力を試している！'});});
+}
+function continentTileLogic(tx, ty, here){
+checkAmbient();
+if(here === 'D' && warpGrace === 0){
+const back = { haru:[40,10], aki:[2,7], natsu:[40,27], fuyu:[26,3]}[loc];
+warpTo('sea', back[0], back[1], 'sea', '船に戻った');
+return;
+}
+if(eventBusy) return;
+const sc = specialChestAdjacent(tx, ty);
+if(sc){ openSpecialChest(sc); return;}
+const cc = chestAdjacent(tx, ty);
+if(cc){ openChest(cc); return;}
+if(here === 'M' &&!story['mid_' + loc]){
+eventBusy = true;
+const mid = { haru:'harumid', natsu:'natsumid', aki:'akimid', fuyu:'fuyumid'}[loc];
+startDialogue(MID_LINES[loc], ()=>{ triggerEncounter({ kind:'named', defKey:mid, winKey:'mid_' + loc, bgm:'boss', isBoss:true});});
+return;
+}
+if(adjRise('altar_' + loc, adjHas(tx, ty, 'A'))){ altarEvent(loc); return;}
+if(loc === 'fuyu' && adjRise('icecaveGate', adjHas(tx, ty, 'P'))){ warpTo('icecave', 9, 9, 'dungeon', '氷の洞窟に入った…'); return;}
+if(graceTiles === 0 && here === ',' && Math.random() < 0.22) triggerEncounter({ kind:'random', zone:loc});
+}
+const DUNGEON_CFG = {
+temple:{ exitTo:'sea', exitSpawn:[23,7], exitToast:'海に戻った', bossFlag:'boss_temple', bossKey:'deepboss', zone:'temple', winKey:'deepboss',
+pre:[ { name:'', text:'海底神殿の最奥部。水の壁がゆらめき、巨大な影が近づいてくる…！'}, { name:'深海の番人', text:'鐘ヲ守ル者…。力ナキ者ニ、鐘ハ渡サヌ…！'}, { name:'カイ', text:'鐘は王国の季節のために必要なんだ。…行くぞ！'}]},
+wreck:{ exitTo:'sea', exitSpawn:[16,24], exitToast:'海に戻った', bossFlag:'boss_wreck', bossKey:'wreckcap', zone:'wreck', winKey:'wreckboss',
+pre:[ { name:'', text:'船底の暗がりから、かすれた笑い声が聞こえる…。'}, { name:'沈没船の船長', text:'我が財宝に手を出すとは…海の藻屑にしてやろう！'}]},
+icecave:{ exitTo:'fuyu', exitSpawn:[24,11], exitToast:'冬の大陸に戻った', bossFlag:'boss_icecave', bossKey:'iceboss', zone:'icecave', winKey:'iceboss',
+pre:[ { name:'', text:'洞窟の最奥。氷の玉座で、巨大な主が目を覚ました…！'}, { name:'氷窟の主', text:'グルル…我が氷窟に踏み入る者、凍えて眠れ…！'}]}
+};
+function dungeonTileLogic(tx, ty, here){
+checkAmbient();
+const cfg = DUNGEON_CFG[loc];
+if(here === 'X' && warpGrace === 0){ warpTo(cfg.exitTo, cfg.exitSpawn[0], cfg.exitSpawn[1], null, cfg.exitToast); return;}
+if(eventBusy) return;
+const sc = specialChestAdjacent(tx, ty);
+if(sc){ openSpecialChest(sc); return;}
+const cc = chestAdjacent(tx, ty);
+if(cc){ openChest(cc); return;}
+const hp = healPointAdjacent(tx, ty);
+if(hp){ if(!healNear){ healNear = true; party.forEach(p=>{ p.hp = p.maxhp; p.mp = p.maxmp;}); SND.heal(); renderPartyLine(); showToast(hp.msg, 3400);}}
+else healNear = false;
+if(here === 'M' &&!story[cfg.bossFlag]){
+eventBusy = true;
+startDialogue(cfg.pre, ()=>{ triggerEncounter({ kind:'named', defKey:cfg.bossKey, winKey:cfg.winKey, bgm:'boss', scene: loc === 'icecave'? 'snow': 'cave', isBoss:true});});
+return;
+}
+if(loc === 'temple' && adjRise('bellAltar', adjHas(tx, ty, 'A'))){
+if(!story.bell){
+eventBusy = true;
+startDialogue(BELL_GET_LINES, ()=>{ story.bell = true; eventBusy = false; SND.fanfare(); showToast('「オケージョンの鐘」を手に入れた！', 3600); storyProgress();});
+} else showToast('鐘を手に入れた祭壇だ');
+return;
+}
+if(graceTiles === 0 && here === ',' && Math.random() < 0.22) triggerEncounter({ kind:'random', zone:cfg.zone, scene: loc === 'icecave'? 'snow': 'cave'});
+}
+function ktowerTileLogic(tx, ty, here){
+checkAmbient();
+if(here === 'X' && warpGrace === 0){ warpTo('port', 21, 3, 'town', '港町に戻った'); return;}
+if(eventBusy) return;
+const sc = specialChestAdjacent(tx, ty);
+if(sc){ openSpecialChest(sc); return;}
+const cc = chestAdjacent(tx, ty);
+if(cc){ openChest(cc); return;}
+if(graceTiles === 0 && here === ',' && Math.random() < 0.26) triggerEncounter({ kind:'random', zone:'ktower'});
+}
+const TRIAL_STAGES = [
+{ tx:8, ty:16, defKey:'trial1', winKey:'trial1'},
+{ tx:8, ty:10, defKey:'trial2', winKey:'trial2'},
+{ tx:8, ty:3, defKey:'trueboss', winKey:'trueboss'}
+];
+function trialTileLogic(tx, ty, here){
+checkAmbient();
+if(here === 'X' && warpGrace === 0){ warpTo('port', 23, 3, 'town', '港町に戻った'); return;}
+if(eventBusy) return;
+const cc = chestAdjacent(tx, ty);
+if(cc){ openChest(cc); return;}
+if(here === 'M'){
+const st = TRIAL_STAGES[story.trialStage];
+if(st && st.tx === tx && st.ty === ty){
+eventBusy = true;
+startDialogue(TRIAL_LINES[story.trialStage], ()=>{ triggerEncounter({ kind:'named', defKey:st.defKey, winKey:st.winKey, bgm:'boss', isBoss:true, scene:'cave'});});
+return;
+}
+}
+}
+function handleNewLoc(tx, ty, here){
+if(loc === 'sea') seaTileLogic(tx, ty, here);
+else if(loc === 'port') portTileLogic(tx, ty, here);
+else if(CONTINENTS[loc]) continentTileLogic(tx, ty, here);
+else if(DUNGEON_CFG[loc]) dungeonTileLogic(tx, ty, here);
+else if(loc === 'ktower') ktowerTileLogic(tx, ty, here);
+else if(loc === 'trial') trialTileLogic(tx, ty, here);
+}
+
+/* ================= 追加戦闘の勝利処理 ================= */
+function countKills(enemies, zoneKey){
+if(!story.kills) story.kills = {};
+enemies.forEach(e=>{
+if(e.key) story.kills[e.key] = (story.kills[e.key] || 0) + 1;
+if(zoneKey) story.kills['zone:' + zoneKey] = (story.kills['zone:' + zoneKey] || 0) + 1;
+});
+}
+function onNamedWin(wk){
+if(!wk){ eventBusy = false; return;}
+if(wk === 'deepboss'){
+story.boss_temple = true;
+startDialogue(DEEP_CLEAR_LINES, ()=>{ eventBusy = false;});
+return;
+}
+if(wk === 'wreckboss'){ story.boss_wreck = true; eventBusy = false; showToast('沈没船の船長を退けた！', 3000); return;}
+if(wk === 'iceboss'){ story.boss_icecave = true; eventBusy = false; showToast('氷窟の主を倒した！', 3000); return;}
+if(wk === 'ghost'){ story.ghostDown = true; eventBusy = false; showToast('幽霊船長を退けた！', 3200); return;}
+if(wk.indexOf('mid_') === 0){ story[wk] = true; eventBusy = false; showToast('番人を倒した！ 祭壇はもうすぐだ', 3000); return;}
+if(wk.indexOf('altar_') === 0){
+const key = wk.slice(6);
+story.continents[key] = true;
+SND.fanfare();
+startDialogue(ALTAR_POST_LINES[key], ()=>{ eventBusy = false; storyProgress();});
+return;
+}
+if(wk === 'trial1' || wk === 'trial2'){
+story.trialStage++;
+eventBusy = false;
+SND.fanfare();
+showToast('試練を突破した！ 次の間への扉が開いた', 3200);
+return;
+}
+if(wk === 'trueboss'){
+story.trueDown = true;
+eventBusy = false;
+startDialogue(TRUEBOSS_CLEAR_LINES, ()=>{ showToast('称号「真の候の戦士」を得た！', 3600);});
+return;
+}
+eventBusy = false;
+}
+
+/* ================= 追加パネル（クエスト・船の強化・釣り） ================= */
+let panelX = null;
+function openPanelX(kind){
+panelX = { kind:kind};
+mode = 'panel';
+$('panelWin').classList.remove('hidden');
+renderPanelX();
+}
+function closePanelX(){
+panelX = null;
+$('panelWin').classList.add('hidden');
+if(mode === 'panel') mode = 'field';
+graceTiles = Math.max(graceTiles, 2);
+}
+function panelSet(title, bodyHTML, btns){
+$('panelTitle').textContent = title;
+$('panelBody').innerHTML = bodyHTML;
+const BT = $('panelBtns'); BT.innerHTML = '';
+(btns || []).forEach(b=>{
+const btn = document.createElement('button');
+btn.className = 'cmdbtn'; btn.innerHTML = b.label;
+if(b.dis) btn.disabled = true;
+btn.addEventListener('click', ()=>{ b.fn();});
+BT.appendChild(btn);
+});
+}
+function renderPanelX(){
+if(!panelX) return;
+if(panelX.kind === 'quest') renderQuestPanel();
+else if(panelX.kind === 'ship') renderShipPanel();
+else if(panelX.kind === 'fish') renderFishPanel();
+else if(panelX.kind === 'save') renderSavePanel();
+else if(panelX.kind === 'kx') renderKxPanel();
+}
+function openQuestPanel(){ openPanelX('quest');}
+function openShipPanel(){ openPanelX('ship');}
+/* クエスト */
+const QUEST_DEF = [
+{ id:'q_letter', name:'お手紙の配達', desc:'港町の受付のお手紙を、森の村の少年タロウに届けよう。', type:'deliver', reward:{ gold:200, herb:2}},
+{ id:'q_slime', name:'芽スライム退治', desc:'芽スライムを5体倒そう（草原や森に出現）。', type:'kill', key:'slime', n:5, reward:{ gold:150, equip:{ name:'旅人の剣', atk:2, def:0}}},
+{ id:'q_water', name:'まほうのみず集め', desc:'まほうのみずを2つ集めて、受付に渡そう。', type:'item', item:'water', n:2, reward:{ gold:300}},
+{ id:'q_sea', name:'海の魔物退治', desc:'航海中に出る海の魔物を4体倒そう。（船が必要）', type:'killzone', zone:'sea', n:4, reqShip:true, reward:{ gold:250, equip:{ name:'潮風の盾', atk:0, def:2}}},
+{ id:'q_lamp', name:'灯台守への配達', desc:'灯台の油を、灯台の島の灯台守に届けよう。（船が必要）', type:'deliver', reqShip:true, reward:{ gold:400}},
+{ id:'q_ghost', name:'幽霊船長を退けよ', desc:'夜（19時〜5時）の海に現れる幽霊船の船長を倒そう。（船が必要）', type:'kill', key:'ghostcap', n:1, reqShip:true, reward:{ gold:500, equip:{ name:'霧払いの鈴', atk:1, def:1}}}
+];
+function questState(q){ return story.quests[q.id] || 0;}
+function questProgress(q){
+if(q.type === 'kill') return Math.min(q.n, story.kills[q.key] || 0);
+if(q.type === 'killzone') return Math.min(q.n, story.kills['zone:' + q.zone] || 0);
+if(q.type === 'item') return Math.min(q.n, items[q.item] || 0);
+return questState(q) >= 2? 1: 0;
+}
+function questReady(q){
+const st = questState(q);
+if(st === 2) return true;
+if(st!== 1) return false;
+if(q.type === 'kill' || q.type === 'killzone' || q.type === 'item') return questProgress(q) >= q.n;
+return false;
+}
+function giveReward(q){
+const r = q.reward;
+if(q.type === 'item') items[q.item] = Math.max(0, items[q.item] - q.n);
+if(r.gold) gold += r.gold;
+if(r.herb) items.herb += r.herb;
+if(r.water) items.water += r.water;
+if(r.equip) applyEquip(r.equip.name, r.equip.atk, r.equip.def);
+story.quests[q.id] = 3;
+SND.fanfare(); renderPartyLine();
+}
+function renderQuestPanel(){
+let html = '';
+const btns = [];
+QUEST_DEF.forEach(q=>{
+const st = questState(q);
+let line = '';
+if(st === 3) line += '…完了！';
+else if(st === 0) line += q.reqShip &&!ship.built? '…船が必要': '…未受注';
+else if(questReady(q)) line += '…報告できます！';
+else if(q.type === 'deliver') line += '…配達中';
+else line += '…進行中（' + questProgress(q) + ' / ' + q.n + '）';
+html += line + '<br>　' + q.desc + '<br>';
+if(st === 0 && (!q.reqShip || ship.built)) btns.push({ label:'受ける：' + q.name, fn:()=>{ story.quests[q.id] = 1; SND.decide(); if(q.id === 'q_lamp') showToast('「灯台の油」を預かった！', 2600); renderPanelX();}});
+if(questReady(q)) btns.push({ label:'報告する：' + q.name, fn:()=>{ giveReward(q); showToast('クエスト完了！ 報酬を受け取った', 3000); renderPanelX();}});
+});
+btns.push({ label:'とじる', fn:()=>{ SND.select(); closePanelX();}});
+panelSet('クエスト受付（港町ギルド）', html, btns);
+}
+/* 船の強化 */
+const SHIP_UPGRADES = [
+{ id:'speed', name:'高速の帆', price:500, desc:'航海の移動速度アップ'},
+{ id:'figurehead', name:'船首像（守り神）', price:600, desc:'海でのエンカウント率ダウン'},
+{ id:'ice', name:'強化船首（砕氷）', price:800, desc:'冬の大陸の流氷を割って進める'}
+];
+function renderShipPanel(){
+let html = '船「オケージョン号」の強化（船大工ガルド）<br>所持金：' + gold + ' G<br>';
+const btns = [];
+SHIP_UPGRADES.forEach(u=>{
+html += '' + (ship[u.id]? '…装備済み': '…' + u.price + ' G ― ' + u.desc) + '<br>';
+if(!ship[u.id]) btns.push({ label:u.name + '（' + u.price + 'G）', dis: gold < u.price, fn:()=>{ if(gold < u.price){ SND.hurt(); return;} gold -= u.price; ship[u.id] = true; SND.fanfare(); renderPartyLine(); showToast(u.name + ' を取り付けた！', 2800); renderPanelX();}});
+});
+btns.push({ label:'とじる', fn:()=>{ SND.select(); closePanelX();}});
+panelSet('船の強化', html, btns);
+}
+/* 釣り */
+let fishTimer = null, fishPos = 0, fishDir = 1, fishZone = [40, 60];
+function canFish(){
+const tx = Math.floor(player.x/TILE), ty = Math.floor(player.y/TILE);
+if(loc === 'sea') return true;
+if(loc === 'port') return adjHas(tx, ty, 'w') || adjHas(tx, ty, 'D');
+if(loc === 'field') return adjHas(tx, ty, 'L');
+return false;
+}
+function openFishPanel(){
+if(!canFish()){ showToast('ここでは釣れない。水辺（湖・港・海上）で竿を出そう'); return;}
+openPanelX('fish');
+}
+function startFishCast(){
+fishZone = [12 + Math.random()*55, 0];
+fishZone[1] = fishZone[0] + 18 + Math.random()*10;
+fishPos = 0; fishDir = 1;
+const z = document.querySelector('.fishzone');
+if(z){ z.style.left = fishZone[0] + '%'; z.style.width = (fishZone[1] - fishZone[0]) + '%';}
+clearInterval(fishTimer);
+fishTimer = setInterval(()=>{
+fishPos += fishDir * 2.2;
+if(fishPos >= 100){ fishPos = 100; fishDir = -1;}
+if(fishPos <= 0){ fishPos = 0; fishDir = 1;}
+const mm = document.querySelector('.fishmark');
+if(mm) mm.style.left = fishPos + '%';
+if(!panelX || panelX.kind!== 'fish'){ clearInterval(fishTimer); fishTimer = null;}
+}, 30);
+}
+function renderFishPanel(){
+panelSet('つり', '緑の帯の中で「つる！」を押そう。<br>釣果はその場で換金されるか、回復アイテムになる。' +
+'<div class="fishbar"><div class="fishzone"></div><div class="fishmark"></div></div><div id="fishMsg" class="kxmsg"></div>',
+[ { label:'つる！', fn:doFish}, { label:'やめる', fn:()=>{ clearInterval(fishTimer); fishTimer = null; SND.select(); closePanelX();}}]);
+startFishCast();
+}
+function doFish(){
+const msg = document.getElementById('fishMsg');
+const hit = fishPos >= fishZone[0] && fishPos <= fishZone[1];
+if(!hit){ if(msg) msg.textContent = '外れた…！ もう一度。'; SND.hurt(); startFishCast(); return;}
+const onSea = loc === 'sea';
+const r = Math.random();
+let text;
+if(r < 0.05){ const g = 300; gold += g; text = 'しんじゅ を釣り上げた！ ' + g + ' Gで売れた！';}
+else if(r < 0.20){ items.water++; text = 'まほうのみず を釣り上げた！';}
+else if(r < 0.40){ items.herb++; text = 'やくそう を釣り上げた！';}
+else { const g = onSea? 60 + Math.floor(Math.random()*90): 30 + Math.floor(Math.random()*50); gold += g; text = (onSea? '大きな魚': '魚') + ' を釣り上げた！ ' + g + ' Gで売れた！';}
+SND.decide(); renderPartyLine();
+if(msg) msg.textContent = text;
+startFishCast();
+}
+$('fishBtn').addEventListener('click', ()=>{ ac(); if(mode === 'field'){ SND.select(); openFishPanel();}});
+
+
+/* ================= セーブ（ローカル保存＋クラウド保存） ================= */
+const SAVE_KEY = 'eov_save_v2';
+const SAVE_KEYS_LEGACY = ['eov_save_v1', 'eov_save', 'eternal-occasion-v-save'];
+function serializeSave(){
+  return {
+    v:2,
+    party: party.map(p=>({ id:p.id, hp:p.hp, mp:p.mp, lv:p.lv, exp:p.exp, atk:p.atk, def:p.def })),
+    gold, items:{ ...items },
+    story:{ gears:{ ...story.gears }, quests:{ ...(story.quests||{}) }, kills:{ ...(story.kills||{}) }, equips:{ ...(story.equips||{}) },
+      continents:{ ...story.continents }, bell:story.bell, bellKnown:story.bellKnown, lighthouse:story.lighthouse, metShipwright:story.metShipwright,
+      trialStage:story.trialStage, trueDown:story.trueDown, ghostDown:story.ghostDown, title2:story.title2,
+      boss_temple:story.boss_temple, boss_wreck:story.boss_wreck, boss_icecave:story.boss_icecave,
+      mid_haru:story.mid_haru, mid_natsu:story.mid_natsu, mid_aki:story.mid_aki, mid_fuyu:story.mid_fuyu },
+    ship:{ ...ship },
+    keyItems:{ ...keyItems },
+    gateState:{ ...gateState }, woodCount,
+    chests: CHESTS.map(c=>c.done ? 1 : 0), woods: WOOD_SPOTS.map(w=>w.taken ? 1 : 0), special: SPECIAL_CHESTS.map(c=>c.done ? 1 : 0),
+    loc, px:player.x, py:player.y,
+    bossDefeated, dexSeen:{ ...dexSeen },
+    kovex:{ emblem: KOVEX.emblem, clearedEver: KOVEX.clearedEver }
+  };
+}
+function readSaveRaw(){
+  try {
+    let raw = localStorage.getItem(SAVE_KEY);
+    if(!raw){ for(const k of SAVE_KEYS_LEGACY){ raw = localStorage.getItem(k); if(raw) break; } }
+    return raw ? JSON.parse(raw) : null;
+  } catch(e){ return null; }
+}
+function applySave(d){
+  if(!d) return false;
+  if(Array.isArray(d.party) && d.party.length){
+    party = d.party.map((sp, i)=>{
+      const base = PARTY_DEF.find(x=>x.id === sp.id) || PARTY_DEF[i] || PARTY_DEF[0];
+      const m = makeMember(base);
+      m.lv = typeof sp.lv === 'number' ? sp.lv : 1;
+      m.exp = typeof sp.exp === 'number' ? sp.exp : 0;
+      m.maxhp = base.maxhp + 6*(m.lv - 1);
+      m.maxmp = base.maxmp + 2*(m.lv - 1);
+      m.hp = Math.min(typeof sp.hp === 'number' ? sp.hp : m.maxhp, m.maxhp);
+      m.mp = Math.min(typeof sp.mp === 'number' ? sp.mp : m.maxmp, m.maxmp);
+      if(typeof sp.atk === 'number') m.atk = sp.atk;
+      if(typeof sp.def === 'number') m.def = sp.def;
+      return m;
+    });
+  }
+  if(typeof d.gold === 'number') gold = d.gold;
+  Object.assign(items, d.items || {});
+  const ds = d.story || {};
+  Object.assign(story.gears, ds.gears || {});
+  story.quests = ds.quests || {}; story.kills = ds.kills || {}; story.equips = ds.equips || {};
+  if(ds.continents) Object.assign(story.continents, ds.continents);
+  ['bell','bellKnown','lighthouse','metShipwright','trueDown','ghostDown','title2','boss_temple','boss_wreck','boss_icecave','mid_haru','mid_natsu','mid_aki','mid_fuyu'].forEach(k=>{ story[k] = !!ds[k]; });
+  story.trialStage = ds.trialStage || 0;
+  Object.assign(ship, d.ship || {});
+  Object.assign(keyItems, d.keyItems || {});
+  Object.assign(gateState, d.gateState || {});
+  if(typeof d.woodCount === 'number') woodCount = d.woodCount;
+  (d.chests || []).forEach((v, i)=>{ if(CHESTS[i]) CHESTS[i].done = !!v; });
+  (d.woods || []).forEach((v, i)=>{ if(WOOD_SPOTS[i]) WOOD_SPOTS[i].taken = !!v; });
+  (d.special || []).forEach((v, i)=>{ if(SPECIAL_CHESTS[i]) SPECIAL_CHESTS[i].done = !!v; });
+  bossDefeated = !!d.bossDefeated;
+  Object.assign(dexSeen, d.dexSeen || {});
+  if(d.kovex){ KOVEX.emblem = !!d.kovex.emblem; KOVEX.clearedEver = !!d.kovex.clearedEver; }
+  /* 加入済み仲間NPCの非表示は isJoined(joinId) 判定で自動的に行われる */
+  setLoc(LOC_DEF[d.loc] ? d.loc : 'field');
+  player.x = typeof d.px === 'number' ? d.px : 5*TILE + 16;
+  player.y = typeof d.py === 'number' ? d.py : 20*TILE + 16;
+  trail = [];
+  renderPartyLine(); updateObjective(); storyProgress();
+  return true;
+}
+function enterLoadedGame(){
+  try { OPTHEME.fadeOutStop(); } catch(e){}
+  $('titleScreen').classList.add('hidden');
+  $('fieldUI').classList.remove('hidden');
+  $('gearHud').classList.remove('hidden');
+  updateGearHud(); updateObjective();
+  mode = 'field';
+  playAmbient();
+  graceTiles = 3;
+  renderPartyLine();
+  showToast('つづきからはじめた', 2200);
+}
+function refreshContinueBtn(){
+  const d = readSaveRaw();
+  $('continueBtn').style.display = d ? '' : 'none';
+  if(d && KOVEX.cloudSaveCache && (!d._cloudAt || (KOVEX.cloudSaveCache.savedAt || 0) > (d._cloudAt || 0))){
+    /* クラウドの方が新しい場合はクラウドを優先して読み込む準備 */
+  }
+}
+function doLocalSave(silent){
+  try {
+    const d = serializeSave();
+    localStorage.setItem(SAVE_KEY, JSON.stringify(d));
+    if(!silent) showToast('セーブしました', 2200);
+    refreshContinueBtn();
+    return true;
+  } catch(e){ if(!silent) showToast('セーブに失敗しました'); return false; }
+}
+function renderSavePanel(){
+  const d = readSaveRaw();
+  const cloud = KOVEX.cloudSaveCache;
+  let html = 'セーブデータはこの端末にも自動で残ります。<br>';
+  html += d ? 'ローカルセーブ：あり<br>' : 'ローカルセーブ：なし<br>';
+  if(KOVEX.user) html += 'クラウドセーブ：' + (cloud ? 'あり（' + (cloud.savedAt ? new Date(cloud.savedAt).toLocaleString('ja-JP') : '') + '）' : 'なし') + '<br>';
+  else html += 'クラウドセーブ：Kovex IDにログインすると使えます<br>';
+  const btns = [
+    { label:'ローカルにセーブ', fn:()=>{ SND.decide(); doLocalSave(); renderPanelX(); } }
+  ];
+  if(KOVEX.user){
+    btns.push({ label:'クラウドにセーブ', fn:()=>{ SND.decide(); cloudSave(); } });
+    if(cloud) btns.push({ label:'クラウドからロード', fn:()=>{ SND.decide(); loadCloudSave(); } });
+  }
+  btns.push({ label:'とじる', fn:()=>{ SND.select(); closePanelX(); } });
+  panelSet('セーブ', html, btns);
+}
+$('saveBtn').addEventListener('click', ()=>{ ac(); if(mode === 'field'){ SND.select(); openPanelX('save'); } });
+$('continueBtn').addEventListener('click', ()=>{
+  ac(); SND.decide();
+  let d = readSaveRaw();
+  if(KOVEX.cloudSaveCache && (!d || (KOVEX.cloudSaveCache.savedAt || 0) > (d._cloudAt || 0))) d = KOVEX.cloudSaveCache;
+  if(d && applySave(d)) enterLoadedGame();
+  else showToast('セーブデータがありません');
+});
+
+/* ================= Kovex ID 連携（Firebase kovex-spaces） ================= */
+const KOVEX = { user:null, emblem:false, clearedEver:false, cloudSaveCache:null, bonusBusy:false, ready:false };
+(function(){
+  try {
+    const meta = JSON.parse(localStorage.getItem('eov_meta') || '{}');
+    if(meta.clearedEver) KOVEX.clearedEver = true;
+  } catch(e){}
+})();
+const KX_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyCdUPu2Umr0sTSeeHIjsELh4WrvoU2r-GM",
+  authDomain: "kovex-spaces.firebaseapp.com",
+  projectId: "kovex-spaces",
+  storageBucket: "kovex-spaces.firebasestorage.app",
+  messagingSenderId: "132736286400",
+  appId: "1:132736286400:web:f35f58c7e67a2e96337725",
+  measurementId: "G-9MBXNDR91Z"
+};
+let kxAuth = null, kxDb = null;
+function kxInit(){
+  try {
+    if(typeof firebase === 'undefined') return;
+    if(!firebase.apps || !firebase.apps.length) firebase.initializeApp(KX_FIREBASE_CONFIG);
+    kxAuth = firebase.auth();
+    kxAuth.languageCode = 'ja';
+    kxDb = firebase.firestore();
+    kxAuth.onAuthStateChanged(u=>{ kxOnAuth(u); });
+  } catch(e){ /* 連携なしでも本編は遊べます */ }
+}
+let kxLastResend = 0;
+function kxBlockUnverified(user){
+  const now = Date.now();
+  const throttled = (now - kxLastResend) < 60000;
+  kxLastResend = now;
+  const finish = ()=>{ try { kxAuth.signOut(); } catch(e){} };
+  if(!throttled){
+    try { user.sendEmailVerification().catch(()=>{}); } catch(e){}
+    finish();
+    return 'このメールアドレスは未認証です。確認メールを再送しました。メール内のリンクで認証を完了してから、再度ログインしてください。';
+  }
+  finish();
+  return 'このメールアドレスは未認証です。確認メールは1分に1回までしか送れません。しばらく待ってから再度ログインしてください。';
+}
+function kxSetMsg(t){
+  const m = document.querySelector('.kxmsg');
+  if(m) m.textContent = t || '';
+}
+async function kxFetchProfile(user){
+  if(!kxDb) return;
+  try {
+    const ref = kxDb.collection('users').doc(user.uid);
+    const snap = await ref.get();
+    const data = snap.exists ? (snap.data() || {}) : {};
+    KOVEX.cloudSaveCache = data.eovSave || null;
+    if(data.eovCleared) KOVEX.clearedEver = true;
+    if(!data.eovBonusClaimed && !KOVEX.bonusBusy){
+      KOVEX.bonusBusy = true;
+      try {
+        await ref.set({ eovBonusClaimed:true, eovBonusAt: Date.now() }, { merge:true });
+        KOVEX.emblem = true;
+        gold += 300; items.herb += 3;
+        renderPartyLine();
+        showToast('Kovex ID初回ログイン特典！「Kovexの紋章」（経験値+20%）・300G・やくそう×3 を受け取った！', 5000);
+        doLocalSave(true);
+      } catch(e){}
+      KOVEX.bonusBusy = false;
+    }
+    refreshContinueBtn();
+  } catch(e){}
+}
+function kxOnAuth(user){
+  KOVEX.ready = true;
+  if(user && user.providerData && user.providerData.length && user.providerData[0].providerId === 'password' && !user.emailVerified){
+    kxSetMsg(kxBlockUnverified(user));
+    KOVEX.user = null;
+    kxUpdateTitleBadge();
+    return;
+  }
+  KOVEX.user = user || null;
+  kxUpdateTitleBadge();
+  if(user){ kxFetchProfile(user); if(panelX && panelX.kind === 'kx') renderPanelX(); }
+}
+function kxUpdateTitleBadge(){
+  const el = $('kxTitle');
+  if(!el) return;
+  if(KOVEX.user){
+    const nm = KOVEX.user.displayName || KOVEX.user.email || '冒険者';
+    let h = 'Kovex ID：' + nm + ' <span class="kx-badge">MEMBER</span>';
+    if(KOVEX.clearedEver) h += ' <span class="kx-badge">季節を巡る英雄</span>';
+    el.innerHTML = h;
+  } else {
+    el.innerHTML = 'Kovex IDでログインすると、特典・クラウドセーブ・限定エリアが使えます';
+  }
+  const kb = $('kxBtn');
+  if(kb) kb.textContent = KOVEX.user ? 'Kovex連携（ログイン中）' : 'Kovex連携';
+}
+async function cloudSave(){
+  if(!KOVEX.user || !kxDb){ showToast('クラウドセーブにはログインが必要です'); return; }
+  try {
+    const d = serializeSave();
+    d.savedAt = Date.now();
+    await kxDb.collection('users').doc(KOVEX.user.uid).set({ eovSave:d, eovSaveAt:d.savedAt }, { merge:true });
+    KOVEX.cloudSaveCache = d;
+    const dd = serializeSave(); dd._cloudAt = d.savedAt;
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify(dd)); } catch(e){}
+    showToast('クラウドにセーブしました', 2600);
+    if(panelX && panelX.kind === 'save') renderPanelX();
+  } catch(e){ showToast('クラウドセーブに失敗しました'); }
+}
+function loadCloudSave(){
+  const d = KOVEX.cloudSaveCache;
+  if(!d){ showToast('クラウドセーブがありません'); return; }
+  if(applySave(d)){
+    closePanelX();
+    if(mode !== 'field'){ mode = 'field'; }
+    showToast('クラウドセーブを読み込みました', 2600);
+  }
+}
+function recordClearCloud(){
+  try { localStorage.setItem('eov_meta', JSON.stringify({ clearedEver:true })); } catch(e){}
+  KOVEX.clearedEver = true;
+  kxUpdateTitleBadge();
+  if(KOVEX.user && kxDb){
+    try {
+      const inc = (firebase.firestore && firebase.firestore.FieldValue) ? firebase.firestore.FieldValue.increment(1) : 1;
+      kxDb.collection('users').doc(KOVEX.user.uid).set({ eovCleared:true, eovClearCount:inc, eovClearedAt: Date.now() }, { merge:true }).catch(()=>{});
+    } catch(e){}
+  }
+}
+function renderKxPanel(){
+  let html = '';
+  const btns = [];
+  if(KOVEX.user){
+    html += 'ログイン中：' + (KOVEX.user.displayName || KOVEX.user.email || '') + '<br>';
+    html += '特典：「Kovexの紋章」' + (KOVEX.emblem ? '（有効：獲得経験値 +20%）' : '（未取得）') + '<br>';
+    html += 'クラウドセーブ：' + (KOVEX.cloudSaveCache ? 'あり' : 'なし') + '<br>';
+    if(KOVEX.clearedEver) html += '称号：「季節を巡る英雄」<br>';
+    html += '港町の「Kovexタワー」に入れるようになりました。<br>';
+    btns.push({ label:'クラウドにセーブ', fn:()=>{ SND.decide(); cloudSave(); } });
+    if(KOVEX.cloudSaveCache) btns.push({ label:'クラウドからロード', fn:()=>{ SND.decide(); loadCloudSave(); } });
+    btns.push({ label:'ログアウト', fn:()=>{ if(kxAuth) kxAuth.signOut(); SND.select(); setTimeout(()=>{ if(panelX) renderPanelX(); }, 300); } });
+  } else {
+    html += 'Kovex IDでログインすると、初回特典・クラウドセーブ・限定エリア「Kovexタワー」が使えます。<br>ログインしなくても、本編は最後まで遊べます。<br>';
+    html += '<input id="kxEmail" class="kxinput" type="email" placeholder="メールアドレス" autocomplete="email">';
+    html += '<input id="kxPass" class="kxinput" type="password" placeholder="パスワード" autocomplete="current-password">';
+    btns.push({ label:'Googleでログイン', fn:()=>{ kxPopup('google'); } });
+    btns.push({ label:'GitHubでログイン', fn:()=>{ kxPopup('github'); } });
+    btns.push({ label:'メールでログイン', fn:()=>{ kxEmailLogin(false); } });
+    btns.push({ label:'新規登録（メール）', fn:()=>{ kxEmailLogin(true); } });
+  }
+  btns.push({ label:'とじる', fn:()=>{ SND.select(); closePanelX(); } });
+  html += '<div class="kxmsg"></div>';
+  panelSet('Kovex ID 連携', html, btns);
+}
+function kxPopup(kind){
+  if(!kxAuth){ kxSetMsg('連携の読み込みに失敗しました。通信環境をご確認ください。'); return; }
+  let prov = null;
+  try {
+    if(kind === 'google') prov = new firebase.auth.GoogleAuthProvider();
+    else prov = new firebase.auth.GithubAuthProvider();
+  } catch(e){}
+  if(!prov) return;
+  kxAuth.signInWithPopup(prov).then(()=>{ kxSetMsg('ログインしました'); if(panelX) renderPanelX(); }).catch(err=>{ kxSetMsg('ログインに失敗しました：' + ((err && err.message) || err)); });
+}
+function kxEmailLogin(register){
+  if(!kxAuth){ kxSetMsg('連携の読み込みに失敗しました。通信環境をご確認ください。'); return; }
+  const em = (document.getElementById('kxEmail') || {}).value || '';
+  const pw = (document.getElementById('kxPass') || {}).value || '';
+  if(!em || !pw){ kxSetMsg('メールアドレスとパスワードを入力してください。'); return; }
+  if(register){
+    kxAuth.createUserWithEmailAndPassword(em, pw).then(cred=>{
+      const u = cred.user;
+      const done = ()=>{ try { kxAuth.signOut(); } catch(e){} };
+      if(u){ try { u.sendEmailVerification().catch(()=>{}); } catch(e){} }
+      done();
+      kxSetMsg('確認メールを送信しました。メール内のリンクで認証を完了してからログインしてください。');
+    }).catch(err=>{ kxSetMsg('登録に失敗しました：' + ((err && err.message) || err)); });
+  } else {
+    kxAuth.signInWithEmailAndPassword(em, pw).then(()=>{ if(panelX) renderPanelX(); }).catch(err=>{ kxSetMsg('ログインに失敗しました：' + ((err && err.message) || err)); });
+  }
+}
+$('kxBtn').addEventListener('click', ()=>{ ac(); if(mode === 'field' || mode === 'title'){ SND.select(); openPanelX('kx'); } });
+const kxTitleBtn = document.createElement('button');
+kxTitleBtn.className = 'titlebtn sub';
+kxTitleBtn.textContent = 'Kovex ID 連携';
+kxTitleBtn.addEventListener('click', ()=>{ ac(); SND.select(); openPanelX('kx'); });
+(function(){ const cb = $('continueBtn'); if(cb && cb.parentNode) cb.parentNode.insertBefore(kxTitleBtn, cb.nextSibling); })();
+
+/* ================= 初期化（追加分） ================= */
+kxInit();
+kxUpdateTitleBadge();
+refreshContinueBtn();
+
 </script>
 </body>
 </html>
