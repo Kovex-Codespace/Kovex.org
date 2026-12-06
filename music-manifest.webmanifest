@@ -1,0 +1,25 @@
+{
+  "name": "音楽プレイヤー powered by Kovex",
+  "short_name": "Kovex Music",
+  "description": "自分の音楽をアップロードして、カット編集とアルバム作成ができるPWA音楽プレイヤー。オフライン再生対応。",
+  "lang": "ja",
+  "start_url": "music-player.html",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#F3F2EC",
+  "theme_color": "#FF4A1C",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
