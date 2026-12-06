@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="manifest" href="music-manifest.webmanifest" />
-<title>音楽プレイヤー powered by Kovex — v1.1.2</title>
+<title>音楽プレイヤー powered by Kovex — v1.1.3</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -103,13 +103,13 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:12px;line-height:1.8;tex
 <body>
 <header class="topbar"><div class="wrap topbar-in">
 <div class="logo"><div class="logo-mark">K<span>X</span></div><div><b>KOVEX MUSIC</b><small>POWERED BY KOVEX.ORG</small></div></div>
-<div class="pills"><span class="pill" id="netPill">● 確認中</span><span class="pill">v1.1.2</span><button class="btn btn-sm btn-accent hidden" id="installBtn">＋ インストール</button></div>
+<div class="pills"><span class="pill" id="netPill">● 確認中</span><span class="pill">v1.1.3</span><button class="btn btn-sm btn-accent hidden" id="installBtn">＋ インストール</button></div>
 </div></header>
 
 <main class="wrap">
 <section class="hero">
 <div>
-<div class="kicker">Kovex Music Player — v1.1.2 / PWA</div>
+<div class="kicker">Kovex Music Player — v1.1.3 / PWA</div>
 <h1>自分の音楽を、<br>自分で<em>編集して</em><br>聴く。</h1>
 <p>音楽ファイルをアップロードして、その場でカット編集。アルバムを作って連続再生。すべてブラウザの中で完結し、ファイルはサーバーへ送信されません。一度読み込めばオフラインでも再生できます。</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
@@ -117,7 +117,7 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:12px;line-height:1.8;tex
 <button class="btn" onclick="switchTab('albums')">アルバムを作る</button>
 <button class="btn" onclick="switchTab('editor')">✂ カット編集へ</button>
 </div>
-<p style="font-size:12px;margin-top:12px">対応形式：MP3 / WAV / M4A / OGG / FLAC など audio/* ・ ファイルは IndexedDB に Blob のまま保存されます</p>
+<p style="font-size:12px;margin-top:12px">対応形式：MP3 / WAV / M4A / OGG / FLAC など audio/* ・ ファイルは IndexedDB に ArrayBuffer 形式で保存されます</p>
 </div>
 <div>
 <div class="stats">
@@ -159,6 +159,12 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:12px;line-height:1.8;tex
 <button class="btn btn-sm" id="backupBtn">⬇ バックアップ</button>
 <button class="btn btn-sm" id="restoreBtn">⬆ 復元</button>
 <input type="file" id="restoreInput" accept=".json,application/json" hidden>
+</div>
+<div id="loadErrorBox" class="hidden" style="border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface));border-radius:14px;padding:14px 16px;margin-bottom:12px">
+<b style="color:var(--accent)">⚠ データの読み込みに失敗しました</b>
+<p id="loadErrorDetail" style="font-size:13px;line-height:1.7;margin:8px 0;white-space:pre-wrap;word-break:break-word"></p>
+<p style="font-size:12px;color:var(--muted);line-height:1.7;margin:0 0 10px">お手数ですが、この画面に表示された文面をそのままお知らせください。再読み込みで直る場合もあります。</p>
+<button class="btn btn-sm" onclick="location.reload()">再読み込みする</button>
 </div>
 <div class="card" id="trackList"></div>
 </section>
@@ -213,14 +219,14 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:12px;line-height:1.8;tex
 <!-- ABOUT -->
 <section id="view-about" class="hidden">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="aboutGrid">
-<div class="card"><h3 style="margin-top:0">📱 PWAとして使う</h3><p style="line-height:1.9;color:var(--muted);font-size:14px">このページは PWA 対応です。<br>• <b style="color:var(--text)">Android / PC（Chrome・Edge）：</b>「インストール」ボタン、またはブラウザメニュー →「アプリをインストール」<br>• <b style="color:var(--text)">iPhone（Safari）：</b>共有ボタン →「ホーム画面に追加」<br>インストール後は standalone で起動し、Service Worker のキャッシュによりオフラインでもアプリが開きます。音楽自体は IndexedDB に保存されるため、オフライン再生できます。</p><button class="btn btn-accent" id="installBtn2">インストール案内を表示</button><p id="swStatus" style="font-size:12px;color:var(--muted)"></p></div>
-<div class="card"><h3 style="margin-top:0">🎧 プレイヤー機能 v1.1.2</h3><ul style="line-height:2;color:var(--muted);font-size:14px;padding-left:18px;margin:0"><li>v1.1.2修正：イコライザーを廃止し、再生は audio 要素が保存データから直接行う方式に統一しました。PWAを閉じて開き直しても、v1.0で保存した曲もそのまま再生できます</li><li>再生 / 一時停止・シーク・前 / 次トラック</li><li>音量調整・リピート（なし / 全曲 / 1曲）・シャッフル</li><li>キュー：アルバム単位・ライブラリ全体の連続再生</li><li>Media Session API：ロック画面・イヤホン操作対応</li><li>波形カット編集 → WAV保存＆ダウンロード</li><li>アルバム作成・カバー画像・所属付け替え</li><li>新機能① スリープタイマー（フェードアウト付き）</li><li>新機能② A-Bリピート</li><li>新機能③ ♥ お気に入り＆スマートリスト（最近再生した曲 / よく聴く曲）</li><li>新機能④ バックアップ書き出し・復元（音声入りJSON）</li></ul></div>
+<div class="card"><h3 style="margin-top:0">📱 PWAとして使う</h3><p style="line-height:1.9;color:var(--muted);font-size:14px">このページは PWA 対応です。<br>• <b style="color:var(--text)">Android / PC（Chrome・Edge）：</b>「インストール」ボタン、またはブラウザメニュー →「アプリをインストール」<br>• <b style="color:var(--text)">iPhone（Safari）：</b>共有ボタン →「ホーム画面に追加」<br>インストール後は standalone で起動し、Service Worker のキャッシュによりオフラインでもアプリが開きます。音楽自体は IndexedDB に保存されるため、オフライン再生できます。</p><button class="btn btn-accent" id="installBtn2">インストール案内を表示</button><p id="swStatus" style="font-size:12px;color:var(--muted)"></p><p id="persistStatus" style="font-size:12px;color:var(--muted)">ストレージ永続化：確認中…</p></div>
+<div class="card"><h3 style="margin-top:0">🎧 プレイヤー機能 v1.1.3</h3><ul style="line-height:2;color:var(--muted);font-size:14px;padding-left:18px;margin:0"><li>v1.1.3修正：曲データの保存形式を ArrayBuffer 方式へ変更しました（iOSのPWAで、再起動後に Blob のまま保存したデータが読めなくなる不具合への根本対策）。旧形式で保存された曲は読み込み時に自動で新形式へ移行します。1曲だけ読み込めない場合も、他の曲はそのまま表示・再生できます</li><li>v1.1.2修正：イコライザーを廃止し、再生は audio 要素が保存データから直接行う方式に統一しました</li><li>再生 / 一時停止・シーク・前 / 次トラック</li><li>音量調整・リピート（なし / 全曲 / 1曲）・シャッフル</li><li>キュー：アルバム単位・ライブラリ全体の連続再生</li><li>Media Session API：ロック画面・イヤホン操作対応</li><li>波形カット編集 → WAV保存＆ダウンロード</li><li>アルバム作成・カバー画像・所属付け替え</li><li>新機能① スリープタイマー（フェードアウト付き）</li><li>新機能② A-Bリピート</li><li>新機能③ ♥ お気に入り＆スマートリスト（最近再生した曲 / よく聴く曲）</li><li>新機能④ バックアップ書き出し・復元（音声入りJSON）</li></ul></div>
 </div>
 <style>@media(max-width:700px){#aboutGrid{grid-template-columns:1fr!important}}</style>
 </section>
 
 <div class="notice">💡 <b style="color:var(--text)">ヒント：</b> トラックの「アルバム」プルダウンで所属をいつでも付け替えできます。アルバムカードの「▶ このアルバムを再生」で、そのアルバムだけをキューに入れて連続再生します。カット編集は元ファイルを残したまま、新しいトラックとして保存されます。<br>💾 <b style="color:var(--text)">バックアップ：</b> ライブラリの「⬇ バックアップ」で全曲・アルバム・お気に入りなどを1つのJSONファイルに書き出せます（音声データも含まれます）。別のブラウザ／端末では「⬆ 復元」から読み込むと、既存ライブラリへ追加される形で復元されます（元のデータは消えません）。曲数が多い・ファイルが大きい場合は、書き出し／読み込みに時間がかかることがあります。</div>
-<footer>KOVEX MUSIC v1.1.2 — powered by Kovex.org ・ 作る。遊ぶ。届ける。ぜんぶ、ひとつの場所へ。<br>音楽ファイルはサーバーへ送信されず、すべてお使いのブラウザ内で処理・保存されます。</footer>
+<footer>KOVEX MUSIC v1.1.3 — powered by Kovex.org ・ 作る。遊ぶ。届ける。ぜんぶ、ひとつの場所へ。<br>音楽ファイルはサーバーへ送信されず、すべてお使いのブラウザ内で処理・保存されます。</footer>
 </main>
 
 <!-- PLAYER -->
@@ -277,50 +283,80 @@ setTimeout(function(){$("#modalCancel").onclick=closeModal;$("#modalOk").onclick
 function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
 /* ========== IndexedDB ========== */
-var DB_NAME="kovex-music-v1";var db=null; // DB名は v1.0 から変更しない（変えると v1.0 の曲が見えなくなる）
-function openDB(){return new Promise(function(res,rej){
-var settled=false;
-function onOk(r){if(settled)return;settled=true;db=r.result;res(db)}
-function onErr(e){if(settled)return;settled=true;rej(e)}
-function openNoVersion(){ // バージョン無しで開く＝既存DBをそのまま読む（ストアが無い場合に備え、成功後に不足ストアだけ足す）
-var r2=indexedDB.open(DB_NAME);r2.onsuccess=function(){onOk(r2)};r2.onerror=function(){onErr(r2.error)}}
-var r=indexedDB.open(DB_NAME,2);
+var DB_NAME="kovex-music-v1";var db=null;var dbOpening=null; // DB名は v1.0 から変更しない（変えると v1.0 の曲が見えなくなる）
+function openDB(){
+if(db)return Promise.resolve(db);
+if(dbOpening)return dbOpening;
+dbOpening=new Promise(function(res,rej){
+var settled=false,fallbackStarted=false,watchdog=null;
+function finish(){if(watchdog){clearTimeout(watchdog);watchdog=null}}
+function onOk(r){var d=r.result;if(settled){try{d.close()}catch(e){}return}settled=true;finish();db=d;dbOpening=null;try{d.onversionchange=function(){if(db===d)db=null;try{d.close()}catch(e){}}}catch(e){}res(d)}
+function onErr(e){if(settled)return;settled=true;finish();dbOpening=null;rej(e||new Error("IndexedDBを開けませんでした"))}
+function openNoVersion(){ // バージョン無しで開く＝既存DBをそのまま読む（アップグレードがブロックされた場合のフォールバック）
+if(fallbackStarted||settled)return;fallbackStarted=true;var r2;try{r2=indexedDB.open(DB_NAME)}catch(e){onErr(e);return}
+r2.onsuccess=function(){onOk(r2)};r2.onerror=function(){onErr(r2.error)};r2.onblocked=function(){}}
+watchdog=setTimeout(openNoVersion,3500); // 3.5秒たっても開けなければフォールバックへ
+var r;try{r=indexedDB.open(DB_NAME,2)}catch(e){openNoVersion();return}
 // onupgradeneeded：既存の tracks / albums ストアは絶対に削除・再作成しない。無いストアだけを追加する（v1.0 の曲データを保持するため）
 r.onupgradeneeded=function(e){var d=e.target.result;if(!d.objectStoreNames.contains("tracks"))d.createObjectStore("tracks",{keyPath:"id"});if(!d.objectStoreNames.contains("albums"))d.createObjectStore("albums",{keyPath:"id"});if(!d.objectStoreNames.contains("settings"))d.createObjectStore("settings",{keyPath:"key"})};
 r.onsuccess=function(){onOk(r)};
 r.onerror=function(){openNoVersion()}; // バージョン指定で開けない場合はバージョン無しで再試行し、既存データをそのまま読む
-r.onblocked=function(){ // 他のタブ／前回セッションがDBを掴んでアップグレードが進まない場合：待たずに既存DBをそのまま開く（エラー表示だけで処理は止めない）
-try{toast("データベースの接続が混み合っています。保存済みの曲をそのまま開きます")}catch(e){}
-openNoVersion()}})}
-function idbAll(store){return new Promise(function(res,rej){var tx=db.transaction(store,"readonly");var rq=tx.objectStore(store).getAll();rq.onsuccess=function(){res(rq.result||[])};rq.onerror=function(){rej(rq.error)}})}
-function idbPut(store,val){return new Promise(function(res,rej){var tx=db.transaction(store,"readwrite");tx.objectStore(store).put(val);tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}})}
-function idbDel(store,id){return new Promise(function(res,rej){var tx=db.transaction(store,"readwrite");tx.objectStore(store).delete(id);tx.oncomplete=res;tx.onerror=function(){rej(tx.error)}})}
-function idbGet(store,key){return new Promise(function(res,rej){var tx=db.transaction(store,"readonly");var rq=tx.objectStore(store).get(key);rq.onsuccess=function(){res(rq.result||null)};rq.onerror=function(){rej(rq.error)}})}
+r.onblocked=function(){setTimeout(openNoVersion,1200)}; // 他のタブ／前回セッションがDBを掴んでいる場合：少し待ってから既存DBをそのまま開く
+});
+return dbOpening}
+function closeDB(){if(db){try{db.close()}catch(e){}db=null}}
+// 画面を離れる／隠すときに接続を閉じ、古い接続が残って次回起動をブロックし続ける状態を防ぐ（再表示時は必要なら開き直す）
+window.addEventListener("pagehide",closeDB);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){closeDB()}else if(document.visibilityState==="visible"&&!db){openDB().then(function(){refresh().catch(function(){})}).catch(function(){})}});
+async function idbAll(store){var d=await openDB();return new Promise(function(res,rej){var tx=d.transaction(store,"readonly");var rq=tx.objectStore(store).getAll();rq.onsuccess=function(){res(rq.result||[])};rq.onerror=function(){rej(rq.error)}})}
+async function idbAllSafe(store){ // getAll が壊れたレコードで失敗する環境向け：失敗時はカーソルで1件ずつ読み、読めた分だけ返す
+try{return await idbAll(store)}catch(e){var d=await openDB();var out=[];await new Promise(function(res){try{var tx=d.transaction(store,"readonly");var rq=tx.objectStore(store).openCursor();rq.onsuccess=function(){var c=rq.result;if(!c){res();return}try{out.push(c.value)}catch(_){ }try{c.continue()}catch(_){res()}};rq.onerror=function(){res()}}catch(_){res()}});return out}}
+async function idbPut(store,val){var d=await openDB();return new Promise(function(res,rej){var tx=d.transaction(store,"readwrite");tx.objectStore(store).put(val);tx.oncomplete=function(){res()};tx.onerror=function(){rej(tx.error)}})}
+async function idbDel(store,id){var d=await openDB();return new Promise(function(res,rej){var tx=d.transaction(store,"readwrite");tx.objectStore(store).delete(id);tx.oncomplete=function(){res()};tx.onerror=function(){rej(tx.error)}})}
+async function idbGet(store,key){var d=await openDB();return new Promise(function(res,rej){var tx=d.transaction(store,"readonly");var rq=tx.objectStore(store).get(key);rq.onsuccess=function(){res(rq.result||null)};rq.onerror=function(){rej(rq.error)}})}
+function blobToArrayBuffer(blob){if(blob&&blob.arrayBuffer)return blob.arrayBuffer();return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){rej(r.error)};r.readAsArrayBuffer(blob)})}
 
 /* ========== State ========== */
 var tracks=[],albums=[],queue=[],queueIndex=-1,currentId=null,isShuffle=false,repeatMode=0; // 0 none 1 all 2 one
 var audio=$("#audioEl"); audio.volume=0.9;
 var objectUrls={};
-function trackUrl(t){if(objectUrls[t.id])return objectUrls[t.id];var u=URL.createObjectURL(t.blob);objectUrls[t.id]=u;return u}
-// 再生専用：前回セッションの ObjectURL や再生状態に一切依存しないよう、再生のたびに track.blob から新しい ObjectURL を作る（古いものは破棄）
+// v1.1.3：音声は ArrayBuffer（data）で保存し、再生時に Blob を組み立て直す。旧形式（blob）も読み分ける
+function trackBlob(t){if(!t)return null;if(t.data)return new Blob([t.data],{type:t.mime||"audio/mpeg"});if(t.blob)return t.blob;return null}
+function trackSize(t){if(!t)return 0;if(t.data&&t.data.byteLength!=null)return t.data.byteLength;if(t.blob&&t.blob.size!=null)return t.blob.size;return 0}
+function coverBlobOf(a){if(!a)return null;if(a.coverData)return new Blob([a.coverData],{type:a.coverType||"image/png"});if(a.coverBlob)return a.coverBlob;return null}
+function coverSize(a){if(!a)return 0;if(a.coverData&&a.coverData.byteLength!=null)return a.coverData.byteLength;if(a.coverBlob&&a.coverBlob.size!=null)return a.coverBlob.size;return 0}
+function trackUrl(t){if(objectUrls[t.id])return objectUrls[t.id];var b=trackBlob(t);if(!b)return "";var u=URL.createObjectURL(b);objectUrls[t.id]=u;return u}
+// 再生専用：前回セッションの ObjectURL や再生状態に一切依存しないよう、再生のたびに保存データから新しい ObjectURL を作る（古いものは破棄）
 function freshTrackUrl(t){if(objectUrls[t.id]){try{URL.revokeObjectURL(objectUrls[t.id])}catch(e){}delete objectUrls[t.id]}return trackUrl(t)}
-function albumCoverUrl(a){if(!a||!a.coverBlob)return null;if(!a._cu)a._cu=URL.createObjectURL(a.coverBlob);return a._cu}
+function albumCoverUrl(a){var cb=coverBlobOf(a);if(!cb)return null;if(!a._cu)a._cu=URL.createObjectURL(cb);return a._cu}
 function albumById(id){return albums.find(function(a){return a.id===id})}
 function trackById(id){return tracks.find(function(t){return t.id===id})}
 
-async function refresh(){tracks=await idbAll("tracks");albums=await idbAll("albums");
-// v1.0 時代のレコードには v1.1 で追加したフィールドが無いので、読み込み時に既定値を補う（blob はそのまま再生に使う）
-tracks.forEach(function(t){if(t.favorite===undefined)t.favorite=false;if(t.playCount===undefined||t.playCount==null)t.playCount=0;if(t.lastPlayedAt===undefined)t.lastPlayedAt=null;if(t.artist===undefined)t.artist="";if(t.albumId===undefined)t.albumId=null;if(t.duration===undefined)t.duration=0});
-tracks.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});renderAll()}
+function fillTrackDefaults(t){ // v1.0 時代のレコードには v1.1 で追加したフィールドが無いので、読み込み時に既定値を補う
+if(t.favorite===undefined)t.favorite=false;if(t.playCount===undefined||t.playCount==null)t.playCount=0;if(t.lastPlayedAt===undefined)t.lastPlayedAt=null;if(t.artist===undefined)t.artist="";if(t.albumId===undefined)t.albumId=null;if(t.duration===undefined)t.duration=0;return t}
+async function migrateTrack(t){ // 旧形式（blob に File/Blob を保存）を新形式（data に ArrayBuffer を保存）へ移行する。読めない曲は _broken を付けて返し、全体は止めない
+if(!t||t.data||!t.blob)return t;
+try{var ab=await blobToArrayBuffer(t.blob);var nt={};for(var k in t)nt[k]=t[k];nt.data=ab;if(!nt.mime)nt.mime=t.blob.type||"";delete nt.blob;await idbPut("tracks",nt);return nt}catch(e){t._broken=true;return t}}
+async function migrateAlbum(a){ // カバー画像も同様に coverBlob → coverData（ArrayBuffer）へ移行する
+if(!a||a.coverData||!a.coverBlob)return a;
+try{var ab=await blobToArrayBuffer(a.coverBlob);var na={};for(var k in a)na[k]=a[k];na.coverData=ab;if(!na.coverType)na.coverType=a.coverBlob.type||"";delete na.coverBlob;await idbPut("albums",na);return na}catch(e){return a}}
+async function refresh(){try{ // 読み込みは1件ずつ処理し、1件の失敗で全体を失敗にしない。全体が失敗するのはDBが開けない場合だけ
+var rawT=await idbAllSafe("tracks");var rawA=await idbAllSafe("albums");
+var nt=[];for(var rt of rawT){try{nt.push(await migrateTrack(fillTrackDefaults(rt)))}catch(e){try{rt._broken=true;nt.push(fillTrackDefaults(rt))}catch(_){}}}
+tracks=nt;
+var na=[];for(var ra of rawA){try{na.push(await migrateAlbum(ra))}catch(e){na.push(ra)}}
+albums=na;
+tracks.sort(function(a,b){return (b.createdAt||0)-(a.createdAt||0)});renderAll();
+}catch(e){showLoadError(e,"ライブラリの読み込み")}}
 function renderAll(){renderStats();renderFilters();renderTracks();renderAlbums();renderEditorSelect();renderBulk()}
-function renderStats(){$("#statTracks").textContent=tracks.length;$("#statAlbums").textContent=albums.length;var sz=tracks.reduce(function(s,t){return s+(t.blob?t.blob.size:0)},0)+albums.reduce(function(s,a){return s+(a.coverBlob?a.coverBlob.size:0)},0);$("#statSize").textContent=(sz/1048576).toFixed(1)+" MB"}
+function renderStats(){$("#statTracks").textContent=tracks.length;$("#statAlbums").textContent=albums.length;var sz=tracks.reduce(function(s,t){return s+trackSize(t)},0)+albums.reduce(function(s,a){return s+coverSize(a)},0);$("#statSize").textContent=(sz/1048576).toFixed(1)+" MB"}
 function renderFilters(){var f=$("#filterAlbum");var cur=f.value;f.innerHTML='<option value="">すべてのアルバム</option><option value="__none">未分類のみ</option>'+albums.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join("");f.value=cur;var b=$("#bulkAlbum");b.innerHTML='<option value="">（未分類）</option>'+albums.map(function(a){return '<option value="'+a.id+'">'+esc(a.name)+'</option>'}).join("")}
 function renderBulk(){/* bulk select already in renderFilters */}
 function filteredTracks(){var q=($("#searchInput").value||"").toLowerCase();var f=$("#filterAlbum").value;var sort=$("#sortSelect").value;var list=tracks.filter(function(t){if(f==="__none"&&t.albumId)return false;if(f&&f!=="__none"&&t.albumId!==f)return false;if(q&&!(t.title.toLowerCase().includes(q)||(t.artist||"").toLowerCase().includes(q)))return false;return true});if(sort==="title")list.sort(function(a,b){return a.title.localeCompare(b.title,"ja")});if(sort==="duration")list.sort(function(a,b){return (b.duration||0)-(a.duration||0)});
 var smart=$("#smartSelect").value;if(smart==="fav")list=list.filter(function(t){return t.favorite});if(smart==="recent"){list=list.filter(function(t){return t.lastPlayedAt});list.sort(function(a,b){return b.lastPlayedAt-a.lastPlayedAt})}if(smart==="most"){list=list.filter(function(t){return (t.playCount||0)>0});list.sort(function(a,b){return (b.playCount||0)-(a.playCount||0)})}return list}
 function renderTracks(){var list=filteredTracks();var el=$("#trackList");if(!list.length){el.innerHTML='<div class="empty">🎵 まだトラックがありません<br>上のアップロードエリアから音楽ファイルを追加してください。<br><span style="font-size:12px">MP3 / WAV / M4A / OGG / FLAC 対応</span></div>';return}
 el.innerHTML=list.map(function(t,i){var alb=albumById(t.albumId);var cover=alb?albumCoverUrl(alb):null;var opts='<option value="">未分類</option>'+albums.map(function(a){return '<option value="'+a.id+'" '+(t.albumId===a.id?"selected":"")+'>'+esc(a.name)+'</option>'}).join("");
-return '<div class="track"><div class="track-num">'+(cover?'<img src="'+cover+'" alt="">':(i+1))+'</div><div class="track-main"><b>'+(currentId===t.id?"▶ ":"")+esc(t.title)+'</b><span>'+esc(t.artist||"Unknown Artist")+(alb?" ・ "+esc(alb.name):"")+" ・ "+fmt(t.duration)+" ・ "+(t.blob?(t.blob.size/1048576).toFixed(1):"0.0")+" MB"+(t.playCount?" ・ ▶ "+t.playCount+"回":"")+(t.lastPlayedAt?" ・ 最終再生 "+new Date(t.lastPlayedAt).toLocaleDateString("ja-JP"):"")+'</span><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select data-assign="'+t.id+'" style="padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px">'+opts+'</select><button class="btn btn-sm" data-rename="'+t.id+'">名前変更</button></div></div><div class="track-actions"><button class="icon-btn'+(t.favorite?" faved":"")+'" data-fav="'+t.id+'" title="お気に入り">♥</button><button class="icon-btn play" data-play="'+t.id+'" title="再生">▶</button><button class="icon-btn" data-trim="'+t.id+'" title="カット編集">✂</button><button class="icon-btn" data-dl="'+t.id+'" title="ダウンロード">⬇</button><button class="icon-btn" data-del="'+t.id+'" title="削除">🗑</button></div></div>'}).join("");
+return '<div class="track"><div class="track-num">'+(cover?'<img src="'+cover+'" alt="">':(i+1))+'</div><div class="track-main"><b>'+(currentId===t.id?"▶ ":"")+esc(t.title)+'</b><span>'+esc(t.artist||"Unknown Artist")+(alb?" ・ "+esc(alb.name):"")+" ・ "+fmt(t.duration)+" ・ "+(trackSize(t)/1048576).toFixed(1)+" MB"+(t.playCount?" ・ ▶ "+t.playCount+"回":"")+(t.lastPlayedAt?" ・ 最終再生 "+new Date(t.lastPlayedAt).toLocaleDateString("ja-JP"):"")+'</span>'+(t._broken?'<div style="color:var(--accent);font-weight:700;font-size:12px;margin-top:4px;line-height:1.6">⚠ この曲のデータは読み込めませんでした（保存データが壊れている可能性があります）。バックアップをお持ちの場合は「⬆ 復元」から読み込めます。</div>':"")+'<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select data-assign="'+t.id+'" style="padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px">'+opts+'</select><button class="btn btn-sm" data-rename="'+t.id+'">名前変更</button></div></div><div class="track-actions"><button class="icon-btn'+(t.favorite?" faved":"")+'" data-fav="'+t.id+'" title="お気に入り">♥</button><button class="icon-btn play" data-play="'+t.id+'" title="再生"'+(t._broken?' disabled style="opacity:.35"':"")+'>▶</button><button class="icon-btn" data-trim="'+t.id+'" title="カット編集">✂</button><button class="icon-btn" data-dl="'+t.id+'" title="ダウンロード">⬇</button><button class="icon-btn" data-del="'+t.id+'" title="削除">🗑</button></div></div>'}).join("");
 el.querySelectorAll("[data-play]").forEach(function(b){b.onclick=function(){playQueue(list.map(function(x){return x.id}),b.dataset.play)}});
 el.querySelectorAll("[data-fav]").forEach(function(b){b.onclick=async function(){var t=trackById(b.dataset.fav);if(!t)return;t.favorite=!t.favorite;await idbPut("tracks",t);toast(t.favorite?"♥ お気に入りに追加しました":"お気に入りを解除しました");renderTracks()}});
 el.querySelectorAll("[data-trim]").forEach(function(b){b.onclick=function(){switchTab("editor");$("#editorTrackSelect").value=b.dataset.trim;loadEditorTrack()}});
@@ -345,22 +381,22 @@ d.scrollIntoView({behavior:"smooth"})}
 /* ========== Upload ========== */
 function getDuration(blob){return new Promise(function(res){var u=URL.createObjectURL(blob);var a=new Audio();a.preload="metadata";a.onloadedmetadata=function(){var d=a.duration;URL.revokeObjectURL(u);res(isFinite(d)?d:0)};a.onerror=function(){res(0)};a.src=u})}
 async function addFiles(fileList){var albId=$("#bulkAlbum").value||null;var files=Array.from(fileList).filter(function(f){return f.type.startsWith("audio/")||/\.(mp3|wav|m4a|ogg|flac)$/i.test(f.name)});if(!files.length){toast("音声ファイルが見つかりませんでした");return}
-for(var f of files){var dur=await getDuration(f);var t={id:uid(),title:f.name.replace(/\.[^.]+$/,""),artist:"",albumId:albId,blob:f,mime:f.type,duration:dur,createdAt:Date.now()};await idbPut("tracks",t)}
+for(var f of files){var dur=await getDuration(f);var ab=await blobToArrayBuffer(f);var t={id:uid(),title:f.name.replace(/\.[^.]+$/,""),artist:"",albumId:albId,data:ab,mime:f.type||"",duration:dur,createdAt:Date.now()};await idbPut("tracks",t)} // v1.1.3：File/Blob のまま保存すると iOS Safari の PWA で再起動後に読めなくなる既知の不具合があるため、ArrayBuffer（data）で保存する
 toast(files.length+" 件のトラックを追加しました");refresh()}
 $("#fileInput").addEventListener("change",function(e){addFiles(e.target.files);e.target.value=""});
 var dz=$("#dropZone");["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.add("drag")})});["dragleave","drop"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();dz.classList.remove("drag")})});dz.addEventListener("drop",function(e){addFiles(e.dataTransfer.files)});
 
 /* ========== Albums CRUD ========== */
-$("#createAlbumBtn").onclick=async function(){var name=$("#albName").value.trim();if(!name){toast("アルバム名を入力してください");$("#albName").focus();return}var editId=$("#editingAlbumId").value;var coverFile=$("#albCover").files[0];var coverBlob=coverFile||null;
-if(editId){var a=albumById(editId);a.name=name;a.artist=$("#albArtist").value.trim();a.memo=$("#albMemo").value.trim();if(coverBlob)a.coverBlob=coverBlob;await idbPut("albums",a);toast("アルバムを更新しました")}
-else{await idbPut("albums",{id:uid(),name:name,artist:$("#albArtist").value.trim(),memo:$("#albMemo").value.trim(),coverBlob:coverBlob,createdAt:Date.now()});toast("アルバムを作成しました")}
+$("#createAlbumBtn").onclick=async function(){var name=$("#albName").value.trim();if(!name){toast("アルバム名を入力してください");$("#albName").focus();return}var editId=$("#editingAlbumId").value;var coverFile=$("#albCover").files[0];var coverData=null,coverType="";if(coverFile){try{coverData=await blobToArrayBuffer(coverFile);coverType=coverFile.type||""}catch(e){coverData=null}} // カバー画像も ArrayBuffer（coverData）＋ type で保存する
+if(editId){var a=albumById(editId);a.name=name;a.artist=$("#albArtist").value.trim();a.memo=$("#albMemo").value.trim();if(coverData){a.coverData=coverData;a.coverType=coverType;delete a.coverBlob}await idbPut("albums",a);toast("アルバムを更新しました")}
+else{await idbPut("albums",{id:uid(),name:name,artist:$("#albArtist").value.trim(),memo:$("#albMemo").value.trim(),coverData:coverData,coverType:coverType,createdAt:Date.now()});toast("アルバムを作成しました")}
 $("#albName").value="";$("#albArtist").value="";$("#albMemo").value="";$("#albCover").value="";$("#editingAlbumId").value="";$("#createAlbumBtn").textContent="アルバムを作成";$("#cancelEditAlbumBtn").classList.add("hidden");refresh()};
 $("#cancelEditAlbumBtn").onclick=function(){$("#editingAlbumId").value="";$("#albName").value="";$("#albArtist").value="";$("#albMemo").value="";$("#createAlbumBtn").textContent="アルバムを作成";$("#cancelEditAlbumBtn").classList.add("hidden")};
 
 /* ========== Player ========== */
 function playQueue(ids,startId){queue=ids.slice();if(isShuffle)shuffleArr(queue);queueIndex=Math.max(0,queue.indexOf(startId));if(queueIndex<0)queueIndex=0;loadCurrent(true)}
 function shuffleArr(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
-function loadCurrent(autoplay){if(queueIndex<0||queueIndex>=queue.length)return;var t=trackById(queue[queueIndex]);if(!t||!t.blob)return;currentId=t.id;abA=null;abB=null;updateAbLabel();if(autoplay){t.playCount=(t.playCount||0)+1;t.lastPlayedAt=Date.now();idbPut("tracks",t).catch(function(){})}
+function loadCurrent(autoplay){if(queueIndex<0||queueIndex>=queue.length)return;var t=trackById(queue[queueIndex]);if(!t||(!t.data&&!t.blob))return;if(t._broken){toast("この曲のデータは読み込めませんでした");return}currentId=t.id;abA=null;abB=null;updateAbLabel();if(autoplay){t.playCount=(t.playCount||0)+1;t.lastPlayedAt=Date.now();idbPut("tracks",t).catch(function(){})}
 // v1.0 と同じ直接再生：audio 要素に Blob の新しい ObjectURL をセットするだけ（Web Audio グラフは経由しない）
 try{audio.pause()}catch(e){}
 audio.src=freshTrackUrl(t);try{audio.load()}catch(e){}
@@ -378,7 +414,7 @@ $("#playAllBtn").onclick=function(){var l=filteredTracks();if(l.length)playQueue
 audio.addEventListener("play",function(){$("#playBtn").textContent="⏸"});
 audio.addEventListener("pause",function(){$("#playBtn").textContent="▶"});
 audio.addEventListener("timeupdate",function(){if(audio.duration)$("#progressFill").style.width=(audio.currentTime/audio.duration*100)+"%";var tl=document.getElementById("timeLabel");if(tl)tl.textContent=fmt(audio.currentTime)+" / "+fmt(audio.duration||0)});
-audio.addEventListener("error",function(){if(currentId)toast("この曲を再生できませんでした（データの読み込みに失敗しました）")});
+audio.addEventListener("error",function(){if(!currentId)return;toast("この曲を再生できませんでした（データの読み込みに失敗しました）");var ae=audio.error;showLoadError({name:"MediaError",message:"code="+(ae?ae.code:"?")+(ae&&ae.message?" / "+ae.message:"")},"曲の再生")});
 audio.addEventListener("ended",function(){if(sleepState&&sleepState.kind==="track"){finishSleep();return}if(repeatMode===2){audio.currentTime=0;audio.play()}else nextTrack()});
 $("#progressBar").onclick=function(e){if(!audio.duration)return;var r=this.getBoundingClientRect();audio.currentTime=((e.clientX-r.left)/r.width)*audio.duration};
 function downloadTrack(t){if(!t)return;var a=document.createElement("a");a.href=trackUrl(t);a.download=t.title+(t.mime&&t.mime.includes("wav")?".wav":t.mime&&t.mime.includes("mpeg")?".mp3":".audio");a.click()}
@@ -394,7 +430,7 @@ function renderEditorSelect(){var s=$("#editorTrackSelect");var cur=s.value;s.in
 $("#editorTrackSelect").addEventListener("change",loadEditorTrack);
 async function loadEditorTrack(){var id=$("#editorTrackSelect").value;editorTrack=trackById(id);if(!editorTrack){$("#editorEmpty").classList.remove("hidden");$("#editorMain").classList.add("hidden");return}
 $("#editorEmpty").classList.add("hidden");$("#editorMain").classList.remove("hidden");$("#trimTitle").value=editorTrack.title+" - cut";
-try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();var ab=await editorTrack.blob.arrayBuffer();editorBuffer=await audioCtx.decodeAudioData(ab.slice(0));var dur=editorBuffer.duration;["startRange","endRange"].forEach(function(rid){var r=$("#"+rid);r.min=0;r.max=dur;r.step=0.01});$("#startRange").value=0;$("#endRange").value=dur;$("#startText").value="0:00";$("#endText").value=fmt(dur);syncTrimLabels();drawWave()}catch(e){toast("波形の読み込みに失敗しました（形式未対応の可能性があります）")}}
+try{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();var eb=trackBlob(editorTrack);if(!eb)throw new Error("no audio data");var ab=await blobToArrayBuffer(eb);editorBuffer=await audioCtx.decodeAudioData(ab.slice(0));var dur=editorBuffer.duration;["startRange","endRange"].forEach(function(rid){var r=$("#"+rid);r.min=0;r.max=dur;r.step=0.01});$("#startRange").value=0;$("#endRange").value=dur;$("#startText").value="0:00";$("#endText").value=fmt(dur);syncTrimLabels();drawWave()}catch(e){toast("波形の読み込みに失敗しました（形式未対応の可能性があります）")}}
 function trimRange(){var s=parseFloat($("#startRange").value)||0;var e=parseFloat($("#endRange").value)||0;if(e<s){var tmp=s;s=e;e=tmp}return{start:s,end:e}}
 function syncTrimLabels(){var r=trimRange();$("#startLabel").textContent=fmt(r.start);$("#endLabel").textContent=fmt(r.end);$("#startText").value=fmt(r.start);$("#endText").value=fmt(r.end);drawWave()}
 $("#startRange").addEventListener("input",syncTrimLabels);$("#endRange").addEventListener("input",syncTrimLabels);
@@ -409,12 +445,12 @@ function extractTrimBuffer(){var r=trimRange();var sr=editorBuffer.sampleRate;va
 function bufferToWav(buf){var nCh=Math.min(2,buf.numberOfChannels),sr=buf.sampleRate,len=buf.length*nCh*2+44;var ab=new ArrayBuffer(len);var v=new DataView(ab);function ws(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}ws(0,"RIFF");v.setUint32(4,len-8,true);ws(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,nCh,true);v.setUint32(24,sr,true);v.setUint32(28,sr*nCh*2,true);v.setUint16(32,nCh*2,true);v.setUint16(34,16,true);ws(36,"data");v.setUint32(40,len-44,true);var off=44;for(var i=0;i<buf.length;i++){for(var ch=0;ch<nCh;ch++){var s=Math.max(-1,Math.min(1,buf.getChannelData(ch)[i]));v.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);off+=2}}return new Blob([ab],{type:"audio/wav"})}
 async function makeTrimBlob(){if(!editorBuffer){toast("先にトラックを選んでください");return null}return bufferToWav(extractTrimBuffer())}
 $("#downloadTrimBtn").onclick=async function(){var b=await makeTrimBlob();if(!b)return;var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=($("#trimTitle").value.trim()||"trim")+".wav";a.click();toast("WAVをダウンロードしました")};
-$("#saveTrimBtn").onclick=async function(){var b=await makeTrimBlob();if(!b)return;var dur=await getDuration(b);var t={id:uid(),title:$("#trimTitle").value.trim()||(editorTrack.title+" - cut"),artist:editorTrack.artist||"",albumId:editorTrack.albumId||null,blob:b,mime:"audio/wav",duration:dur,createdAt:Date.now()};await idbPut("tracks",t);toast("カットした曲を新規トラックとして保存しました");refresh();switchTab("library")};
+$("#saveTrimBtn").onclick=async function(){var b=await makeTrimBlob();if(!b)return;var dur=await getDuration(b);var ab=await blobToArrayBuffer(b);var t={id:uid(),title:$("#trimTitle").value.trim()||(editorTrack.title+" - cut"),artist:editorTrack.artist||"",albumId:editorTrack.albumId||null,data:ab,mime:"audio/wav",duration:dur,createdAt:Date.now()};await idbPut("tracks",t);toast("カットした曲を新規トラックとして保存しました");refresh();switchTab("library")};
 
 /* ========== イコライザーは v1.1.2 で廃止 ==========
    再生経路に Web Audio グラフ（MediaElementSource 等）を挟むと、PWA を閉じて開き直した際に
    AudioContext の状態によって無音・再生不可になる事象があったため、機能ごと削除した。
-   再生は v1.0 と同じく、audio 要素が track.blob の ObjectURL を直接再生する経路のみ。
+   再生は v1.0 と同じく、audio 要素が保存データから組み立てた Blob の ObjectURL を直接再生する経路のみ。
    保存済みの EQ 設定（settings ストア）は読み込まない・適用しない。 */
 
 /* ========== Sleep Timer ========== */
@@ -443,11 +479,11 @@ audio.addEventListener("seeked",function(){if(abJumping){abJumping=false;return}
 
 /* ========== Backup / Restore ========== */
 function blobToB64(blob){return new Promise(function(res,rej){var r=new FileReader();r.onload=function(){res(String(r.result).split(",")[1]||"")};r.onerror=function(){rej(r.error)};r.readAsDataURL(blob)})}
-function b64ToBlob(b64,mime){var bin=atob(b64);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return new Blob([bytes],{type:mime||"application/octet-stream"})}
-$("#backupBtn").onclick=async function(){if(!tracks.length&&!albums.length){toast("バックアップするデータがありません");return}toast("バックアップを作成しています…（曲数が多いと時間がかかります）");try{var data={app:"kovex-music-backup",version:1,exportedAt:new Date().toISOString(),albums:[],tracks:[]};for(var a of albums){data.albums.push({id:a.id,name:a.name,artist:a.artist||"",memo:a.memo||"",createdAt:a.createdAt||0,coverMime:a.coverBlob?a.coverBlob.type:"",coverB64:a.coverBlob?await blobToB64(a.coverBlob):""})}for(var t of tracks){data.tracks.push({title:t.title,artist:t.artist||"",albumId:t.albumId||null,duration:t.duration||0,mime:t.mime||(t.blob?t.blob.type:""),favorite:!!t.favorite,playCount:t.playCount||0,lastPlayedAt:t.lastPlayedAt||0,createdAt:t.createdAt||Date.now(),audioB64:await blobToB64(t.blob)})}var out=new Blob([JSON.stringify(data)],{type:"application/json"});var dl=document.createElement("a");dl.href=URL.createObjectURL(out);dl.download="kovex-music-backup-"+new Date().toISOString().slice(0,10)+".json";dl.click();setTimeout(function(){URL.revokeObjectURL(dl.href)},4000);toast("バックアップを書き出しました（"+data.tracks.length+" トラック）")}catch(e){showModal({title:"バックアップに失敗しました",msg:"バックアップの作成中にエラーが発生しました。容量の大きいライブラリでは時間がかかる場合があります。",hideCancel:true,okLabel:"閉じる"})}};
+function b64ToArrayBuffer(b64){var bin=atob(b64);var bytes=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes.buffer}
+$("#backupBtn").onclick=async function(){if(!tracks.length&&!albums.length){toast("バックアップするデータがありません");return}toast("バックアップを作成しています…（曲数が多いと時間がかかります）");try{var data={app:"kovex-music-backup",version:1,exportedAt:new Date().toISOString(),albums:[],tracks:[]};for(var a of albums){var cb=coverBlobOf(a);data.albums.push({id:a.id,name:a.name,artist:a.artist||"",memo:a.memo||"",createdAt:a.createdAt||0,coverMime:cb?cb.type:"",coverB64:cb?await blobToB64(cb):""})}for(var t of tracks){var tb=trackBlob(t);data.tracks.push({title:t.title,artist:t.artist||"",albumId:t.albumId||null,duration:t.duration||0,mime:t.mime||"",favorite:!!t.favorite,playCount:t.playCount||0,lastPlayedAt:t.lastPlayedAt||0,createdAt:t.createdAt||Date.now(),audioB64:tb?await blobToB64(tb):""})}var out=new Blob([JSON.stringify(data)],{type:"application/json"});var dl=document.createElement("a");dl.href=URL.createObjectURL(out);dl.download="kovex-music-backup-"+new Date().toISOString().slice(0,10)+".json";dl.click();setTimeout(function(){URL.revokeObjectURL(dl.href)},4000);toast("バックアップを書き出しました（"+data.tracks.length+" トラック）")}catch(e){showModal({title:"バックアップに失敗しました",msg:"バックアップの作成中にエラーが発生しました。容量の大きいライブラリでは時間がかかる場合があります。",hideCancel:true,okLabel:"閉じる"})}};
 $("#restoreBtn").onclick=function(){$("#restoreInput").click()};
 $("#restoreInput").addEventListener("change",async function(e){var f=e.target.files[0];e.target.value="";if(!f)return;var data=null;try{data=JSON.parse(await f.text())}catch(err){data=null}if(!data||data.app!=="kovex-music-backup"||!Array.isArray(data.tracks)){showModal({title:"復元できませんでした",msg:"選択されたファイルは Kovex Music のバックアップ形式ではないか、内容が壊れています。",hideCancel:true,okLabel:"閉じる"});return}
-showModal({title:"バックアップを復元",msg:"このバックアップには "+(Array.isArray(data.albums)?data.albums.length:0)+" アルバム / "+data.tracks.length+" トラックが含まれます。\n既存のライブラリへ「追加」する形で復元され、元のデータは消えません。\n\n⚠ ファイルが大きい場合、読み込みと復元に時間がかかることがあります。そのままお待ちください。",okLabel:"復元する",onOk:async function(){toast("復元しています…（時間がかかる場合があります）");try{var idMap={};for(var ra of (data.albums||[])){var nid=uid();idMap[ra.id]=nid;await idbPut("albums",{id:nid,name:ra.name||"無題のアルバム",artist:ra.artist||"",memo:ra.memo||"",coverBlob:ra.coverB64?b64ToBlob(ra.coverB64,ra.coverMime||"image/png"):null,createdAt:ra.createdAt||Date.now()})}var added=0;for(var rt of data.tracks){if(!rt.audioB64)continue;await idbPut("tracks",{id:uid(),title:rt.title||"無題",artist:rt.artist||"",albumId:(rt.albumId&&idMap[rt.albumId])?idMap[rt.albumId]:null,blob:b64ToBlob(rt.audioB64,rt.mime||"audio/mpeg"),mime:rt.mime||"audio/mpeg",duration:rt.duration||0,favorite:!!rt.favorite,playCount:rt.playCount||0,lastPlayedAt:rt.lastPlayedAt||0,createdAt:rt.createdAt||Date.now()});added++}toast("復元が完了しました（"+added+" トラック追加）");refresh()}catch(err){showModal({title:"復元に失敗しました",msg:"復元中にエラーが発生しました。ファイルが大きい場合は時間がかかることがあります。もう一度お試しください。",hideCancel:true,okLabel:"閉じる"})}}})});
+showModal({title:"バックアップを復元",msg:"このバックアップには "+(Array.isArray(data.albums)?data.albums.length:0)+" アルバム / "+data.tracks.length+" トラックが含まれます。\n既存のライブラリへ「追加」する形で復元され、元のデータは消えません。\n\n⚠ ファイルが大きい場合、読み込みと復元に時間がかかることがあります。そのままお待ちください。",okLabel:"復元する",onOk:async function(){toast("復元しています…（時間がかかる場合があります）");try{var idMap={};for(var ra of (data.albums||[])){var nid=uid();idMap[ra.id]=nid;await idbPut("albums",{id:nid,name:ra.name||"無題のアルバム",artist:ra.artist||"",memo:ra.memo||"",coverData:ra.coverB64?b64ToArrayBuffer(ra.coverB64):null,coverType:ra.coverMime||"",createdAt:ra.createdAt||Date.now()})}var added=0;for(var rt of data.tracks){if(!rt.audioB64)continue;await idbPut("tracks",{id:uid(),title:rt.title||"無題",artist:rt.artist||"",albumId:(rt.albumId&&idMap[rt.albumId])?idMap[rt.albumId]:null,data:b64ToArrayBuffer(rt.audioB64),mime:rt.mime||"audio/mpeg",duration:rt.duration||0,favorite:!!rt.favorite,playCount:rt.playCount||0,lastPlayedAt:rt.lastPlayedAt||0,createdAt:rt.createdAt||Date.now()});added++}toast("復元が完了しました（"+added+" トラック追加）");refresh()}catch(err){showModal({title:"復元に失敗しました",msg:"復元中にエラーが発生しました。ファイルが大きい場合は時間がかかることがあります。もう一度お試しください。",hideCancel:true,okLabel:"閉じる"})}}})});
 
 /* ========== PWA ========== */
 function updateNet(){var on=navigator.onLine;var p=$("#netPill");p.textContent=on?"● オンライン":"● オフライン";p.className="pill "+(on?"online":"offline")}
@@ -460,13 +496,12 @@ try{if('serviceWorker' in navigator){navigator.serviceWorker.register('music-sw.
 
 /* ========== Init ========== */
 // 初期化はステップごとに個別に守る：補助機能の初期化で例外が出ても、曲一覧の読み込みと再生を止めない
+function showLoadError(err,context){try{var box=$("#loadErrorBox");var det=$("#loadErrorDetail");if(det)det.textContent=(context?context+" でエラーが発生しました。\n":"")+"エラー名："+(err&&err.name?err.name:"（不明）")+"\nメッセージ："+(err&&err.message?err.message:String(err||""));if(box)box.classList.remove("hidden")}catch(e){}}
 try{updateSleepUI()}catch(e){}
 try{updateAbLabel()}catch(e){}
-openDB().then(function(){
-refresh().catch(function(){toast("ライブラリの読み込みに失敗しました")});
-}).catch(function(){
-toast("データベースを開けませんでした。ページを再読み込みしてみてください");
-});
+// ストレージ永続化：使える環境では起動時に永続化を要求し、状態を「使い方・PWA」タブに表示する（ブラウザにデータを消されにくくするため）
+try{if(navigator.storage){var updPersist=function(){if(!navigator.storage.persisted)return;navigator.storage.persisted().then(function(p){var el=document.getElementById("persistStatus");if(!el)return;var txt="ストレージ永続化："+(p?"有効（ブラウザからデータが消されにくい状態です）":"未許可（ブラウザの判断でデータが消える場合があります）");if(navigator.storage.estimate)navigator.storage.estimate().then(function(es){if(es&&es.usage!=null)el.textContent=txt+" ・ 使用量 約"+(es.usage/1048576).toFixed(1)+" MB"+(es.quota?" / 上限 約"+Math.round(es.quota/1048576)+" MB":"")}).catch(function(){el.textContent=txt});else el.textContent=txt}).catch(function(){})};if(navigator.storage.persist)navigator.storage.persist().then(updPersist).catch(updPersist);else updPersist()}}catch(e){}
+openDB().then(function(){refresh()}).catch(function(e){showLoadError(e,"データベースを開く処理");toast("データベースを開けませんでした")});
 </script>
 </body>
 </html>
