@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Code Room powered by Kovex — HTML+CSS+JavaScriptとPythonを、スライドと演習で直感的に学べるプログラミング学習サイトです。">
+<title>Code Room powered by Kovex | プログラミング学習</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3F2EC;--surface:#FFF;--surface2:#FAF9F4;--ink:#121417;--ink2:#3E454E;--muted:#6B747E;--line:#DDDAD0;--accent:#FF4A1C;--teal:#0E7A6E;--tealbg:#DFF3EE;--shadow:0 12px 32px rgba(18,20,23,.10);--radius:16px}
+@media(prefers-color-scheme:dark){:root{--bg:#0B0E12;--surface:#14181F;--surface2:#171D26;--ink:#F2F3EE;--ink2:#C9D0D8;--muted:#98A1AC;--line:#242C36;--accent:#FF6A3D;--teal:#2EC4B6;--tealbg:#12302C;--shadow:0 12px 32px rgba(0,0,0,.45)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.7}
+code,pre,textarea{font-family:"JetBrains Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.brand{font-weight:900;font-size:20px}.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:.12em}
+button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px;background:var(--ink);color:var(--bg)}
+button.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}button.accent{background:var(--accent);color:#fff}button.teal{background:var(--teal);color:#fff}
+input,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--surface);color:var(--ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:18px;box-shadow:var(--shadow)}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:8px 0}.kicker{font-family:"JetBrains Mono",monospace;color:var(--teal);font-weight:700;letter-spacing:.1em;font-size:12px}
+.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
+.lesson{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--surface2);text-align:left;color:var(--ink);width:100%}
+.lesson.done{border-color:var(--teal)}.badge{display:inline-block;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900}
+.xpbar{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}.xpbar i{display:block;height:100%;background:var(--accent)}
+.slide{border:1.5px dashed var(--line);border-radius:14px;padding:18px;background:var(--surface2)}
+pre{background:#121417;color:#f5f5f0;border-radius:12px;padding:14px;overflow:auto;font-size:14px}
+.mapbox{border:2px solid var(--teal);border-radius:10px;padding:10px;margin:8px 0;background:#fff;color:#121417}.mapbox .tag{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--teal)}
+.mapbox.inner{border-color:var(--accent)}.mapbox.leaf{border-color:#888}
+.boxmodel{max-width:420px;margin:0 auto;text-align:center;font-family:"JetBrains Mono",monospace;font-size:12px}
+.bm-margin{border:2px dashed #e9a426;padding:18px;background:#fff8e1;color:#121417}.bm-border{border:3px solid #121417;padding:14px;background:#ffe0d6}.bm-padding{border:2px dashed var(--teal);padding:16px;background:#dff3ee}.bm-content{background:#fff;padding:14px;border:1px solid #999}
+#editor{min-height:260px;font-size:14px;line-height:1.6;background:#121417;color:#f5f5f0}
+iframe.preview{width:100%;height:320px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.status{font-weight:700}.ok{color:var(--teal)}.err{color:#c0392b}
+.friendcode{font-family:"JetBrains Mono",monospace;font-size:34px;font-weight:700;letter-spacing:.2em;text-align:center;background:var(--surface2);border:1.5px dashed var(--teal);border-radius:12px;padding:14px}
+details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}summary{cursor:pointer;font-weight:800}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.hidden{display:none!important}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in"><div class="brand">Code Room<small>CODE ROOM — POWERED BY KOVEX</small></div>
+<div style="margin-left:auto" class="row"><span id="xpChip" class="badge">XP 0</span><button class="ghost" id="topLoginBtn" type="button">Kovex IDでログイン</button><a href="application.html" style="font-weight:800">アプリ一覧</a></div></div></header>
+<main class="wrap">
+<section class="card hero"><span class="kicker">LEARN TO CODE</span><h1>コードを、見て・書いて・動かして学ぶ。</h1>
+<p>Progateのように、スライドで理解してから演習で手を動かす学習サイトです。ログインしなくても全レッスンを遊べます。Kovex IDでログインすると、進捗のクラウド保存とグループ機能が使えます。</p>
+<p>進捗: <span id="progressText">0 / 16 レッスン完了</span></p><div class="xpbar"><i id="xpBar" style="width:0%"></i></div></section>
+
+<section class="card" id="mapSection"><h2>学習マップ</h2>
+<h3>コース1: Webサイトを作ろう HTML+CSS+JavaScript（全9レッスン）</h3><div class="lesson-grid" id="webMap"></div>
+<h3>コース2: Python入門（全7レッスン）</h3><div class="lesson-grid" id="pyMap"></div></section>
+
+<section class="card hidden" id="lessonSection">
+<button class="ghost" id="backBtn" type="button">← 学習マップへ戻る</button>
+<h2 id="lessonTitle"></h2><p id="lessonMeta" class="badge"></p>
+<div id="slideArea"></div>
+<div class="row" style="margin-top:10px"><button id="prevSlideBtn" class="ghost" type="button">前へ</button><span id="slideCount"></span><button id="nextSlideBtn" class="teal" type="button">次へ</button></div>
+<div id="exerciseArea" class="hidden">
+<h3>演習</h3><p id="exercisePrompt"></p>
+<label for="editor"><strong>コードエディタ</strong></label>
+<textarea id="editor" spellcheck="false"></textarea>
+<div class="row" style="margin-top:10px">
+<button id="runBtn" class="teal" type="button">実行 / プレビュー</button>
+<button id="checkBtn" class="accent" type="button">判定する</button>
+<button id="hintBtn" class="ghost" type="button">ヒント</button>
+<button id="sampleBtn" class="ghost" type="button">お手本を見る</button>
+<button id="fallbackBtn" class="ghost hidden" type="button">コードチェックで判定する</button>
+<label id="mapToggleWrap"><input type="checkbox" id="mapToggle" style="width:auto"> 要素マップ ON（どこに何があるか表示）</label>
+</div>
+<p id="hintText" class="hidden"></p><div id="sampleArea" class="hidden"><h4>お手本コード</h4><pre id="sampleCode"></pre></div>
+<p id="judgeMsg" class="status"></p>
+<div id="webPreviewWrap"><h4>プレビュー</h4><iframe class="preview" id="preview" title="プレビュー" sandbox="allow-scripts"></iframe></div>
+<div id="pyOutputWrap" class="hidden"><h4>実行結果（標準出力）</h4><pre id="pyOutput"></pre></div>
+<div class="row"><button id="nextLessonBtn" class="accent hidden" type="button">次のレッスンへ進む →</button></div>
+</div></section>
+
+<section class="card" id="authSection"><h2>Kovex ID</h2>
+<div id="kxLoggedOut">
+<p>Google / GitHub / メール+パスワードでログインできます。メール登録は確認メールでの認証が必須です。</p>
+<div class="row"><button id="kxGoogleBtn" class="teal" type="button">Googleでログイン</button><button id="kxGithubBtn" class="ghost" type="button">GitHubでログイン</button></div>
+<div class="grid2" style="margin-top:12px"><div><label>メールアドレス<input type="email" id="kxEmail" autocomplete="email"></label></div><div><label>パスワード<input type="password" id="kxPassword" autocomplete="current-password"></label></div></div>
+<div class="row" style="margin-top:10px"><button id="kxEmailLoginBtn" type="button">メールでログイン</button><button id="kxEmailSignupBtn" class="ghost" type="button">新規登録</button><button id="kxResetBtn" class="ghost" type="button">パスワード再設定</button></div>
+</div>
+<div id="kxLoggedIn" hidden>
+<p><strong id="kxHello"></strong> さんでログイン中です。<br><span id="kxEmailView"></span></p>
+<h3>マイフレンドコード</h3><div class="friendcode" id="friendCodeView">--------</div>
+<div class="row" style="margin-top:8px"><button id="copyCodeBtn" class="teal" type="button">フレンドコードをコピー</button><button id="kxLogoutBtn" class="ghost" type="button">ログアウト</button></div>
+</div>
+<p id="kxMsg" class="status"></p></section>
+
+<section class="card" id="groupSection"><h2>グループで一緒に学ぶ</h2>
+<p>フレンドコードで友だちを指定してグループを作れます。グループ機能にはKovex IDでのログインが必要です。</p>
+<h3>グループを作成</h3>
+<label>グループ名<input type="text" id="groupName" placeholder="例: 放課後プログラミング部"></label>
+<label>招待したい人のフレンドコード（カンマ区切りで複数可）<input type="text" id="inviteCodes" placeholder="例: ABCD1234, EFGH5678"></label>
+<div class="row" style="margin-top:8px"><button id="createGroupBtn" class="teal" type="button">グループを作成</button></div>
+<h3>グループに参加</h3>
+<label>参加コード（6文字）<input type="text" id="joinCodeInput" placeholder="参加コードを入力"></label>
+<div class="row" style="margin-top:8px"><button id="joinGroupBtn" type="button">参加する</button></div>
+<p id="groupMsg" class="status"></p>
+<div id="groupList"></div>
+<details><summary>管理者向け: グループ共有に必要なFirestoreルール</summary>
+<pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, write: if request.auth != null &amp;&amp; request.auth.uid == uid;
+    }
+    match /codeRoomGroups/{groupId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        &amp;&amp; request.resource.data.ownerUid == request.auth.uid;
+      allow update: if request.auth != null;
+      allow delete: if request.auth != null
+        &amp;&amp; resource.data.ownerUid == request.auth.uid;
+    }
+  }
+}</pre>
+<p>公開手順: Firebaseコンソール → Firestore Database → ルール → 上記のルールを貼り付けて「公開」を押してください。ルール追加前は、グループはこの端末のlocalStorageに保存されます。</p>
+</details></section>
+<footer style="text-align:center;color:var(--muted);margin-top:24px"><p>© 2026 Kovex — Code Room powered by Kovex</p></footer>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script>
+"use strict";
+function $(id){return document.getElementById(id);}
+var PAGE_MAP_SLIDE={title:"ページの地図（入れ子構造）",body:'<p>Webページは箱の入れ子です。外側から順に読みましょう。</p><div class="mapbox"><span class="tag">&lt;html&gt; ページ全体</span><div class="mapbox inner"><span class="tag">&lt;body&gt; 画面に見える部分</span><div class="mapbox leaf"><span class="tag">&lt;header&gt; 上の案内</span> ロゴやメニュー</div><div class="mapbox leaf"><span class="tag">&lt;main&gt; 真ん中の本文</span> 見出しや段落</div><div class="mapbox leaf"><span class="tag">&lt;footer&gt; 下の案内</span> 著作権など</div></div></div><p>タグは <code>&lt;名前&gt;中身&lt;/名前&gt;</code> の形で、開くタグと閉じるタグで挟みます。</p>'};
+var BOX_SLIDE={title:"ボックスモデルの図解",body:'<p>すべての要素は箱です。内側から content → padding → border → margin の順に重なります。</p><div class="boxmodel"><div class="bm-margin">margin（外側の余白）<div class="bm-border">border（枠線）<div class="bm-padding">padding（内側の余白）<div class="bm-content">content（中身）</div></div></div></div></div><p>marginは箱と箱の間、paddingは枠線と中身の間を空けます。</p>'};
+var LESSONS=[
+{id:"w1",course:"web",title:"HTMLってなに？タグの形",slides:[PAGE_MAP_SLIDE,{title:"h1タグ",body:"<p><code>&lt;h1&gt;文字&lt;/h1&gt;</code> は一番大きな見出しです。</p>"}],prompt:"h1タグで「はじめてのページ」と表示してください。",starter:"<!-- ここにh1を書こう -->\n",hint:"<h1>はじめてのページ</h1> と書きます。",sample:"<h1>はじめてのページ</h1>",check:{type:"h1",text:"はじめてのページ"}},
+{id:"w2",course:"web",title:"見出しと段落",slides:[PAGE_MAP_SLIDE,{title:"h1とp",body:"<p>h1は見出し、pは段落（文章のまとまり）です。</p>"}],prompt:"h1で「私の好きなもの」、pで好きなものを紹介する文章（10文字以上）を書いてください。",starter:"<h1></h1>\n<p></p>",hint:"pの中に文章を入れます。",sample:"<h1>私の好きなもの</h1>\n<p>私の好きなものは電車です。毎日駅で眺めています。</p>",check:{type:"h1p"}},
+{id:"w3",course:"web",title:"リンクと画像",slides:[{title:"aとimg",body:"<p><code>&lt;a href=\"URL\"&gt;文字&lt;/a&gt;</code> がリンク、<code>&lt;img src=\"URL\" alt=\"説明\"&gt;</code> が画像です。imgに閉じタグはありません。</p>"}],prompt:"Kovex公式サイト（https://kovex-org.onrender.com/）へのリンクと、srcが空でない画像を置いてください。",starter:"<a href=\"\"></a>\n<img src=\"\" alt=\"\">",hint:"hrefにURL、imgのsrcに画像URLを入れます。",sample:"<a href=\"https://kovex-org.onrender.com/\">Kovex公式サイト</a>\n<img src=\"https://kovex-org.onrender.com/favicon.svg\" alt=\"Kovexのロゴ\">",check:{type:"linkimg"}},
+{id:"w4",course:"web",title:"CSSで色と文字を変える",slides:[{title:"styleタグ",body:"<p><code>&lt;style&gt;h1{color:#FF4A1C; font-size:36px;}&lt;/style&gt;</code> のように書くと見た目が変わります。</p>"}],prompt:"styleタグで、h1の色を #FF4A1C、文字サイズを 36px にしてください。h1の文字は「色を変えた見出し」です。",starter:"<style>\n h1{}\n</style>\n<h1>色を変えた見出し</h1>",hint:"h1{color:#FF4A1C; font-size:36px;} と書きます。",sample:"<style>h1{color:#FF4A1C;font-size:36px;}</style>\n<h1>色を変えた見出し</h1>",check:{type:"styleColor"}},
+{id:"w5",course:"web",title:"ボックスモデル入門",slides:[BOX_SLIDE,{title:"値を指定する",body:"<p>margin、padding、borderをCSSで指定します。borderは <code>3px solid #121417</code> のように太さ・種類・色を書きます。</p>"}],prompt:"クラス box のdivを作り、CSSで margin:20px、padding:16px、border:3px solid にしてください。中身の文字は「箱です」です。",starter:"<style>\n .box{}\n</style>\n<div class=\"box\"></div>",hint:".box{margin:20px;padding:16px;border:3px solid #121417;}",sample:"<style>.box{margin:20px;padding:16px;border:3px solid #121417;}</style>\n<div class=\"box\">箱です</div>",check:{type:"box"}},
+{id:"w6",course:"web",title:"余白を使いこなす",slides:[BOX_SLIDE,{title:"marginとpaddingの使い分け",body:"<p>カードの中を広くしたいときはpadding、外との間を空けたいときはmarginです。</p>"}],prompt:"クラス card のdivに padding:24px、margin:12px を指定し、中身に「カード」と書いてください。",starter:"<style>\n .card{}\n</style>\n<div class=\"card\"></div>",hint:".card{padding:24px;margin:12px;}",sample:"<style>.card{padding:24px;margin:12px;}</style>\n<div class=\"card\">カード</div>",check:{type:"card"}},
+{id:"w7",course:"web",title:"Flexboxで横並び",slides:[{title:"display:flex",body:"<p>親要素に <code>display:flex</code> を付けると、子要素が横に並びます。</p>"}],prompt:"クラス row のdivに display:flex を指定し、中にdivを3つ入れてください（文字は自由）。",starter:"<style>\n .row{}\n</style>\n<div class=\"row\">\n <div>1</div>\n</div>",hint:".row{display:flex;} にして、子divを3つに増やします。",sample:"<style>.row{display:flex;gap:8px;}</style>\n<div class=\"row\"><div>りんご</div><div>みかん</div><div>ぶどう</div></div>",check:{type:"flex"}},
+{id:"w8",course:"web",title:"JavaScriptで文字を出す",slides:[{title:"scriptタグ",body:"<p><code>document.getElementById(\"msg\").textContent=\"...\"</code> で文字を書き換えられます。</p>"}],prompt:"p（id=\"msg\"）の文字を、JavaScriptで「JavaScriptで変えた！」に書き換えてください。",starter:"<p id=\"msg\">まだ変わっていません</p>\n<script>\n // ここに書こう\n<\/script>",hint:"document.getElementById(\"msg\").textContent = \"JavaScriptで変えた！\";",sample:"<p id=\"msg\">まだ変わっていません</p>\n<script>document.getElementById(\"msg\").textContent=\"JavaScriptで変えた！\";<\/script>",check:{type:"jsText"}},
+{id:"w9",course:"web",title:"ボタンを押したら変わる",slides:[{title:"addEventListener",body:"<p><code>addEventListener(\"click\", function(){...})</code> で、クリック時の動きを登録します。</p>"}],prompt:"ボタン（id=\"btn\"）を押したら、p（id=\"msg\"）が「クリックされた！」に変わるようにしてください。判定では自動でボタンを押して確認します。",starter:"<button id=\"btn\">押してね</button>\n<p id=\"msg\">まだです</p>\n<script>\n<\/script>",hint:"document.getElementById(\"btn\").addEventListener(\"click\", function(){ document.getElementById(\"msg\").textContent=\"クリックされた！\"; });",sample:"<button id=\"btn\">押してね</button>\n<p id=\"msg\">まだです</p>\n<script>document.getElementById(\"btn\").addEventListener(\"click\",function(){document.getElementById(\"msg\").textContent=\"クリックされた！\";});<\/script>",check:{type:"jsClick"}},
+{id:"p1",course:"py",title:"printで文字を出す",slides:[{title:"printとは",body:"<p><code>print(\"文字\")</code> で画面に文字を出します。文字は引用符で囲みます。</p>"}],prompt:"printで「こんにちは、Python！」と出力してください。",starter:"# ここにprintを書こう\n",hint:"print(\"こんにちは、Python！\")",sample:"print(\"こんにちは、Python！\")",check:{type:"output",expected:"こんにちは、Python！"},pattern:"print\\s*\\("},
+{id:"p2",course:"py",title:"変数と計算",slides:[{title:"変数",body:"<p><code>a = 8</code> のように名前を付けて数をしまえます。計算結果をprintできます。</p>"}],prompt:"aに8、bに7を入れて、a+bの結果（15）を出力してください。",starter:"a = \nb = \nprint()",hint:"a = 8、b = 7、print(a + b)",sample:"a = 8\nb = 7\nprint(a + b)",check:{type:"output",expected:"15"},pattern:"a\\s*=\\s*8"},
+{id:"p3",course:"py",title:"f文字列で組み立てる",slides:[{title:"f文字列",body:"<p><code>f\"私は{name}です\"</code> のように、文字の中に変数を埋め込めます。</p>"}],prompt:"nameに「コベックス」、ageに15を入れて、f文字列で「私はコベックス、15歳です」と出力してください。",starter:"name = \"\"\nage = \nprint(f\"\")",hint:"print(f\"私は{name}、{age}歳です\")",sample:"name = \"コベックス\"\nage = 15\nprint(f\"私は{name}、{age}歳です\")",check:{type:"output",expected:"私はコベックス、15歳です"},pattern:"f\"|f'"},
+{id:"p4",course:"py",title:"ifで条件分岐",slides:[{title:"if文",body:"<p><code>if 条件:</code> の次の行を字下げすると、条件が正しいときだけ実行されます。</p>"}],prompt:"scoreに85を入れて、80以上なら「合格！」、それ以外なら「次がんばろう」と出力してください（85なので「合格！」が出ます）。",starter:"score = 85\nif score >= 80:\n    print(\"\")\nelse:\n    print(\"\")",hint:"ifの中に「合格！」、elseの中に「次がんばろう」を入れます。",sample:"score = 85\nif score >= 80:\n    print(\"合格！\")\nelse:\n    print(\"次がんばろう\")",check:{type:"output",expected:"合格！"},pattern:"if\\s+score"},
+{id:"p5",course:"py",title:"forで繰り返す",slides:[{title:"for文",body:"<p><code>for i in range(1, 4):</code> で i が 1,2,3 と変わりながら繰り返します。</p>"}],prompt:"for文で 1、2、3 を1行ずつ出力してください。",starter:"for i in range():\n    print()",hint:"range(1, 4) と print(i)",sample:"for i in range(1, 4):\n    print(i)",check:{type:"output",expected:"1\n2\n3"},pattern:"for\\s+\\w+\\s+in\\s+range"},
+{id:"p6",course:"py",title:"リストを使う",slides:[{title:"リスト",body:"<p><code>fruits = [\"りんご\", \"みかん\", \"ぶどう\"]</code> のように複数の値をまとめられます。len()で個数、[1]で2番目を取り出せます。</p>"}],prompt:"リスト fruits に「りんご」「みかん」「ぶどう」を入れて、個数（3）と2番目（みかん）をそれぞれ出力してください。",starter:"fruits = []\nprint()\nprint()",hint:"print(len(fruits)) と print(fruits[1])",sample:"fruits = [\"りんご\", \"みかん\", \"ぶどう\"]\nprint(len(fruits))\nprint(fruits[1])",check:{type:"output",expected:"3\nみかん"},pattern:"fruits\\s*=\\s*\\["},
+{id:"p7",course:"py",title:"関数を作る（def）＋総合・数当て",slides:[{title:"defで関数",body:"<p><code>def 名前(引数):</code> で処理をまとめられます。</p>"},{title:"総合問題",body:"<p>関数の中でifを使い、正解の数と比べます。答えは 7 に固定しています。</p>"}],prompt:"関数 check(n) を作り、nが7なら「あたり！」、それ以外なら「はずれ」と出力するようにして、check(7) を呼んでください（「あたり！」が出れば正解）。",starter:"def check(n):\n    if n == 7:\n        print(\"\")\n    else:\n        print(\"\")\n\ncheck()",hint:"あたり！／はずれ を入れ、check(7) と呼びます。",sample:"def check(n):\n    if n == 7:\n        print(\"あたり！\")\n    else:\n        print(\"はずれ\")\n\ncheck(7)",check:{type:"output",expected:"あたり！"},pattern:"def\\s+check\\s*\\("}
+];
+var progress={xp:0,done:[]};
+try{var saved=localStorage.getItem("coderoom_progress_v1");if(saved)progress=JSON.parse(saved);}catch(e){}
+var current=null,slideIdx=0,currentUser=null,friendCode="",pyodideReady=null;
+function saveLocal(){try{localStorage.setItem("coderoom_progress_v1",JSON.stringify(progress));}catch(e){} renderMap(); saveCloud();}
+function renderMap(){
+ $("xpChip").textContent="XP "+progress.xp;
+ $("progressText").textContent=progress.done.length+" / "+LESSONS.length+" レッスン完了";
+ $("xpBar").style.width=(progress.done.length/LESSONS.length*100)+"%";
+ ["web","py"].forEach(function(c){
+   var box=$(c==="web"?"webMap":"pyMap");box.innerHTML="";
+   LESSONS.filter(function(l){return l.course===c;}).forEach(function(l){
+     var b=document.createElement("button");b.type="button";b.className="lesson"+(progress.done.indexOf(l.id)>=0?" done":"");
+     b.innerHTML="<strong>"+l.title+"</strong><br><span class='badge'>"+(progress.done.indexOf(l.id)>=0?"完了 ✓ XP+10":"未完了")+"</span>";
+     b.addEventListener("click",function(){openLesson(l.id);});box.appendChild(b);
+   });
+ });
+}
+function openLesson(id){
+ current=LESSONS.find(function(l){return l.id===id;});slideIdx=0;
+ $("mapSection").classList.add("hidden");$("lessonSection").classList.remove("hidden");
+ $("lessonTitle").textContent=current.title;$("lessonMeta").textContent=(current.course==="web"?"Webコース":"Pythonコース");
+ $("editor").value=current.starter;$("judgeMsg").textContent="";$("hintText").classList.add("hidden");$("sampleArea").classList.add("hidden");
+ $("webPreviewWrap").classList.toggle("hidden",current.course!=="web");
+ $("pyOutputWrap").classList.toggle("hidden",current.course!=="py");
+ $("fallbackBtn").classList.toggle("hidden",current.course!=="py");
+ $("mapToggleWrap").style.display=current.course==="web"?"":"none";
+ $("nextLessonBtn").classList.add("hidden");
+ showSlide();window.scrollTo({top:0});
+}
+function showSlide(){
+ var s=current.slides[slideIdx];
+ $("slideArea").innerHTML="<div class='slide'><h3>"+s.title+"</h3>"+s.body+"</div>";
+ $("slideCount").textContent=(slideIdx+1)+" / "+current.slides.length;
+ var isLast=slideIdx===current.slides.length-1;
+ $("nextSlideBtn").textContent=isLast?"演習をはじめる":"次へ";
+ $("exerciseArea").classList.toggle("hidden",!isLast && !$("exerciseArea").dataset.started);
+ if(isLast){$("exerciseArea").classList.remove("hidden");$("exerciseArea").dataset.started="1";$("exercisePrompt").textContent=current.prompt;runCode();}
+}
+$("nextSlideBtn").addEventListener("click",function(){if(slideIdx<current.slides.length-1){slideIdx++;showSlide();}else{$("exerciseArea").classList.remove("hidden");$("exerciseArea").dataset.started="1";$("exercisePrompt").textContent=current.prompt;runCode();}});
+$("prevSlideBtn").addEventListener("click",function(){if(slideIdx>0){slideIdx--;showSlide();}});
+$("backBtn").addEventListener("click",function(){$("lessonSection").classList.add("hidden");$("mapSection").classList.remove("hidden");delete $("exerciseArea").dataset.started;});
+$("editor").addEventListener("keydown",function(e){if(e.key==="Tab"){e.preventDefault();var s=this.selectionStart;this.value=this.value.slice(0,s)+"  "+this.value.slice(this.selectionEnd);this.selectionStart=this.selectionEnd=s+2;}});
+$("hintBtn").addEventListener("click",function(){$("hintText").textContent="ヒント: "+current.hint;$("hintText").classList.remove("hidden");});
+$("sampleBtn").addEventListener("click",function(){if(confirm("お手本を見ますか？見たあとも自分で書いて判定してください。")){$("sampleCode").textContent=current.sample;$("sampleArea").classList.remove("hidden");}});
+function applyElementMap(doc){
+ var st=doc.createElement("style");st.textContent="*[data-cr]{outline:2px solid #FF4A1C !important;position:relative}*[data-cr]::before{content:attr(data-cr);position:absolute;top:0;left:0;background:#FF4A1C;color:#fff;font-size:10px;padding:1px 5px;z-index:9999;font-family:monospace}";
+ doc.head.appendChild(st);
+ doc.querySelectorAll("body *").forEach(function(el){el.setAttribute("data-cr",el.tagName.toLowerCase());});
+}
+function runCode(){
+ if(!current)return;
+ if(current.course==="web"){
+   var code=$("editor").value;
+   var fr=$("preview");fr.srcdoc=code;
+   fr.onload=function(){try{if($("mapToggle").checked)applyElementMap(fr.contentDocument);}catch(e){}};
+ } else { runPython(); }
+}
+$("runBtn").addEventListener("click",runCode);
+$("mapToggle").addEventListener("change",runCode);
+function pass(){
+ if(progress.done.indexOf(current.id)<0){progress.done.push(current.id);progress.xp+=10;}
+ saveLocal();$("judgeMsg").textContent="合格です！ XP+10 を獲得しました。";$("judgeMsg").className="status ok";
+ $("nextLessonBtn").classList.remove("hidden");updateGroupMember();
+}
+function fail(msg){$("judgeMsg").textContent=msg||"まだ条件を満たしていません。ヒントを見て直してみましょう。";$("judgeMsg").className="status err";}
+function checkWeb(){
+ var doc=$("preview").contentDocument;if(!doc||!doc.body){fail("まず「実行 / プレビュー」を押してください。");return;}
+ var t=current.check.type,cs=function(el,p){return doc.defaultView.getComputedStyle(el)[p];};
+ try{
+  if(t==="h1"){var h=doc.querySelector("h1");(h&&h.textContent.trim()===current.check.text)?pass():fail("h1の文字を確認してください。");}
+  else if(t==="h1p"){var h2=doc.querySelector("h1"),p=doc.querySelector("p");(h2&&h2.textContent.trim()==="私の好きなもの"&&p&&p.textContent.trim().length>=10)?pass():fail("h1とp（10文字以上）を確認してください。");}
+  else if(t==="linkimg"){var a=doc.querySelector("a"),im=doc.querySelector("img");(a&&a.getAttribute("href")&&a.getAttribute("href").indexOf("kovex-org.onrender.com")>=0&&im&&im.getAttribute("src"))?pass():fail("リンクのhrefと画像のsrcを確認してください。");}
+  else if(t==="styleColor"){var h3=doc.querySelector("h1");(h3&&cs(h3,"color")==="rgb(255, 74, 28)"&&cs(h3,"fontSize")==="36px")?pass():fail("h1のcolor（#FF4A1C）とfont-size（36px）を確認してください。");}
+  else if(t==="box"){var b=doc.querySelector(".box");(b&&b.textContent.trim()==="箱です"&&cs(b,"paddingTop")==="16px"&&cs(b,"marginTop")==="20px"&&cs(b,"borderTopWidth")==="3px")?pass():fail(".box の margin / padding / border を確認してください。");}
+  else if(t==="card"){var c=doc.querySelector(".card");(c&&cs(c,"paddingTop")==="24px"&&cs(c,"marginTop")==="12px")?pass():fail(".card の padding:24px と margin:12px を確認してください。");}
+  else if(t==="flex"){var r=doc.querySelector(".row");(r&&cs(r,"display")==="flex"&&r.children.length>=3)?pass():fail(".row の display:flex と子要素3つを確認してください。");}
+  else if(t==="jsText"){var m=doc.querySelector("#msg");(m&&m.textContent.trim()==="JavaScriptで変えた！")?pass():fail("#msg の文字が変わっているか確認してください。");}
+  else if(t==="jsClick"){var btn=doc.querySelector("#btn");if(btn){btn.click();}setTimeout(function(){var m2=doc.querySelector("#msg");(m2&&m2.textContent.trim()==="クリックされた！")?pass():fail("ボタンを押したときの処理を確認してください。");},100);}
+ }catch(e){fail("判定中にエラーがありました。プレビューを再実行してください。");}
+}
+function loadPyodideOnce(){
+ if(pyodideReady)return pyodideReady;
+ pyodideReady=new Promise(function(res,rej){
+   var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+   s.onload=function(){loadPyodide({indexURL:"https://cdn.jsdelivr.net/pyodide/v0.26.4/full/"}).then(res).catch(rej);};
+   s.onerror=rej;document.head.appendChild(s);
+ });
+ return pyodideReady;
+}
+var lastPyOutput="";
+function runPython(){
+ $("pyOutput").textContent="Pythonを準備しています…（初回は読み込みに時間がかかります）";
+ return loadPyodideOnce().then(function(py){
+   py.setStdout({batched:function(s){lastPyOutput+=s+"\n";}});
+   lastPyOutput="";py.runPython($("editor").value);
+   $("pyOutput").textContent=lastPyOutput.trim()||"（出力はありませんでした）";
+   return lastPyOutput.trim();
+ }).catch(function(e){
+   $("pyOutput").textContent="Python実行環境（Pyodide）を読み込めませんでした。通信環境を確認するか、「コードチェックで判定する」ボタンで仮判定できます。";
+   throw e;
+ });
+}
+function patternCheck(){
+ var re=new RegExp(current.pattern||"."); 
+ if(re.test($("editor").value)){pass();$("judgeMsg").textContent="コードチェックで仮判定: 合格です！ XP+10（実行環境が使えないため、書き方のチェックのみで判定しました）";}
+ else fail("コードチェックでも条件を満たしませんでした。ヒントとお手本を確認してください。");
+}
+$("fallbackBtn").addEventListener("click",patternCheck);
+$("checkBtn").addEventListener("click",function(){
+ if(current.course==="web"){runCode();setTimeout(checkWeb,250);}
+ else{runPython().then(function(out){(out===current.check.expected)?pass():fail("出力が違います。期待: 「"+current.check.expected.replace(/\n/g," / ")+"」 / 実際: 「"+out.replace(/\n/g," / ")+"」");}).catch(function(){});}
+});
+$("nextLessonBtn").addEventListener("click",function(){var i=LESSONS.indexOf(current);if(i+1<LESSONS.length)openLesson(LESSONS[i+1].id);else{$("backBtn").click();}});
+/* ---- Firebase / Kovex ID ---- */
+var firebaseConfig={
+  apiKey:"AIzaSyCdUPu2Umr0sTSeeHIjsELh4WrvoU2r-GM",
+  authDomain:"kovex-spaces.firebaseapp.com",
+  projectId:"kovex-spaces",
+  storageBucket:"kovex-spaces.firebasestorage.app",
+  messagingSenderId:"132736286400",
+  appId:"1:132736286400:web:f35f58c7e67a2e96337725",
+  measurementId:"G-9MBXNDR91Z"
+};
+var auth=null,db=null;
+function setMsg(el,txt,ok){el.textContent=txt;el.className="status "+(ok?"ok":"err");}
+function errText(e,base){var map={"auth/invalid-email":"メールアドレスの形式が正しくありません。","auth/weak-password":"パスワードは6文字以上にしてください。","auth/email-already-in-use":"このメールアドレスは登録済みです。","auth/invalid-credential":"メールアドレスかパスワードが違います。","auth/user-not-found":"アカウントが見つかりません。","auth/wrong-password":"パスワードが違います。","auth/network-request-failed":"通信に失敗しました。","auth/popup-closed-by-user":"ログイン画面が閉じられました。","auth/unauthorized-domain":"このドメインがFirebaseの承認済みドメインに未登録です。"};if(e&&map[e.code])return map[e.code];return base+((e&&e.code)?"（"+e.code+"）":"");}
+function isUnverified(u){return !!u&&!u.emailVerified&&u.providerData.some(function(p){return p.providerId==="password";});}
+function genCode(n){var chars="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<n;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s;}
+function saveCloud(){
+ if(!currentUser||!db)return;
+ db.collection("users").doc(currentUser.uid).set({codeRoom:{xp:progress.xp,done:progress.done,friendCode:friendCode}},{merge:true}).catch(function(){});
+}
+function updateGroupMember(){
+ try{var groups=JSON.parse(localStorage.getItem("coderoom_groups_v1")||"[]");groups.forEach(function(g){g.members.forEach(function(m){if(currentUser&&m.uid===currentUser.uid){m.xp=progress.xp;m.doneCount=progress.done.length;}});});localStorage.setItem("coderoom_groups_v1",JSON.stringify(groups));renderGroups(groups);}catch(e){}
+ if(currentUser&&db){db.collection("codeRoomGroups").where("memberUids","array-contains",currentUser.uid).get().then(function(snap){snap.forEach(function(d){var g=d.data();var ms=(g.members||[]).map(function(m){if(m.uid===currentUser.uid){m.xp=progress.xp;m.doneCount=progress.done.length;}return m;});d.ref.update({members:ms}).catch(function(){});});}).catch(function(){});}
+}
+try{
+ if(window.firebase&&firebase.apps!==undefined){if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();auth.languageCode="ja";}
+}catch(e){setMsg($("kxMsg"),"ログイン機能の初期化に失敗しました。レッスンはログインなしで遊べます。",false);}
+if(auth){
+ function popupLogin(provider,label){$("kxMsg").textContent=label+"のログイン画面を開いています…";auth.signInWithPopup(provider).catch(function(e){setMsg($("kxMsg"),errText(e,label+"ログインができませんでした。"),false);});}
+ $("kxGoogleBtn").addEventListener("click",function(){popupLogin(new firebase.auth.GoogleAuthProvider(),"Google");});
+ $("kxGithubBtn").addEventListener("click",function(){popupLogin(new firebase.auth.GithubAuthProvider(),"GitHub");});
+ $("kxEmailLoginBtn").addEventListener("click",function(){var em=$("kxEmail").value.trim(),pw=$("kxPassword").value;if(!em||!pw){setMsg($("kxMsg"),"メールアドレスとパスワードを入力してください。",false);return;}auth.signInWithEmailAndPassword(em,pw).then(function(cred){if(isUnverified(cred.user)){return cred.user.sendEmailVerification().catch(function(){}).then(function(){return auth.signOut();}).then(function(){setMsg($("kxMsg"),"メールアドレス認証が必要です。確認メールを再送信しました。認証後に再度ログインしてください。",false);});}}).catch(function(e){setMsg($("kxMsg"),errText(e,"ログインできませんでした。"),false);});});
+ $("kxEmailSignupBtn").addEventListener("click",function(){var em=$("kxEmail").value.trim(),pw=$("kxPassword").value;if(!em||!pw){setMsg($("kxMsg"),"メールアドレスとパスワードを入力してください。",false);return;}auth.createUserWithEmailAndPassword(em,pw).then(function(cred){return cred.user.sendEmailVerification().then(function(){return auth.signOut();}).then(function(){setMsg($("kxMsg"),"確認メールを送信しました。認証を完了してからログインしてください。",true);});}).catch(function(e){setMsg($("kxMsg"),errText(e,"登録できませんでした。"),false);});});
+ $("kxResetBtn").addEventListener("click",function(){var em=$("kxEmail").value.trim();if(!em){setMsg($("kxMsg"),"まずメールアドレスを入力してください。",false);return;}auth.sendPasswordResetEmail(em).then(function(){setMsg($("kxMsg"),"パスワード再設定のメールを送りました。",true);}).catch(function(e){setMsg($("kxMsg"),errText(e,"再設定メールを送れませんでした。"),false);});});
+ $("kxLogoutBtn").addEventListener("click",function(){auth.signOut();});
+ auth.onAuthStateChanged(function(user){
+   if(isUnverified(user)){setMsg($("kxMsg"),"メールアドレス認証が必要です。確認メールのリンクをクリックしてからログインしてください。",false);return;}
+   currentUser=user||null;
+   $("kxLoggedOut").hidden=!!user;$("kxLoggedIn").hidden=!user;
+   $("topLoginBtn").textContent=user?"マイページ（ログイン中）":"Kovex IDでログイン";
+   if(!user)return;
+   $("kxHello").textContent=user.displayName||"マイページ";$("kxEmailView").textContent=user.email||"";
+   db.collection("users").doc(user.uid).get().then(function(doc){
+     var cr=(doc.exists&&doc.data().codeRoom)||{};
+     friendCode=cr.friendCode||genCode(8);
+     if(cr.done&&cr.done.length>progress.done.length){progress={xp:cr.xp||0,done:cr.done||[]};}
+     $("friendCodeView").textContent=friendCode;saveLocal();loadGroups();
+   }).catch(function(){friendCode=genCode(8);$("friendCodeView").textContent=friendCode;});
+ });
+}
+$("topLoginBtn").addEventListener("click",function(){$("authSection").scrollIntoView({behavior:"smooth"});});
+$("copyCodeBtn").addEventListener("click",function(){if(navigator.clipboard)navigator.clipboard.writeText(friendCode);setMsg($("kxMsg"),"フレンドコードをコピーしました。",true);});
+/* ---- Groups ---- */
+function loadLocalGroups(){try{return JSON.parse(localStorage.getItem("coderoom_groups_v1")||"[]");}catch(e){return[];}}
+function renderGroups(groups){
+ var box=$("groupList");box.innerHTML="";
+ if(!groups.length){box.innerHTML="<p>まだグループがありません。</p>";return;}
+ groups.forEach(function(g){
+   var div=document.createElement("div");div.className="card";
+   var rows=(g.members||[]).slice().sort(function(a,b){return b.xp-a.xp;}).map(function(m,i){return "<tr><td>"+(i+1)+"</td><td>"+m.name+"</td><td>"+m.xp+" XP</td><td>"+m.doneCount+" レッスン完了</td></tr>";}).join("");
+   div.innerHTML="<h3>"+g.name+"</h3><p>参加コード: <strong>"+g.joinCode+"</strong></p><table><tr><th>順位</th><th>メンバー</th><th>XP</th><th>進捗</th></tr>"+rows+"</table>";
+   box.appendChild(div);
+ });
+}
+function loadGroups(){
+ if(currentUser&&db){
+   db.collection("codeRoomGroups").where("memberUids","array-contains",currentUser.uid).get().then(function(snap){var gs=[];snap.forEach(function(d){gs.push(d.data());});renderGroups(gs.length?gs:loadLocalGroups());}).catch(function(){renderGroups(loadLocalGroups());});
+ } else renderGroups(loadLocalGroups());
+}
+function myMember(){return {uid:currentUser?currentUser.uid:"local",name:currentUser?(currentUser.displayName||currentUser.email||"自分"):"自分",friendCode:friendCode||"--------",xp:progress.xp,doneCount:progress.done.length};}
+$("createGroupBtn").addEventListener("click",function(){
+ if(!currentUser){setMsg($("groupMsg"),"グループ作成にはログインが必要です。",false);return;}
+ var name=$("groupName").value.trim();if(!name){setMsg($("groupMsg"),"グループ名を入力してください。",false);return;}
+ var invites=$("inviteCodes").value.split(",").map(function(s){return s.trim();}).filter(Boolean);
+ var members=[myMember()];invites.forEach(function(c){members.push({uid:"invited-"+c,name:"招待中（"+c+"）",friendCode:c,xp:0,doneCount:0});});
+ var g={name:name,joinCode:genCode(6),ownerUid:currentUser.uid,members:members,memberUids:[currentUser.uid],createdAt:new Date().toISOString()};
+ function saveLocalFallback(){
+   var gs=loadLocalGroups();gs.push(g);try{localStorage.setItem("coderoom_groups_v1",JSON.stringify(gs));}catch(e){}
+   renderGroups(gs);setMsg($("groupMsg"),"グループ「"+name+"」を作成し、この端末に保存しました。みんなで共有するにはFirestoreルールの追加が必要です（下の管理者向け案内をご覧ください）。参加コード: "+g.joinCode,true);
+ }
+ if(db){db.collection("codeRoomGroups").add(g).then(function(){setMsg($("groupMsg"),"グループ「"+name+"」を作成しました。参加コード: "+g.joinCode,true);loadGroups();}).catch(function(){saveLocalFallback();});}
+ else saveLocalFallback();
+});
+$("joinGroupBtn").addEventListener("click",function(){
+ if(!currentUser){setMsg($("groupMsg"),"グループ参加にはログインが必要です。",false);return;}
+ var code=$("joinCodeInput").value.trim().toUpperCase();if(!code){setMsg($("groupMsg"),"参加コードを入力してください。",false);return;}
+ var gs=loadLocalGroups();var found=gs.find(function(g){return g.joinCode===code;});
+ function joinLocal(){
+   if(!found){setMsg($("groupMsg"),"その参加コードのグループが、この端末では見つかりませんでした。共有にはFirestoreルールの追加が必要です。",false);return;}
+   if(!found.members.some(function(m){return m.uid===currentUser.uid;})){found.members.push(myMember());found.memberUids=found.memberUids||[];found.memberUids.push(currentUser.uid);}
+   try{localStorage.setItem("coderoom_groups_v1",JSON.stringify(gs));}catch(e){}
+   renderGroups(gs);setMsg($("groupMsg"),"グループ「"+found.name+"」に参加しました（この端末に保存）。",true);
+ }
+ if(db){db.collection("codeRoomGroups").where("joinCode","==",code).limit(1).get().then(function(snap){if(snap.empty){joinLocal();return;}var d=snap.docs[0];var g=d.data();var ms=g.members||[];if(!ms.some(function(m){return m.uid===currentUser.uid;})){ms.push(myMember());}d.ref.update({members:ms,memberUids:firebase.firestore.FieldValue.arrayUnion(currentUser.uid)}).then(function(){setMsg($("groupMsg"),"グループに参加しました。",true);loadGroups();}).catch(function(){joinLocal();});}).catch(function(){joinLocal();});}
+ else joinLocal();
+});
+renderMap();loadGroups();
+</script>
+</body>
+</html>
