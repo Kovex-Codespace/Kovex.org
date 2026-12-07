@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 <link rel="manifest" href="music-manifest.webmanifest" />
-<title>音楽プレイヤー powered by Kovex — v1.1.3</title>
+<title>音楽プレイヤー powered by Kovex — v1.2.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -98,20 +98,31 @@ input[type=range]{accent-color:var(--accent);width:100%}
 footer{padding:24px 0 10px;color:var(--muted);font-size:12px;line-height:1.8;text-align:center}
 .hidden{display:none!important}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:132px;z-index:60;background:var(--text);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.status{font-size:13px;line-height:1.7;margin:10px 0 0;min-height:1em}
+.status.err{color:var(--accent);font-weight:700}
+.status.ok{color:var(--teal);font-weight:700}
+.acct-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:860px){.acct-grid{grid-template-columns:1fr}}
+.usage-bar{height:8px;background:var(--surface2);border-radius:999px;overflow:hidden;margin:8px 0}
+.usage-bar i{display:block;height:100%;background:var(--teal)}
+.share-item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.share-item:last-child{border-bottom:none}
+.share-item .smain{flex:1;min-width:0}.share-item .smain b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.share-item .smain span{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
 <div class="logo"><div class="logo-mark">K<span>X</span></div><div><b>KOVEX MUSIC</b><small>POWERED BY KOVEX.ORG</small></div></div>
-<div class="pills"><span class="pill" id="netPill">● 確認中</span><span class="pill">v1.1.3</span><button class="btn btn-sm btn-accent hidden" id="installBtn">＋ インストール</button></div>
+<div class="pills"><span class="pill" id="netPill">● 確認中</span><button class="pill" id="acctPill" style="cursor:pointer" title="アカウント・共有を開く">👤 未ログイン</button><span class="pill">v1.2.0</span><button class="btn btn-sm btn-accent hidden" id="installBtn">＋ インストール</button></div>
 </div></header>
 
 <main class="wrap">
 <section class="hero">
 <div>
-<div class="kicker">Kovex Music Player — v1.1.3 / PWA</div>
+<div class="kicker">Kovex Music Player — v1.2.0 / PWA</div>
 <h1>自分の音楽を、<br>自分で<em>編集して</em><br>聴く。</h1>
-<p>音楽ファイルをアップロードして、その場でカット編集。アルバムを作って連続再生。すべてブラウザの中で完結し、ファイルはサーバーへ送信されません。一度読み込めばオフラインでも再生できます。</p>
+<p>音楽ファイルをアップロードして、その場でカット編集。アルバムを作って連続再生。ライブラリの曲はこの端末の中に保存され、一度読み込めばオフラインでも再生できます。Kovex IDでログインすれば、曲を一時的に共有して別の端末へ受け渡すこともできます。</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px">
 <button class="btn btn-accent" onclick="document.getElementById('fileInput').click()">♪ 音楽を追加する</button>
 <button class="btn" onclick="switchTab('albums')">アルバムを作る</button>
@@ -124,9 +135,9 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:12px;line-height:1.8;tex
 <div class="stat"><strong id="statTracks">0</strong><span>TRACKS ・ トラック</span></div>
 <div class="stat"><strong id="statAlbums">0</strong><span>ALBUMS ・ アルバム</span></div>
 <div class="stat"><strong id="statSize">0 MB</strong><span>LIBRARY SIZE</span></div>
-<div class="stat"><strong style="color:var(--teal)">100%</strong><span>ブラウザ内完結</span></div>
+<div class="stat"><strong style="color:var(--teal)">3h</strong><span>アカウント共有・一時置き場</span></div>
 </div>
-<div class="notice"><b style="color:var(--text)">🔒 プライバシー：</b> アップロードした音楽・カバー画像は外部サーバーへ送信されません。この端末の IndexedDB にのみ保存され、再読み込み後・オフラインでも再生できます。localStorage に音声データは入れていません。</div>
+<div class="notice"><b style="color:var(--text)">🔒 プライバシー：</b> 通常の音楽・カバー画像は外部サーバーへ送信されず、この端末の IndexedDB にのみ保存されます（再読み込み後・オフラインでも再生可能）。クラウドへ送られるのは、「アカウント・共有」で自分でアップロードした曲だけです（3時間で自動削除される一時置き場）。</div>
 </div>
 </section>
 
@@ -145,6 +156,7 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:12px;line-height:1.8;tex
 <button class="tab active" data-tab="library" onclick="switchTab('library')">ライブラリ</button>
 <button class="tab" data-tab="albums" onclick="switchTab('albums')">アルバム</button>
 <button class="tab" data-tab="editor" onclick="switchTab('editor')">✂ カット編集</button>
+<button class="tab" data-tab="account" onclick="switchTab('account')">アカウント・共有</button>
 <button class="tab" data-tab="about" onclick="switchTab('about')">使い方・PWA</button>
 </div>
 
@@ -216,17 +228,68 @@ footer{padding:24px 0 10px;color:var(--muted);font-size:12px;line-height:1.8;tex
 </div>
 </section>
 
+<!-- ACCOUNT -->
+<section id="view-account" class="hidden">
+<div class="acct-grid">
+<div class="card">
+<h3 style="margin:0 0 4px">👤 Kovex ID — ログイン / 新規登録</h3>
+<p style="margin:0 0 12px;color:var(--muted);font-size:13px;line-height:1.8">Kovex IDは Kovex公式サイト・G-HUB・language room・Code Room と共通のアカウントです。すでに持っているアカウントがそのまま使えます。<b style="color:var(--text)">ログインしなくても、アップロード・再生・カット編集・アルバムなどローカル機能は今までどおり全部使えます。</b>ログインは「アカウント共有」を使うときだけ必要です。</p>
+<div id="kxLoggedOut">
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<button class="btn" id="kxGoogleBtn">Googleでログイン</button>
+<button class="btn" id="kxGithubBtn">GitHubでログイン</button>
+</div>
+<div class="form-grid" style="margin-top:14px">
+<div class="field"><label>メールアドレス</label><input id="kxEmail" type="email" autocomplete="email" placeholder="you@example.com"></div>
+<div class="field"><label>パスワード</label><input id="kxPassword" type="password" autocomplete="current-password" placeholder="6文字以上"></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+<button class="btn btn-accent" id="kxEmailLoginBtn">メールでログイン</button>
+<button class="btn" id="kxEmailSignupBtn">新規登録</button>
+<button class="btn btn-ghost" id="kxResetBtn">パスワードを忘れた方</button>
+</div>
+<p style="font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 0">メールで新規登録すると確認メールが届きます。メール内のリンクで認証を完了してからログインしてください（未認証のままではログインできません）。</p>
+</div>
+<div id="kxLoggedIn" class="hidden">
+<p style="margin:0 0 4px"><b id="kxHello">ログイン中</b> さん <span class="pill" style="font-size:11px">Kovex ID ログイン中</span></p>
+<p style="font-size:12px;color:var(--muted);line-height:1.8;margin:0">メール：<span id="kxEmailView">-</span><br>UID：<span id="kxUid" style="word-break:break-all">-</span></p>
+<div style="margin-top:10px"><button class="btn" id="kxLogoutBtn">ログアウト</button></div>
+</div>
+<p class="status" id="kxMsg" role="status"></p>
+</div>
+
+<div class="card">
+<h3 style="margin:0 0 4px">☁ アカウント共有（一時置き場）</h3>
+<div class="notice" style="margin:0 0 12px"><b style="color:var(--accent)">⚠ 共有は一時的な置き場です。</b> アップロードした曲は<b style="color:var(--text)">3時間後にクラウド上から自動で削除</b>されます。<b style="color:var(--text)">3時間以内に、同じアカウントで他の端末にログインし、この画面からダウンロードしてください。</b>制限：1アカウントあたり1日のアップロード合計は20MBまでです（途中で削除しても当日の使用量は戻りません）。</div>
+<div id="shareNeedLogin"><p style="color:var(--muted);font-size:13px;line-height:1.8;margin:0">共有を使うには、Kovex ID でログインしてください。ログインすると、ライブラリの各曲に付いた「☁」ボタンから共有へアップロードでき、ここに共有一覧が表示されます。</p></div>
+<div id="shareMain" class="hidden">
+<p style="font-size:13px;margin:0"><b>今日のアップロード使用量</b>：<span id="shareUsageText">—</span></p>
+<div class="usage-bar"><i id="shareUsageBar" style="width:0%"></i></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px"><button class="btn btn-sm" id="shareRefreshBtn">↻ 共有一覧を更新</button></div>
+<p class="status" id="shareMsg" role="status"></p>
+<div id="shareErrorBox" class="hidden" style="border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface));border-radius:12px;padding:12px 14px;margin:10px 0">
+<b style="color:var(--accent)">⚠ 共有でエラーが発生しました</b>
+<p id="shareErrorDetail" style="font-size:12.5px;line-height:1.7;margin:8px 0 0;white-space:pre-wrap;word-break:break-word"></p>
+<p style="font-size:12px;color:var(--muted);line-height:1.7;margin:8px 0 0">Firebase Storage／Firestore のルール未設定などが原因の場合があります。ローカルの曲・再生には影響ありません。</p>
+</div>
+<div id="shareList"></div>
+<p style="font-size:12px;color:var(--muted);line-height:1.7;margin:10px 0 0">アップロードは、ライブラリの曲ごとの「☁」ボタンから行います。ダウンロードすると、その端末のローカルライブラリに通常の曲として取り込まれます（ダウンロード後も、期限までは共有に残ります）。</p>
+</div>
+</div>
+</div>
+</section>
+
 <!-- ABOUT -->
 <section id="view-about" class="hidden">
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="aboutGrid">
 <div class="card"><h3 style="margin-top:0">📱 PWAとして使う</h3><p style="line-height:1.9;color:var(--muted);font-size:14px">このページは PWA 対応です。<br>• <b style="color:var(--text)">Android / PC（Chrome・Edge）：</b>「インストール」ボタン、またはブラウザメニュー →「アプリをインストール」<br>• <b style="color:var(--text)">iPhone（Safari）：</b>共有ボタン →「ホーム画面に追加」<br>インストール後は standalone で起動し、Service Worker のキャッシュによりオフラインでもアプリが開きます。音楽自体は IndexedDB に保存されるため、オフライン再生できます。</p><button class="btn btn-accent" id="installBtn2">インストール案内を表示</button><p id="swStatus" style="font-size:12px;color:var(--muted)"></p><p id="persistStatus" style="font-size:12px;color:var(--muted)">ストレージ永続化：確認中…</p></div>
-<div class="card"><h3 style="margin-top:0">🎧 プレイヤー機能 v1.1.3</h3><ul style="line-height:2;color:var(--muted);font-size:14px;padding-left:18px;margin:0"><li>v1.1.3修正：曲データの保存形式を ArrayBuffer 方式へ変更しました（iOSのPWAで、再起動後に Blob のまま保存したデータが読めなくなる不具合への根本対策）。旧形式で保存された曲は読み込み時に自動で新形式へ移行します。1曲だけ読み込めない場合も、他の曲はそのまま表示・再生できます</li><li>v1.1.2修正：イコライザーを廃止し、再生は audio 要素が保存データから直接行う方式に統一しました</li><li>再生 / 一時停止・シーク・前 / 次トラック</li><li>音量調整・リピート（なし / 全曲 / 1曲）・シャッフル</li><li>キュー：アルバム単位・ライブラリ全体の連続再生</li><li>Media Session API：ロック画面・イヤホン操作対応</li><li>波形カット編集 → WAV保存＆ダウンロード</li><li>アルバム作成・カバー画像・所属付け替え</li><li>新機能① スリープタイマー（フェードアウト付き）</li><li>新機能② A-Bリピート</li><li>新機能③ ♥ お気に入り＆スマートリスト（最近再生した曲 / よく聴く曲）</li><li>新機能④ バックアップ書き出し・復元（音声入りJSON）</li></ul></div>
+<div class="card"><h3 style="margin-top:0">🎧 プレイヤー機能 v1.2.0</h3><ul style="line-height:2;color:var(--muted);font-size:14px;padding-left:18px;margin:0"><li>v1.2.0新機能：Kovex IDログイン（Google／GitHub／メール）とアカウント共有。共有は一時置き場で、1日20MBまで・アップロードから3時間で自動削除。同じアカウントで別端末にログインし、期限内にダウンロードするとその端末のライブラリへ取り込めます。ログインしなくてもローカル機能は全部使えます</li><li>v1.1.3修正：曲データの保存形式を ArrayBuffer 方式へ変更しました（iOSのPWAで、再起動後に Blob のまま保存したデータが読めなくなる不具合への根本対策）。旧形式で保存された曲は読み込み時に自動で新形式へ移行します。1曲だけ読み込めない場合も、他の曲はそのまま表示・再生できます</li><li>v1.1.2修正：イコライザーを廃止し、再生は audio 要素が保存データから直接行う方式に統一しました</li><li>再生 / 一時停止・シーク・前 / 次トラック</li><li>音量調整・リピート（なし / 全曲 / 1曲）・シャッフル</li><li>キュー：アルバム単位・ライブラリ全体の連続再生</li><li>Media Session API：ロック画面・イヤホン操作対応</li><li>波形カット編集 → WAV保存＆ダウンロード</li><li>アルバム作成・カバー画像・所属付け替え</li><li>新機能① スリープタイマー（フェードアウト付き）</li><li>新機能② A-Bリピート</li><li>新機能③ ♥ お気に入り＆スマートリスト（最近再生した曲 / よく聴く曲）</li><li>新機能④ バックアップ書き出し・復元（音声入りJSON）</li></ul></div>
 </div>
 <style>@media(max-width:700px){#aboutGrid{grid-template-columns:1fr!important}}</style>
 </section>
 
 <div class="notice">💡 <b style="color:var(--text)">ヒント：</b> トラックの「アルバム」プルダウンで所属をいつでも付け替えできます。アルバムカードの「▶ このアルバムを再生」で、そのアルバムだけをキューに入れて連続再生します。カット編集は元ファイルを残したまま、新しいトラックとして保存されます。<br>💾 <b style="color:var(--text)">バックアップ：</b> ライブラリの「⬇ バックアップ」で全曲・アルバム・お気に入りなどを1つのJSONファイルに書き出せます（音声データも含まれます）。別のブラウザ／端末では「⬆ 復元」から読み込むと、既存ライブラリへ追加される形で復元されます（元のデータは消えません）。曲数が多い・ファイルが大きい場合は、書き出し／読み込みに時間がかかることがあります。</div>
-<footer>KOVEX MUSIC v1.1.3 — powered by Kovex.org ・ 作る。遊ぶ。届ける。ぜんぶ、ひとつの場所へ。<br>音楽ファイルはサーバーへ送信されず、すべてお使いのブラウザ内で処理・保存されます。</footer>
+<footer>KOVEX MUSIC v1.2.0 — powered by Kovex.org ・ 作る。遊ぶ。届ける。ぜんぶ、ひとつの場所へ。<br>ライブラリの音楽はお使いのブラウザ内に保存されます。アカウント共有でアップロードした曲だけが一時的にクラウドへ送られます（3時間で自動削除）。</footer>
 </main>
 
 <!-- PLAYER -->
@@ -356,11 +419,12 @@ function filteredTracks(){var q=($("#searchInput").value||"").toLowerCase();var 
 var smart=$("#smartSelect").value;if(smart==="fav")list=list.filter(function(t){return t.favorite});if(smart==="recent"){list=list.filter(function(t){return t.lastPlayedAt});list.sort(function(a,b){return b.lastPlayedAt-a.lastPlayedAt})}if(smart==="most"){list=list.filter(function(t){return (t.playCount||0)>0});list.sort(function(a,b){return (b.playCount||0)-(a.playCount||0)})}return list}
 function renderTracks(){var list=filteredTracks();var el=$("#trackList");if(!list.length){el.innerHTML='<div class="empty">🎵 まだトラックがありません<br>上のアップロードエリアから音楽ファイルを追加してください。<br><span style="font-size:12px">MP3 / WAV / M4A / OGG / FLAC 対応</span></div>';return}
 el.innerHTML=list.map(function(t,i){var alb=albumById(t.albumId);var cover=alb?albumCoverUrl(alb):null;var opts='<option value="">未分類</option>'+albums.map(function(a){return '<option value="'+a.id+'" '+(t.albumId===a.id?"selected":"")+'>'+esc(a.name)+'</option>'}).join("");
-return '<div class="track"><div class="track-num">'+(cover?'<img src="'+cover+'" alt="">':(i+1))+'</div><div class="track-main"><b>'+(currentId===t.id?"▶ ":"")+esc(t.title)+'</b><span>'+esc(t.artist||"Unknown Artist")+(alb?" ・ "+esc(alb.name):"")+" ・ "+fmt(t.duration)+" ・ "+(trackSize(t)/1048576).toFixed(1)+" MB"+(t.playCount?" ・ ▶ "+t.playCount+"回":"")+(t.lastPlayedAt?" ・ 最終再生 "+new Date(t.lastPlayedAt).toLocaleDateString("ja-JP"):"")+'</span>'+(t._broken?'<div style="color:var(--accent);font-weight:700;font-size:12px;margin-top:4px;line-height:1.6">⚠ この曲のデータは読み込めませんでした（保存データが壊れている可能性があります）。バックアップをお持ちの場合は「⬆ 復元」から読み込めます。</div>':"")+'<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select data-assign="'+t.id+'" style="padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px">'+opts+'</select><button class="btn btn-sm" data-rename="'+t.id+'">名前変更</button></div></div><div class="track-actions"><button class="icon-btn'+(t.favorite?" faved":"")+'" data-fav="'+t.id+'" title="お気に入り">♥</button><button class="icon-btn play" data-play="'+t.id+'" title="再生"'+(t._broken?' disabled style="opacity:.35"':"")+'>▶</button><button class="icon-btn" data-trim="'+t.id+'" title="カット編集">✂</button><button class="icon-btn" data-dl="'+t.id+'" title="ダウンロード">⬇</button><button class="icon-btn" data-del="'+t.id+'" title="削除">🗑</button></div></div>'}).join("");
+return '<div class="track"><div class="track-num">'+(cover?'<img src="'+cover+'" alt="">':(i+1))+'</div><div class="track-main"><b>'+(currentId===t.id?"▶ ":"")+esc(t.title)+'</b><span>'+esc(t.artist||"Unknown Artist")+(alb?" ・ "+esc(alb.name):"")+" ・ "+fmt(t.duration)+" ・ "+(trackSize(t)/1048576).toFixed(1)+" MB"+(t.playCount?" ・ ▶ "+t.playCount+"回":"")+(t.lastPlayedAt?" ・ 最終再生 "+new Date(t.lastPlayedAt).toLocaleDateString("ja-JP"):"")+'</span>'+(t._broken?'<div style="color:var(--accent);font-weight:700;font-size:12px;margin-top:4px;line-height:1.6">⚠ この曲のデータは読み込めませんでした（保存データが壊れている可能性があります）。バックアップをお持ちの場合は「⬆ 復元」から読み込めます。</div>':"")+'<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><select data-assign="'+t.id+'" style="padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:12px">'+opts+'</select><button class="btn btn-sm" data-rename="'+t.id+'">名前変更</button></div></div><div class="track-actions"><button class="icon-btn'+(t.favorite?" faved":"")+'" data-fav="'+t.id+'" title="お気に入り">♥</button><button class="icon-btn play" data-play="'+t.id+'" title="再生"'+(t._broken?' disabled style="opacity:.35"':"")+'>▶</button><button class="icon-btn" data-trim="'+t.id+'" title="カット編集">✂</button><button class="icon-btn" data-dl="'+t.id+'" title="ダウンロード">⬇</button><button class="icon-btn" data-share="'+t.id+'" title="共有にアップロード"'+(t._broken?' disabled style="opacity:.35"':"")+'>☁</button><button class="icon-btn" data-del="'+t.id+'" title="削除">🗑</button></div></div>'}).join("");
 el.querySelectorAll("[data-play]").forEach(function(b){b.onclick=function(){playQueue(list.map(function(x){return x.id}),b.dataset.play)}});
 el.querySelectorAll("[data-fav]").forEach(function(b){b.onclick=async function(){var t=trackById(b.dataset.fav);if(!t)return;t.favorite=!t.favorite;await idbPut("tracks",t);toast(t.favorite?"♥ お気に入りに追加しました":"お気に入りを解除しました");renderTracks()}});
 el.querySelectorAll("[data-trim]").forEach(function(b){b.onclick=function(){switchTab("editor");$("#editorTrackSelect").value=b.dataset.trim;loadEditorTrack()}});
 el.querySelectorAll("[data-dl]").forEach(function(b){b.onclick=function(){downloadTrack(trackById(b.dataset.dl))}});
+el.querySelectorAll("[data-share]").forEach(function(b){b.onclick=function(){if(window.kxShareTrack)window.kxShareTrack(b.dataset.share);else toast("アカウント機能の読み込み中です。少し待ってからお試しください")}});
 el.querySelectorAll("[data-del]").forEach(function(b){b.onclick=function(){var id=b.dataset.del;showModal({title:"トラックを削除",msg:"このトラックを削除しますか？",okLabel:"削除する",onOk:async function(){await idbDel("tracks",id);toast("削除しました");refresh()}})}});
 el.querySelectorAll("[data-rename]").forEach(function(b){b.onclick=function(){var t=trackById(b.dataset.rename);showModal({title:"名前変更",msg:"トラック名とアーティスト名を編集します。",fields:'<div class="field" style="margin-bottom:8px"><label>トラック名</label><input id="rnTitle" value="'+esc(t.title)+'"></div><div class="field"><label>アーティスト名</label><input id="rnArtist" value="'+esc(t.artist||"")+'"></div>',okLabel:"保存",onOk:async function(){var n=document.getElementById("rnTitle").value;var ar=document.getElementById("rnArtist").value;if(n&&n.trim()){t.title=n.trim();t.artist=ar.trim();await idbPut("tracks",t);refresh()}}})}});
 el.querySelectorAll("[data-assign]").forEach(function(s){s.onchange=async function(){var t=trackById(s.dataset.assign);t.albumId=s.value||null;await idbPut("tracks",t);toast("アルバムを変更しました");refresh()}});
@@ -420,7 +484,7 @@ $("#progressBar").onclick=function(e){if(!audio.duration)return;var r=this.getBo
 function downloadTrack(t){if(!t)return;var a=document.createElement("a");a.href=trackUrl(t);a.download=t.title+(t.mime&&t.mime.includes("wav")?".wav":t.mime&&t.mime.includes("mpeg")?".mp3":".audio");a.click()}
 
 /* ========== Tabs / Search ========== */
-function switchTab(name){$$(".tab").forEach(function(b){b.classList.toggle("active",b.dataset.tab===name)});["library","albums","editor","about"].forEach(function(v){$("#view-"+v).classList.toggle("hidden",v!==name)})}
+function switchTab(name){$$(".tab").forEach(function(b){b.classList.toggle("active",b.dataset.tab===name)});["library","albums","editor","account","about"].forEach(function(v){$("#view-"+v).classList.toggle("hidden",v!==name)})}
 window.switchTab=switchTab;
 $("#searchInput").addEventListener("input",renderTracks);$("#filterAlbum").addEventListener("change",renderTracks);$("#sortSelect").addEventListener("change",renderTracks);$("#smartSelect").addEventListener("change",renderTracks);
 
@@ -502,6 +566,72 @@ try{updateAbLabel()}catch(e){}
 // ストレージ永続化：使える環境では起動時に永続化を要求し、状態を「使い方・PWA」タブに表示する（ブラウザにデータを消されにくくするため）
 try{if(navigator.storage){var updPersist=function(){if(!navigator.storage.persisted)return;navigator.storage.persisted().then(function(p){var el=document.getElementById("persistStatus");if(!el)return;var txt="ストレージ永続化："+(p?"有効（ブラウザからデータが消されにくい状態です）":"未許可（ブラウザの判断でデータが消える場合があります）");if(navigator.storage.estimate)navigator.storage.estimate().then(function(es){if(es&&es.usage!=null)el.textContent=txt+" ・ 使用量 約"+(es.usage/1048576).toFixed(1)+" MB"+(es.quota?" / 上限 約"+Math.round(es.quota/1048576)+" MB":"")}).catch(function(){el.textContent=txt});else el.textContent=txt}).catch(function(){})};if(navigator.storage.persist)navigator.storage.persist().then(updPersist).catch(updPersist);else updPersist()}}catch(e){}
 openDB().then(function(){refresh()}).catch(function(e){showLoadError(e,"データベースを開く処理");toast("データベースを開けませんでした")});
+</script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+<script>
+/* ========== v1.2.0 Kovex ID ログイン & アカウント共有（一時置き場） ==========
+   ローカル機能とは完全に独立したモジュール。ここで例外・通信エラーが起きても、
+   ライブラリの読み込み・再生には一切影響しない。 */
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var LIMIT=20*1024*1024,TTL=3*60*60*1000;
+var kxUser=null,kxShares=[],kxUsageBytes=0;
+var signupInProgress=false,lastVerifyResend={uid:"",at:0};
+function todayStr(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function fmtMB(b){return ((b||0)/1048576).toFixed(1)+" MB"}
+function tsToMs(v){if(!v)return 0;if(typeof v==="number")return v;if(typeof v.toMillis==="function")return v.toMillis();if(typeof v.toDate==="function")return v.toDate().getTime();if(v.seconds)return v.seconds*1000;return 0}
+function fmtRemain(ms){if(ms<=0)return "期限切れ";var m=Math.ceil(ms/60000);var h=Math.floor(m/60);var mm=m%60;if(h>0)return "残り "+h+"時間"+(mm?(" "+mm+"分"):"");return "残り "+m+"分"}
+function setKxMsg(t,ok,err){var el=$("kxMsg");if(!el)return;el.textContent=t||"";el.className="status"+(ok?" ok":err?" err":"")}
+function setShareMsg(t,ok,err){var el=$("shareMsg");if(!el)return;el.textContent=t||"";el.className="status"+(ok?" ok":err?" err":"")}
+function showShareError(e,context){var box=$("shareErrorBox"),det=$("shareErrorDetail");if(det)det.textContent=(context?context+"でエラーが発生しました。\n":"")+"エラー名："+((e&&e.name)||"Error")+"\nコード："+((e&&e.code)||"—")+"\nメッセージ："+((e&&e.message)||String(e||""));if(box)box.classList.remove("hidden")}
+function clearShareError(){var box=$("shareErrorBox");if(box)box.classList.add("hidden")}
+function usageFromData(d){if(!d||!d.musicShareUsage)return 0;var u=d.musicShareUsage;return (u.date===todayStr()&&typeof u.bytes==="number")?u.bytes:0}
+window.kxShareTrack=function(){switchTab("account");setKxMsg("アカウント機能の読み込み中です。少し待ってからお試しください。",false,true)};
+var pill0=$("acctPill");if(pill0)pill0.addEventListener("click",function(){switchTab("account")});
+if(typeof firebase==="undefined"){setKxMsg("ログイン機能（Firebase）の読み込みに失敗しました。通信環境をご確認のうえ、ページを再読み込みしてください。ローカル機能はそのまま使えます。",false,true);if(pill0)pill0.textContent="👤 ログイン不可";return}
+/* Kovex ID（Firebase / プロジェクト: kovex-spaces）— Code Room・language room・公式サイトと共通の公開用設定 */
+var firebaseConfig={apiKey:"AIzaSyCdUPu2Umr0sTSeeHIjsELh4WrvoU2r-GM",authDomain:"kovex-spaces.firebaseapp.com",projectId:"kovex-spaces",storageBucket:"kovex-spaces.firebasestorage.app",messagingSenderId:"132736286400",appId:"1:132736286400:web:f35f58c7e67a2e96337725",measurementId:"G-9MBXNDR91Z"};
+var auth,db,storage;
+try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();storage=firebase.storage();auth.languageCode="ja"}
+catch(e){setKxMsg("ログイン機能の初期化に失敗しました。ローカル機能はそのまま使えます。",false,true);return}
+function errText(e,base){var map={"auth/unauthorized-domain":"このページのドメインがFirebaseの「承認済みドメイン」に未登録のため、ログインできません。Firebaseコンソール（Authentication ＞ 設定 ＞ 承認済みドメイン）に、このページのドメインを追加してください。","auth/popup-closed-by-user":"ログイン画面が閉じられました。もう一度お試しください。","auth/popup-blocked":"ポップアップがブロックされました。ブラウザのポップアップ許可を有効にしてください。","auth/cancelled-popup-request":"ログイン画面が閉じられました。もう一度お試しください。","auth/account-exists-with-different-credential":"そのメールアドレスは、すでに別の方法（Google／メールなど）で登録されています。先に元の方法でログインしてください。","auth/operation-not-allowed":"そのログイン方法はFirebase側で有効になっていません。","auth/invalid-email":"メールアドレスの形式が正しくありません。","auth/missing-password":"パスワードを入力してください。","auth/weak-password":"パスワードは6文字以上にしてください。","auth/email-already-in-use":"このメールアドレスは登録済みです。「メールでログイン」をお試しください。","auth/invalid-credential":"メールアドレスかパスワードが違います。","auth/user-not-found":"このメールアドレスのアカウントが見つかりません。「新規登録」をお試しください。","auth/wrong-password":"パスワードが違います。","auth/too-many-requests":"試行回数が多すぎます。しばらく待ってからお試しください。","auth/network-request-failed":"通信に失敗しました。接続をご確認ください。"};if(e&&map[e.code])return map[e.code];return base+((e&&e.code)?"（"+e.code+"）":"")+((e&&e.message)?"："+e.message:"")}
+function popupLogin(provider,label){setKxMsg(label+"のログイン画面を開いています…");auth.signInWithPopup(provider).catch(function(e){setKxMsg(errText(e,label+"ログインができませんでした。"),false,true)})}
+$("kxGoogleBtn").addEventListener("click",function(){popupLogin(new firebase.auth.GoogleAuthProvider(),"Google")});
+$("kxGithubBtn").addEventListener("click",function(){popupLogin(new firebase.auth.GithubAuthProvider(),"GitHub")});
+function emailValues(){return{email:$("kxEmail").value.trim(),password:$("kxPassword").value}}
+function isPasswordUser(user){if(!user||!user.providerData)return false;for(var i=0;i<user.providerData.length;i++){if(user.providerData[i]&&user.providerData[i].providerId==="password")return true}return false}
+function needsVerification(user){return !!user&&!user.emailVerified&&isPasswordUser(user)}
+function blockUnverified(user,resend){var finish=function(note){auth.signOut().catch(function(){});setKxMsg("メールアドレス認証が必要です。"+note+"メール内のリンクをクリックして認証を完了してから、再度ログインしてください。",false,true)};var now=Date.now();if(resend&&user&&(lastVerifyResend.uid!==user.uid||now-lastVerifyResend.at>60000)){lastVerifyResend={uid:user.uid,at:now};user.sendEmailVerification().then(function(){finish("確認メールをお送りしました。")},function(){finish("確認メールの送信に失敗しました。しばらく待ってから、再度ログインしてお試しください。")})}else{finish("確認メールは先ほどお送りしています。")}}
+$("kxEmailLoginBtn").addEventListener("click",function(){var v=emailValues();if(!v.email||!v.password){setKxMsg("メールアドレスとパスワードを入力してください。",false,true);return}setKxMsg("ログインしています…");auth.signInWithEmailAndPassword(v.email,v.password).then(function(cred){if(needsVerification(cred.user))blockUnverified(cred.user,true)}).catch(function(e){setKxMsg(errText(e,"ログインできませんでした。"),false,true)})});
+$("kxEmailSignupBtn").addEventListener("click",function(){var v=emailValues();if(!v.email||!v.password){setKxMsg("メールアドレスとパスワードを入力してください。",false,true);return}setKxMsg("アカウントを作成しています…");signupInProgress=true;auth.createUserWithEmailAndPassword(v.email,v.password).then(function(cred){var user=cred.user;var sendP=(user&&!user.emailVerified)?user.sendEmailVerification().then(function(){return true},function(){return false}):Promise.resolve(true);return sendP.then(function(sent){return auth.signOut().catch(function(){}).then(function(){signupInProgress=false;if(sent){setKxMsg("アカウントを作成し、確認メールを送りました。メール内のリンクをクリックしてメールアドレス認証を完了してから、ログインしてください。",true)}else{setKxMsg("アカウントは作成しましたが、確認メールの送信に失敗しました。「メールでログイン」を押すと確認メールを再送しますので、そちらから認証を完了してください。",false,true)}})})}).catch(function(e){signupInProgress=false;setKxMsg(errText(e,"登録できませんでした。"),false,true)})});
+$("kxResetBtn").addEventListener("click",function(){var v=emailValues();if(!v.email){setKxMsg("パスワード再設定には、まずメールアドレスを入力してください。",false,true);return}auth.sendPasswordResetEmail(v.email).then(function(){setKxMsg("パスワード再設定のメールを送りました。受信箱をご確認ください。",true)}).catch(function(e){setKxMsg(errText(e,"再設定メールを送れませんでした。"),false,true)})});
+$("kxPassword").addEventListener("keydown",function(e){if(e.key==="Enter")$("kxEmailLoginBtn").click()});
+$("kxLogoutBtn").addEventListener("click",function(){auth.signOut()});
+function loadOrCreateProfile(user){var ref=db.collection("users").doc(user.uid);return ref.get().then(function(snap){if(snap.exists)return snap.data();var data={displayName:user.displayName||"",photoURL:user.photoURL||"",email:user.email||"",bio:"",role:"user",createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};return ref.set(data).then(function(){return data})})}
+/* ---------- 共有UI ---------- */
+function renderShareUI(){var need=$("shareNeedLogin"),main=$("shareMain");if(!kxUser){if(need)need.classList.remove("hidden");if(main)main.classList.add("hidden");return}if(need)need.classList.add("hidden");if(main)main.classList.remove("hidden");var remain=Math.max(0,LIMIT-kxUsageBytes);var ut=$("shareUsageText");if(ut)ut.textContent=fmtMB(kxUsageBytes)+" / 20.0 MB（残り "+fmtMB(remain)+"）";var bar=$("shareUsageBar");if(bar)bar.style.width=Math.min(100,kxUsageBytes/LIMIT*100)+"%";renderShareList()}
+function renderShareList(){var el=$("shareList");if(!el)return;if(!kxUser){el.innerHTML="";return}if(!kxShares.length){el.innerHTML='<div class="empty" style="padding:20px 10px">☁ 共有中の曲はまだありません<br><span style="font-size:12px">ライブラリの曲の「☁」ボタンからアップロードできます。</span></div>';return}var now=Date.now();el.innerHTML=kxShares.map(function(s){return '<div class="share-item"><div class="smain"><b>'+esc(s.title||"無題")+'</b><span>'+esc(s.artist||"Unknown Artist")+" ・ "+fmtMB(s.size||0)+" ・ "+(s.createdMs?new Date(s.createdMs).toLocaleString("ja-JP"):"")+' ・ <b style="color:var(--accent)">'+fmtRemain((s.expiresMs||0)-now)+"</b></span></div><div style='display:flex;gap:6px;flex-wrap:wrap'><button class='btn btn-sm btn-teal' data-sdl='"+s.id+"'>⬇ ダウンロード</button><button class='btn btn-sm' data-sdel='"+s.id+"'>削除</button></div></div>"}).join("");el.querySelectorAll("[data-sdl]").forEach(function(b){b.onclick=function(){downloadShare(b.dataset.sdl)}});el.querySelectorAll("[data-sdel]").forEach(function(b){b.onclick=function(){confirmDeleteShare(b.dataset.sdel)}})}
+async function deleteShareInternal(s){var firstErr=null;if(s.storagePath){try{await storage.ref(s.storagePath).delete()}catch(e){if(!(e&&e.code==="storage/object-not-found"))firstErr=e}}try{await db.collection("musicShares").doc(s.id).delete()}catch(e){if(!firstErr)firstErr=e}if(firstErr)throw firstErr}
+async function loadShares(){if(!kxUser)return;clearShareError();try{var uSnap=await db.collection("users").doc(kxUser.uid).get();if(uSnap.exists)kxUsageBytes=usageFromData(uSnap.data())}catch(e){}try{var snap=await db.collection("musicShares").where("uid","==",kxUser.uid).get();var docs=[];snap.forEach(function(d){docs.push(d)});var list=[],cleanupErr=null;for(var d of docs){var data=d.data()||{};var item={id:d.id,uid:data.uid,title:data.title||"",artist:data.artist||"",mime:data.mime||"",size:data.size||0,storagePath:data.storagePath||"",createdMs:tsToMs(data.createdAt),expiresMs:tsToMs(data.expiresAt)};if(item.expiresMs&&item.expiresMs<=Date.now()){try{await deleteShareInternal(item)}catch(e){if(!cleanupErr)cleanupErr=e}}else list.push(item)}list.sort(function(a,b){return b.createdMs-a.createdMs});kxShares=list;renderShareUI();if(cleanupErr)showShareError(cleanupErr,"期限切れ共有の削除")}catch(e){showShareError(e,"共有一覧の読み込み");renderShareUI()}}
+$("shareRefreshBtn").addEventListener("click",async function(){if(!kxUser)return;await loadShares();setShareMsg("共有一覧を更新しました。",true)});
+var acctTab=document.querySelector('.tab[data-tab="account"]');if(acctTab)acctTab.addEventListener("click",function(){if(kxUser)loadShares()});
+if(pill0)pill0.addEventListener("click",function(){if(kxUser)loadShares()});
+setInterval(function(){if(!kxUser)return;renderShareList();var now=Date.now();var hasExpired=kxShares.some(function(s){return s.expiresMs&&s.expiresMs<=now});if(hasExpired)loadShares()},60000);
+/* ---------- 共有へのアップロード ---------- */
+async function fetchUsage(){var snap=await db.collection("users").doc(kxUser.uid).get();return snap.exists?usageFromData(snap.data()):0}
+window.kxShareTrack=async function(id){var t=(typeof trackById==="function")?trackById(id):null;if(!t)return;if(!kxUser){switchTab("account");setKxMsg("共有を使うには、まず Kovex ID でログインしてください。",false,true);toast("共有を使うにはログインしてください");return}if(t._broken||(!t.data&&!t.blob)){switchTab("account");showShareError({name:"DataError",message:"この曲のデータは読み込めないため、共有にアップロードできません。"},null);return}var blob=trackBlob(t);if(!blob){switchTab("account");showShareError({name:"DataError",message:"曲データが見つかりませんでした。"},null);return}var size=blob.size||0;var used;try{used=await fetchUsage();kxUsageBytes=used;renderShareUI()}catch(e){switchTab("account");showShareError(e,"今日の使用量の確認");return}var remain=LIMIT-used;if(size>remain){switchTab("account");setShareMsg("「"+t.title+"」は "+fmtMB(size)+" あるため、今日の残量 "+fmtMB(remain)+" を超えてアップロードできません。",false,true);return}showModal({title:"共有にアップロード",msg:"「"+t.title+"」をアカウント共有へアップロードします。\n\n曲のサイズ："+fmtMB(size)+"\n今日の使用量："+fmtMB(used)+" / 20.0 MB（残り "+fmtMB(remain)+"）\n\n⚠ 共有は一時的な置き場です。3時間後に自動で削除されますので、3時間以内に同じアカウントで別端末にログインし、ダウンロードしてください。",okLabel:"アップロードする",onOk:function(){doUploadShare(t,used)}})};
+async function doUploadShare(t,usedAtCheck){clearShareError();switchTab("account");setShareMsg("「"+t.title+"」をアップロードしています…");var blob=trackBlob(t);var size=blob.size;var shareId=db.collection("musicShares").doc().id;var path="music-shares/"+kxUser.uid+"/"+shareId;var uploaded=false;try{await storage.ref(path).put(blob,{contentType:t.mime||blob.type||"audio/mpeg"});uploaded=true;var now=Date.now();await db.collection("musicShares").doc(shareId).set({uid:kxUser.uid,title:t.title,artist:t.artist||"",mime:t.mime||blob.type||"",size:size,createdAt:firebase.firestore.Timestamp.fromMillis(now),expiresAt:firebase.firestore.Timestamp.fromMillis(now+TTL),storagePath:path})}catch(e){if(uploaded){try{await storage.ref(path).delete()}catch(_){}}showShareError(e,"共有へのアップロード");setShareMsg("アップロードに失敗しました。上のエラー内容をご確認ください。",false,true);return}try{await db.collection("users").doc(kxUser.uid).set({musicShareUsage:{date:todayStr(),bytes:usedAtCheck+size}},{merge:true});kxUsageBytes=usedAtCheck+size}catch(e){showShareError(e,"使用量の記録")}setShareMsg("「"+t.title+"」を共有にアップロードしました。3時間以内に別端末でダウンロードしてください。",true);toast("☁ 共有にアップロードしました");await loadShares()}
+/* ---------- 共有からのダウンロード／削除 ---------- */
+async function downloadShare(id){var s=null;for(var i=0;i<kxShares.length;i++)if(kxShares[i].id===id)s=kxShares[i];if(!s||!kxUser)return;clearShareError();setShareMsg("「"+s.title+"」をダウンロードしています…");try{var ref=storage.ref(s.storagePath);var blob=null;try{if(typeof ref.getBlob==="function")blob=await ref.getBlob()}catch(e){blob=null}if(!blob){var url=await ref.getDownloadURL();var resp=await fetch(url);if(!resp.ok)throw new Error("ダウンロードに失敗しました（HTTP "+resp.status+"）");blob=await resp.blob()}var ab=await blobToArrayBuffer(blob);var dur=0;try{dur=await getDuration(blob)}catch(e){}var nt={id:uid(),title:s.title||"無題",artist:s.artist||"",albumId:null,data:ab,mime:s.mime||blob.type||"audio/mpeg",duration:dur||0,favorite:false,playCount:0,lastPlayedAt:null,createdAt:Date.now()};await idbPut("tracks",nt);await refresh();setShareMsg("「"+s.title+"」をこの端末のライブラリに取り込みました。ライブラリで再生できます。",true);toast("⬇ ライブラリに取り込みました")}catch(e){showShareError(e,"共有からのダウンロード");setShareMsg("ダウンロードに失敗しました。上のエラー内容をご確認ください。",false,true)}}
+function confirmDeleteShare(id){var s=null;for(var i=0;i<kxShares.length;i++)if(kxShares[i].id===id)s=kxShares[i];if(!s)return;showModal({title:"共有を削除",msg:"「"+s.title+"」を共有から削除しますか？\nクラウド上のファイルと情報が削除されます（この端末のライブラリには影響しません）。\n※ 削除しても今日のアップロード使用量は戻りません。",okLabel:"削除する",onOk:async function(){clearShareError();try{await deleteShareInternal(s);kxShares=kxShares.filter(function(x){return x.id!==id});renderShareUI();setShareMsg("「"+s.title+"」を共有から削除しました。",true)}catch(e){showShareError(e,"共有の削除");setShareMsg("削除に失敗しました。上のエラー内容をご確認ください。",false,true)}}})}
+/* ---------- ログイン状態 ---------- */
+auth.onAuthStateChanged(function(user){var out=$("kxLoggedOut"),inn=$("kxLoggedIn"),pill=$("acctPill");if(!user){kxUser=null;kxShares=[];kxUsageBytes=0;if(out)out.classList.remove("hidden");if(inn)inn.classList.add("hidden");if(pill)pill.textContent="👤 未ログイン";renderShareUI();return}if(needsVerification(user)){if(signupInProgress)return;if(out)out.classList.remove("hidden");if(inn)inn.classList.add("hidden");if(pill)pill.textContent="👤 未ログイン";blockUnverified(user,true);return}kxUser=user;if(out)out.classList.add("hidden");if(inn)inn.classList.remove("hidden");$("kxEmailView").textContent=user.email||"-";$("kxUid").textContent=user.uid;$("kxHello").textContent=user.displayName||"ログイン中";if(pill)pill.textContent="👤 "+(user.displayName||user.email||"ログイン中");loadOrCreateProfile(user).then(function(p){if(p){kxUsageBytes=usageFromData(p);if(p.displayName){$("kxHello").textContent=p.displayName;if(pill)pill.textContent="👤 "+p.displayName}}renderShareUI()},function(){setKxMsg("プロフィールの読み込みに失敗しました。Firestoreのルール公開をご確認ください。",false,true)});loadShares()});
+})();
 </script>
 </body>
 </html>
