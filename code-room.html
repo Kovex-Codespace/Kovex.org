@@ -10,76 +10,169 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F3F2EC;--surface:#FFF;--surface2:#FAF9F4;--ink:#121417;--ink2:#3E454E;--muted:#6B747E;--line:#DDDAD0;--accent:#FF4A1C;--teal:#0E7A6E;--tealbg:#DFF3EE;--shadow:0 12px 32px rgba(18,20,23,.10);--radius:16px}
-@media(prefers-color-scheme:dark){:root{--bg:#0B0E12;--surface:#14181F;--surface2:#171D26;--ink:#F2F3EE;--ink2:#C9D0D8;--muted:#98A1AC;--line:#242C36;--accent:#FF6A3D;--teal:#2EC4B6;--tealbg:#12302C;--shadow:0 12px 32px rgba(0,0,0,.45)}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.7}
+:root{--bg:#F3F2EC;--surface:#FFF;--surface2:#FAF9F4;--ink:#121417;--ink2:#3E454E;--muted:#6B747E;--line:#DDDAD0;--accent:#FF4A1C;--teal:#0E7A6E;--tealbg:#DFF3EE;--radius:10px}
+@media(prefers-color-scheme:dark){:root{--bg:#0B0E12;--surface:#14181F;--surface2:#171D26;--ink:#F2F3EE;--ink2:#C9D0D8;--muted:#98A1AC;--line:#242C36;--accent:#FF6A3D;--teal:#2EC4B6;--tealbg:#12302C}}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:"Zen Kaku Gothic New",system-ui,sans-serif;line-height:1.55;font-size:14px}
 code,pre,textarea{font-family:"JetBrains Mono",monospace}
-.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
-header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.brand{font-weight:900;font-size:20px}.brand small{display:block;font-size:11px;color:var(--muted);letter-spacing:.12em}
-button{cursor:pointer;border:0;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px;background:var(--ink);color:var(--bg)}
+a{color:inherit}
+/* header */
+header.top{flex:0 0 52px;height:52px;display:flex;align-items:center;gap:12px;padding:0 12px;background:var(--surface);border-bottom:1px solid var(--line);z-index:20}
+.brand{font-weight:900;font-size:16px;white-space:nowrap}.brand small{font-size:9px;color:var(--muted);letter-spacing:.12em;margin-left:6px}
+.tabs{display:flex;gap:6px;margin-left:8px}
+.tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:5px 14px;font-weight:800;font-size:13px;min-height:32px;cursor:pointer}
+.tab.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.head-right{margin-left:auto;display:flex;gap:10px;align-items:center;white-space:nowrap}
+button{cursor:pointer;border:0;border-radius:999px;padding:6px 14px;font-weight:800;min-height:34px;font-size:13px;background:var(--ink);color:var(--bg)}
 button.ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}button.accent{background:var(--accent);color:#fff}button.teal{background:var(--teal);color:#fff}
-input,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--surface);color:var(--ink)}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-top:18px;box-shadow:var(--shadow)}
-.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.2;margin:8px 0}.kicker{font-family:"JetBrains Mono",monospace;color:var(--teal);font-weight:700;letter-spacing:.1em;font-size:12px}
-.lesson-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:12px}
-.lesson{border:1.5px solid var(--line);border-radius:14px;padding:14px;background:var(--surface2);text-align:left;color:var(--ink);width:100%}
-.lesson.done{border-color:var(--teal)}.badge{display:inline-block;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900}
-.xpbar{height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden}.xpbar i{display:block;height:100%;background:var(--accent)}
-.slide{border:1.5px dashed var(--line);border-radius:14px;padding:18px;background:var(--surface2)}
-pre{background:#121417;color:#f5f5f0;border-radius:12px;padding:14px;overflow:auto;font-size:14px}
-.mapbox{border:2px solid var(--teal);border-radius:10px;padding:10px;margin:8px 0;background:#fff;color:#121417}.mapbox .tag{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--teal)}
+.badge{display:inline-block;background:var(--tealbg);color:var(--teal);border-radius:999px;padding:1px 9px;font-size:11px;font-weight:900;white-space:nowrap}
+/* app frame */
+main.app{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr)}
+aside.sidebar{min-height:0;overflow-y:auto;background:var(--surface);border-right:1px solid var(--line);padding:12px 12px 16px;display:flex;flex-direction:column;gap:10px}
+.side-note{font-size:12px;color:var(--ink2);margin:0}
+.progress-row{font-size:12px;font-weight:700}
+.xpbar{height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:4px}.xpbar i{display:block;height:100%;background:var(--accent)}
+#mapSection h3{font-size:12px;margin:12px 0 6px;color:var(--ink2);line-height:1.4}
+#mapSection h3:first-child{margin-top:2px}
+.lesson-list{display:flex;flex-direction:column;gap:4px}
+.lesson{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;min-height:36px;background:var(--surface2);color:var(--ink);font-size:13px}
+.lesson:hover{border-color:var(--teal)}
+.lesson.done{border-color:var(--teal)}
+.lesson.active{border-color:var(--accent);background:var(--surface)}
+.lesson .lnum{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--muted);flex:0 0 18px;text-align:right}
+.lesson .ltitle{flex:1 1 auto;font-weight:700;line-height:1.3}
+.lesson .lstat{font-size:11px;font-weight:900;color:var(--muted);white-space:nowrap}
+.lesson.done .lstat{color:var(--teal)}
+.side-foot{margin-top:auto;font-size:11px;color:var(--muted)}
+/* main panel & views */
+.mainpanel{min-width:0;min-height:0;position:relative}
+.view{height:100%;min-height:0}
+#homeView{overflow-y:auto;padding:20px}
+#homeView h1{font-size:22px;margin:0 0 8px}
+#homeView p{color:var(--ink2);max-width:44em}
+#accountView{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.panel-block{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.panel-block h2{font-size:18px;margin:0 0 8px}.panel-block h3{font-size:14px;margin:14px 0 6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-top:10px}
+/* lesson view */
+#lessonSection{display:flex;flex-direction:column;height:100%;min-height:0}
+.lesson-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.lesson-head h2{font-size:16px;margin:0;line-height:1.3}
+.slide-nav{margin-left:auto;display:flex;align-items:center;gap:8px}
+#slideCount{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted)}
+.lesson-body{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:38% minmax(0,1fr)}
+.col-slide{min-height:0;overflow-y:auto;padding:12px;border-right:1px solid var(--line);background:var(--surface)}
+.col-work{min-height:0;display:flex;flex-direction:column;padding:10px 12px;gap:8px}
+.slide{border:1.5px dashed var(--line);border-radius:10px;padding:12px;background:var(--surface2);font-size:13.5px}
+.slide h3{margin:0 0 6px;font-size:15px}
+#promptArea{margin-top:12px}
+#promptArea h3{font-size:14px;margin:0 0 4px}
+#exercisePrompt{margin:0;font-weight:700}
+#exerciseArea{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px}
+#exercisePlaceholder{flex:1;display:flex;align-items:center;justify-content:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:10px;padding:16px;text-align:center}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;flex:0 0 auto}
+.toolbar button{min-height:32px;padding:5px 12px}
+.toolbar label{font-size:12px;font-weight:700;display:inline-flex;gap:5px;align-items:center}
+#judgeMsg{flex:0 0 auto;margin:0;min-height:20px;font-size:13px}
+#editor{flex:1 1 45%;min-height:0;resize:none;font-size:13.5px;line-height:1.55;background:#121417;color:#f5f5f0;border:1.5px solid var(--line);border-radius:10px;padding:10px;width:100%}
+#webPreviewWrap,#pyOutputWrap{flex:1 1 55%;min-height:0;display:flex;flex-direction:column}
+#webPreviewWrap h4,#pyOutputWrap h4{margin:0 0 4px;font-size:12px;color:var(--muted)}
+iframe.preview{flex:1 1 auto;min-height:0;width:100%;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+#pyOutput{flex:1 1 auto;min-height:0;overflow:auto;margin:0}
+pre{background:#121417;color:#f5f5f0;border-radius:10px;padding:10px;overflow:auto;font-size:12.5px;line-height:1.55}
+#sampleArea pre{max-height:220px}
+.mapbox{border:2px solid var(--teal);border-radius:8px;padding:8px;margin:6px 0;background:#fff;color:#121417}.mapbox .tag{font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;color:var(--teal)}
 .mapbox.inner{border-color:var(--accent)}.mapbox.leaf{border-color:#888}
 .boxmodel{max-width:420px;margin:0 auto;text-align:center;font-family:"JetBrains Mono",monospace;font-size:12px}
-.bm-margin{border:2px dashed #e9a426;padding:18px;background:#fff8e1;color:#121417}.bm-border{border:3px solid #121417;padding:14px;background:#ffe0d6}.bm-padding{border:2px dashed var(--teal);padding:16px;background:#dff3ee}.bm-content{background:#fff;padding:14px;border:1px solid #999}
-#editor{min-height:260px;font-size:14px;line-height:1.6;background:#121417;color:#f5f5f0}
-iframe.preview{width:100%;height:320px;border:1.5px solid var(--line);border-radius:12px;background:#fff}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+.bm-margin{border:2px dashed #e9a426;padding:14px;background:#fff8e1;color:#121417}.bm-border{border:3px solid #121417;padding:10px;background:#ffe0d6}.bm-padding{border:2px dashed var(--teal);padding:12px;background:#dff3ee}.bm-content{background:#fff;padding:10px;border:1px solid #999}
+/* forms */
+input,textarea{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--surface);color:var(--ink);font-size:14px}
+label{font-size:13px;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:800px){.grid2{grid-template-columns:1fr}}
 .status{font-weight:700}.ok{color:var(--teal)}.err{color:#c0392b}
-.friendcode{font-family:"JetBrains Mono",monospace;font-size:34px;font-weight:700;letter-spacing:.2em;text-align:center;background:var(--surface2);border:1.5px dashed var(--teal);border-radius:12px;padding:14px}
-details{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:14px}summary{cursor:pointer;font-weight:800}
-table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.friendcode{font-family:"JetBrains Mono",monospace;font-size:26px;font-weight:700;letter-spacing:.2em;text-align:center;background:var(--surface2);border:1.5px dashed var(--teal);border-radius:10px;padding:10px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:12px}summary{cursor:pointer;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:left}
 .hidden{display:none!important}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* responsive */
+@media(max-width:900px){
+ main.app{grid-template-columns:none;grid-template-rows:auto minmax(0,1fr)}
+ aside.sidebar{flex-direction:column;gap:6px;overflow:hidden;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);max-height:24dvh}
+ .side-note{display:none}
+ #mapSection{display:flex;gap:14px;overflow-x:auto;padding-bottom:4px}
+ #mapSection .course-block{flex:0 0 auto}
+ #mapSection h3{margin:0 0 4px;white-space:nowrap}
+ .lesson-list{flex-direction:row;gap:6px}
+ .lesson{width:auto;white-space:nowrap;min-height:32px;padding:5px 10px}
+ .lesson .lnum{display:none}
+ .side-foot{display:none}
+ .lesson-body{grid-template-columns:none;grid-template-rows:minmax(0,35%) minmax(0,1fr)}
+ .col-slide{border-right:0;border-bottom:1px solid var(--line)}
+ .brand small{display:none}
+}
 </style>
 </head>
 <body>
-<header class="top"><div class="top-in"><div class="brand">Code Room<small>CODE ROOM — POWERED BY KOVEX</small></div>
-<div style="margin-left:auto" class="row"><span id="xpChip" class="badge">XP 0</span><button class="ghost" id="topLoginBtn" type="button">Kovex IDでログイン</button><a href="application.html" style="font-weight:800">アプリ一覧</a></div></div></header>
-<main class="wrap">
-<section class="card hero"><span class="kicker">LEARN TO CODE</span><h1>コードを、見て・書いて・動かして学ぶ。</h1>
-<p>Progateのように、スライドで理解してから演習で手を動かす学習サイトです。ログインしなくても全レッスンを遊べます。Kovex IDでログインすると、進捗のクラウド保存とグループ機能が使えます。</p>
-<p>進捗: <span id="progressText">0 / 16 レッスン完了</span></p><div class="xpbar"><i id="xpBar" style="width:0%"></i></div></section>
-
-<section class="card" id="mapSection"><h2>学習マップ</h2>
-<h3>コース1: Webサイトを作ろう HTML+CSS+JavaScript（全9レッスン）</h3><div class="lesson-grid" id="webMap"></div>
-<h3>コース2: Python入門（全7レッスン）</h3><div class="lesson-grid" id="pyMap"></div></section>
-
-<section class="card hidden" id="lessonSection">
-<button class="ghost" id="backBtn" type="button">← 学習マップへ戻る</button>
-<h2 id="lessonTitle"></h2><p id="lessonMeta" class="badge"></p>
+<header class="top">
+<div class="brand">Code Room<small>CODE ROOM — POWERED BY KOVEX</small></div>
+<nav class="tabs"><button class="tab active" id="tabLessonBtn" type="button">レッスン</button><button class="tab" id="tabAccountBtn" type="button">グループ・アカウント</button></nav>
+<div class="head-right"><span id="xpChip" class="badge">XP 0</span><button class="ghost" id="topLoginBtn" type="button">Kovex IDでログイン</button><a href="application.html" style="font-weight:800">アプリ一覧</a></div>
+</header>
+<main class="app">
+<aside class="sidebar">
+<p class="side-note">スライドで理解してから、演習で手を動かす学習サイトです。左のリストからレッスンを選んでください。</p>
+<div class="progress-row">進捗: <span id="progressText">0 / 16 レッスン完了</span><div class="xpbar"><i id="xpBar" style="width:0%"></i></div></div>
+<div id="mapSection">
+<div class="course-block"><h3>コース1: Webサイトを作ろう HTML+CSS+JavaScript（全9レッスン）</h3><div class="lesson-list" id="webMap"></div></div>
+<div class="course-block"><h3>コース2: Python入門（全7レッスン）</h3><div class="lesson-list" id="pyMap"></div></div>
+</div>
+<p class="side-foot">© 2026 Kovex — Code Room powered by Kovex</p>
+</aside>
+<div class="mainpanel">
+<section class="view" id="homeView">
+<h1>レッスンを選んでください</h1>
+<p>左の学習マップからレッスンを選ぶと、ここにスライドと演習が表示されます。スライドで考え方を理解してから、右側のエディタでコードを書いて判定を受けましょう。合格するとXP+10です。</p>
+<p>コース1「Webサイトを作ろう」では、ページの地図（入れ子構造）とボックスモデルの図解、要素マップ付きプレビューで「どこに何を置くか」を確かめながら進めます。コース2「Python入門」では、ブラウザの中でPythonを実際に実行して判定します。</p>
+<p>ログインしなくても全レッスンを遊べます。Kovex IDでログインすると、進捗のクラウド保存とグループ機能が使えます（上の「グループ・アカウント」タブから）。</p>
+</section>
+<section class="view hidden" id="lessonSection">
+<div class="lesson-head">
+<button class="ghost" id="backBtn" type="button">← ホームへ戻る</button>
+<h2 id="lessonTitle"></h2><span id="lessonMeta" class="badge"></span>
+<div class="slide-nav"><button id="prevSlideBtn" class="ghost" type="button">前へ</button><span id="slideCount"></span><button id="nextSlideBtn" class="teal" type="button">次へ</button></div>
+</div>
+<div class="lesson-body">
+<div class="col-slide">
 <div id="slideArea"></div>
-<div class="row" style="margin-top:10px"><button id="prevSlideBtn" class="ghost" type="button">前へ</button><span id="slideCount"></span><button id="nextSlideBtn" class="teal" type="button">次へ</button></div>
-<div id="exerciseArea" class="hidden">
+<div id="promptArea" class="hidden">
 <h3>演習</h3><p id="exercisePrompt"></p>
-<label for="editor"><strong>コードエディタ</strong></label>
-<textarea id="editor" spellcheck="false"></textarea>
-<div class="row" style="margin-top:10px">
+<p id="hintText" class="hidden"></p>
+<div id="sampleArea" class="hidden"><h4>お手本コード</h4><pre id="sampleCode"></pre></div>
+</div>
+</div>
+<div class="col-work">
+<div id="exercisePlaceholder">スライドを読み進めて最後まで進むと、ここにエディタとプレビューが表示されます。</div>
+<div id="exerciseArea" class="hidden">
+<div class="toolbar">
 <button id="runBtn" class="teal" type="button">実行 / プレビュー</button>
 <button id="checkBtn" class="accent" type="button">判定する</button>
 <button id="hintBtn" class="ghost" type="button">ヒント</button>
 <button id="sampleBtn" class="ghost" type="button">お手本を見る</button>
 <button id="fallbackBtn" class="ghost hidden" type="button">コードチェックで判定する</button>
 <label id="mapToggleWrap"><input type="checkbox" id="mapToggle" style="width:auto"> 要素マップ ON（どこに何があるか表示）</label>
+<button id="nextLessonBtn" class="accent hidden" type="button">次のレッスンへ進む →</button>
 </div>
-<p id="hintText" class="hidden"></p><div id="sampleArea" class="hidden"><h4>お手本コード</h4><pre id="sampleCode"></pre></div>
 <p id="judgeMsg" class="status"></p>
+<textarea id="editor" spellcheck="false" aria-label="コードエディタ"></textarea>
 <div id="webPreviewWrap"><h4>プレビュー</h4><iframe class="preview" id="preview" title="プレビュー" sandbox="allow-scripts"></iframe></div>
 <div id="pyOutputWrap" class="hidden"><h4>実行結果（標準出力）</h4><pre id="pyOutput"></pre></div>
-<div class="row"><button id="nextLessonBtn" class="accent hidden" type="button">次のレッスンへ進む →</button></div>
-</div></section>
-
-<section class="card" id="authSection"><h2>Kovex ID</h2>
+</div>
+</div>
+</div>
+</section>
+<section class="view hidden" id="accountView">
+<div class="panel-block" id="authSection"><h2>Kovex ID</h2>
 <div id="kxLoggedOut">
 <p>Google / GitHub / メール+パスワードでログインできます。メール登録は確認メールでの認証が必須です。</p>
 <div class="row"><button id="kxGoogleBtn" class="teal" type="button">Googleでログイン</button><button id="kxGithubBtn" class="ghost" type="button">GitHubでログイン</button></div>
@@ -91,9 +184,8 @@ table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--li
 <h3>マイフレンドコード</h3><div class="friendcode" id="friendCodeView">--------</div>
 <div class="row" style="margin-top:8px"><button id="copyCodeBtn" class="teal" type="button">フレンドコードをコピー</button><button id="kxLogoutBtn" class="ghost" type="button">ログアウト</button></div>
 </div>
-<p id="kxMsg" class="status"></p></section>
-
-<section class="card" id="groupSection"><h2>グループで一緒に学ぶ</h2>
+<p id="kxMsg" class="status"></p></div>
+<div class="panel-block" id="groupSection"><h2>グループで一緒に学ぶ</h2>
 <p>フレンドコードで友だちを指定してグループを作れます。グループ機能にはKovex IDでのログインが必要です。</p>
 <h3>グループを作成</h3>
 <label>グループ名<input type="text" id="groupName" placeholder="例: 放課後プログラミング部"></label>
@@ -122,8 +214,9 @@ service cloud.firestore {
   }
 }</pre>
 <p>公開手順: Firebaseコンソール → Firestore Database → ルール → 上記のルールを貼り付けて「公開」を押してください。ルール追加前は、グループはこの端末のlocalStorageに保存されます。</p>
-</details></section>
-<footer style="text-align:center;color:var(--muted);margin-top:24px"><p>© 2026 Kovex — Code Room powered by Kovex</p></footer>
+</details></div>
+</section>
+</div>
 </main>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
@@ -163,14 +256,14 @@ function renderMap(){
    var box=$(c==="web"?"webMap":"pyMap");box.innerHTML="";
    LESSONS.filter(function(l){return l.course===c;}).forEach(function(l){
      var b=document.createElement("button");b.type="button";b.className="lesson"+(progress.done.indexOf(l.id)>=0?" done":"");
-     b.innerHTML="<strong>"+l.title+"</strong><br><span class='badge'>"+(progress.done.indexOf(l.id)>=0?"完了 ✓ XP+10":"未完了")+"</span>";
+     b.innerHTML="<span class='lnum'>"+(LESSONS.indexOf(l)+1)+"</span><span class='ltitle'>"+l.title+"</span><span class='lstat'>"+(progress.done.indexOf(l.id)>=0?"✓ 完了":"XP+10")+"</span>";if(current&&current.id===l.id)b.classList.add("active");
      b.addEventListener("click",function(){openLesson(l.id);});box.appendChild(b);
    });
  });
 }
 function openLesson(id){
- current=LESSONS.find(function(l){return l.id===id;});slideIdx=0;
- $("mapSection").classList.add("hidden");$("lessonSection").classList.remove("hidden");
+ current=LESSONS.find(function(l){return l.id===id;});slideIdx=0;renderMap();
+ showView("lesson");
  $("lessonTitle").textContent=current.title;$("lessonMeta").textContent=(current.course==="web"?"Webコース":"Pythonコース");
  $("editor").value=current.starter;$("judgeMsg").textContent="";$("hintText").classList.add("hidden");$("sampleArea").classList.add("hidden");
  $("webPreviewWrap").classList.toggle("hidden",current.course!=="web");
@@ -178,7 +271,7 @@ function openLesson(id){
  $("fallbackBtn").classList.toggle("hidden",current.course!=="py");
  $("mapToggleWrap").style.display=current.course==="web"?"":"none";
  $("nextLessonBtn").classList.add("hidden");
- showSlide();window.scrollTo({top:0});
+ showSlide();
 }
 function showSlide(){
  var s=current.slides[slideIdx];
@@ -188,10 +281,11 @@ function showSlide(){
  $("nextSlideBtn").textContent=isLast?"演習をはじめる":"次へ";
  $("exerciseArea").classList.toggle("hidden",!isLast && !$("exerciseArea").dataset.started);
  if(isLast){$("exerciseArea").classList.remove("hidden");$("exerciseArea").dataset.started="1";$("exercisePrompt").textContent=current.prompt;runCode();}
+ var exShown=!$("exerciseArea").classList.contains("hidden");$("promptArea").classList.toggle("hidden",!exShown);$("exercisePlaceholder").classList.toggle("hidden",exShown);
 }
-$("nextSlideBtn").addEventListener("click",function(){if(slideIdx<current.slides.length-1){slideIdx++;showSlide();}else{$("exerciseArea").classList.remove("hidden");$("exerciseArea").dataset.started="1";$("exercisePrompt").textContent=current.prompt;runCode();}});
+$("nextSlideBtn").addEventListener("click",function(){if(slideIdx<current.slides.length-1){slideIdx++;showSlide();}else{$("exerciseArea").classList.remove("hidden");$("exerciseArea").dataset.started="1";$("exercisePrompt").textContent=current.prompt;$("promptArea").classList.remove("hidden");$("exercisePlaceholder").classList.add("hidden");runCode();}});
 $("prevSlideBtn").addEventListener("click",function(){if(slideIdx>0){slideIdx--;showSlide();}});
-$("backBtn").addEventListener("click",function(){$("lessonSection").classList.add("hidden");$("mapSection").classList.remove("hidden");delete $("exerciseArea").dataset.started;});
+$("backBtn").addEventListener("click",function(){delete $("exerciseArea").dataset.started;showView("home");});
 $("editor").addEventListener("keydown",function(e){if(e.key==="Tab"){e.preventDefault();var s=this.selectionStart;this.value=this.value.slice(0,s)+"  "+this.value.slice(this.selectionEnd);this.selectionStart=this.selectionEnd=s+2;}});
 $("hintBtn").addEventListener("click",function(){$("hintText").textContent="ヒント: "+current.hint;$("hintText").classList.remove("hidden");});
 $("sampleBtn").addEventListener("click",function(){if(confirm("お手本を見ますか？見たあとも自分で書いて判定してください。")){$("sampleCode").textContent=current.sample;$("sampleArea").classList.remove("hidden");}});
@@ -313,7 +407,17 @@ if(auth){
    }).catch(function(){friendCode=genCode(8);$("friendCodeView").textContent=friendCode;});
  });
 }
-$("topLoginBtn").addEventListener("click",function(){$("authSection").scrollIntoView({behavior:"smooth"});});
+function showView(name){
+  var showLesson=(name==="lesson"&&!!current);
+  $("lessonSection").classList.toggle("hidden",!showLesson);
+  $("accountView").classList.toggle("hidden",name!=="account");
+  $("homeView").classList.toggle("hidden",showLesson||name==="account");
+  $("tabLessonBtn").classList.toggle("active",name!=="account");
+  $("tabAccountBtn").classList.toggle("active",name==="account");
+}
+$("tabLessonBtn").addEventListener("click",function(){showView(current?"lesson":"home");});
+$("tabAccountBtn").addEventListener("click",function(){showView("account");});
+$("topLoginBtn").addEventListener("click",function(){showView("account");});
 $("copyCodeBtn").addEventListener("click",function(){if(navigator.clipboard)navigator.clipboard.writeText(friendCode);setMsg($("kxMsg"),"フレンドコードをコピーしました。",true);});
 /* ---- Groups ---- */
 function loadLocalGroups(){try{return JSON.parse(localStorage.getItem("coderoom_groups_v1")||"[]");}catch(e){return[];}}
