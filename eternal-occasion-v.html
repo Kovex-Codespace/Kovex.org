@@ -5367,10 +5367,11 @@ if(eventBusy) return;
 const cc = chestAdjacent(tx, ty);
 if(cc){ openChest(cc); return;}
 if(here === 'M'){
-const st = TRIAL_STAGES[story.trialStage];
+const stageIdx = Math.max(0, Math.min(2, story.trialStage || 0));
+const st = TRIAL_STAGES[stageIdx];
 if(st && st.tx === tx && st.ty === ty){
 eventBusy = true;
-startDialogue(TRIAL_LINES[story.trialStage], ()=>{ triggerEncounter({ kind:'named', defKey:st.defKey, winKey:st.winKey, bgm:'boss', isBoss:true, scene:'cave'});});
+startDialogue(TRIAL_LINES[stageIdx], ()=>{ triggerEncounter({ kind:'named', defKey:st.defKey, winKey:st.winKey, bgm:'boss', isBoss:true, scene:'cave'});});
 return;
 }
 }
@@ -5411,7 +5412,7 @@ startDialogue(ALTAR_POST_LINES[key], ()=>{ eventBusy = false; storyProgress();})
 return;
 }
 if(wk === 'trial1' || wk === 'trial2'){
-story.trialStage++;
+story.trialStage = Math.min(2, (story.trialStage || 0) + 1); // 上限2（3以上になると塔のイベントが起動しなくなるため）
 eventBusy = false;
 SND.fanfare();
 showToast('試練を突破した！ 次の間への扉が開いた', 3200);
@@ -5653,7 +5654,10 @@ function serializeSave(){
       continents:{ ...story.continents }, bell:story.bell, bellKnown:story.bellKnown, lighthouse:story.lighthouse, metShipwright:story.metShipwright,
       trialStage:story.trialStage, trueDown:story.trueDown, ghostDown:story.ghostDown, title2:story.title2,
       boss_temple:story.boss_temple, boss_wreck:story.boss_wreck, boss_icecave:story.boss_icecave,
-      mid_haru:story.mid_haru, mid_natsu:story.mid_natsu, mid_aki:story.mid_aki, mid_fuyu:story.mid_fuyu },
+      mid_haru:story.mid_haru, mid_natsu:story.mid_natsu, mid_aki:story.mid_aki, mid_fuyu:story.mid_fuyu,
+      caveClear:story.caveClear, airTruth:story.airTruth, towerTruth:story.towerTruth, shadowDown:story.shadowDown,
+      talkedElder:story.talkedElder, kedamaSeen:story.kedamaSeen, banter2:story.banter2, towerHint:story.towerHint,
+      secretCave:story.secretCave, secretAir:story.secretAir, airPower:story.airPower, bridgeQuest:story.bridgeQuest },
     ship:{ ...ship },
     keyItems:{ ...keyItems },
     gateState:{ ...gateState }, woodCount,
@@ -5701,8 +5705,8 @@ function applySave(d){
   Object.assign(story.gears, ds.gears || {});
   story.quests = ds.quests || {}; story.kills = ds.kills || {}; story.equips = ds.equips || {};
   if(ds.continents) Object.assign(story.continents, ds.continents);
-  ['bell','bellKnown','lighthouse','metShipwright','trueDown','ghostDown','title2','boss_temple','boss_wreck','boss_icecave','mid_haru','mid_natsu','mid_aki','mid_fuyu'].forEach(k=>{ story[k] = !!ds[k]; });
-  story.trialStage = ds.trialStage || 0;
+  ['bell','bellKnown','lighthouse','metShipwright','trueDown','ghostDown','title2','boss_temple','boss_wreck','boss_icecave','mid_haru','mid_natsu','mid_aki','mid_fuyu','caveClear','airTruth','towerTruth','shadowDown','talkedElder','kedamaSeen','banter2','towerHint','secretCave','secretAir','airPower','bridgeQuest'].forEach(k=>{ story[k] = !!ds[k]; });
+  story.trialStage = Math.max(0, Math.min(2, ds.trialStage || 0)); // 範囲外の値は読み込み時に直す
   Object.assign(ship, d.ship || {});
   Object.assign(keyItems, d.keyItems || {});
   if(keyItems.compass) ship.compass = true;
@@ -5893,15 +5897,25 @@ function loadCloudSave(){
     showToast('クラウドセーブを読み込みました', 2600);
   }
 }
+let clearRecordPending = false;
 function recordClearCloud(){
+  const alreadyRecorded = !!KOVEX.clearedEver;
   try { localStorage.setItem('eov_meta', JSON.stringify({ clearedEver:true })); } catch(e){}
   KOVEX.clearedEver = true;
   kxUpdateTitleBadge();
+  /* クリア回数は1アカウントにつき1回だけ数える。繰り返し呼ばれても増やさない */
+  if(alreadyRecorded || clearRecordPending) return;
   if(KOVEX.user && kxDb){
+    clearRecordPending = true;
     try {
-      const inc = (firebase.firestore && firebase.firestore.FieldValue) ? firebase.firestore.FieldValue.increment(1) : 1;
-      kxDb.collection('users').doc(KOVEX.user.uid).set({ eovCleared:true, eovClearCount:inc, eovClearedAt: Date.now() }, { merge:true }).catch(()=>{});
-    } catch(e){}
+      const ref = kxDb.collection('users').doc(KOVEX.user.uid);
+      ref.get().then(snap=>{
+        const d = snap.exists ? (snap.data() || {}) : {};
+        if(d.eovCleared) return null; // クラウドに記録済みなら増やさない
+        const inc = (firebase.firestore && firebase.firestore.FieldValue) ? firebase.firestore.FieldValue.increment(1) : 1;
+        return ref.set({ eovCleared:true, eovClearCount:inc, eovClearedAt: Date.now() }, { merge:true });
+      }).catch(()=>{}).then(()=>{ clearRecordPending = false; });
+    } catch(e){ clearRecordPending = false; }
   }
 }
 function renderKxPanel(){
