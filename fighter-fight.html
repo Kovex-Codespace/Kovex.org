@@ -161,6 +161,22 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 #dragonBar .dname{font-weight:900;font-size:13px;color:#ffb03a;display:flex;justify-content:space-between;gap:10px}
 #dragonBar .dtrack{height:12px;background:#20060a;border-radius:99px;overflow:hidden;border:1px solid rgba(255,150,80,.5);margin-top:4px}
 #dragonBar .dfill{height:100%;background:linear-gradient(90deg,#ff2e2e,#ff7a1a,#ffd21f);transition:width .25s ease}
+#dragonBar .dphase{display:flex;gap:4px;margin-top:5px}
+#dragonBar .dphase i{flex:1;height:5px;border-radius:99px;background:#3a1420;border:1px solid rgba(255,150,80,.35)}
+#dragonBar .dphase i.on{background:linear-gradient(90deg,#ff5030,#ffd21f);box-shadow:0 0 8px rgba(255,140,40,.8)}
+#dragonBar.stagger{border-color:#ffe259;box-shadow:0 10px 26px -10px rgba(0,0,0,.85),0 0 30px -2px rgba(255,226,89,.9)}
+/* ===== Tournament bracket ===== */
+.bracket{display:grid;gap:12px}
+.bracket .bround{background:rgba(10,14,22,.45);border:1px solid rgba(110,135,180,.3);border-radius:12px;padding:10px 12px}
+.bracket .bround h4{margin:0 0 8px;font-size:13px;color:var(--gold);letter-spacing:.06em}
+.bmatch{display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:13.5px;font-weight:800;flex-wrap:wrap}
+.bmatch .bvs{color:var(--sub);font-size:11px;font-weight:900}
+.bmatch .bwin{color:var(--gold)}
+.bmatch .bme{border:1px solid rgba(255,207,77,.7);background:#2b2410}
+.bmatch .blive{border-color:var(--acc);box-shadow:0 0 14px -4px rgba(255,140,40,.8)}
+.bmatch .bdone{opacity:.85}
+.bmatch .bscore{margin-left:auto;font-size:12px;color:var(--sub);white-space:nowrap}
+.tourneyBar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
 /* ===== Battle intro: fighter showcase, then 3-2-1-GO ===== */
 #introOverlay{position:absolute;inset:0;z-index:5;display:none;overflow:hidden;background:radial-gradient(900px 520px at 50% 38%,rgba(22,30,52,.9),rgba(4,6,12,.97));pointer-events:none}
 #introOverlay.on{display:block}
@@ -210,6 +226,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn yellow" id="btnCpu">🤖 CPUと対戦（オフライン練習）</button>
           <button class="btn" id="btnDragon" style="background:linear-gradient(135deg,#ff5030,#a1123a);color:#ffe9d9;border-color:#ff9a6a;box-shadow:0 10px 26px -8px rgba(255,60,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">👹 ボス討伐（協力レイド）</button>
+          <button class="btn" id="btnTourney" style="background:linear-gradient(135deg,#ffe259,#c47b12);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.75),inset 0 1px 0 rgba(255,255,255,.5)">🏆 トーナメント戦（勝ち抜き）</button>
           <button class="btn" id="btnCreateRoom">🏠 ルームを作る（コードで招待）</button>
         </div>
         <label class="fl" for="joinCode">ルームコードで参加（4ケタ）</label>
@@ -225,9 +242,11 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="cpuLvSel" style="margin-top:0">CPUの強さ</label><select id="cpuLvSel"><option value="easy">やさしい</option><option value="normal" selected>ふつう</option><option value="hard">つよい</option><option value="expert">さいきょう（プロ級）</option></select></div>
           <div><label class="fl" for="countSel" style="margin-top:0">対戦人数（CPU戦・ドラゴン戦）</label><select id="countSel"><option value="2" selected>2人（1対1）</option><option value="3">3人バトル</option><option value="4">4人バトル</option></select></div>
           <div><label class="fl" for="itemSel" style="margin-top:0">アイテム</label><select id="itemSel"><option value="on" selected>あり（回復・爆弾・強化）</option><option value="off">なし（真剣勝負）</option></select></div>
-          <div><label class="fl" for="bossSel" style="margin-top:0">ボス（協力レイドの相手）</label><select id="bossSel"><option value="dragon" selected>🐉 ドラゴン（炎・急降下）</option><option value="golem">🗿 鉄槌ゴーレム（ハンマー＆衝撃波）</option><option value="mage">🔮 闇の魔術師（呪文・追尾弾・メテオ）</option><option value="frost">❄️ 氷の女王フロスティア（氷弾・ブリザード・凍結ブレス）</option><option value="knight">⚔️ 暗黒騎士ダークナイト（剣の連撃・ダッシュ斬り・回転斬り）</option></select></div>
+          <div><label class="fl" for="bossSel" style="margin-top:0">ボス（協力レイドの相手）</label><select id="bossSel"><option value="dragon" selected>🐉 ドラゴン（炎・急降下）</option><option value="golem">🗿 鉄槌ゴーレム（ハンマー＆衝撃波）</option><option value="mage">🔮 闇の魔術師（呪文・追尾弾・メテオ）</option><option value="frost">❄️ 氷の女王フロスティア（氷弾・ブリザード・凍結ブレス）</option><option value="knight">⚔️ 暗黒騎士ダークナイト（剣の連撃・ダッシュ斬り・回転斬り）</option><option value="void">🌀 終焉竜ヴォイド【強敵】（虚空レーザー・ブラックホール）</option><option value="demon">😈 魔王アスモデウス【最強】（炎柱・召喚・瞬間移動斬り）</option></select></div>
+          <div><label class="fl" for="bossLvSel" style="margin-top:0">ボスの強さ（ボス討伐専用）</label><select id="bossLvSel"><option value="weak">よわい（練習用：HP・攻撃ひかえめ）</option><option value="normal" selected>ふつう（標準）</option><option value="hard">つよい（HP・攻撃・頻度アップ）</option><option value="oni">さいきょう（鬼）（HP大幅増・超高速・形態変化が激しい）</option></select></div>
+          <div><label class="fl" for="tourneySel" style="margin-top:0">トーナメントの人数</label><select id="tourneySel"><option value="4">4人トーナメント（準決勝→決勝）</option><option value="8" selected>8人トーナメント（準々決勝→準決勝→決勝）</option></select></div>
         </div>
-        <p class="small" style="margin-top:8px">※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。ハンマーを振り回す鉄槌ゴーレム、呪文を唱える闇の魔術師に加えて、氷の呪文と凍結ブレスで動きを遅くする氷の女王フロスティア、剣の連撃とダッシュ斬りで攻めてくる暗黒騎士ダークナイトも選べます。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。</p>
+        <p class="small" style="margin-top:8px">※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えます。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。勝ち進むと相手のCPUもだんだん強くなります。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。</p>
         <label class="fl">ステージ</label>
         <div class="chiprow" id="stageRow">
           <button data-stage="sky" class="on">☁️ 天空アリーナ</button>
@@ -243,6 +262,16 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <p style="text-align:center;margin:10px 0 4px"><b id="myNameLabel" style="font-size:18px">マイファイター</b></p>
         <p class="small" id="myStatSummary" style="text-align:center;margin:0"></p>
         <button class="btn" id="btnGoCreate" style="margin-top:12px">🛠️ このキャラを編集する</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="tourneyCard" style="margin-top:14px">
+      <h2>🏆 トーナメント表</h2>
+      <p class="small" id="tourneyInfo">トーナメント進行中です。あなたの試合に勝つと次のラウンドへ進みます。</p>
+      <div class="bracket" id="tourneyBracket" style="margin-top:10px"></div>
+      <div class="tourneyBar">
+        <button class="btn primary" id="btnTourneyNext" style="width:auto;padding-left:22px;padding-right:22px">▶ 次の試合へ</button>
+        <button class="btn ghost" id="btnTourneyQuit" style="width:auto">トーナメントをやめる</button>
       </div>
     </div>
 
@@ -461,7 +490,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <button class="btn ghost" id="btnQuit" style="width:auto;padding:8px 14px;min-height:40px">✕ やめる</button>
       </span>
     </div>
-    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div></div><div class="hud" id="hudRow"></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
+    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div class="hud" id="hudRow"></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
     <p class="pauseHint">操作：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け）、右の丸ボタン＝攻撃・必殺・スマッシュ・ガード・ダッシュ（スティックを倒しながらスマッシュボタンで方向スマッシュ）</p>
   </section>
 
@@ -497,7 +526,20 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 var TOTAL_POINTS = 35;
 var STAT_MIN=1, STAT_MAX=12;
 var WEAPONS={fist:{reach:26,dmg:1,kb:1,cd:0,projSpd:7.5,projCd:52,label:"こぶし"},sword:{reach:44,dmg:0.95,kb:0.95,cd:-4,projSpd:7.5,projCd:52,label:"ソード"},hammer:{reach:30,dmg:1.45,kb:1.5,cd:10,projSpd:6,projCd:60,label:"ハンマー"},wand:{reach:26,dmg:0.85,kb:0.85,cd:-2,projSpd:10,projCd:34,label:"魔法の杖"},dual:{reach:30,dmg:0.65,kb:0.7,cd:-9,projSpd:8,projCd:46,label:"双剣"}};
-var STAGE_ID="sky", CPU_LEVEL="normal", MATCH_STOCKS=3, MATCH_TIME=180, ITEMS_ON=true, PLAYER_COUNT=2, BOSS_ID="dragon";
+var STAGE_ID="sky", CPU_LEVEL="normal", MATCH_STOCKS=3, MATCH_TIME=180, ITEMS_ON=true, PLAYER_COUNT=2, BOSS_ID="dragon", TOURNEY_SIZE=8;
+var bossFx=[]; /* boss hazards: laser beams, black holes, flame pillars */
+var BOSS_LEVEL="normal";
+/* Boss-only difficulty (separate from CPU_LEVEL): scales boss HP, damage,
+   attack tempo/speed, and how early & fierce the phase changes get. */
+var BOSS_LV={
+  weak:{label:"よわい", hp:0.65, dmg:0.60, tempo:0.78, p2:0.55, p3:0.25, staggerNeed:70},
+  normal:{label:"ふつう", hp:1.00, dmg:1.00, tempo:1.00, p2:0.62, p3:0.30, staggerNeed:100},
+  hard:{label:"つよい", hp:1.45, dmg:1.30, tempo:1.22, p2:0.68, p3:0.36, staggerNeed:135},
+  oni:{label:"さいきょう（鬼）", hp:2.10, dmg:1.65, tempo:1.45, p2:0.74, p3:0.44, staggerNeed:175}
+};
+function bossLv(){ return BOSS_LV[BOSS_LEVEL]||BOSS_LV.normal; }
+function bossTempo(){ var d=dragon; var ph=d? (d.phase||1):1; return bossLv().tempo*(1+(ph-1)*0.14); }
+function bossDmgMul(){ var d=dragon; var ph=d? (d.phase||1):1; return bossLv().dmg*(1+(ph-1)*0.16); }
 var savedSlots=[null,null,null];
 var STAT_DEFS = [
   {key:"atk", name:"パワー", icon:"💪", desc:"攻撃のダメージと吹っ飛ばしが上がる"},
@@ -673,6 +715,8 @@ $("cpuLvSel").addEventListener("change",function(){ CPU_LEVEL=this.value; });
 $("countSel").addEventListener("change",function(){ PLAYER_COUNT=parseInt(this.value,10)||2; });
 $("itemSel").addEventListener("change",function(){ ITEMS_ON=this.value==="on"; });
 $("bossSel").addEventListener("change",function(){ BOSS_ID=this.value; });
+$("bossLvSel").addEventListener("change",function(){ BOSS_LEVEL=this.value; });
+$("tourneySel").addEventListener("change",function(){ TOURNEY_SIZE=parseInt(this.value,10)||8; });
 var NAME_POOL=["ほのお","かぜ","つき","ほし","らいめい","さくら","うみ","そら","ドラゴン","ニンジャ","パンダ","ロボ","ウィザード","ナイト","フェアリー","ボルケーノ"];
 $("btnRandomName").addEventListener("click",function(){ myChar.name=(NAME_POOL[Math.floor(Math.random()*NAME_POOL.length)]+" "+NAME_POOL[Math.floor(Math.random()*NAME_POOL.length)]).slice(0,10); $("charName").value=myChar.name; syncStatUI(); drawPreviews(); });
 $("btnRandomChar").addEventListener("click",function(){
@@ -1099,10 +1143,10 @@ function startGame(oppChars, mode, label){
   // Remember who we are fighting so the result screen can save them into
   // the opponent collection. In the co-op raid the "opponent" is the boss,
   // stored as a playable version of the boss character.
-  lastBattleSource = mode==="cpu"? (oppChars.length>1? "CPUバトルロイヤル" : "CPU戦") : mode==="dragon"? "ボス討伐" : "オンライン対戦";
+  lastBattleSource = mode==="cpu"? (oppChars.length>1? "CPUバトルロイヤル" : "CPU戦") : mode==="dragon"? "ボス討伐" : mode==="tourney"? "トーナメント戦" : "オンライン対戦";
   lastBattleOpponents = (mode==="dragon" && dragon)? [bossPlayableChar(dragon.kind)] : oppChars.map(function(c){ return cloneChar(c); });
   setStagePlatforms();
-  projectiles=[]; particles=[]; floatTexts=[]; items=[]; itemTimer=500; screenShake=0; hitstop=0; gamePaused=false; stageTime=0;
+  projectiles=[]; particles=[]; floatTexts=[]; items=[]; itemTimer=500; bossFx=[]; screenShake=0; hitstop=0; gamePaused=false; stageTime=0;
   matchTime = MATCH_TIME===0 ? 9999 : MATCH_TIME; lastTickSec=-1;
   $("gameWrap").style.display="flex"; document.body.classList.add("inGame"); $("secFight").classList.add("hidden"); $("secCreate").classList.add("hidden");
   buildHud();
@@ -1192,22 +1236,27 @@ var GOLEM_CHAR={name:"鉄槌ゴーレム", shape:"square", color:"#8d99ae", acce
 var MAGE_CHAR={name:"闇の魔術師ローブ", shape:"tri", color:"#5b2a86", accent:"#c77dff", face:"cool", accessory:"none", size:1.2, pattern:"stars", weapon:"wand", special:"homing", aura:"spark", decos:[], fxColor:"#c77dff", fxImg:null, stats:{atk:10,def:6,spd:8,jmp:8,wgt:5}};
 var FROST_CHAR={name:"氷の女王フロスティア", shape:"diamond", color:"#7ee8fa", accent:"#e0f7ff", face:"cool", accessory:"crown", size:1.25, pattern:"dots", weapon:"wand", special:"triple", aura:"ice", decos:[], fxColor:"#aee9ff", fxImg:null, stats:{atk:10,def:6,spd:8,jmp:8,wgt:5}};
 var KNIGHT_CHAR={name:"暗黒騎士ダークナイト", shape:"square", color:"#3a3f4a", accent:"#9b59ff", face:"ikari", accessory:"horn", size:1.45, pattern:"none", weapon:"sword", special:"wave", aura:"spark", decos:[], fxColor:"#9b59ff", fxImg:null, stats:{atk:11,def:9,spd:7,jmp:6,wgt:10}};
+var VOID_CHAR={name:"終焉竜ヴォイド", shape:"diamond", color:"#2b1055", accent:"#b967ff", face:"ikari", accessory:"horn", size:1.5, pattern:"stars", weapon:"wand", special:"homing", aura:"spark", decos:[], fxColor:"#b967ff", fxImg:null, stats:{atk:12,def:9,spd:9,jmp:8,wgt:9}};
+var DEMON_CHAR={name:"魔王アスモデウス", shape:"square", color:"#571c87", accent:"#ff5030", face:"ikari", accessory:"horn", size:1.7, pattern:"flame", weapon:"hammer", special:"bomb", aura:"fire", decos:[], fxColor:"#ff5030", fxImg:null, stats:{atk:12,def:10,spd:7,jmp:6,wgt:11}};
 var BOSS_DEFS={
   dragon:{char:DRAGON_CHAR, emoji:"🐉", hpBase:430, hpPer:150},
   golem:{char:GOLEM_CHAR, emoji:"🗿", hpBase:580, hpPer:190},
   mage:{char:MAGE_CHAR, emoji:"🔮", hpBase:400, hpPer:130},
   frost:{char:FROST_CHAR, emoji:"❄️", hpBase:430, hpPer:140},
-  knight:{char:KNIGHT_CHAR, emoji:"⚔️", hpBase:560, hpPer:180}
+  knight:{char:KNIGHT_CHAR, emoji:"⚔️", hpBase:560, hpPer:180},
+  void:{char:VOID_CHAR, emoji:"🌀", hpBase:640, hpPer:190},
+  demon:{char:DEMON_CHAR, emoji:"😈", hpBase:720, hpPer:210}
 };
 function makeBoss(kind, teamSize){
   var def=BOSS_DEFS[kind]||BOSS_DEFS.dragon;
-  var maxHp=Math.round(def.hpBase+def.hpPer*(teamSize-1));
-  var isGround=(kind==="golem"||kind==="knight");
+  var maxHp=Math.round((def.hpBase+def.hpPer*(teamSize-1))*bossLv().hp);
+  var isGround=(kind==="golem"||kind==="knight"||kind==="demon");
   return {isDragon:true, kind:kind, char:def.char, emoji:def.emoji, x:GW/2, y:isGround?372:150, vx:0, vy:0, r:kind==="golem"?54:58, facing:-1,
     hp:maxHp, maxHp:maxHp, pct:0, dead:false, respawn:0, onGround:isGround,
     combo:0, comboT:0, powerUntil:0, atkCd:0, spcCd:0, hitstun:0, shield:false,
     hitFlash:0, state:isGround?"walk":"hover", stateT:100, tx:GW/2, ty:160, atkCycle:0, shots:0, shotT:0, swoopY:390, tgt:null, seed:Math.random()*10,
-    teleT:230, slamT:280, castKind:null, meteors:0, dashT:300, sub:0};
+    teleT:230, slamT:280, castKind:null, meteors:0, dashT:300, sub:0,
+    phase:1, accum:0, accumT:0, staggerT:0, lv:BOSS_LEVEL, fxT:200};
 }
 function startDragonBattle(){
   cleanupPeer(); netBusy=false; closeMatchModal();
@@ -1215,19 +1264,46 @@ function startDragonBattle(){
   for(var i=pool.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
   var n=Math.max(2, Math.min(4, PLAYER_COUNT));
   dragon=makeBoss(BOSS_ID, n);
-  setNetStatus("ボス討伐（協力レイド）— チーム"+n+"人 vs "+dragon.char.name,"g");
+  bossFx=[];
+  setNetStatus("ボス討伐（協力レイド）— チーム"+n+"人 vs "+dragon.char.name+"（強さ："+bossLv().label+"）","g");
   startGame(pool.slice(0,n-1), "dragon", dragon.emoji+" "+dragon.char.name+"討伐 — みんなで協力して倒そう！");
 }
 function applyDragonHit(att, baseDmg){
   var d=dragon; if(!d||d.dead) return;
   var dmg=baseDmg*dmgMult(att);
+  if(d.staggerT>0) dmg*=1.6; /* downed boss takes bonus damage: the big chance */
+  d.accum=(d.accum||0)+dmg; d.accumT=260;
   d.hp-=dmg; d.pct=Math.min(999, Math.round((1-Math.max(0,d.hp)/d.maxHp)*100));
   d.hitFlash=6;
   spawnParticles(d.x+(Math.random()-0.5)*70, d.y+(Math.random()-0.5)*46, fxCol(att.char), 10);
   if(att.char.fxImg) spawnImgParticles(d.x, d.y, att.char.fxImg, 6);
   floatTexts.push({x:d.x, y:d.y-d.r-16, txt:String(Math.round(dmg)), life:34, color:"#ffd21f"});
   beep(170+Math.random()*40, 0.07, "sawtooth", 0.05);
-  if(d.hp<=0){ d.hp=0; d.dead=true; dragonDie(); }
+  if(d.hp<=0){ d.hp=0; d.dead=true; dragonDie(); return; }
+  checkBossPhase(d);
+  if(d.staggerT<=0 && (d.accum||0)>=bossLv().staggerNeed){
+    d.accum=0; d.staggerT=155;
+    screenShake=Math.max(screenShake,13); hitstop=Math.max(hitstop,4);
+    spawnParticles(d.x, d.y, "#ffe259", 26);
+    floatTexts.push({x:d.x, y:d.y-d.r-34, txt:"ダウン！今がチャンス！", life:75, color:"#ffe259"});
+    beep(980,0.2,"square",0.08); setTimeout(function(){ beep(620,0.25,"square",0.07); },110);
+  }
+}
+/* Phase changes: HP ratio thresholds come from the boss difficulty, so on
+   鬼 the boss transforms earlier and fights most of the battle enraged. */
+function checkBossPhase(d){
+  var L=bossLv(); var ratio=Math.max(0,d.hp)/d.maxHp;
+  var np = ratio>L.p2? 1 : (ratio>L.p3? 2 : 3);
+  if(np>(d.phase||1)){
+    d.phase=np;
+    screenShake=Math.max(screenShake,15); hitstop=Math.max(hitstop,5);
+    spawnParticles(d.x, d.y, "#ff5030", 30); spawnParticles(d.x, d.y, "#b967ff", 18);
+    floatTexts.push({x:GW/2, y:170, txt:np===2? d.char.name+" 第2形態！" : d.char.name+" 最終形態！！", life:85, color:"#ff7a5c"});
+    beep(90,0.4,"sawtooth",0.1); setTimeout(function(){ beep(1400,0.18,"sawtooth",0.06); },130);
+    /* phase burst: a ring of shots the team must dodge (more on higher levels) */
+    var nShots = BOSS_LEVEL==="oni"? 10 : (BOSS_LEVEL==="hard"? 8 : 6);
+    if(d.staggerT<=0){ for(var si=0;si<nShots;si++){ var sa=si/nShots*Math.PI*2; projectiles.push({x:d.x+Math.cos(sa)*40, y:d.y+Math.sin(sa)*40, vx:Math.cos(sa)*4.6, vy:Math.sin(sa)*4.6, owner:d, color:fxCol(d.char), life:80, kind:"blast"}); } }
+  }
 }
 function dragonMeleeHit(f, dmg, reach){
   var d=dragon; if(!d||d.dead) return;
@@ -1258,6 +1334,17 @@ function finishDragon(win){
 function updateDragon(dt){
   var d=dragon; if(!d||d.dead||!game) return;
   if(d.hitFlash>0) d.hitFlash-=dt;
+  if(d.accumT>0){ d.accumT-=dt; if(d.accumT<=0) d.accum=0; }
+  if(d.staggerT>0){
+    /* Downed: no attacks, drifts to a stop (flyers sink slowly). Big chance! */
+    d.staggerT-=dt;
+    if(d.kind==="golem"||d.kind==="knight"||d.kind==="demon"){ d.vx=0; bossGroundStep(d,dt); }
+    else { d.y+=(330-d.y)*0.03*dt; d.x+=(GW/2-d.x)*0.01*dt; }
+    if(Math.random()<0.35) spawnParticles(d.x+(Math.random()-0.5)*70, d.y-d.r*0.6, "#ffe259", 1);
+    return;
+  }
+  if(d.kind==="void"){ updateVoid(dt); return; }
+  if(d.kind==="demon"){ updateDemon(dt); return; }
   if(d.kind==="golem"){ updateGolem(dt); return; }
   if(d.kind==="mage"){ updateMage(dt); return; }
   if(d.kind==="frost"){ updateFrost(dt); return; }
@@ -1590,8 +1677,298 @@ function updateKnight(dt){
   }
   if(d.x<50)d.x=50; if(d.x>GW-50)d.x=GW-50;
 }
+
+/* ===== Boss hazards (void laser / black hole, demon flame pillars) ===== */
+function processBossFx(dt){
+  if(!game) return;
+  var F=game.fighters;
+  F.forEach(function(f){ if(f._laserCd>0)f._laserCd-=dt; if(f._holeCd>0)f._holeCd-=dt; if(f._pillarCd>0)f._pillarCd-=dt; });
+  for(var i=bossFx.length-1;i>=0;i--){ var fx=bossFx[i]; fx.t-=dt;
+    if(fx.kind==="laserwarn"){
+      if(fx.t<=0){ bossFx[i]={kind:"laser", x:fx.x, y:fx.y, t:36, dur:36}; screenShake=Math.max(screenShake,10); beep(90,0.3,"sawtooth",0.09); }
+      continue;
+    }
+    if(fx.kind==="laser"){
+      F.forEach(function(f){ if(f.dead||f.respawn>0) return; if(Math.abs(f.y-fx.y)<46&&(f._laserCd||0)<=0){ f._laserCd=16; applyHit(dragon, f, 4, 3.4, f.x>=fx.x?1:-1, 1, 0.3); } });
+      if(fx.t<=0) bossFx.splice(i,1);
+      continue;
+    }
+    if(fx.kind==="hole"){
+      F.forEach(function(f){
+        if(f.dead||f.respawn>0) return;
+        var dx=fx.x-f.x, dy=fx.y-f.y, dist=Math.sqrt(dx*dx+dy*dy)||1;
+        if(dist<250&&dist>10){ f.vx+=dx/dist*0.55*dt; f.vy+=dy/dist*0.38*dt; }
+        if(dist<64&&(f._holeCd||0)<=0){ f._holeCd=22; applyHit(dragon, f, 3, 1.6, dx>=0?-1:1, 0.6, 0.3); }
+      });
+      if(Math.random()<0.5) particles.push({x:fx.x+(Math.random()-0.5)*110, y:fx.y+(Math.random()-0.5)*110, vx:(Math.random()-0.5)*2, vy:(Math.random()-0.5)*2, life:14, color:"#b967ff", size:3});
+      if(fx.t<=0) bossFx.splice(i,1);
+      continue;
+    }
+    if(fx.kind==="pillar"){
+      if(fx.t<=18){
+        F.forEach(function(f){ if(f.dead||f.respawn>0) return; if(Math.abs(f.x-fx.x)<46&&f.y>225&&(f._pillarCd||0)<=0){ f._pillarCd=22; applyHit(dragon, f, 9, 8.2, f.x>=fx.x?1:-1, 0.7, 1.0); } });
+        if(Math.random()<0.7) particles.push({x:fx.x+(Math.random()-0.5)*56, y:520-Math.random()*120, vx:(Math.random()-0.5)*1.5, vy:-3-Math.random()*3, life:16, color:Math.random()<0.5?"#ff5030":"#ffb03a", size:3+Math.random()*3});
+      }
+      if(fx.t<=0) bossFx.splice(i,1);
+      continue;
+    }
+    if(fx.t<=0) bossFx.splice(i,1);
+  }
+}
+function drawBossFx(ctx, now){
+  if(MODE!=="dragon"||!bossFx.length) return;
+  bossFx.forEach(function(fx){
+    if(fx.kind==="laserwarn"){
+      ctx.save(); ctx.globalAlpha=0.35+Math.sin(now/60)*0.15; ctx.fillStyle="#ff3040";
+      ctx.fillRect(camX-40, fx.y-26, GW+80, 52);
+      ctx.strokeStyle="#ff8090"; ctx.lineWidth=2; ctx.setLineDash([12,8]);
+      ctx.beginPath(); ctx.moveTo(camX-40, fx.y); ctx.lineTo(camX+GW+40, fx.y); ctx.stroke(); ctx.restore();
+    } else if(fx.kind==="laser"){
+      ctx.save(); ctx.shadowColor="#b967ff"; ctx.shadowBlur=26;
+      var lg=ctx.createLinearGradient(0,fx.y-28,0,fx.y+28);
+      lg.addColorStop(0,"rgba(120,40,220,0)"); lg.addColorStop(0.5,"rgba(200,140,255,.95)"); lg.addColorStop(1,"rgba(120,40,220,0)");
+      ctx.fillStyle=lg; ctx.fillRect(camX-40, fx.y-28, GW+80, 56);
+      ctx.fillStyle="rgba(255,255,255,.92)"; ctx.fillRect(camX-40, fx.y-7, GW+80, 14);
+      ctx.restore();
+    } else if(fx.kind==="hole"){
+      ctx.save(); ctx.translate(fx.x, fx.y);
+      ctx.fillStyle="#0a0616"; ctx.beginPath(); ctx.arc(0,0,44,0,Math.PI*2); ctx.fill();
+      ctx.strokeStyle="#b967ff"; ctx.lineWidth=4; ctx.shadowColor="#b967ff"; ctx.shadowBlur=16;
+      for(var hi=0;hi<3;hi++){ ctx.beginPath(); ctx.arc(0,0,50+hi*9, now/240+hi*2.1, now/240+hi*2.1+Math.PI*1.2); ctx.stroke(); }
+      ctx.restore();
+    } else if(fx.kind==="pillar"){
+      ctx.save();
+      if(fx.t>18){
+        ctx.globalAlpha=0.4+Math.sin(now/55)*0.18; ctx.fillStyle="#ff5030";
+        ctx.fillRect(fx.x-34, 300, 68, 240);
+        ctx.fillStyle="#ffd21f"; ctx.font="900 22px sans-serif"; ctx.textAlign="center"; ctx.fillText("!", fx.x, 292);
+      } else {
+        var pg=ctx.createLinearGradient(0,240,0,540); pg.addColorStop(0,"rgba(255,80,48,.25)"); pg.addColorStop(0.6,"rgba(255,110,40,.85)"); pg.addColorStop(1,"rgba(255,210,80,.95)");
+        ctx.fillStyle=pg; ctx.shadowColor="#ff7a1a"; ctx.shadowBlur=18;
+        ctx.fillRect(fx.x-32, 240, 64, 300);
+        ctx.fillStyle="#ffe9a8"; ctx.fillRect(fx.x-14, 240, 28, 300);
+      }
+      ctx.restore();
+    }
+  });
+}
+/* ===== Boss: 終焉竜ヴォイド — void dragon: spiral barrage, a telegraphed
+   full-width laser, a gravity black hole, dives and homing summons.
+   Laser unlocks at phase 2, black hole at phase 3 (earlier on hard/oni
+   because their phase thresholds are higher). ===== */
+function updateVoid(dt){
+  var d=dragon; if(!d||!game) return;
+  var alive=game.fighters.filter(function(f){ return !f.dead; });
+  var act=alive.filter(function(f){ return f.respawn<=0; });
+  act.forEach(function(f){ if(f._voidCd>0)f._voidCd-=dt; });
+  if(!alive.length) return;
+  if(!d.tgt||d.tgt.dead) d.tgt=alive[Math.floor(Math.random()*alive.length)];
+  var ph=d.phase||1;
+  d.stateT-=dt;
+  function toHover(){ d.state="hover"; d.stateT=(ph>=3?40:ph===2?56:76)+Math.random()*30; d.tx=150+Math.random()*660; d.ty=120+Math.random()*160; d.tgt=alive[Math.floor(Math.random()*alive.length)]; }
+  if(d.state==="hover"){
+    d.x+=(d.tx-d.x)*0.045*dt; d.y+=(d.ty+Math.sin(stageTime/22)*10-d.y)*0.06*dt;
+    d.facing=d.tgt.x<d.x?-1:1;
+    if(d.stateT<=0){
+      d.atkCycle++;
+      var kinds = ph>=3? ["barrage","laser","dive","hole","summon","laser"] : ph===2? ["barrage","laser","dive","summon","barrage"] : ["barrage","dive","summon","barrage"];
+      var kind=kinds[d.atkCycle%kinds.length];
+      d.state=kind;
+      if(kind==="barrage"){ d.stateT=44; d.shots=ph>=2?7:5; d.shotT=0; d.sub=0; }
+      else if(kind==="laser"){ d.stateT=56; bossFx.push({kind:"laserwarn", x:d.x, y:d.tgt.y, t:46, dur:46}); beep(1200,0.15,"sine",0.05); }
+      else if(kind==="hole"){ d.stateT=30; bossFx.push({kind:"hole", x:d.tgt.x, y:Math.max(120,d.tgt.y-30), t:190, dur:190}); beep(200,0.3,"sine",0.06); }
+      else if(kind==="dive"){ d.stateT=80; d.facing=d.tgt.x<d.x?-1:1; d.swoopY=d.tgt.y; }
+      else { d.stateT=28; d.shots=ph>=3?5:3; d.shotT=0; }
+    }
+  } else if(d.state==="barrage"){
+    d.facing=d.tgt.x<d.x?-1:1; d.shotT-=dt;
+    if(d.shotT<=0&&d.shots>0){
+      d.shots--; d.shotT=7; d.sub=(d.sub||0)+0.55;
+      for(var bi=0;bi<2;bi++){ var ba=d.sub+bi*Math.PI; projectiles.push({x:d.x+Math.cos(ba)*44, y:d.y+Math.sin(ba)*44, vx:Math.cos(ba)*5.6, vy:Math.sin(ba)*5.6, owner:d, color:"#b967ff", life:95, kind:"blast"}); }
+      beep(660,0.07,"sine",0.04);
+    }
+    if(d.stateT<=0) toHover();
+  } else if(d.state==="laser"||d.state==="hole"){
+    d.y+=(140-d.y)*0.05*dt;
+    if(d.stateT<=0) toHover();
+  } else if(d.state==="dive"){
+    d.x+=d.facing*10.5*dt; d.y+=((d.swoopY||390)-d.y)*0.09*dt;
+    act.forEach(function(f){ if(Math.abs(f.x-d.x)<f.r+d.r*0.8&&Math.abs(f.y-d.y)<f.r+d.r*0.8&&(f._voidCd||0)<=0){ f._voidCd=45; applyHit(d, f, 10, 7.4, d.facing); } });
+    if(d.stateT<=0||d.x<-40||d.x>GW+40){ d.state="rise2"; d.stateT=36; }
+  } else if(d.state==="rise2"){
+    d.y+=(150-d.y)*0.07*dt; d.x+=(GW/2-d.x)*0.02*dt;
+    if(d.stateT<=0) toHover();
+  } else if(d.state==="summon"){
+    d.shotT-=dt;
+    if(d.shotT<=0&&d.shots>0){ d.shots--; d.shotT=9; projectiles.push({x:d.x+(Math.random()-0.5)*70, y:d.y+20, vx:(Math.random()-0.5)*2, vy:1.5, owner:d, color:"#b967ff", life:160, kind:"homing"}); spawnParticles(d.x, d.y+20, "#b967ff", 8); beep(880,0.09,"sine",0.05); }
+    if(d.stateT<=0) toHover();
+  }
+  if(d.x<60)d.x=60; if(d.x>GW-60)d.x=GW-60; if(d.y<70)d.y=70; if(d.y>430)d.y=430;
+}
+/* ===== Boss: 魔王アスモデウス — demon king: flame pillars under every
+   fighter, homing summons, and a teleport slash behind the target. ===== */
+function updateDemon(dt){
+  var d=dragon; if(!d||!game) return;
+  var all=game.fighters.filter(function(f){ return !f.dead; });
+  var alive=all.filter(function(f){ return f.respawn<=0; });
+  alive.forEach(function(f){ if(f._demonCd>0)f._demonCd-=dt; });
+  if(!all.length) return;
+  if(!d.tgt||d.tgt.dead||d.tgt.respawn>0) d.tgt=all[0];
+  var tgt=d.tgt;
+  var ph=d.phase||1;
+  var mp=null; for(var pi=0;pi<PLATFORMS.length;pi++){ if(PLATFORMS[pi].main) mp=PLATFORMS[pi]; }
+  d.stateT-=dt; d.fxT-=dt;
+  if(d.state==="walk"){
+    d.facing=tgt.x<d.x?-1:1;
+    d.vx=d.facing*(1.9+(ph-1)*0.35);
+    if(mp&&d.onGround){
+      if(d.vx<0&&d.x<mp.x+34&&tgt.x>mp.x) d.vx=0;
+      if(d.vx>0&&d.x>mp.x+mp.w-34&&tgt.x<mp.x+mp.w) d.vx=0;
+    }
+    bossGroundStep(d,dt);
+    if(d.onGround){
+      if(d.fxT<=0){
+        d.fxT=ph>=3?290:(ph===2?370:470);
+        var roll=Math.random();
+        if(roll<0.38){ d.state="castpillar"; d.stateT=30; }
+        else if(roll<0.68){ d.state="summoncast"; d.stateT=30; d.shots=ph>=2?4:3; d.shotT=0; }
+        else { d.state="teleprep"; d.stateT=22; }
+        d.vx=0; return;
+      }
+      if(tgt.y<d.y-90&&d.stateT<=0){ d.vy=-13.6; d.vx=d.facing*2.6; d.stateT=50; return; }
+      if(Math.abs(tgt.x-d.x)<172&&Math.abs(tgt.y-d.y)<112&&d.stateT<=0){ d.state="slashprep"; d.stateT=ph>=3?8:12; d.sub=0; d.vx=0; return; }
+    }
+  } else if(d.state==="castpillar"){
+    d.vx=0; bossGroundStep(d,dt);
+    if(d.stateT<=0){
+      alive.forEach(function(f){ bossFx.push({kind:"pillar", x:f.x, t:44, dur:62}); });
+      if(ph>=2) bossFx.push({kind:"pillar", x:GW/2+(Math.random()-0.5)*320, t:54, dur:72});
+      beep(150,0.2,"sawtooth",0.06);
+      d.state="recover"; d.stateT=30;
+    }
+  } else if(d.state==="summoncast"){
+    d.vx=0; bossGroundStep(d,dt); d.shotT-=dt;
+    if(d.shotT<=0&&d.shots>0){ d.shots--; d.shotT=8; projectiles.push({x:d.x+(Math.random()-0.5)*60, y:d.y-50, vx:(Math.random()-0.5)*2, vy:-1, owner:d, color:"#ff5030", life:160, kind:"homing"}); spawnParticles(d.x, d.y-40, "#ff5030", 8); beep(740,0.09,"sine",0.05); }
+    if(d.stateT<=0&&d.shots<=0){ d.state="recover"; d.stateT=26; }
+  } else if(d.state==="teleprep"){
+    d.vx=0; bossGroundStep(d,dt);
+    if(d.stateT<=0){
+      spawnParticles(d.x, d.y, "#571c87", 18);
+      d.x=Math.max(60, Math.min(GW-60, tgt.x-(tgt.facing||1)*95));
+      d.y=Math.min(d.y, tgt.y+10);
+      d.facing=tgt.x<d.x?-1:1;
+      spawnParticles(d.x, d.y, "#ff5030", 18);
+      beep(1100,0.12,"sine",0.05);
+      d.state="slashprep"; d.stateT=7; d.sub=9;
+    }
+  } else if(d.state==="slashprep"){
+    d.vx=0; d.facing=tgt.x<d.x?-1:1; bossGroundStep(d,dt);
+    if(d.stateT<=0){
+      d.state="slash"; d.stateT=8;
+      screenShake=Math.max(screenShake,8); beep(260,0.1,"sawtooth",0.07);
+      var teleSlash=d.sub===9;
+      alive.forEach(function(f){
+        var dx=(f.x-d.x)*d.facing, dy=f.y-d.y;
+        if(dx>-28&&dx<f.r+125&&Math.abs(dy)<122&&(f._demonCd||0)<=0){ f._demonCd=20; applyHit(d, f, teleSlash?13:11, 8.6, d.facing, 1, 0.5); }
+      });
+      if(ph>=2) projectiles.push({x:d.x+d.facing*(d.r+14), y:d.y-6, vx:d.facing*6.4, vy:0, owner:d, color:"#ff5030", life:55, kind:"wave", big:true});
+    }
+  } else if(d.state==="slash"){
+    d.vx=d.facing*1.6; bossGroundStep(d,dt);
+    if(d.stateT<=0){ d.state="recover"; d.stateT=ph>=3?18:30; d.sub=0; }
+  } else { /* recover */
+    d.vx=0; bossGroundStep(d,dt);
+    if(d.stateT<=0){ d.state="walk"; d.stateT=12; }
+  }
+  if(d.x<50)d.x=50; if(d.x>GW-50)d.x=GW-50;
+}
+function drawVoidShape(ctx, d, now){
+  var x=d.x, y=d.y, r=d.r, fc=d.facing||-1;
+  var ph=d.phase||1;
+  ctx.save(); ctx.translate(x,y);
+  /* void portal ring */
+  ctx.save(); ctx.strokeStyle=ph>=3?"rgba(255,80,200,.8)":"rgba(185,103,255,.75)"; ctx.lineWidth=4; ctx.setLineDash([14,10]); ctx.shadowColor="#b967ff"; ctx.shadowBlur=18;
+  ctx.beginPath(); ctx.arc(0,0,r*1.5, now/600, now/600+Math.PI*2); ctx.stroke(); ctx.restore();
+  /* wings */
+  var flap=Math.sin(now/150)*0.35;
+  ctx.fillStyle="#1c0b38";
+  [-1,1].forEach(function(s){
+    ctx.save(); ctx.translate(s*r*0.25, -r*0.45); ctx.rotate(s*(-0.55-flap*0.65));
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(s*r*1.25, -r*0.55); ctx.lineTo(s*r*1.0, r*0.3); ctx.lineTo(s*r*0.45, r*0.05); ctx.closePath(); ctx.fill();
+    ctx.restore();
+  });
+  /* body */
+  var bg=ctx.createLinearGradient(0,-r,0,r); bg.addColorStop(0,"#4b1d8f"); bg.addColorStop(1,"#170736");
+  ctx.fillStyle=bg; ctx.beginPath(); ctx.ellipse(0,0,r*1.02,r*0.8,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle="rgba(185,103,255,.6)"; ctx.lineWidth=2; ctx.stroke();
+  /* chest void core */
+  var pulse=0.7+Math.sin(now/180)*0.3;
+  ctx.save(); ctx.shadowColor="#e879f9"; ctx.shadowBlur=20*pulse; ctx.fillStyle="#e879f9";
+  ctx.beginPath(); ctx.arc(fc*r*0.1, r*0.25, r*0.17, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  /* horns */
+  ctx.fillStyle="#0d0522";
+  ctx.beginPath(); ctx.moveTo(-r*0.45,-r*0.6); ctx.lineTo(-r*0.8,-r*1.15); ctx.lineTo(-r*0.15,-r*0.8); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(r*0.45,-r*0.6); ctx.lineTo(r*0.8,-r*1.15); ctx.lineTo(r*0.15,-r*0.8); ctx.closePath(); ctx.fill();
+  /* head + glowing eyes */
+  ctx.fillStyle="#2b1055"; ctx.beginPath(); ctx.arc(fc*r*0.55, -r*0.4, r*0.44, 0, Math.PI*2); ctx.fill();
+  ctx.save(); ctx.shadowColor="#ff4dd2"; ctx.shadowBlur=12; ctx.fillStyle=ph>=3?"#ff4dd2":"#e879f9";
+  ctx.beginPath(); ctx.ellipse(fc*r*0.55-r*0.14, -r*0.44, r*0.07, r*0.045, -0.4, 0, Math.PI*2); ctx.ellipse(fc*r*0.55+r*0.14, -r*0.44, r*0.07, r*0.045, 0.4, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.strokeStyle="#e879f9"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(fc*r*0.4, -r*0.16); ctx.lineTo(fc*r*0.72, -r*0.2); ctx.stroke();
+  /* tail */
+  ctx.strokeStyle="#2b1055"; ctx.lineWidth=Math.max(3,r*0.18); ctx.lineCap="round";
+  ctx.beginPath(); ctx.moveTo(-fc*r*0.85, r*0.3); ctx.quadraticCurveTo(-fc*r*1.5, r*0.6+Math.sin(now/280)*6, -fc*r*1.8, r*0.1); ctx.stroke();
+  ctx.restore();
+  if(d.staggerT>0){ ctx.save(); ctx.font="900 26px sans-serif"; ctx.textAlign="center"; ctx.fillText("💫", x, y-r-14); ctx.restore(); }
+}
+function drawDemonShape(ctx, d, now){
+  var x=d.x, y=d.y, r=d.r, fc=d.facing||1;
+  var ph=d.phase||1;
+  var raise=(d.state==="castpillar"||d.state==="summoncast")? -1.9 : (d.state==="slashprep"? -2.2 : d.state==="slash"? 0.9 : -0.4+Math.sin(now/300)*0.08);
+  ctx.save(); ctx.translate(x,y);
+  /* cape */
+  ctx.fillStyle="#2a0a3a";
+  ctx.beginPath(); ctx.moveTo(-fc*r*0.2,-r*0.7);
+  ctx.quadraticCurveTo(-fc*r*1.2,-r*0.05,-fc*r*1.0,r*0.98);
+  ctx.quadraticCurveTo(-fc*r*0.4,r*0.82,-fc*r*0.08,r*0.98);
+  ctx.quadraticCurveTo(0,0,-fc*r*0.2,-r*0.7);
+  ctx.fill();
+  /* legs */
+  ctx.fillStyle="#1d1030";
+  var step=(d.state==="walk"&&d.onGround)? Math.sin(now/85)*r*0.06 : 0;
+  ctx.beginPath(); roundRect(ctx,-r*0.6, r*0.55+step, r*0.46, r*0.5, 6); ctx.fill();
+  ctx.beginPath(); roundRect(ctx, r*0.14, r*0.55-step, r*0.46, r*0.5, 6); ctx.fill();
+  /* body armor */
+  var bg=ctx.createLinearGradient(0,-r,0,r); bg.addColorStop(0, ph>=3?"#8f1d5c":"#571c87"); bg.addColorStop(1,"#2a0a44");
+  ctx.fillStyle=bg; ctx.beginPath(); roundRect(ctx,-r*0.92,-r*0.95,r*1.84,r*1.7,r*0.3); ctx.fill();
+  ctx.strokeStyle="rgba(0,0,0,.5)"; ctx.lineWidth=2.5; ctx.stroke();
+  /* flame core */
+  var pulse=0.7+Math.sin(now/170)*0.3;
+  ctx.save(); ctx.shadowColor="#ff5030"; ctx.shadowBlur=20*pulse; ctx.fillStyle="#ffb03a";
+  ctx.beginPath(); ctx.moveTo(0,-r*0.05); ctx.quadraticCurveTo(r*0.2,r*0.2,0,r*0.48); ctx.quadraticCurveTo(-r*0.2,r*0.2,0,-r*0.05); ctx.fill(); ctx.restore();
+  /* horns */
+  ctx.fillStyle="#12041f";
+  ctx.beginPath(); ctx.moveTo(-r*0.5,-r*0.85); ctx.quadraticCurveTo(-r*1.0,-r*1.05,-r*1.05,-r*1.55); ctx.quadraticCurveTo(-r*0.7,-r*1.2,-r*0.38,-r*1.1); ctx.closePath(); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(r*0.5,-r*0.85); ctx.quadraticCurveTo(r*1.0,-r*1.05,r*1.05,-r*1.55); ctx.quadraticCurveTo(r*0.7,-r*1.2,r*0.38,-r*1.1); ctx.closePath(); ctx.fill();
+  /* glowing eyes + grin */
+  ctx.save(); ctx.shadowColor="#ff3040"; ctx.shadowBlur=11; ctx.fillStyle=ph>=3?"#ff3040":"#ffb03a";
+  ctx.beginPath(); ctx.ellipse(fc*r*0.25-r*0.2, -r*0.55, r*0.09, r*0.05, -0.35, 0, Math.PI*2); ctx.ellipse(fc*r*0.25+r*0.2, -r*0.55, r*0.09, r*0.05, 0.35, 0, Math.PI*2); ctx.fill(); ctx.restore();
+  ctx.strokeStyle="#ffd9a0"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(fc*r*0.25, -r*0.28, r*0.2, 0.15*Math.PI, 0.85*Math.PI); ctx.stroke();
+  /* trident arm */
+  ctx.save(); ctx.translate(fc*r*0.82,-r*0.3); ctx.scale(fc,1); ctx.rotate(raise);
+  ctx.fillStyle="#3d1663"; ctx.beginPath(); roundRect(ctx,-r*0.14,-r*0.05,r*0.28,r*0.55,7); ctx.fill();
+  ctx.strokeStyle="#8a5a2b"; ctx.lineWidth=6; ctx.beginPath(); ctx.moveTo(0,r*0.3); ctx.lineTo(0,r*1.45); ctx.stroke();
+  ctx.strokeStyle="#ffb03a"; ctx.lineWidth=4.5; ctx.shadowColor="#ff7a1a"; ctx.shadowBlur=10;
+  ctx.beginPath(); ctx.moveTo(0,r*1.45); ctx.lineTo(0,r*1.85);
+  ctx.moveTo(-r*0.2,r*1.5); ctx.lineTo(-r*0.2,r*1.8); ctx.moveTo(-r*0.2,r*1.5); ctx.lineTo(r*0.2,r*1.5); ctx.lineTo(r*0.2,r*1.8); ctx.stroke();
+  ctx.restore();
+  ctx.restore();
+  if(d.staggerT>0){ ctx.save(); ctx.font="900 26px sans-serif"; ctx.textAlign="center"; ctx.fillText("💫", x, y-r-14); ctx.restore(); }
+}
+
 function drawDragonShape(ctx, d, now){
-  if(d.kind==="golem") drawGolemShape(ctx,d,now);
+  if(d.kind==="void") drawVoidShape(ctx,d,now);
+  else if(d.kind==="demon") drawDemonShape(ctx,d,now);
+  else if(d.kind==="golem") drawGolemShape(ctx,d,now);
   else if(d.kind==="mage") drawMageShape(ctx,d,now);
   else if(d.kind==="frost") drawFrostShape(ctx,d,now);
   else if(d.kind==="knight") drawKnightShape(ctx,d,now);
@@ -1825,6 +2202,7 @@ function setNetStatus(txt,cls){ $("netStatus").textContent=txt; $("netDot").clas
 function applyHit(att, vic, baseDmg, baseKb, dirX, kbXf, kbYf){
   if(vic.invuln>0 || vic.dead) return;
   var dmg=baseDmg*dmgMult(att)*takenMult(vic);
+  if(att&&att.isDragon) dmg*=bossDmgMul(); /* boss-only difficulty scales boss damage */
   if(vic.shield){ dmg*=0.35; }
   vic.pct+=dmg;
   var kb=baseKb*(1+vic.pct/55)*(1.35-vic.char.stats.wgt*0.07)*(vic.shield?0.3:1);
@@ -2092,12 +2470,13 @@ function frame(now){
         if(it.life<=0) items.splice(ii,1);
       }
     }
-    if(MODE==="cpu"){
+    if(MODE==="cpu"||MODE==="tourney"){
       for(var ci=1;ci<F.length;ci++){ var cf=F[ci]; var cfoes=F.filter(function(o){ return o!==cf; }); stepFighter(cf, aiControl(cf, cfoes), cfoes, dt); }
     }
     else if(MODE==="dragon"){
       if(dragon && !dragon.dead){ for(var di2=1;di2<F.length;di2++){ var df=F[di2]; stepFighter(df, aiControl(df, [dragon]), [], dt); } }
-      updateDragon(dt);
+      updateDragon(dt*bossTempo());
+      processBossFx(dt);
     }
     else if(MODE==="host"){ stepFighter(game.p2, remoteKeys, [game.p1], dt); }
     if(MODE!=="guest"){
@@ -2163,6 +2542,7 @@ function timeUp(){
 }
 function finishMatch(forcedWinner){
   if(!game||game.over) return; game.over=true;
+  if(MODE==="tourney"){ handleTourneyFinish(forcedWinner); return; }
   var ranking=computeRanking();
   var winner=forcedWinner||ranking[0];
   if(winner && ranking[0]!==winner){ ranking.splice(ranking.indexOf(winner),1); ranking.unshift(winner); }
@@ -2172,6 +2552,7 @@ function finishMatch(forcedWinner){
   beep(iWon?880:220,0.3,"square",0.07);
 }
 function showResult(iWon, winner, ranking){
+  $("btnRematch").textContent="🔁 もう一度たたかう";
   var n=game.fighters.length;
   var myRank=ranking.indexOf(game.p1)+1;
   $("resultTitle").textContent = iWon? "🏆 勝利！" : (n>2? "結果："+myRank+"位 ／ "+n+"人" : "💥 敗北…");
@@ -2192,6 +2573,12 @@ function updateHud(){
       var dn=$("dragonName"); if(dn) dn.textContent=dragon.emoji+" "+dragon.char.name;
       $("dragonFill").style.width=Math.max(0,dragon.hp/dragon.maxHp*100)+"%";
       $("dragonHpTxt").textContent="HP "+Math.ceil(Math.max(0,dragon.hp))+" / "+dragon.maxHp;
+      var ph=dragon.phase||1;
+      var p1=$("dph1"), p2=$("dph2"), p3=$("dph3");
+      if(p1) p1.className=ph>=1?"on":""; if(p2) p2.className=ph>=2?"on":""; if(p3) p3.className=ph>=3?"on":"";
+      var ptxt=$("dragonPhaseTxt");
+      if(ptxt) ptxt.textContent = dragon.staggerT>0? "💫 ダウン中！攻撃チャンス（ダメージ1.6倍）" : ("強さ："+bossLv().label+" ／ "+(ph===1?"第1形態":ph===2?"第2形態（攻撃アップ）":"最終形態（超凶暴）"));
+      db.classList.toggle("stagger", dragon.staggerT>0);
     } else db.classList.add("hidden");
   }
   game.fighters.forEach(function(f,i){
@@ -2295,6 +2682,7 @@ function drawGame(now){
     ctx.fillStyle="#fff"; ctx.font="800 12px sans-serif"; ctx.textAlign="center";
     ctx.fillText(dragon.emoji+" "+dragon.char.name, dragon.x, dragon.y-dragon.r-32);
   }
+  drawBossFx(ctx, now);
   // particles
   particles.forEach(function(p){
     ctx.globalAlpha=Math.max(0,p.life/22);
@@ -2661,7 +3049,9 @@ var BOSS_PLAYABLE_STATS={
   golem:{atk:11,def:10,spd:3,jmp:3,wgt:8},
   mage:{atk:10,def:5,spd:8,jmp:7,wgt:5},
   frost:{atk:10,def:6,spd:8,jmp:7,wgt:6},
-  knight:{atk:11,def:9,spd:5,jmp:4,wgt:6}
+  knight:{atk:11,def:9,spd:5,jmp:4,wgt:6},
+  void:{atk:12,def:8,spd:9,jmp:7,wgt:5},
+  demon:{atk:12,def:9,spd:6,jmp:5,wgt:6}
 };
 function bossPlayableChar(kind){
   var def=BOSS_DEFS[kind]||BOSS_DEFS.dragon;
@@ -2770,6 +3160,126 @@ function useCollectedChar(c, goCreate){
 }
 renderCollected();
 
+
+/* ================= Tournament mode (single elimination) =================
+   The player's matches are played for real (MODE="tourney", CPU brain like
+   cpu mode); CPU-vs-CPU matches are simulated instantly. Later rounds use
+   stronger CPU levels. Bracket state lives in TOURNEY and is rendered into
+   the menu's tournament card. */
+var TOURNEY=null;
+function tourneyRoundName(ri, total){ var remain=total-ri; return remain<=1? "決勝" : remain===2? "準決勝" : remain===3? "準々決勝" : "第"+(ri+1)+"ラウンド"; }
+function shuffleArr(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=a[i]; a[i]=a[j]; a[j]=tmp; } return a; }
+function startTournament(){
+  cleanupPeer(); netBusy=false; closeMatchModal();
+  var size=TOURNEY_SIZE===4?4:8;
+  var pool=shuffleArr(CPU_CHARS.slice()).slice(0,size-1);
+  var parts=[{char:cloneChar(myChar), isPlayer:true}].concat(pool.map(function(c){ return {char:cloneChar(c), isPlayer:false}; }));
+  var totalRounds=Math.round(Math.log2(size));
+  TOURNEY={size:size, totalRounds:totalRounds, round:0, rounds:[], done:false, pendingNext:false, savedCpuLevel:CPU_LEVEL, champion:false, playerPlace:""};
+  var matches=[];
+  for(var i=0;i<parts.length;i+=2) matches.push({a:parts[i], b:parts[i+1], winner:null, played:false});
+  TOURNEY.rounds.push(matches);
+  $("tourneyCard").classList.remove("hidden");
+  renderBracket();
+  setNetStatus("🏆 トーナメント開始！ "+size+"人トーナメント — まずは"+tourneyRoundName(0,totalRounds)+"です","g");
+  startTourneyMatch();
+}
+function tourneyPlayerMatch(){
+  if(!TOURNEY) return null;
+  var ms=TOURNEY.rounds[TOURNEY.round]||[];
+  for(var i=0;i<ms.length;i++){ if(!ms[i].played&&(ms[i].a.isPlayer||ms[i].b.isPlayer)) return ms[i]; }
+  return null;
+}
+function startTourneyMatch(){
+  if(!TOURNEY||TOURNEY.done) return;
+  var m=tourneyPlayerMatch(); if(!m) return;
+  TOURNEY.pendingNext=false;
+  var opp=m.a.isPlayer? m.b : m.a;
+  var remain=TOURNEY.totalRounds-TOURNEY.round;
+  CPU_LEVEL= remain<=1? "expert" : remain===2? "hard" : "normal";
+  var lvName={normal:"ふつう",hard:"つよい",expert:"さいきょう"}[CPU_LEVEL];
+  var label="🏆 トーナメント "+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+" — vs "+opp.char.name+"（CPU："+lvName+"）";
+  setNetStatus(label,"g");
+  startGame([opp.char], "tourney", label);
+  renderBracket();
+}
+function simulateCpuMatch(m){
+  var pa=statSum(m.a.char.stats)+Math.random()*14;
+  var pb=statSum(m.b.char.stats)+Math.random()*14;
+  m.winner= pa>=pb? m.a : m.b;
+  m.played=true;
+}
+function handleTourneyFinish(forcedWinner){
+  var winner=forcedWinner||computeRanking()[0];
+  var playerWon= winner===game.p1;
+  var m=tourneyPlayerMatch();
+  if(m){ m.winner= playerWon? (m.a.isPlayer? m.a : m.b) : (m.a.isPlayer? m.b : m.a); m.played=true; }
+  TOURNEY.rounds[TOURNEY.round].forEach(function(mm){ if(!mm.played) simulateCpuMatch(mm); });
+  captureOpponents();
+  var isFinal= TOURNEY.round>=TOURNEY.totalRounds-1;
+  var rb=$("btnRematch");
+  if(playerWon&&!isFinal){
+    var winners=TOURNEY.rounds[TOURNEY.round].map(function(mm){ return mm.winner; });
+    var nm=[]; for(var wi=0;wi<winners.length;wi+=2) nm.push({a:winners[wi], b:winners[wi+1], winner:null, played:false});
+    TOURNEY.rounds.push(nm); TOURNEY.round++;
+    TOURNEY.pendingNext=true;
+    var npm=tourneyPlayerMatch();
+    var oppName= npm? (npm.a.isPlayer? npm.b.char.name : npm.a.char.name) : "?";
+    $("resultTitle").textContent="🏆 "+tourneyRoundName(TOURNEY.round-1, TOURNEY.totalRounds)+" 突破！";
+    $("resultMsg").innerHTML="やった！ <b>"+escapeHtml(myChar.name)+"</b> が勝ち上がりました。<br>次は "+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+"、相手は <b>"+escapeHtml(oppName)+"</b> です。勝つごとにCPUも強くなります。";
+    rb.textContent="▶ 次の試合へ（"+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+"）";
+  } else if(playerWon&&isFinal){
+    TOURNEY.done=true; TOURNEY.champion=true; TOURNEY.pendingNext=false;
+    CPU_LEVEL=TOURNEY.savedCpuLevel;
+    $("resultTitle").textContent="🏆👑 トーナメント優勝！";
+    $("resultMsg").innerHTML="<b>"+escapeHtml(myChar.name)+"</b> が "+TOURNEY.size+"人トーナメントを制覇しました！<br>決勝の相手 <b>"+escapeHtml(winner===game.p1? game.p2.char.name : game.p1.char.name)+"</b> を倒しての優勝です。おめでとうございます！";
+    rb.textContent="🔁 もう一度トーナメント";
+  } else {
+    TOURNEY.done=true; TOURNEY.pendingNext=false;
+    var place= isFinal? "準優勝" : (TOURNEY.size===8? (TOURNEY.round===0? "ベスト8" : "ベスト4") : "ベスト4");
+    TOURNEY.playerPlace=place;
+    CPU_LEVEL=TOURNEY.savedCpuLevel;
+    $("resultTitle").textContent="🏆 トーナメント終了："+place;
+    $("resultMsg").innerHTML=tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+"で敗退… 結果は <b>"+place+"</b> でした。<br>この試合に勝ったのは <b>"+escapeHtml(winner.char.name)+"</b> です。";
+    rb.textContent="🔁 もう一度トーナメント";
+  }
+  fillResultCapture();
+  $("resultModal").classList.add("show");
+  renderBracket();
+  beep(playerWon?880:220, 0.3, "square", 0.07);
+}
+function renderBracket(){
+  var box=$("tourneyBracket"); if(!box) return;
+  if(!TOURNEY){ box.innerHTML=""; return; }
+  var html="";
+  TOURNEY.rounds.forEach(function(matches, ri){
+    html+='<div class="bround"><h4>'+tourneyRoundName(ri, TOURNEY.totalRounds)+(ri===TOURNEY.round&&!TOURNEY.done? "（いまここ）":"")+'</h4>';
+    matches.forEach(function(m){
+      var live=!m.played&&ri===TOURNEY.round&&(m.a.isPlayer||m.b.isPlayer)&&!TOURNEY.done;
+      function nm(part){ var s=escapeHtml(part.char.name)+(part.isPlayer? "（あなた）":""); return m.winner===part? '<span class="bwin">👑 '+s+'</span>' : s; }
+      html+='<div class="bmatch'+(live? " blive":"")+(m.played? " bdone":"")+((m.a.isPlayer||m.b.isPlayer)? " bme":"")+'"><span>'+nm(m.a)+'</span><span class="bvs">VS</span><span>'+nm(m.b)+'</span><span class="bscore">'+(m.played? "勝者："+escapeHtml(m.winner.char.name) : live? "あなたの試合" : "未対戦")+'</span></div>';
+    });
+    html+='</div>';
+  });
+  if(TOURNEY.done){
+    html+='<div class="bround"><h4>最終結果</h4><div class="small">'+(TOURNEY.champion? "👑 優勝："+escapeHtml(myChar.name)+" — トーナメント制覇です！" : "あなたの結果："+escapeHtml(TOURNEY.playerPlace||"敗退")+" でした。")+'</div></div>';
+  }
+  box.innerHTML=html;
+  var info=$("tourneyInfo");
+  if(info) info.textContent= TOURNEY.done? (TOURNEY.champion? "優勝おめでとうございます！「もう一度トーナメント」や他のモードでも遊べます。" : "トーナメントは終了しました（"+(TOURNEY.playerPlace||"")+"）。") : "進行中："+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+" — あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。勝ち進むほどCPUが強くなります。";
+  var nb=$("btnTourneyNext");
+  if(nb){ nb.disabled=!TOURNEY.pendingNext; nb.textContent=TOURNEY.pendingNext? "▶ 次の試合へ（"+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+"）" : "▶ 次の試合へ"; }
+}
+function endTournament(note){
+  if(TOURNEY) CPU_LEVEL=TOURNEY.savedCpuLevel||CPU_LEVEL;
+  TOURNEY=null;
+  var card=$("tourneyCard"); if(card) card.classList.add("hidden");
+  if(note) setNetStatus(note,"");
+}
+$("btnTourney").addEventListener("click",function(){ startTournament(); });
+$("btnTourneyNext").addEventListener("click",function(){ if(TOURNEY&&TOURNEY.pendingNext) startTourneyMatch(); });
+$("btnTourneyQuit").addEventListener("click",function(){ endTournament("トーナメントを終了しました"); });
+
 $("btnRandom").addEventListener("click",function(){ startOnline(tryRandomMatch); });
 $("btnCreateRoom").addEventListener("click",function(){ startOnline(createRoom); });
 $("btnJoin").addEventListener("click",function(){ startOnline(joinRoom); });
@@ -2787,20 +3297,27 @@ $("btnCpuInstead").addEventListener("click",function(){
 $("btnCancelMatch").addEventListener("click",function(){ cleanupPeer(); netBusy=false; closeMatchModal(); setNetStatus("マッチングをキャンセルしました",""); });
 $("btnPause").addEventListener("click",function(){ if(game){ gamePaused=!gamePaused; $("pauseLabel").textContent=gamePaused?"一時停止中":""; } });
 $("btnQuit").addEventListener("click",function(){
+  if(MODE==="tourney"&&TOURNEY&&!TOURNEY.done){ TOURNEY.done=true; TOURNEY.pendingNext=false; TOURNEY.playerPlace="棄権"; CPU_LEVEL=TOURNEY.savedCpuLevel; }
   sendEvent({t:"end", winnerIsHost: MODE!=="host"});
   var addedQ=captureOpponents(); // quitting mid-battle still counts as having fought them
   cleanupPeer(); netBusy=false; endGameLocal(); setNetStatus("対戦を終了しました","");
+  if(TOURNEY) renderBracket();
   if(addedQ>0) $("collectedMsg").textContent="戦った相手をコレクションに保存しました（「戦った相手コレクション」から使えます）。";
 });
 $("btnBackMenu").addEventListener("click",function(){
   $("resultModal").classList.remove("show");
-  if(MODE!=="cpu"){ cleanupPeer(); }
+  if(MODE!=="cpu"&&MODE!=="tourney"){ cleanupPeer(); }
   endGameLocal();
   netBusy=false;
+  if(TOURNEY) renderBracket();
 });
 $("btnRematch").addEventListener("click",function(){
   $("resultModal").classList.remove("show");
-  if(MODE==="dragon"){ startDragonBattle(); }
+  if(MODE==="tourney"&&TOURNEY){
+    if(TOURNEY.done){ startTournament(); }
+    else if(TOURNEY.pendingNext){ startTourneyMatch(); }
+  }
+  else if(MODE==="dragon"){ startDragonBattle(); }
   else if(MODE==="cpu"){ startCpuBattle(); }
   else if(MODE==="host"){ sendEvent({t:"start", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON}}); if(guestChar) startGame([guestChar],"host","オンライン対戦中（ホスト）"); }
   else if(MODE==="guest"){ sendEvent({t:"rematch"}); setGameStatus("相手の再戦準備を待っています…","y"); if(game) game.over=false; }
