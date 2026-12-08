@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v21-tactical-archive 2026-12-08 -->
+<!-- build: v21.1-mobile-jump-ai-copy 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,6 +140,9 @@ kbd{background:#0a0e14;border:1px solid var(--line);border-bottom-width:3px;bord
 .realai .aiout:empty{display:none}
 .realai .aierr{color:#ff9d9d}
 .realai .aimeta{font-size:11.5px;color:var(--sub);margin-top:8px;line-height:1.6}
+.copyRow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.copyBtn{width:auto;padding:8px 14px;font-size:12.5px;min-height:40px}
+.copyMsg{font-size:12px;color:#5fd68a;font-weight:800}
 .verline{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:12px;background:rgba(10,14,22,.6);border:1px solid rgba(130,140,255,.5);color:#c6d0ff;font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:999px}
 .verline button{min-height:32px;padding:4px 12px;font-size:12px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px}
 /* ===== session record ===== */
@@ -243,7 +246,7 @@ textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-ra
 #stickZone{position:absolute;left:0;top:0;bottom:0;width:47%;pointer-events:auto;touch-action:none}
 #stick{position:absolute;width:118px;height:118px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:radial-gradient(circle,rgba(255,255,255,.06),rgba(10,16,28,.35));display:none;transform:translate(-50%,-50%);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 24px rgba(255,255,255,.06)}
 #stickKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,rgba(70,88,122,.95),rgba(35,46,66,.95));border:2px solid rgba(255,207,77,.65);transform:translate(-50%,-50%);box-shadow:0 4px 12px rgba(0,0,0,.5)}
-#touchBtns{position:absolute;right:8px;bottom:92px;width:230px;height:196px;pointer-events:none}
+#touchBtns{position:absolute;right:8px;bottom:92px;width:238px;height:226px;pointer-events:none}
 .tbtn{position:absolute;width:62px;height:62px;min-height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:linear-gradient(180deg,rgba(52,68,98,.88),rgba(24,33,52,.92));color:#fff;font-size:21px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);padding:0}
 .tbtn span{font-size:9.5px;font-weight:900}
 .tbtn.on{background:linear-gradient(180deg,#ffa02e,#ff5f1a);border-color:#ffcf7a;color:#fff8ee}
@@ -255,6 +258,8 @@ textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-ra
 #tbShield{right:2px;bottom:134px}
 #tbDash{right:160px;bottom:50px}
 #tbTag{right:164px;bottom:128px}
+#tbJump{right:86px;bottom:158px;width:68px;height:68px;min-height:68px;font-size:25px;background:linear-gradient(180deg,rgba(46,213,115,.94),rgba(13,148,110,.95));border-color:#8affc0;box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 16px -4px rgba(46,213,115,.75),inset 0 1px 0 rgba(255,255,255,.25)}
+#tbJump.on{background:linear-gradient(180deg,#ffe259,#2ed573);color:#122b10;border-color:#ffe9a8}
 #rotateHint{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(8,12,22,.8);border:1px solid rgba(255,207,77,.55);color:#ffe9a8;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;display:none;pointer-events:none;white-space:nowrap}
 @media(pointer:coarse) and (orientation:portrait){#rotateHint{display:block}}
 @media(pointer:coarse) and (max-height:520px){#touchBtns{bottom:76px;transform:scale(.86);transform-origin:bottom right}.gameTop{padding:4px 8px}}
@@ -318,8 +323,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v21（タクティカル・アーカイブ）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v21 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v21.1（ジャンプボタン＋AI解説コピー）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v21.1 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -423,7 +428,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <label class="fl" for="aiAskText">AIへの質問</label>
       <textarea id="aiAskText" rows="3" placeholder="例：メタルゴーレムに勝つにはどうすればいい？／復帰が弱いときの練習法を教えて"></textarea>
       <button class="btn blue" id="btnAiAsk" style="margin-top:10px">🤖 本物のAIに聞く</button>
-      <div class="realai" style="margin-top:12px"><div class="aiout" id="aiAskOut"></div><p class="aimeta" id="aiAskMeta"></p></div>
+      <div class="realai" style="margin-top:12px"><div class="aiout" id="aiAskOut"></div><p class="aimeta" id="aiAskMeta"></p><div class="copyRow"><button class="btn ghost copyBtn" id="btnCopyAiAsk" type="button">📋 AIの回答をコピー</button><span class="copyMsg" id="copyAiAskMsg" role="status"></span></div></div>
     </div>
 
     <div class="card hidden" id="tourneyCard" style="margin-top:14px">
@@ -454,7 +459,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <div><b>上スマッシュ ✨新</b><br><kbd>▲</kbd>+<kbd>J</kbd> 同時押し — 真上へ大きく吹っ飛ばす</div>
         <div><b>下スマッシュ ✨新</b><br><kbd>▼</kbd>+<kbd>J</kbd> — 両側を同時に攻撃する</div>
         <div><b>一時停止</b><br><kbd>P</kbd> / <kbd>Esc</kbd></div>
-        <div><b>スマホ操作 ✨新</b><br>画面左半分をドラッグすると<b>スティック</b>が出ます（左右＝移動、上＝ジャンプ、下＝急降下）。右側の大きな丸ボタンで攻撃・必殺・スマッシュ・ガード・ダッシュ。スティックを倒しながらスマッシュボタンで方向スマッシュも出せます</div>
+        <div><b>スマホ操作 ✨新</b><br>画面左半分をドラッグすると<b>スティック</b>が出ます（左右＝移動、上＝ジャンプ、下＝急降下）。右側の大きな丸ボタンで攻撃・必殺・スマッシュ・ガード・ダッシュ・交代に加え、<b>緑の「ジャンプ」ボタン</b>でもジャンプできます（2段ジャンプ・復帰必殺の入力にも使えます）。スティックを倒しながらスマッシュボタンで方向スマッシュも出せます</div>
       </div>
       <p class="small" style="margin-top:10px">ルール：攻撃で相手の％をためるほど吹っ飛びが強くなります。ステージの外（上下左右）に落とすと相手のストックが1つ減ります。選んだストック数を先に奪った方の勝ちです（標準は3ストック）。制限時間も設定で選べます（標準3分／無制限も可）で、時間切れの場合は残りストック→％の順で判定します。スマホ・タブレットでは画面ボタンでも操作できます。コヨーテタイム＆ジャンプ先行入力で、足場の端や着地直前でもジャンプが通りやすくしています。なお、上のキー表示は初期配置です。キーは下の「⌨️ キー配置」カードですべて変更できます。</p>
     </div>
@@ -685,11 +690,11 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <button class="btn ghost" id="btnQuit" style="width:auto;padding:8px 14px;min-height:40px">✕ やめる</button>
       </span>
     </div>
-    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div class="hud" id="hudRow"></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn" id="tbTag" data-k="tag">🔁<span>交代</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
-    <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け）、右の丸ボタン＝攻撃・必殺・スマッシュ・ガード・ダッシュ（スティックを倒しながらスマッシュボタンで方向スマッシュ）</p>
+    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div class="hud" id="hudRow"></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbJump" data-k="jump" aria-label="ジャンプ">⬆<span>ジャンプ</span></button><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn" id="tbTag" data-k="tag">🔁<span>交代</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
+    <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v21（タクティカル・アーカイブ）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v21.1（ジャンプボタン＋AI解説コピー）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -698,18 +703,25 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v21 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v21.1 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v21）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v21.1）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v21</p>
+    <p class="histEra">大型アップデート期 ― v13〜v21.1</p>
     <div class="hist">
-        <details class="now" open data-kind="major">
-          <summary><span class="hv">v21</span> タクティカル・アーカイブ・アップデート <span class="hd">2026年12月8日</span><span class="hl">★ 現在の版</span></summary>
+        <details class="now" open data-kind="std">
+          <summary><span class="hv">v21.1</span> スマホにジャンプボタン追加＋AI解説コピー <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>スマホ・タブレット専用の「ジャンプ」ボタンを追加</b>しました。対戦画面の右側ボタン群に緑色の大きな丸ボタンが加わり、スティックを上に倒さなくてもボタンひとつでジャンプできます（2段ジャンプや、必殺ボタンと組み合わせた復帰必殺の入力にも使えます）。スティックを上に倒す従来のジャンプもそのまま使えます</li>
+            <li><b>AIの解説をコピーできるように</b>しました。リザルトの「かんたん分析」と「本物のAI分析」、そして「本物のAIコーチ」カードの回答に<b>「📋 コピー」ボタン</b>が付き、ワンタップで解説文をクリップボードへコピーして、メモやメッセージに貼り付けられます</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v21</span> タクティカル・アーカイブ・アップデート <span class="hd">2026年12月8日</span><span class="hl">大型更新</span></summary>
           <div class="hbody"><ul>
             <li><b>AI分析が進化</b>しました。リザルトの分析に<b>「仲間の動き」「相手の動き」「一番貢献した仲間（MVP）」</b>が加わり、チーム戦やボス討伐では仲間ごとの貢献度を、対戦では相手の攻め方やガード率まで読み解きます。本物のAI分析へ渡す試合記録にも、仲間・相手・MVPの情報が含まれるようになりました</li>
             <li><b>すべての戦闘ボタンのキー配置を変更できる</b>ようにしました。移動・ジャンプ・攻撃・必殺・ガード・ダッシュ・スマッシュ・タッグ交代・一時停止まで、「⌨️ キー配置」カードから好きなキーへ割り当てられます</li>
@@ -1152,6 +1164,7 @@ document.addEventListener("visibilitychange",function(){
 });
 $("aiProvider").addEventListener("change",function(){ $("aiKeyBox").classList.toggle("hidden", this.value!=="custom"); });
 $("btnAiAsk").addEventListener("click",function(){ runAiAsk(); });
+$("btnCopyAiAsk").addEventListener("click",function(){ copyAiTextFrom($("aiAskOut"), $("copyAiAskMsg"), "まだAIの回答がありません。先に質問してみてください。"); });
 $("btnForceReload").addEventListener("click",function(){
   this.textContent="🔄 更新中…"; this.disabled=true;
   function go(){ try{ window.location.reload(); }catch(e){} }
@@ -1163,6 +1176,13 @@ $("btnForceReload").addEventListener("click",function(){
   }catch(e){ go(); }
 });
 document.addEventListener("click",function(e){ if(e.target&&e.target.id==="btnRealAi") runRealAiCoach(); });
+document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest? e.target.closest("[data-copy-ai]") : null;
+  if(!b) return;
+  var row=b.parentElement; var msg=row? row.querySelector(".copyMsg") : null;
+  if(b.getAttribute("data-copy-ai")==="coach") copyAiTextFrom($("coachBox"), msg, "コピーできる分析がまだありません。");
+  else copyAiTextFrom($("realAiOut"), msg, "まだAI分析がありません。先に「本物のAIにこの試合を分析してもらう」を押してください。");
+});
 var NAME_POOL=["ほのお","かぜ","つき","ほし","らいめい","さくら","うみ","そら","ドラゴン","ニンジャ","パンダ","ロボ","ウィザード","ナイト","フェアリー","ボルケーノ"];
 $("btnRandomName").addEventListener("click",function(){ myChar.name=(NAME_POOL[Math.floor(Math.random()*NAME_POOL.length)]+" "+NAME_POOL[Math.floor(Math.random()*NAME_POOL.length)]).slice(0,10); $("charName").value=myChar.name; syncStatUI(); drawPreviews(); });
 $("btnRandomChar").addEventListener("click",function(){
@@ -1837,16 +1857,18 @@ function buildCoachHtml(iWon){
     }
     return out.join("");
   })();
-  var html='<div class="coach"><h3>🧑‍🏫 かんたん分析（ルールベース・通信なし）</h3><p class="csum">'+sum+'</p>';
+  var html='<div class="coach" id="coachBox"><h3>🧑‍🏫 かんたん分析（ルールベース・通信なし）</h3><p class="csum">'+sum+'</p>';
   if(good.length) html+='<h4>👍 良かった点</h4><ul>'+good.map(function(t){ return '<li>'+t+'</li>'; }).join("")+'</ul>';
   if(fix.length) html+='<h4>🎯 '+(iWon? "さらに伸ばす点" : "敗因と対策")+'</h4><ul>'+fix.map(function(o){ return '<li>'+o.t+'</li>'; }).join("")+'</ul>';
   if(!good.length && !fix.length) html+='<p>目立った偏りのない、バランスの取れた試合でした。この調子でいきましょう。</p>';
   if(extraHtml) html+=extraHtml;
+  html+='<div class="copyRow"><button class="btn ghost copyBtn" data-copy-ai="coach" type="button">📋 かんたん分析をコピー</button><span class="copyMsg" role="status"></span></div>';
   html+='</div>';
   html+='<div class="realai"><h3>🤖 本物のAI分析（生成AI）</h3>'
-    +'<p class="small" style="margin:0">上の分析は決まったルールによるものです。こちらは<b style="color:var(--txt)">外部の生成AI</b>が、この試合の記録を読んで自由な文章で分析します（ボタンを押したときだけ通信します）。</p>'
+    +'<p class="small" style="margin:0">上の分析は決まったルールによるものです。こちらは<b style="color:var(--txt)">外部の生成AI</b>が、この試合の記録を読んで自由な文章で分析します（ボタンを押したときだけ通信します）。生成された解説は下のボタンでコピーできます。</p>'
     +'<button class="btn blue" id="btnRealAi" type="button" style="margin-top:10px">🤖 本物のAIにこの試合を分析してもらう</button>'
-    +'<div class="aiout" id="realAiOut"></div><p class="aimeta" id="realAiMeta"></p></div>';
+    +'<div class="aiout" id="realAiOut"></div><p class="aimeta" id="realAiMeta"></p>'
+    +'<div class="copyRow"><button class="btn ghost copyBtn" data-copy-ai="real" type="button">📋 AI分析をコピー</button><span class="copyMsg" role="status"></span></div></div>';
   return html;
 }
 
@@ -1857,7 +1879,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v21";
+var APP_VERSION="v21.1";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -1959,6 +1981,40 @@ function aiErrorText(e){
   if(e&&e.name==="AbortError") return "AIの応答が70秒を超えたため中止しました。通信環境を確認してもう一度お試しください。";
   if(e&&/failed to fetch|networkerror|load failed/i.test(String(e.message||e))) return "AIサービスへ接続できませんでした。通信環境を確認するか、時間をおいてもう一度お試しください。（無料AIが混み合っている場合もあります）";
   return (e&&e.message)? e.message : "AIの呼び出しに失敗しました。";
+}
+/* ===== Copy AI commentary (v21.1) =====
+   One-tap copy for every AI text on the page: the rule-based coach
+   analysis and the generative-AI analysis on the result screen, plus the
+   AI coach Q&A answer on the menu. Uses the Clipboard API when available
+   and falls back to a temporary textarea + execCommand otherwise. */
+function elementPlainText(el){
+  if(!el) return "";
+  var clone=el.cloneNode(true);
+  clone.querySelectorAll(".copyRow,button").forEach(function(n){ n.remove(); });
+  return (clone.innerText||clone.textContent||"").replace(/\n{3,}/g,"\n\n").trim();
+}
+function copyTextWithFallback(text, done){
+  function fallback(){
+    try{
+      var ta=document.createElement("textarea");
+      ta.value=text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; ta.style.left="-9999px"; ta.style.top="0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+      document.body.removeChild(ta); done(!!ok);
+    }catch(e){ done(false); }
+  }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+  } else fallback();
+}
+function copyAiTextFrom(el, msgEl, emptyMsg){
+  var text=elementPlainText(el);
+  if(!text){ if(msgEl) msgEl.textContent=emptyMsg||"コピーできる文章がまだありません。"; return; }
+  copyTextWithFallback(text, function(ok){
+    if(!msgEl) return;
+    msgEl.textContent= ok? "コピーしました ✓" : "コピーできませんでした。文章を選択してコピーしてください。";
+    setTimeout(function(){ msgEl.textContent=""; }, 2800);
+  });
 }
 function runRealAiCoach(){
   var out=$("realAiOut"), meta=$("realAiMeta"), btn=$("btnRealAi");
@@ -4011,17 +4067,23 @@ document.addEventListener("keyup",function(e){ var k=CODE2ACT[e.code]; if(k&&k!=
 /* ================= Touch controls =================
    Left half of the stage = floating virtual stick (appears where the finger
    lands; tilt = move, tilt up = jump, tilt down = fast-fall / drop through).
-   Right side = big round buttons. Pointer events keep multi-touch working
-   (stick and buttons can be held at the same time), and stick-up + smash
-   button gives up-smash, stick-down + smash gives down-smash. */
+   Right side = big round buttons, including a dedicated jump button
+   (v21.1; the stick-up tilt still jumps too). Pointer events keep
+   multi-touch working (stick and buttons can be held at the same time),
+   and stick-up + smash button gives up-smash, stick-down + smash gives
+   down-smash. */
 (function(){
   var layer=$("touchLayer"); if(!layer) return;
   layer.addEventListener("contextmenu",function(e){ e.preventDefault(); });
   function buzz(){ try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){} }
+  /* v21.1: the dedicated jump button and the stick both drive keys.jump.
+     Track each source separately so releasing / centering one of them
+     never cancels a jump still held on the other. */
+  var jumpBtnHeld=false, stickJump=false;
   layer.querySelectorAll(".tbtn").forEach(function(b){
     var k=b.getAttribute("data-k");
-    function on(e){ e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(err){} keys[k]=true; b.classList.add("on"); buzz(); }
-    function off(){ keys[k]=false; b.classList.remove("on"); }
+    function on(e){ e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(err){} if(k==="jump") jumpBtnHeld=true; keys[k]=true; b.classList.add("on"); buzz(); }
+    function off(){ if(k==="jump"){ jumpBtnHeld=false; keys.jump=stickJump; } else { keys[k]=false; } b.classList.remove("on"); }
     b.addEventListener("pointerdown",on);
     b.addEventListener("pointerup",off);
     b.addEventListener("pointercancel",off);
@@ -4033,9 +4095,10 @@ document.addEventListener("keyup",function(e){ var k=CODE2ACT[e.code]; if(k&&k!=
   function setStickKeys(dx,dy){
     keys.left=dx<-17; keys.right=dx>17;
     keys.down=dy>26;
-    if(dy<-34) keys.jump=true; else if(dy>-16) keys.jump=false;
+    if(dy<-34) stickJump=true; else if(dy>-16) stickJump=false;
+    keys.jump=stickJump||jumpBtnHeld;
   }
-  function clearStickKeys(){ keys.left=false; keys.right=false; keys.down=false; keys.jump=false; }
+  function clearStickKeys(){ keys.left=false; keys.right=false; keys.down=false; stickJump=false; keys.jump=jumpBtnHeld; }
   zone.addEventListener("pointerdown",function(e){
     if(sid!==null) return;
     sid=e.pointerId;
