@@ -2,11 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
+<!-- build: v17-real-ai 2026-12-08 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,6 +131,15 @@ kbd{background:#0a0e14;border:1px solid var(--line);border-bottom-width:3px;bord
 .coach ul{margin:4px 0 2px;padding-left:18px}
 .coach li{font-size:12.8px;line-height:1.75;margin:3px 0}
 .coach p{font-size:12.8px;line-height:1.7;margin:4px 0}
+/* ===== Real generative AI (external LLM) ===== */
+.realai{margin-top:12px;background:rgba(16,20,44,.65);border:1px solid rgba(130,140,255,.55);border-radius:12px;padding:12px 14px;text-align:left}
+.realai h3{margin:0 0 6px;font-size:14px;color:#a5b4ff}
+.realai .aiout{margin-top:10px;background:rgba(8,10,22,.6);border:1px solid rgba(130,140,255,.35);border-radius:10px;padding:11px 13px;font-size:13px;line-height:1.8;white-space:pre-wrap;word-break:break-word}
+.realai .aiout:empty{display:none}
+.realai .aierr{color:#ff9d9d}
+.realai .aimeta{font-size:11.5px;color:var(--sub);margin-top:8px;line-height:1.6}
+.verline{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:12px;background:rgba(10,14,22,.6);border:1px solid rgba(130,140,255,.5);color:#c6d0ff;font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:999px}
+.verline button{min-height:32px;padding:4px 12px;font-size:12px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px}
 /* ===== Fighter rank panel ===== */
 .rankPanel{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .rankBadge{font-size:52px;line-height:1;filter:drop-shadow(0 6px 16px rgba(255,180,40,.45))}
@@ -240,6 +250,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v17（本物のAI対応）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v17 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。</p>
   </div>
 
   <div class="tabs">
@@ -313,6 +325,32 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         </div>
       </div>
       <p class="small" style="margin-top:10px">ランクマッチ勝利：<b style="color:var(--txt)">RP +25</b> ／ 敗北：<b style="color:var(--txt)">RP −15</b>。ランクは ブロンズ → シルバー → ゴールド → プラチナ → ダイヤモンド → マスター の6段階。次のランクのRPに届くと<b style="color:var(--txt)">昇格戦</b>が発生し、昇格戦に勝てば昇格、負けると RP −25 で昇格戦は終了します。</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>🤖 本物のAIコーチ（生成AI）</h2>
+      <p class="small">これは定型文ではなく、<b style="color:var(--txt)">外部の生成AI（大規模言語モデル）</b>がその場で文章を作る本物のAIです。試合後のリザルトでは、この試合の記録をAIに送って自由文で分析してもらえます。ここでは対戦のコツなどを直接AIに質問もできます。利用には通信が発生します。</p>
+      <label class="fl" for="aiProvider">AIの接続先</label>
+      <select id="aiProvider">
+        <option value="pollinations" selected>無料AI（Pollinations／キー不要・回数制限あり）</option>
+        <option value="custom">自分のAPIキーを使う（OpenAI互換）</option>
+      </select>
+      <div id="aiKeyBox" class="hidden">
+        <label class="fl" for="aiEndpoint">サービス</label>
+        <select id="aiEndpoint">
+          <option value="openai">OpenAI（gpt-4o-mini）</option>
+          <option value="groq">Groq（llama-3.3-70b・高速）</option>
+          <option value="openrouter">OpenRouter（gpt-4o-mini）</option>
+          <option value="gemini">Google Gemini（OpenAI互換・gemini-2.0-flash）</option>
+        </select>
+        <label class="fl" for="aiApiKey">APIキー（このタブを開いている間だけ保持・保存しません）</label>
+        <input type="password" id="aiApiKey" placeholder="sk-..." autocomplete="off">
+        <p class="small">キーはページ内のメモリにだけ置かれ、入力したサービス以外へは送られません。</p>
+      </div>
+      <label class="fl" for="aiAskText">AIへの質問</label>
+      <textarea id="aiAskText" rows="3" placeholder="例：メタルゴーレムに勝つにはどうすればいい？／復帰が弱いときの練習法を教えて"></textarea>
+      <button class="btn blue" id="btnAiAsk" style="margin-top:10px">🤖 本物のAIに聞く</button>
+      <div class="realai" style="margin-top:12px"><div class="aiout" id="aiAskOut"></div><p class="aimeta" id="aiAskMeta"></p></div>
     </div>
 
     <div class="card hidden" id="tourneyCard" style="margin-top:14px">
@@ -544,7 +582,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け）、右の丸ボタン＝攻撃・必殺・スマッシュ・ガード・ダッシュ（スティックを倒しながらスマッシュボタンで方向スマッシュ）</p>
   </section>
 
-  <footer>大闘争ファイターファイト — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v17（本物のAI対応）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Matching modal -->
@@ -774,6 +812,19 @@ $("itemSel").addEventListener("change",function(){ ITEMS_ON=this.value==="on"; }
 $("bossSel").addEventListener("change",function(){ BOSS_ID=this.value; });
 $("bossLvSel").addEventListener("change",function(){ BOSS_LEVEL=this.value; });
 $("tourneySel").addEventListener("change",function(){ TOURNEY_SIZE=parseInt(this.value,10)||8; });
+$("aiProvider").addEventListener("change",function(){ $("aiKeyBox").classList.toggle("hidden", this.value!=="custom"); });
+$("btnAiAsk").addEventListener("click",function(){ runAiAsk(); });
+$("btnForceReload").addEventListener("click",function(){
+  this.textContent="🔄 更新中…"; this.disabled=true;
+  function go(){ try{ window.location.reload(); }catch(e){} }
+  try{
+    var jobs=[];
+    if(window.caches&&caches.keys) jobs.push(caches.keys().then(function(ks){ return Promise.all(ks.map(function(k){ return caches.delete(k); })); }));
+    if(navigator.serviceWorker&&navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){ return Promise.all(rs.map(function(r){ return r.unregister(); })); }));
+    if(jobs.length) Promise.all(jobs).then(go, go); else go();
+  }catch(e){ go(); }
+});
+document.addEventListener("click",function(e){ if(e.target&&e.target.id==="btnRealAi") runRealAiCoach(); });
 var NAME_POOL=["ほのお","かぜ","つき","ほし","らいめい","さくら","うみ","そら","ドラゴン","ニンジャ","パンダ","ロボ","ウィザード","ナイト","フェアリー","ボルケーノ"];
 $("btnRandomName").addEventListener("click",function(){ myChar.name=(NAME_POOL[Math.floor(Math.random()*NAME_POOL.length)]+" "+NAME_POOL[Math.floor(Math.random()*NAME_POOL.length)]).slice(0,10); $("charName").value=myChar.name; syncStatUI(); drawPreviews(); });
 $("btnRandomChar").addEventListener("click",function(){
@@ -1382,12 +1433,141 @@ function buildCoachHtml(iWon){
   } else {
     sum= fix.length? "敗因は数字にはっきり出ています。一番効く対策から順に挙げました。" : "接戦でした。数字から見えた次の一手をまとめました。";
   }
-  var html='<div class="coach"><h3>🧑‍🏫 AIコーチの分析</h3><p class="csum">'+sum+'</p>';
+  LAST_AI_WON=!!iWon;
+  try{ LAST_AI_SUMMARY=buildMatchSummaryText(iWon); }catch(e){ LAST_AI_SUMMARY=""; }
+  var html='<div class="coach"><h3>🧑‍🏫 かんたん分析（ルールベース・通信なし）</h3><p class="csum">'+sum+'</p>';
   if(good.length) html+='<h4>👍 良かった点</h4><ul>'+good.map(function(t){ return '<li>'+t+'</li>'; }).join("")+'</ul>';
   if(fix.length) html+='<h4>🎯 '+(iWon? "さらに伸ばす点" : "敗因と対策")+'</h4><ul>'+fix.map(function(o){ return '<li>'+o.t+'</li>'; }).join("")+'</ul>';
   if(!good.length && !fix.length) html+='<p>目立った偏りのない、バランスの取れた試合でした。この調子でいきましょう。</p>';
   html+='</div>';
+  html+='<div class="realai"><h3>🤖 本物のAI分析（生成AI）</h3>'
+    +'<p class="small" style="margin:0">上の分析は決まったルールによるものです。こちらは<b style="color:var(--txt)">外部の生成AI</b>が、この試合の記録を読んで自由な文章で分析します（ボタンを押したときだけ通信します）。</p>'
+    +'<button class="btn blue" id="btnRealAi" type="button" style="margin-top:10px">🤖 本物のAIにこの試合を分析してもらう</button>'
+    +'<div class="aiout" id="realAiOut"></div><p class="aimeta" id="realAiMeta"></p></div>';
   return html;
+}
+
+/* ================= Real generative AI coach =================
+   The rule-based coach above never leaves the page. This section is the
+   real thing: it sends the match record (or a typed question) to an
+   external large language model and prints the model's own words.
+   Default provider is Pollinations' free text API (no key). The player
+   can instead paste their own OpenAI-compatible API key; the key lives
+   only in this tab's memory and is never stored. */
+var APP_VERSION="v17";
+var LAST_AI_WON=false, LAST_AI_SUMMARY="";
+var AI_ENDPOINTS={
+  openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
+  groq:{url:"https://api.groq.com/openai/v1/chat/completions", model:"llama-3.3-70b-versatile", label:"Groq / llama-3.3-70b"},
+  openrouter:{url:"https://openrouter.ai/api/v1/chat/completions", model:"openai/gpt-4o-mini", label:"OpenRouter / gpt-4o-mini"},
+  gemini:{url:"https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", model:"gemini-2.0-flash", label:"Gemini / gemini-2.0-flash"}
+};
+function aiProviderLabel(){
+  var p=($("aiProvider")||{}).value||"pollinations";
+  if(p==="pollinations") return "無料AI（Pollinations）";
+  var ep=AI_ENDPOINTS[($("aiEndpoint")||{}).value||"openai"]||AI_ENDPOINTS.openai;
+  return ep.label;
+}
+function buildMatchSummaryText(iWon){
+  if(!battleStats||!game||!game.fighters||!game.fighters.length) return "";
+  var n=game.fighters.length;
+  var isDragon=(MODE==="dragon"&&!!dragon);
+  var total=n+(isDragon?1:0);
+  function dealt(i){ var s=0; for(var v=0;v<total;v++) s+=(battleStats.dmg[i+">"+v]||0); return Math.round(s); }
+  function taken(i){ var s=0; for(var a=0;a<total;a++) s+=(battleStats.dmg[a+">"+i]||0); return Math.round(s); }
+  function charLine(c){ return c.name+"（パワー"+c.stats.atk+"／ガード"+c.stats.def+"／スピード"+c.stats.spd+"／ジャンプ"+c.stats.jmp+"／おもさ"+c.stats.wgt+"、武器:"+c.weapon+"、必殺:"+c.special+"）"; }
+  var lines=[];
+  lines.push("ゲーム: スマッシュ系対戦アクション「大闘争ファイターファイト」。攻撃で相手の蓄積%をためるほど吹っ飛びが強くなり、場外に落とすと相手のストックが減る。");
+  lines.push("モード: "+(isDragon? "ボス討伐（協力レイド）" : MODE==="tourney"? "トーナメント" : MODE==="cpu"? "CPU戦" : "オンライン対戦")+"／結果: プレイヤーは"+(iWon? "勝利" : "敗北"));
+  lines.push("プレイヤーのキャラ: "+charLine(game.fighters[0].char));
+  for(var i=1;i<n;i++) lines.push("相手"+i+": "+charLine(game.fighters[i].char));
+  if(isDragon&&dragon) lines.push("ボス: "+dragon.char.name+"（討伐"+(iWon? "成功" : "失敗・残りHP約"+Math.max(0,Math.round(dragon.hp/dragon.maxHp*100))+"%")+"）");
+  for(var j=0;j<total;j++){
+    lines.push(partName(j)+": 与ダメージ"+dealt(j)+"% / 被ダメージ"+taken(j)+"% / 撃墜"+(battleStats.kos[j]||0)+" / 落下"+(battleStats.falls[j]||0));
+  }
+  var pairs=[];
+  for(var a=0;a<total;a++) for(var v=0;v<total;v++){ if(a!==v&&(battleStats.dmg[a+">"+v]||0)>0) pairs.push(partName(a)+"→"+partName(v)+" "+Math.round(battleStats.dmg[a+">"+v])+"%"); }
+  if(pairs.length) lines.push("ダメージ内訳: "+pairs.join("、"));
+  if(battleStats.log&&battleStats.log.length){
+    lines.push("撃墜ログ: "+battleStats.log.map(function(e,idx){ return (idx+1)+". "+(e.k>=0? partName(e.k)+"が"+partName(e.v)+"を撃墜" : partName(e.v)+"が場外で自滅")+"（"+partName(e.v)+"の蓄積"+e.pct+"%）"; }).join(" / "));
+  }
+  lines.push("プレイヤーの最大コンボ被弾: "+((battleStats.maxCombo||{})[0]||0)+"コンボ / 受けた攻撃 "+((battleStats.hits||{})[0]||0)+" 回中ガード "+((battleStats.blocked||{})[0]||0)+" 回");
+  return lines.join("\n");
+}
+function callRealAI(messages){
+  var provider=($("aiProvider")||{}).value||"pollinations";
+  var ctrl=(typeof AbortController!=="undefined")? new AbortController() : null;
+  var timer=ctrl? setTimeout(function(){ ctrl.abort(); }, 70000) : null;
+  function done(p){ if(timer) clearTimeout(timer); return p; }
+  if(provider==="pollinations"){
+    return done(fetch("https://text.pollinations.ai/", {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:messages, model:"openai", private:true}),
+      signal:ctrl? ctrl.signal : undefined
+    }).then(function(r){ return r.text().then(function(t){ return {ok:r.ok, status:r.status, text:t}; }); })
+    .then(function(res){
+      var t=(res.text||"").trim();
+      if(!res.ok) throw new Error("AIサービスがエラーを返しました（HTTP "+res.status+"）");
+      if(/^free limit reached/i.test(t)) throw new Error("無料AIの1日の上限に達しました。時間をおくか、下の設定で自分のAPIキーを使う方式に切り替えてください。");
+      if(t.charAt(0)==="{"){ try{ var j=JSON.parse(t); if(j.choices&&j.choices[0]&&j.choices[0].message) t=j.choices[0].message.content||t; }catch(e){} }
+      if(!t) throw new Error("AIから空の返事が返りました。もう一度お試しください。");
+      return t;
+    }));
+  }
+  var key=(($("aiApiKey")||{}).value||"").trim();
+  if(!key) return Promise.reject(new Error("APIキーが入力されていません。「自分のAPIキーを使う」を選んだ場合はキーを入力してください。"));
+  var ep=AI_ENDPOINTS[($("aiEndpoint")||{}).value||"openai"]||AI_ENDPOINTS.openai;
+  return done(fetch(ep.url, {
+    method:"POST",
+    headers:{"Content-Type":"application/json", "Authorization":"Bearer "+key},
+    body:JSON.stringify({model:ep.model, messages:messages, temperature:0.7}),
+    signal:ctrl? ctrl.signal : undefined
+  }).then(function(r){ return r.text().then(function(t){ return {ok:r.ok, status:r.status, text:t}; }); })
+  .then(function(res){
+    if(!res.ok) throw new Error("AIサービスがエラーを返しました（HTTP "+res.status+"）。キーと残高を確認してください。");
+    var j; try{ j=JSON.parse(res.text); }catch(e){ throw new Error("AIの返事を読み取れませんでした。"); }
+    var c=j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;
+    if(!c) throw new Error("AIから空の返事が返りました。もう一度お試しください。");
+    return c;
+  }));
+}
+var AI_SYSTEM_COACH="あなたはスマッシュ系対戦ゲーム「大闘争ファイターファイト」の専属コーチです。操作は 移動=左右、ジャンプ=▲(2段まで)、通常攻撃=J、必殺技(飛び道具)=K、ガード=L、ダッシュ=Shift、復帰必殺=空中で▲+K、横スマッシュ=方向はじき+J です。復帰の基本手順は「ステージ側へ寄る→落下し始めてから2段ジャンプ→最後に復帰必殺」です。日本語で、具体的に、励ましつつも率直に答えてください。";
+function aiErrorText(e){
+  if(e&&e.name==="AbortError") return "AIの応答が70秒を超えたため中止しました。通信環境を確認してもう一度お試しください。";
+  if(e&&/failed to fetch|networkerror|load failed/i.test(String(e.message||e))) return "AIサービスへ接続できませんでした。通信環境を確認するか、時間をおいてもう一度お試しください。（無料AIが混み合っている場合もあります）";
+  return (e&&e.message)? e.message : "AIの呼び出しに失敗しました。";
+}
+function runRealAiCoach(){
+  var out=$("realAiOut"), meta=$("realAiMeta"), btn=$("btnRealAi");
+  if(!out) return;
+  if(!LAST_AI_SUMMARY){ out.innerHTML='<span class="aierr">試合記録が見つかりませんでした。</span>'; return; }
+  if(btn) btn.disabled=true;
+  out.textContent="🤖 本物のAIが試合記録を読んで分析しています…（10〜40秒ほどかかることがあります）";
+  if(meta) meta.textContent="";
+  var prompt="次の試合記録を分析してください。①勝敗を分けた一番の原因 ②良かった点 ③次に勝つための具体的な対策を優先順に3つ（操作名まで具体的に） ④一言の励まし、の順で、見出し付きで簡潔に書いてください。\n\n"+LAST_AI_SUMMARY;
+  callRealAI([{role:"system", content:AI_SYSTEM_COACH},{role:"user", content:prompt}]).then(function(text){
+    out.textContent=text;
+    if(meta) meta.textContent="生成元："+aiProviderLabel()+"（外部の生成AIがこの文章を作成しました）";
+  }).catch(function(e){
+    out.innerHTML="";
+    var s=document.createElement("span"); s.className="aierr"; s.textContent="⚠️ "+aiErrorText(e); out.appendChild(s);
+  }).then(function(){ if(btn) btn.disabled=false; });
+}
+function runAiAsk(){
+  var out=$("aiAskOut"), meta=$("aiAskMeta"), btn=$("btnAiAsk");
+  var q=(($("aiAskText")||{}).value||"").trim();
+  if(!out) return;
+  if(!q){ out.textContent="質問を入力してください。"; return; }
+  if(btn) btn.disabled=true;
+  out.textContent="🤖 本物のAIが考えています…";
+  if(meta) meta.textContent="";
+  var ctx="プレイヤーの現在のキャラ: "+myChar.name+"（パワー"+myChar.stats.atk+"／ガード"+myChar.stats.def+"／スピード"+myChar.stats.spd+"／ジャンプ"+myChar.stats.jmp+"／おもさ"+myChar.stats.wgt+"、武器:"+myChar.weapon+"、必殺:"+myChar.special+"）";
+  callRealAI([{role:"system", content:AI_SYSTEM_COACH},{role:"user", content:ctx+"\n\n質問: "+q}]).then(function(text){
+    out.textContent=text;
+    if(meta) meta.textContent="生成元："+aiProviderLabel()+"（外部の生成AIがこの文章を作成しました）";
+  }).catch(function(e){
+    out.textContent="⚠️ "+aiErrorText(e);
+  }).then(function(){ if(btn) btn.disabled=false; });
 }
 
 function makeFighter(char, x, slot){
