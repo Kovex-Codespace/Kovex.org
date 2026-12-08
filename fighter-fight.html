@@ -246,10 +246,10 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="countSel" style="margin-top:0">対戦人数（CPU戦・ドラゴン戦）</label><select id="countSel"><option value="2" selected>2人（1対1）</option><option value="3">3人バトル</option><option value="4">4人バトル</option></select></div>
           <div><label class="fl" for="itemSel" style="margin-top:0">アイテム</label><select id="itemSel"><option value="on" selected>あり（回復・爆弾・強化）</option><option value="off">なし（真剣勝負）</option></select></div>
           <div><label class="fl" for="bossSel" style="margin-top:0">ボス（協力レイドの相手）</label><select id="bossSel"><option value="dragon" selected>🐉 ドラゴン（炎・急降下）</option><option value="golem">🗿 鉄槌ゴーレム（ハンマー＆衝撃波）</option><option value="mage">🔮 闇の魔術師（呪文・追尾弾・メテオ）</option><option value="frost">❄️ 氷の女王フロスティア（氷弾・ブリザード・凍結ブレス）</option><option value="knight">⚔️ 暗黒騎士ダークナイト（剣の連撃・ダッシュ斬り・回転斬り）</option><option value="void">🌀 終焉竜ヴォイド【強敵】（虚空レーザー・ブラックホール）</option><option value="demon">😈 魔王アスモデウス【最強】（炎柱・召喚・瞬間移動斬り）</option></select></div>
-          <div><label class="fl" for="bossLvSel" style="margin-top:0">ボスの強さ（ボス討伐専用）</label><select id="bossLvSel"><option value="weak">よわい（練習用：HP・攻撃ひかえめ）</option><option value="normal" selected>ふつう（標準）</option><option value="hard">つよい（HP・攻撃・頻度アップ）</option><option value="oni">さいきょう（鬼）（HP大幅増・超高速・形態変化が激しい）</option></select></div>
+          <div><label class="fl" for="bossLvSel" style="margin-top:0">ボスの強さ（ボス討伐専用）</label><select id="bossLvSel"><option value="weak">よわい（練習用：HP・攻撃ひかえめ／ダウンあり）</option><option value="normal" selected>ふつう（標準／怯まない・ダウン短め）</option><option value="hard">つよい（HP・攻撃・頻度アップ／ダウンさらに短め）</option><option value="oni">さいきょう（鬼）（HP大幅増・超高速／ダウンしない）</option></select></div>
           <div><label class="fl" for="tourneySel" style="margin-top:0">トーナメントの人数</label><select id="tourneySel"><option value="4">4人トーナメント（準決勝→決勝）</option><option value="8" selected>8人トーナメント（準々決勝→準決勝→決勝）</option></select></div>
         </div>
-        <p class="small" style="margin-top:8px">※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えます。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。勝ち進むと相手のCPUもだんだん強くなります。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。</p>
+        <p class="small" style="margin-top:8px">※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。勝ち進むと相手のCPUもだんだん強くなります。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。</p>
         <label class="fl">ステージ</label>
         <div class="chiprow" id="stageRow">
           <button data-stage="sky" class="on">☁️ 天空アリーナ</button>
@@ -535,12 +535,19 @@ var BOSS_LEVEL="normal";
 /* Boss-only difficulty (separate from CPU_LEVEL): scales boss HP, damage,
    attack tempo/speed, and how early & fierce the phase changes get. */
 var BOSS_LV={
-  weak:{label:"よわい", hp:0.65, dmg:0.60, tempo:0.78, p2:0.55, p3:0.25, staggerNeed:70},
-  normal:{label:"ふつう", hp:1.00, dmg:1.00, tempo:1.00, p2:0.62, p3:0.30, staggerNeed:100},
-  hard:{label:"つよい", hp:1.45, dmg:1.30, tempo:1.22, p2:0.68, p3:0.36, staggerNeed:135},
-  oni:{label:"さいきょう（鬼）", hp:2.10, dmg:1.65, tempo:1.45, p2:0.74, p3:0.44, staggerNeed:175}
+  weak:{label:"よわい", hp:0.65, dmg:0.60, tempo:0.78, p2:0.55, p3:0.25, staggerNeed:70, staggerDur:155, noFlinch:false},
+  normal:{label:"ふつう", hp:1.00, dmg:1.00, tempo:1.00, p2:0.62, p3:0.30, staggerNeed:150, staggerDur:85, noFlinch:true},
+  hard:{label:"つよい", hp:1.45, dmg:1.30, tempo:1.22, p2:0.68, p3:0.36, staggerNeed:210, staggerDur:45, noFlinch:true},
+  oni:{label:"さいきょう（鬼）", hp:2.10, dmg:1.65, tempo:1.45, p2:0.74, p3:0.44, staggerNeed:999999, staggerDur:0, noFlinch:true}
 };
 function bossLv(){ return BOSS_LV[BOSS_LEVEL]||BOSS_LV.normal; }
+/* noFlinch = super armor vs normal hits (no hitstun / knockback) on ふつう+.
+   The down (stagger / 大チャンス) state is separate and graded by level:
+   よわい = as before, ふつう = harder to trigger + shorter, つよい = even
+   harder + much shorter, さいきょう（鬼） = staggerDur 0, never downs. */
+function bossNoFlinch(){ return !!bossLv().noFlinch; }
+function bossStaggerDur(){ var v=bossLv().staggerDur; return (typeof v==="number")? v : 155; }
+function bossNeverStagger(){ return bossStaggerDur()<=0; }
 function bossTempo(){ var d=dragon; var ph=d? (d.phase||1):1; return bossLv().tempo*(1+(ph-1)*0.14); }
 function bossDmgMul(){ var d=dragon; var ph=d? (d.phase||1):1; return bossLv().dmg*(1+(ph-1)*0.16); }
 var savedSlots=[null,null,null];
@@ -1273,9 +1280,13 @@ function startDragonBattle(){
 }
 function applyDragonHit(att, baseDmg){
   var d=dragon; if(!d||d.dead) return;
+  var noFlinch=bossNoFlinch();
+  var neverStagger=bossNeverStagger();
+  if(noFlinch) d.hitstun=0; /* super armor: normal hits never interrupt or knock back the boss on ふつう+ */
+  if(neverStagger){ d.staggerT=0; d.accum=0; }
   var dmg=baseDmg*dmgMult(att);
   if(d.staggerT>0) dmg*=1.6; /* downed boss takes bonus damage: the big chance */
-  d.accum=(d.accum||0)+dmg; d.accumT=260;
+  if(!neverStagger){ d.accum=(d.accum||0)+dmg; d.accumT=260; }
   d.hp-=dmg; d.pct=Math.min(999, Math.round((1-Math.max(0,d.hp)/d.maxHp)*100));
   d.hitFlash=6;
   spawnParticles(d.x+(Math.random()-0.5)*70, d.y+(Math.random()-0.5)*46, fxCol(att.char), 10);
@@ -1284,8 +1295,8 @@ function applyDragonHit(att, baseDmg){
   beep(170+Math.random()*40, 0.07, "sawtooth", 0.05);
   if(d.hp<=0){ d.hp=0; d.dead=true; dragonDie(); return; }
   checkBossPhase(d);
-  if(d.staggerT<=0 && (d.accum||0)>=bossLv().staggerNeed){
-    d.accum=0; d.staggerT=155;
+  if(!neverStagger && bossStaggerDur()>0 && d.staggerT<=0 && (d.accum||0)>=bossLv().staggerNeed){
+    d.accum=0; d.staggerT=bossStaggerDur();
     screenShake=Math.max(screenShake,13); hitstop=Math.max(hitstop,4);
     spawnParticles(d.x, d.y, "#ffe259", 26);
     floatTexts.push({x:d.x, y:d.y-d.r-34, txt:"ダウン！今がチャンス！", life:75, color:"#ffe259"});
@@ -1337,6 +1348,8 @@ function finishDragon(win){
 function updateDragon(dt){
   var d=dragon; if(!d||d.dead||!game) return;
   if(d.hitFlash>0) d.hitFlash-=dt;
+  if(bossNoFlinch()) d.hitstun=0;
+  if(bossNeverStagger()){ d.staggerT=0; d.accum=0; }
   if(d.accumT>0){ d.accumT-=dt; if(d.accumT<=0) d.accum=0; }
   if(d.staggerT>0){
     /* Downed: no attacks, drifts to a stop (flyers sink slowly). Big chance! */
@@ -2580,7 +2593,7 @@ function updateHud(){
       var p1=$("dph1"), p2=$("dph2"), p3=$("dph3");
       if(p1) p1.className=ph>=1?"on":""; if(p2) p2.className=ph>=2?"on":""; if(p3) p3.className=ph>=3?"on":"";
       var ptxt=$("dragonPhaseTxt");
-      if(ptxt) ptxt.textContent = dragon.staggerT>0? "💫 ダウン中！攻撃チャンス（ダメージ1.6倍）" : ("強さ："+bossLv().label+" ／ "+(ph===1?"第1形態":ph===2?"第2形態（攻撃アップ）":"最終形態（超凶暴）"));
+      if(ptxt) ptxt.textContent = (dragon.staggerT>0)? "💫 ダウン中！攻撃チャンス（ダメージ1.6倍）" : ("強さ："+bossLv().label+" ／ "+(ph===1?"第1形態":ph===2?"第2形態（攻撃アップ）":"最終形態（超凶暴）")+(bossNeverStagger()?" ／ 🛡️ ダウンしない":(bossNoFlinch()?" ／ 🛡️ 怯まない・ダウンしにくい":"")));
       db.classList.toggle("stagger", dragon.staggerT>0);
     } else db.classList.add("hidden");
   }
