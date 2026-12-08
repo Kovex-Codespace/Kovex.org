@@ -109,7 +109,27 @@ body.inGame{overflow:hidden}
 kbd{background:#0a0e14;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:800;color:var(--acc2)}
 .modal{position:fixed;inset:0;background:rgba(4,6,10,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal.show{display:flex}
-.modal .box{background:linear-gradient(165deg,#2b3852,#171f30 60%,#131a29);border:1px solid rgba(255,207,77,.55);border-radius:18px;padding:26px 22px;max-width:420px;width:100%;text-align:center;box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 44px -10px rgba(255,170,40,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.modal .box{background:linear-gradient(165deg,#2b3852,#171f30 60%,#131a29);border:1px solid rgba(255,207,77,.55);border-radius:18px;padding:26px 22px;max-width:460px;width:100%;text-align:center;box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 44px -10px rgba(255,170,40,.45),inset 0 1px 0 rgba(255,255,255,.12);max-height:calc(100dvh - 28px);overflow-y:auto}
+/* ===== Detailed result (damage matrix / KO log) ===== */
+.rstats{text-align:left;margin-top:14px;background:rgba(10,14,22,.55);border:1px solid rgba(110,135,180,.4);border-radius:12px;padding:12px 14px}
+.rstats h3{margin:0 0 8px;font-size:14px;color:var(--gold)}
+.rstats h4{margin:12px 0 5px;font-size:12.5px;color:var(--sub)}
+.rsum{display:grid;gap:6px}
+.rsum .rrow{display:flex;gap:8px;flex-wrap:wrap;align-items:baseline;background:var(--bg2);border:1px solid var(--line);border-radius:9px;padding:7px 10px;font-size:12.5px}
+.rsum .rrow b{font-size:13.5px}
+.rsum .rrow span{color:var(--sub)}
+.rsum .rrow span b{color:var(--txt);font-size:13px}
+.rpair,.rko{font-size:12.5px;line-height:1.85;color:var(--sub)}
+.rpair b,.rko b{color:var(--txt)}
+.rankmsg{margin-top:12px;background:linear-gradient(135deg,rgba(255,210,31,.16),rgba(255,122,26,.1));border:1px solid rgba(255,207,77,.6);border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.7;text-align:left}
+/* ===== Fighter rank panel ===== */
+.rankPanel{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.rankBadge{font-size:52px;line-height:1;filter:drop-shadow(0 6px 16px rgba(255,180,40,.45))}
+.rankMain{flex:1 1 240px;min-width:220px}
+.rankName{font-size:24px;font-weight:900}
+.rankBar{height:13px;background:#0a0e14;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin-top:7px}
+.rankBar>i{display:block;height:100%;background:linear-gradient(90deg,#ffb03a,#ffd21f);transition:width .3s ease}
+.rankPromo{color:#ff8a5c;font-weight:900}
 .modal .box h2{font-size:27px;background:linear-gradient(94deg,#fff,#ffd21f 55%,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .code{font-family:"Orbitron",sans-serif;font-size:34px;font-weight:900;letter-spacing:6px;color:var(--acc2);background:#0a0e14;border:1px dashed rgba(255,207,77,.6);border-radius:12px;padding:10px;margin:10px 0;box-shadow:inset 0 0 24px rgba(255,190,40,.12)}
 .spin{width:38px;height:38px;border:4px solid var(--line);border-top-color:var(--acc);border-radius:50%;margin:14px auto;animation:sp 0.8s linear infinite}
@@ -227,8 +247,11 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
+          <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
           <button class="btn yellow" id="btnCpu">🤖 CPUと対戦（オフライン練習）</button>
           <button class="btn" id="btnDragon" style="background:linear-gradient(135deg,#ff5030,#a1123a);color:#ffe9d9;border-color:#ff9a6a;box-shadow:0 10px 26px -8px rgba(255,60,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">👹 ボス討伐（協力レイド）</button>
+          <button class="btn" id="btnDragonOnline" style="background:linear-gradient(135deg,#ff7a4d,#c21847);color:#ffe9d9;border-color:#ffb08a;box-shadow:0 10px 26px -8px rgba(255,60,60,.7),inset 0 1px 0 rgba(255,255,255,.35)">🌐 ボス討伐オンライン（ランダム協力）</button>
+          <button class="btn" id="btnDragonRoom" style="background:linear-gradient(135deg,#b04dff,#5b2a86);color:#f3e8ff;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">🏠 ボス討伐ルームを作る（コードで協力）</button>
           <button class="btn" id="btnTourney" style="background:linear-gradient(135deg,#ffe259,#c47b12);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.75),inset 0 1px 0 rgba(255,255,255,.5)">🏆 トーナメント戦（勝ち抜き）</button>
           <button class="btn" id="btnCreateRoom">🏠 ルームを作る（コードで招待）</button>
         </div>
@@ -249,7 +272,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="bossLvSel" style="margin-top:0">ボスの強さ（ボス討伐専用）</label><select id="bossLvSel"><option value="weak">よわい（練習用：HP・攻撃ひかえめ／ダウンあり）</option><option value="normal" selected>ふつう（標準／怯まない・ダウン短め）</option><option value="hard">つよい（HP・攻撃・頻度アップ／ダウンさらに短め）</option><option value="oni">さいきょう（鬼）（HP大幅増・超高速／ダウンしない）</option></select></div>
           <div><label class="fl" for="tourneySel" style="margin-top:0">トーナメントの人数</label><select id="tourneySel"><option value="4">4人トーナメント（準決勝→決勝）</option><option value="8" selected>8人トーナメント（準々決勝→準決勝→決勝）</option></select></div>
         </div>
-        <p class="small" style="margin-top:8px">※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。勝ち進むと相手のCPUもだんだん強くなります。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。</p>
+        <p class="small" style="margin-top:8px">※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。勝ち進むと相手のCPUもだんだん強くなります。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。</p>
         <label class="fl">ステージ</label>
         <div class="chiprow" id="stageRow">
           <button data-stage="sky" class="on">☁️ 天空アリーナ</button>
@@ -266,6 +289,22 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <p class="small" id="myStatSummary" style="text-align:center;margin:0"></p>
         <button class="btn" id="btnGoCreate" style="margin-top:12px">🛠️ このキャラを編集する</button>
       </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>🏅 ファイターランク</h2>
+      <div class="rankPanel">
+        <div class="rankBadge" id="rankIcon">🥉</div>
+        <div class="rankMain">
+          <div class="rankName"><span id="rankName">ブロンズ</span> <span class="small" id="rankRp" style="font-size:14px">0 RP</span></div>
+          <div class="rankBar"><i id="rankBarFill" style="width:0%"></i></div>
+          <p class="small" id="rankNext" style="margin:6px 0 0">次のランク「シルバー」まで あと100 RP</p>
+        </div>
+        <div>
+          <p class="small" style="margin:0">ランクマッチ戦績<br><b id="rankRecord" style="color:var(--txt);font-size:16px">0勝 0敗</b></p>
+        </div>
+      </div>
+      <p class="small" style="margin-top:10px">ランクマッチ勝利：<b style="color:var(--txt)">RP +25</b> ／ 敗北：<b style="color:var(--txt)">RP −15</b>。ランクは ブロンズ → シルバー → ゴールド → プラチナ → ダイヤモンド → マスター の6段階。次のランクのRPに届くと<b style="color:var(--txt)">昇格戦</b>が発生し、昇格戦に勝てば昇格、負けると RP −25 で昇格戦は終了します。</p>
     </div>
 
     <div class="card hidden" id="tourneyCard" style="margin-top:14px">
@@ -1125,6 +1164,147 @@ var MODE="cpu"; // cpu | host | guest
 var projectiles=[], particles=[], floatTexts=[];
 var matchTime=180, lastTickSec=-1;
 
+/* ================= Detailed battle stats (for the result screen) =================
+   battleStats.dmg["a>v"] = total % damage participant a dealt to participant v.
+   Participants are the fighters (0..n-1) plus the boss at index n in raids.
+   battleStats.log lists every KO in order: who defeated whom, and the
+   victim's accumulated % at that moment. A killer of -1 means the fall was
+   not credited to anyone (self-KO / stage). */
+var battleStats=null;
+function resetBattleStats(){ battleStats={dmg:{}, kos:{}, falls:{}, log:[]}; }
+function partIndex(o){
+  if(!game||!o) return -1;
+  if(o===dragon||o.isDragon) return game.fighters.length;
+  var i=game.fighters.indexOf(o);
+  return i;
+}
+function partName(i){
+  if(game&&dragon&&i===game.fighters.length) return dragon.char.name;
+  var f=game? game.fighters[i] : null;
+  return f? f.char.name : "?";
+}
+function recordDamage(a, v, amt){
+  if(!battleStats||a<0||v<0||a===v||!(amt>0)) return;
+  var k=a+">"+v;
+  battleStats.dmg[k]=(battleStats.dmg[k]||0)+amt;
+}
+function recordKO(killer, victim, pctAt){
+  if(!battleStats||victim<0) return;
+  if(killer===victim) killer=-1;
+  if(killer>=0) battleStats.kos[killer]=(battleStats.kos[killer]||0)+1;
+  battleStats.falls[victim]=(battleStats.falls[victim]||0)+1;
+  battleStats.log.push({k:killer, v:victim, pct:Math.round(pctAt||0)});
+}
+/* ================= Fighter rank system =================
+   Ranked matches are online-only (their own PeerJS lobby). Winning earns
+   RP; reaching the next rank's RP triggers a promotion match （昇格戦）:
+   win it to promote, lose it and the promotion ends with an RP penalty.
+   Rank state is kept for this page session. */
+var RANKS=[
+  {name:"ブロンズ", icon:"🥉", min:0},
+  {name:"シルバー", icon:"🥈", min:100},
+  {name:"ゴールド", icon:"🥇", min:200},
+  {name:"プラチナ", icon:"💠", min:300},
+  {name:"ダイヤモンド", icon:"💎", min:450},
+  {name:"マスター", icon:"👑", min:600}
+];
+var rankState={rp:0, wins:0, losses:0, promo:false, promoTarget:-1};
+var NEXT_RANKED=false, NEXT_RAID_ROLE=null;
+function rankIndexByRp(rp){ var idx=0; RANKS.forEach(function(r,i){ if(rp>=r.min) idx=i; }); return idx; }
+function renderRank(){
+  var idx=rankIndexByRp(rankState.rp);
+  var cur=RANKS[idx], next=RANKS[idx+1]||null;
+  var ic=$("rankIcon"); if(ic) ic.textContent=rankState.promo? "🔥" : cur.icon;
+  var nm=$("rankName"); if(nm) nm.textContent=cur.name;
+  var rp=$("rankRp"); if(rp) rp.textContent=rankState.rp+" RP";
+  var fill=$("rankBarFill");
+  if(fill) fill.style.width= next? Math.max(0,Math.min(100,(rankState.rp-cur.min)/(next.min-cur.min)*100))+"%" : "100%";
+  var nx=$("rankNext");
+  if(nx){
+    if(rankState.promo&&next) nx.innerHTML='<span class="rankPromo">🔥 昇格戦挑戦中！</span> 次のランクマッチに勝てば「'+next.name+'」へ昇格します';
+    else if(next) nx.textContent="次のランク「"+next.name+"」まで あと"+(next.min-rankState.rp)+" RP";
+    else nx.textContent="最高ランク到達！その座を守り抜こう";
+  }
+  var rec=$("rankRecord"); if(rec) rec.textContent=rankState.wins+"勝 "+rankState.losses+"敗";
+  var btn=$("btnRanked");
+  if(btn) btn.textContent=rankState.promo? "🔥 昇格戦（ランクマッチ）" : "🏅 ランクマッチ（オンライン）";
+}
+function applyRankResult(iWon, wasPromo){
+  var beforeIdx=rankIndexByRp(rankState.rp);
+  var html="";
+  if(wasPromo){
+    var target=(rankState.promoTarget>=0)? rankState.promoTarget : Math.min(RANKS.length-1, beforeIdx+1);
+    rankState.promo=false; rankState.promoTarget=-1;
+    if(iWon){
+      rankState.wins++;
+      rankState.rp=RANKS[target].min;
+      html='<div class="rankmsg">🔥 <b>昇格戦に勝利！</b><br>'+RANKS[target].icon+' <b>'+RANKS[target].name+'</b> へ昇格しました！（'+rankState.rp+' RP）</div>';
+    } else {
+      rankState.losses++;
+      rankState.rp=Math.max(RANKS[beforeIdx].min, rankState.rp-25);
+      html='<div class="rankmsg">💦 <b>昇格戦に敗北…</b><br>昇格はおあずけです（RP −25 → '+rankState.rp+' RP）。また昇格戦を目指そう！</div>';
+    }
+  } else if(iWon){
+    rankState.wins++;
+    rankState.rp+=25;
+    var gate=RANKS[beforeIdx+1]||null;
+    if(gate&&rankState.rp>=gate.min){
+      // Reached the next rank's RP: hold at the gate and play a promotion match.
+      rankState.rp=gate.min-1;
+      rankState.promo=true; rankState.promoTarget=beforeIdx+1;
+      html='<div class="rankmsg">🏅 ランクマッチ勝利！ RP +25<br>🔥 <b>昇格戦進出！</b> 次のランクマッチが「'+gate.name+'」への昇格戦です。</div>';
+    } else {
+      html='<div class="rankmsg">🏅 ランクマッチ勝利！ <b>RP +25</b>（現在 '+rankState.rp+' RP ／ '+RANKS[rankIndexByRp(rankState.rp)].name+'）</div>';
+    }
+  } else {
+    rankState.losses++;
+    rankState.rp=Math.max(0, rankState.rp-15);
+    var dIdx=rankIndexByRp(rankState.rp);
+    html='<div class="rankmsg">🏅 ランクマッチ敗北… <b>RP −15</b>（現在 '+rankState.rp+' RP ／ '+RANKS[dIdx].name+(dIdx<beforeIdx? "へ降格" : "")+'）</div>';
+  }
+  renderRank();
+  return html;
+}
+
+function rankHtmlForResult(iWon){
+  if(!game||!game.ranked||game.rankProcessed) return "";
+  game.rankProcessed=true;
+  return applyRankResult(!!iWon, !!game.rankedPromo);
+}
+
+function buildResultStatsHtml(){
+  if(!battleStats||!game) return "";
+  var n=game.fighters.length;
+  var total=n+((MODE==="dragon"&&dragon)?1:0);
+  if(total<2 && !battleStats.log.length) return "";
+  function dealt(i){ var s=0; for(var v=0;v<total;v++) s+=battleStats.dmg[i+">"+v]||0; return s; }
+  function taken(i){ var s=0; for(var a=0;a<total;a++) s+=battleStats.dmg[a+">"+i]||0; return s; }
+  var html='<div class="rstats"><h3>📊 詳細リザルト</h3><div class="rsum">';
+  for(var i=0;i<total;i++){
+    html+='<div class="rrow"><b>'+escapeHtml(partName(i))+'</b>'+
+      '<span>与ダメージ <b>'+dealt(i).toFixed(1)+'%</b></span>'+
+      '<span>被ダメージ <b>'+taken(i).toFixed(1)+'%</b></span>'+
+      '<span>撃墜 <b>'+(battleStats.kos[i]||0)+'</b></span>'+
+      '<span>落下 <b>'+(battleStats.falls[i]||0)+'</b></span></div>';
+  }
+  html+='</div><h4>だれが → だれに 何％与えたか</h4><div class="rpair">';
+  var anyPair=false;
+  for(var a=0;a<total;a++) for(var v=0;v<total;v++){
+    if(a===v) continue;
+    var val=battleStats.dmg[a+">"+v]||0;
+    if(val>0){ anyPair=true; html+='<b>'+escapeHtml(partName(a))+'</b> → <b>'+escapeHtml(partName(v))+'</b>：'+val.toFixed(1)+'%<br>'; }
+  }
+  if(!anyPair) html+='ダメージの記録はありませんでした。';
+  html+='</div><h4>撃墜ログ（だれが だれを倒したか）</h4><div class="rko">';
+  if(battleStats.log.length){
+    battleStats.log.forEach(function(e,idx){
+      html+=(idx+1)+'. '+(e.k>=0? '<b>'+escapeHtml(partName(e.k))+'</b> が ' : '場外で ')+'<b>'+escapeHtml(partName(e.v))+'</b> を撃墜（'+escapeHtml(partName(e.v))+' の蓄積 '+e.pct+'%）<br>';
+    });
+  } else html+='撃墜はありませんでした。';
+  html+='</div></div>';
+  return html;
+}
+
 function makeFighter(char, x, slot){
   var s=char.stats;
   return {
@@ -1150,10 +1330,15 @@ function startGame(oppChars, mode, label){
     return makeFighter(ensureChar(c), x, i);
   });
   game={ fighters:fighters, p1:fighters[0], p2:fighters[1], over:false, startedAt:Date.now(), elimCounter:0 };
+  game.raidRole=NEXT_RAID_ROLE; NEXT_RAID_ROLE=null;
+  game.ranked=!!NEXT_RANKED; NEXT_RANKED=false;
+  game.rankedPromo=game.ranked? !!rankState.promo : false;
+  game.rankProcessed=false;
+  resetBattleStats();
   // Remember who we are fighting so the result screen can save them into
   // the opponent collection. In the co-op raid the "opponent" is the boss,
   // stored as a playable version of the boss character.
-  lastBattleSource = mode==="cpu"? (oppChars.length>1? "CPUバトルロイヤル" : "CPU戦") : mode==="dragon"? "ボス討伐" : mode==="tourney"? "トーナメント戦" : "オンライン対戦";
+  lastBattleSource = mode==="cpu"? (oppChars.length>1? "CPUバトルロイヤル" : "CPU戦") : mode==="dragon"? (game.raidRole? "オンライン協力レイド" : "ボス討伐") : mode==="tourney"? "トーナメント戦" : (game.ranked? "ランクマッチ" : "オンライン対戦");
   lastBattleOpponents = (mode==="dragon" && dragon)? [bossPlayableChar(dragon.kind)] : oppChars.map(function(c){ return cloneChar(c); });
   setStagePlatforms();
   projectiles=[]; particles=[]; floatTexts=[]; items=[]; itemTimer=500; bossFx=[]; screenShake=0; hitstop=0; gamePaused=false; stageTime=0;
@@ -1287,6 +1472,8 @@ function applyDragonHit(att, baseDmg){
   var dmg=baseDmg*dmgMult(att);
   if(d.staggerT>0) dmg*=1.6; /* downed boss takes bonus damage: the big chance */
   if(!neverStagger){ d.accum=(d.accum||0)+dmg; d.accumT=260; }
+  recordDamage(partIndex(att), partIndex(d), dmg);
+  d.lastHitBy=partIndex(att); d.lastHitStage=stageTime;
   d.hp-=dmg; d.pct=Math.min(999, Math.round((1-Math.max(0,d.hp)/d.maxHp)*100));
   d.hitFlash=6;
   spawnParticles(d.x+(Math.random()-0.5)*70, d.y+(Math.random()-0.5)*46, fxCol(att.char), 10);
@@ -1326,6 +1513,7 @@ function dragonMeleeHit(f, dmg, reach){
 }
 function dragonDie(){
   if(!dragon) return;
+  recordKO((typeof dragon.lastHitBy==="number"&&dragon.lastHitBy>=0)? dragon.lastHitBy : -1, partIndex(dragon), dragon.pct);
   spawnParticles(dragon.x, dragon.y, "#ff7a1a", 42);
   spawnParticles(dragon.x, dragon.y, "#ffd21f", 30);
   spawnParticles(dragon.x, dragon.y, "#ffffff", 16);
@@ -1339,7 +1527,8 @@ function finishDragon(win){
   var bname=dragon? dragon.char.name : "ボス";
   $("resultTitle").textContent= win? (dragon? dragon.emoji : "👹")+" 討伐成功！" : "💥 全滅…"+bname+"に敗北";
   $("resultMsg").innerHTML= (win? "みんなの協力で"+bname+"を倒しました！" : bname+"のHPは残り "+remain+"% でした。あと少し！")+"<br>"+
-    game.fighters.map(function(f){ return escapeHtml(f.char.name)+"：残りストック "+Math.max(0,f.stocks); }).join("<br>");
+    game.fighters.map(function(f){ return escapeHtml(f.char.name)+"：残りストック "+Math.max(0,f.stocks); }).join("<br>") + buildResultStatsHtml();
+  if(game.raidRole==="host") sendEvent({t:"raidEnd", win:win, stats:battleStats});
   captureOpponents();
   fillResultCapture();
   $("resultModal").classList.add("show");
@@ -2220,7 +2409,12 @@ function applyHit(att, vic, baseDmg, baseKb, dirX, kbXf, kbYf){
   var dmg=baseDmg*dmgMult(att)*takenMult(vic);
   if(att&&att.isDragon) dmg*=bossDmgMul(); /* boss-only difficulty scales boss damage */
   if(vic.shield){ dmg*=0.35; }
+  var pctBefore=vic.pct;
   vic.pct+=dmg;
+  /* detailed result: credit the actual % added, and remember the last
+     attacker so a following KO can be credited to them */
+  recordDamage(partIndex(att), partIndex(vic), vic.pct-pctBefore);
+  vic.lastHitBy=partIndex(att); vic.lastHitStage=stageTime;
   var kb=baseKb*(1+vic.pct/55)*(1.35-vic.char.stats.wgt*0.07)*(vic.shield?0.3:1);
   vic.vx=dirX*kb*(kbXf==null?1:kbXf); vic.vy=-kb*(kbYf==null?0.62:kbYf); vic.onGround=false;
   if(att.powerUntil && att.powerUntil>Date.now()){ kb*=1.35; dmg*=1.3; }
@@ -2359,6 +2553,13 @@ function stepFighter(f, inp, foes, dt){
   savePrev(f,inp);
 }
 function ko(f){
+  /* Credit the KO to the most recent attacker (within ~15 seconds of game
+     time); otherwise it counts as a self-KO / stage fall. */
+  var killerIdx=-1;
+  var lastStage=(typeof f.lastHitStage==="number")? f.lastHitStage : -99999;
+  if(typeof f.lastHitBy==="number" && f.lastHitBy>=0 && (stageTime-lastStage)<900) killerIdx=f.lastHitBy;
+  recordKO(killerIdx, partIndex(f), f.pct);
+  f.lastHitBy=-1;
   f.stocks--; f.dead=false;
   spawnParticles(Math.max(20,Math.min(GW-20,f.x)), Math.max(20,Math.min(GH-20,f.y)), f.char.accent, 26);
   beep(90,0.35,"sawtooth",0.09);
@@ -2474,7 +2675,7 @@ function frame(now){
     // volcano lava bounce
     if(STAGE_ID==="volcano"){ F.forEach(function(f){ if(f.y>505 && f.respawn<=0 && !f.dead){ f.vy=-13; f.pct+=4; spawnParticles(f.x,520,"#ff5a1a",14); floatTexts.push({x:f.x,y:480,txt:"溶岩！",life:35,color:"#ff9a3d"}); beep(160,0.12,"sawtooth",0.06);} }); }
     // items
-    if(ITEMS_ON && MODE!=="guest"){
+    if(ITEMS_ON && MODE!=="guest" && !(MODE==="dragon"&&game.raidRole==="guest")){
       itemTimer-=dt; if(itemTimer<=0){ itemTimer=650+Math.random()*350; var kinds=[["apple","🍎"],["bomb","💣"],["star","⭐"],["shoes","👟"]]; var kk=kinds[Math.floor(Math.random()*kinds.length)]; items.push({x:(isScroll()? camX+200:220)+Math.random()*520,y:120,kind:kk[0],emoji:kk[1],vy:0,life:900}); }
       for(var ii=items.length-1;ii>=0;ii--){ var it=items[ii]; it.y+=1.2*dt; if(it.y>410) it.y=410; it.life-=dt; var picked=null;
         F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-it.x)<f.r+18&&Math.abs(f.y-it.y)<f.r+18) picked=f; });
@@ -2490,12 +2691,23 @@ function frame(now){
       for(var ci=1;ci<F.length;ci++){ var cf=F[ci]; var cfoes=F.filter(function(o){ return o!==cf; }); stepFighter(cf, aiControl(cf, cfoes), cfoes, dt); }
     }
     else if(MODE==="dragon"){
-      if(dragon && !dragon.dead){ for(var di2=1;di2<F.length;di2++){ var df=F[di2]; stepFighter(df, aiControl(df, [dragon]), [], dt); } }
-      updateDragon(dt*bossTempo());
-      processBossFx(dt);
+      if(game.raidRole==="guest"){
+        /* Online raid guest: the host simulates the boss and both fighters;
+           this client only sends its input (below) and renders state. */
+      }
+      else if(game.raidRole==="host"){
+        stepFighter(game.p2, remoteKeys, [], dt);
+        updateDragon(dt*bossTempo());
+        processBossFx(dt);
+      }
+      else {
+        if(dragon && !dragon.dead){ for(var di2=1;di2<F.length;di2++){ var df=F[di2]; stepFighter(df, aiControl(df, [dragon]), [], dt); } }
+        updateDragon(dt*bossTempo());
+        processBossFx(dt);
+      }
     }
     else if(MODE==="host"){ stepFighter(game.p2, remoteKeys, [game.p1], dt); }
-    if(MODE!=="guest"){
+    if(MODE!=="guest" && !(MODE==="dragon"&&game.raidRole==="guest")){
       stepFighter(game.p1, keys, MODE==="dragon"? [] : F.slice(1), dt);
       // projectiles (hit any fighter except the owner; wave passes through but hits each fighter once)
       for(var i=projectiles.length-1;i>=0;i--){ var pr=projectiles[i];
@@ -2529,7 +2741,7 @@ function frame(now){
       if(MATCH_TIME!==0){ var elapsed=(Date.now()-game.startedAt)/1000; matchTime=Math.max(0,MATCH_TIME-elapsed); }
       var sec=Math.ceil(matchTime);
       if(sec!==lastTickSec){ lastTickSec=sec; if(sec<=0){ timeUp(); } }
-      if(MODE==="host") sendState();
+      if(MODE==="host" || (MODE==="dragon"&&game.raidRole==="host")) sendState();
     } else {
       sendInput();
     }
@@ -2563,7 +2775,7 @@ function finishMatch(forcedWinner){
   var winner=forcedWinner||ranking[0];
   if(winner && ranking[0]!==winner){ ranking.splice(ranking.indexOf(winner),1); ranking.unshift(winner); }
   var iWon = winner===game.p1;
-  if(MODE==="host") sendEvent({t:"end", winnerIsHost:iWon});
+  if(MODE==="host") sendEvent({t:"end", winnerIsHost:iWon, stats:battleStats});
   showResult(iWon, winner, ranking);
   beep(iWon?880:220,0.3,"square",0.07);
 }
@@ -2574,7 +2786,7 @@ function showResult(iWon, winner, ranking){
   $("resultTitle").textContent = iWon? "🏆 勝利！" : (n>2? "結果："+myRank+"位 ／ "+n+"人" : "💥 敗北…");
   $("resultMsg").innerHTML = ranking.map(function(f,i){
     return (i===0?"👑 ":"")+(i+1)+"位：<b>"+escapeHtml(f.char.name)+"</b>（残りストック "+Math.max(0,f.stocks)+"）";
-  }).join("<br>");
+  }).join("<br>") + buildResultStatsHtml() + rankHtmlForResult(iWon);
   captureOpponents();
   fillResultCapture();
   $("resultModal").classList.add("show");
@@ -2644,7 +2856,7 @@ function drawGame(now){
   items.forEach(function(it){ ctx.save(); ctx.shadowColor="#ffd21f"; ctx.shadowBlur=12; ctx.font="30px sans-serif"; ctx.textAlign="center"; ctx.fillText(it.emoji,it.x,it.y+10); ctx.restore(); });
   // projectiles
   projectiles.forEach(function(pr){
-    var pchar = pr.owner? pr.owner.char : (typeof pr.own==="number"&&game? (pr.own===0?game.p1.char:game.p2.char) : null);
+    var pchar = pr.owner? pr.owner.char : (typeof pr.own==="number"&&game? (pr.own===2? (dragon? dragon.char : null) : (pr.own===0?game.p1.char:game.p2.char)) : null);
     var pimg = pchar&&pchar.fxImg? getImg(pchar.fxImg) : null;
     if(pimg&&pimg.complete&&pimg.naturalWidth>0){
       ctx.save(); ctx.shadowColor=pr.color; ctx.shadowBlur=14;
@@ -2797,6 +3009,13 @@ var PREFIX="dff-fighter-v4-";
 var PEER_OPTS={debug:0, config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:stun.cloudflare.com:3478"},{urls:"stun:stun2.l.google.com:19302"}]}};
 var peer=null, conn=null, isHost=false, netBusy=false, stateSendT=0, inputSendT=0, guestChar=null, matchTimerId=null;
 var lobbyActive=false, lobbyIdx=0, joinTimerId=null, pendingJoinFail=null;
+/* NET_KIND: what the local player is trying to play — "versus" | "ranked" |
+   "raid" (online boss co-op) | "join" (room guest; kind decided by host). */
+var NET_KIND="versus", LOBBY_KIND="versus";
+function lobbyPeerId(slot){
+  var mid = LOBBY_KIND==="ranked"? "ranklobby-" : LOBBY_KIND==="raid"? "raidlobby-" : "lobby-";
+  return PREFIX+mid+slot;
+}
 
 function clearJoinWatch(){ if(joinTimerId){ clearTimeout(joinTimerId); joinTimerId=null; } pendingJoinFail=null; }
 function armJoinWatch(fn, ms){ clearJoinWatch(); pendingJoinFail=fn; joinTimerId=setTimeout(function(){ var f=pendingJoinFail; clearJoinWatch(); if(f) f(); }, ms||9000); }
@@ -2834,7 +3053,7 @@ function cleanupPeer(){
   lobbyActive=false; clearJoinWatch();
   try{ if(conn) conn.close(); }catch(e){}
   try{ if(peer) peer.destroy(); }catch(e){}
-  conn=null; peer=null; guestChar=null;
+  conn=null; peer=null; guestChar=null; NEXT_RAID_ROLE=null;
   if(matchTimerId){ clearTimeout(matchTimerId); matchTimerId=null; }
 }
 function openMatchModal(title,msg,showCpuBtn){
@@ -2858,7 +3077,15 @@ function setupConn(c){
   });
   c.on("data",function(d){ onNetData(d); });
   c.on("close",function(){
-    if(game && !game.over){ setGameStatus("相手との接続が切れました","r"); finishMatch(game.p1); setNetStatus("接続が切断されました","r"); netBusy=false; }
+    if(game && !game.over && MODE==="dragon" && game.raidRole){
+      game.over=true; netBusy=false;
+      setGameStatus("相手との接続が切れました","r"); setNetStatus("接続が切断されました","r");
+      $("resultTitle").textContent="📡 接続が切れました";
+      $("resultMsg").innerHTML="オンライン協力レイドの接続が切れてしまいました。";
+      $("resultCapture").innerHTML="";
+      $("resultModal").classList.add("show");
+    }
+    else if(game && !game.over){ setGameStatus("相手との接続が切れました","r"); finishMatch(game.p1); setNetStatus("接続が切断されました","r"); netBusy=false; }
     else if(!game){ failPendingJoin(); }
   });
   c.on("error",function(){ if(game){ setNetStatus("通信エラーが発生しました","r"); } else { failPendingJoin(); } });
@@ -2869,9 +3096,18 @@ function onNetData(d){
     if(game && !game.over) return;
     lobbyActive=false; clearJoinWatch();
     guestChar=ensureChar(d.char);
-    conn.send({t:"start", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON}});
-    closeMatchModal(); setNetStatus("マッチング成立！（ホスト）","g");
-    startGame([guestChar],"host","オンライン対戦中（ホスト）");
+    closeMatchModal();
+    if(NET_KIND==="raid"){
+      conn.send({t:"start", mode:"raid", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, boss:BOSS_ID, bossLevel:BOSS_LEVEL}});
+      setNetStatus("協力レイド成立！（ホスト）","g");
+      startRaidBattle(true, guestChar);
+    } else {
+      var rankedHost = NET_KIND==="ranked";
+      conn.send({t:"start", mode:rankedHost? "ranked" : "versus", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON}});
+      setNetStatus(rankedHost? "ランクマッチ成立！（ホスト）" : "マッチング成立！（ホスト）","g");
+      NEXT_RANKED=rankedHost;
+      startGame([guestChar],"host", rankedHost? "ランクマッチ中（ホスト）" : "オンライン対戦中（ホスト）");
+    }
   }
   if(d.t==="start" && !isHost){
     lobbyActive=false; clearJoinWatch();
@@ -2880,32 +3116,88 @@ function onNetData(d){
       MATCH_STOCKS=d.settings.stocks||3;
       MATCH_TIME=(typeof d.settings.time==="number")? d.settings.time:180;
       ITEMS_ON=d.settings.items!==false;
+      if(d.settings.boss && BOSS_DEFS[d.settings.boss]){ BOSS_ID=d.settings.boss; var bs=$("bossSel"); if(bs) bs.value=BOSS_ID; }
+      if(d.settings.bossLevel && BOSS_LV[d.settings.bossLevel]){ BOSS_LEVEL=d.settings.bossLevel; var bl=$("bossLvSel"); if(bl) bl.value=BOSS_LEVEL; }
       var ss=$("stockSel"); if(ss) ss.value=String(MATCH_STOCKS);
       var ts=$("timeSel"); if(ts) ts.value=String(MATCH_TIME);
       var is2=$("itemSel"); if(is2) is2.value=ITEMS_ON?"on":"off";
       syncCreatorControls();
     }
-    closeMatchModal(); setNetStatus("マッチング成立！（ゲスト）","g");
-    startGame([ensureChar(d.hostChar)],"guest","オンライン対戦中（ゲスト）");
+    closeMatchModal();
+    if(d.mode==="raid"){
+      setNetStatus("協力レイド成立！（ゲスト）","g");
+      startRaidBattle(false, ensureChar(d.hostChar));
+    } else {
+      var rankedGuest = d.mode==="ranked";
+      setNetStatus(rankedGuest? "ランクマッチ成立！（ゲスト）" : "マッチング成立！（ゲスト）","g");
+      NEXT_RANKED=rankedGuest;
+      startGame([ensureChar(d.hostChar)],"guest", rankedGuest? "ランクマッチ中（ゲスト）" : "オンライン対戦中（ゲスト）");
+    }
   }
   if(d.t==="input" && isHost){ remoteKeys=d.k; }
   if(d.t==="state" && !isHost && game){ applyState(d); }
-  if(d.t==="end" && !isHost && game && !game.over){
+  if(d.t==="end" && !isHost && game && !game.over && MODE!=="dragon"){
     game.over=true;
+    if(d.stats) battleStats=remapStatsForGuest(d.stats);
     var gw2 = d.winnerIsHost? game.p2 : game.p1;
     showResult(!d.winnerIsHost, gw2, computeRanking());
   }
+  if(d.t==="raidEnd" && !isHost && game && MODE==="dragon" && !game.over){
+    if(d.stats) battleStats=remapStatsForGuest(d.stats);
+    if(dragon&&d.win){ dragon.hp=0; dragon.dead=true; }
+    finishDragon(!!d.win);
+  }
   if(d.t==="rematch"){
     $("resultModal").classList.remove("show");
-    if(isHost){ conn.send({t:"start", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON}}); startGame([guestChar||CPU_CHARS[0]],"host","オンライン対戦中（ホスト）"); }
+    if(isHost){
+      if(NET_KIND==="raid" || (game&&game.raidRole==="host")){
+        conn.send({t:"start", mode:"raid", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, boss:BOSS_ID, bossLevel:BOSS_LEVEL}});
+        startRaidBattle(true, guestChar||CPU_CHARS[0]);
+      } else {
+        var wasRanked = NET_KIND==="ranked" || (game&&game.ranked);
+        conn.send({t:"start", mode:wasRanked? "ranked" : "versus", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON}});
+        NEXT_RANKED=wasRanked;
+        startGame([guestChar||CPU_CHARS[0]],"host", wasRanked? "ランクマッチ中（ホスト）" : "オンライン対戦中（ホスト）");
+      }
+    }
     // guest waits for start
   }
+}
+/* Host-side battle stats use the host's fighter order [host, guest, boss];
+   the guest's screen order is [guest, host, boss], so indices 0 and 1 are
+   swapped (the boss index stays) before the guest renders its result. */
+function remapStatsForGuest(s){
+  if(!s||typeof s!=="object") return battleStats;
+  function sw(i){ return i===0?1 : i===1?0 : i; }
+  var out={dmg:{}, kos:{}, falls:{}, log:[]};
+  Object.keys(s.dmg||{}).forEach(function(k){
+    var p=k.split(">"); out.dmg[sw(+p[0])+">"+sw(+p[1])]=s.dmg[k];
+  });
+  Object.keys(s.kos||{}).forEach(function(k){ out.kos[sw(+k)]=s.kos[k]; });
+  Object.keys(s.falls||{}).forEach(function(k){ out.falls[sw(+k)]=s.falls[k]; });
+  (s.log||[]).forEach(function(e){ out.log.push({k:(typeof e.k==="number"&&e.k>=0)? sw(e.k) : -1, v:sw(e.v), pct:e.pct}); });
+  return out;
+}
+/* Online boss raid: two human players co-op against one boss. The host
+   simulates everything (same authority model as versus); the guest sends
+   inputs and renders the streamed state, boss included. */
+function startRaidBattle(asHost, otherChar){
+  dragon=makeBoss(BOSS_ID, 2);
+  bossFx=[];
+  NEXT_RAID_ROLE=asHost? "host" : "guest";
+  var label=(dragon? dragon.emoji+" "+dragon.char.name : "ボス")+"討伐 — オンライン協力レイド（"+(asHost? "ホスト" : "ゲスト")+"）";
+  startGame([otherChar], "dragon", label);
 }
 function sendState(){
   if(!conn||!conn.open||!game) return;
   var now=performance.now(); if(now-stateSendT<50) return; stateSendT=now;
   function pack(f){ return {x:Math.round(f.x),y:Math.round(f.y),vx:+f.vx.toFixed(2),vy:+f.vy.toFixed(2),pct:+f.pct.toFixed(1),stocks:f.stocks,facing:f.facing,dead:f.dead,respawn:f.respawn,invuln:f.invuln>0?1:0,shield:f.shield?1:0,atkCd:f.atkCd}; }
-  try{ conn.send({t:"state", p1:pack(game.p1), p2:pack(game.p2), pr:projectiles.map(function(p){return {x:Math.round(p.x),y:Math.round(p.y),color:p.color,big:p.big?1:0,kind:p.kind||"blast",own:p.owner===game.p2?1:0};}), it:items.map(function(p){return {x:Math.round(p.x),y:Math.round(p.y),kind:p.kind,emoji:p.emoji};}), mt:Math.round(matchTime), cx:Math.round(camX)}); }catch(e){}
+  var bossPack=null, bfPack=null;
+  if(MODE==="dragon"&&dragon){
+    bossPack={x:Math.round(dragon.x),y:Math.round(dragon.y),hp:Math.round(dragon.hp),pct:dragon.pct,phase:dragon.phase||1,staggerT:Math.round(dragon.staggerT||0),facing:dragon.facing,state:dragon.state,dead:dragon.dead?1:0,hitFlash:dragon.hitFlash||0};
+    bfPack=bossFx.map(function(fx){ return {kind:fx.kind,x:Math.round(fx.x),y:Math.round(fx.y||0),t:Math.round(fx.t),dur:fx.dur||60}; });
+  }
+  try{ conn.send({t:"state", p1:pack(game.p1), p2:pack(game.p2), boss:bossPack, bf:bfPack, pr:projectiles.map(function(p){return {x:Math.round(p.x),y:Math.round(p.y),color:p.color,big:p.big?1:0,kind:p.kind||"blast",own:(dragon&&p.owner===dragon)?2:(p.owner===game.p2?1:0)};}), it:items.map(function(p){return {x:Math.round(p.x),y:Math.round(p.y),kind:p.kind,emoji:p.emoji};}), mt:Math.round(matchTime), cx:Math.round(camX)}); }catch(e){}
 }
 function sendEvent(o){ if(conn&&conn.open){ try{conn.send(o);}catch(e){} } }
 function sendInput(){
@@ -2918,7 +3210,13 @@ function applyState(d){
   // Host sends p1=host, p2=guest. On the guest screen p1 is the guest (local)
   // and p2 is the host, so the two must be swapped when applying.
   unpack(game.p2,d.p1); unpack(game.p1,d.p2);
-  projectiles=(d.pr||[]).map(function(p){ return {x:p.x,y:p.y,vx:0,vy:0,color:p.color,big:!!p.big,kind:p.kind||"blast",owner:null,own:(p.own===1?0:1),life:2}; });
+  if(d.boss&&dragon){
+    dragon.x=d.boss.x; dragon.y=d.boss.y; dragon.hp=d.boss.hp; dragon.pct=d.boss.pct;
+    dragon.phase=d.boss.phase; dragon.staggerT=d.boss.staggerT; dragon.facing=d.boss.facing;
+    dragon.state=d.boss.state; dragon.dead=!!d.boss.dead; dragon.hitFlash=d.boss.hitFlash||0;
+  }
+  if(d.bf){ bossFx=d.bf.map(function(fx){ return {kind:fx.kind,x:fx.x,y:fx.y,t:fx.t,dur:fx.dur}; }); }
+  projectiles=(d.pr||[]).map(function(p){ return {x:p.x,y:p.y,vx:0,vy:0,color:p.color,big:!!p.big,kind:p.kind||"blast",owner:null,own:(p.own===2?2:(p.own===1?0:1)),life:2}; });
   if(d.it){ items=d.it.map(function(p){ return {x:p.x,y:p.y,kind:p.kind,emoji:p.emoji,vy:0,life:600}; }); }
   if(typeof d.cx==="number"){ camX=d.cx; if(STAGE_ID==="scroll") ensureScrollPlatforms(); }
   matchTime=d.mt;
@@ -2930,11 +3228,13 @@ function applyState(d){
    host and the second player reliably finds and joins that host. (The old
    shuffled order let two players wait as hosts on different slots forever.) */
 var LOBBY_SLOTS=6;
-function tryRandomMatch(){
+function tryRandomMatch(kind){
   if(netBusy) return; netBusy=true; cleanupPeer(); isHost=false;
+  LOBBY_KIND=kind||"versus"; NET_KIND=LOBBY_KIND;
   lobbyActive=true; lobbyIdx=0;
-  openMatchModal("ランダムマッチ中…","待機中のプレイヤーを探しています…",false);
-  setNetStatus("ランダムマッチング中…","y");
+  var ttl = LOBBY_KIND==="ranked"? "ランクマッチ中…" : LOBBY_KIND==="raid"? "協力レイド マッチング中…" : "ランダムマッチ中…";
+  openMatchModal(ttl,"待機中のプレイヤーを探しています…",false);
+  setNetStatus(LOBBY_KIND==="ranked"? "ランクマッチング中…" : LOBBY_KIND==="raid"? "協力レイドの仲間を探しています…" : "ランダムマッチング中…","y");
   matchTimerId=setTimeout(function(){
     if(!game && lobbyActive){ $("matchMsg").textContent="まだ相手が見つかりません…そのまま待つと、だれかが来たときに自動で始まります。"; $("btnCpuInstead").classList.remove("hidden"); }
   },20000);
@@ -2951,7 +3251,7 @@ function scanLobbySlot(){
   var slot=lobbyIdx;
   $("matchMsg").textContent="待機中のプレイヤーを探しています…（ロビー "+(slot+1)+" を確認中）";
   var testPeer;
-  try{ testPeer=new Peer(PREFIX+"lobby-"+slot, PEER_OPTS); }catch(e){ lobbyActive=false; netBusy=false; closeMatchModal(); setNetStatus(peerErrorToMsg(e),"r"); return; }
+  try{ testPeer=new Peer(lobbyPeerId(slot), PEER_OPTS); }catch(e){ lobbyActive=false; netBusy=false; closeMatchModal(); setNetStatus(peerErrorToMsg(e),"r"); return; }
   peer=testPeer;
   var settled=false;
   testPeer.on("open",function(){
@@ -2997,7 +3297,7 @@ function joinLobbySlot(slot){
   armJoinWatch(fail, 9000);
   myPeer.on("open",function(){
     if(failed) return;
-    var c=myPeer.connect(PREFIX+"lobby-"+slot,{reliable:true});
+    var c=myPeer.connect(lobbyPeerId(slot),{reliable:true});
     setupConn(c);
     $("matchMsg").textContent="相手が見つかりました！接続しています…";
   });
@@ -3006,13 +3306,14 @@ function joinLobbySlot(slot){
     else if(err.type==="network"||err.type==="server-error"){ lobbyActive=false; netBusy=false; clearJoinWatch(); closeMatchModal(); setNetStatus(peerErrorToMsg(err),"r"); }
   });
 }
-function createRoom(){
+function createRoom(kind){
   if(netBusy) return; netBusy=true; cleanupPeer(); isHost=true;
+  NET_KIND=kind||"versus";
   createRoomTry(0);
 }
 function createRoomTry(n){
   var code=String(Math.floor(1000+Math.random()*9000));
-  openMatchModal("ルーム待機中","このコードを相手に伝えてください。相手が「参加」すると始まります。",false);
+  openMatchModal(NET_KIND==="raid"? "ボス討伐ルーム待機中" : "ルーム待機中", NET_KIND==="raid"? "このコードを協力相手に伝えてください。相手が「参加」すると、2人でボス討伐が始まります。" : "このコードを相手に伝えてください。相手が「参加」すると始まります。",false);
   $("matchCode").textContent=code; $("matchCode").classList.remove("hidden");
   setNetStatus("ルーム "+code+" で待機中…","y");
   var myPeer;
@@ -3032,6 +3333,7 @@ function joinRoom(){
   var code=($("joinCode").value||"").trim();
   if(!/^\d{4}$/.test(code)){ setNetStatus("4ケタのルームコードを入力してください","r"); $("joinCode").focus(); return; }
   if(netBusy) return; netBusy=true; cleanupPeer(); isHost=false;
+  NET_KIND="join"; /* the host's start message decides versus or raid */
   openMatchModal("ルームに参加中…","ルーム "+code+" に接続しています…",false);
   setNetStatus("ルーム "+code+" に接続中…","y");
   var myPeer;
@@ -3103,6 +3405,7 @@ function captureOpponents(){
   });
   while(collectedChars.length>12) collectedChars.pop();
   renderCollected();
+renderRank();
   return added;
 }
 function collectedIndexOf(c){
@@ -3175,6 +3478,7 @@ function useCollectedChar(c, goCreate){
   if(msg) msg.textContent="「"+myChar.name+"」をあなたのファイターにしました。"+(goCreate? "キャラ作成画面でそのまま編集できます。" : "対戦モードからそのまま戦えます。気に入ったらセーブスロットへの保存もどうぞ。");
 }
 renderCollected();
+renderRank();
 
 
 /* ================= Tournament mode (single elimination) =================
@@ -3259,6 +3563,7 @@ function handleTourneyFinish(forcedWinner){
     $("resultMsg").innerHTML=tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+"で敗退… 結果は <b>"+place+"</b> でした。<br>この試合に勝ったのは <b>"+escapeHtml(winner.char.name)+"</b> です。";
     rb.textContent="🔁 もう一度トーナメント";
   }
+  $("resultMsg").innerHTML+=buildResultStatsHtml();
   fillResultCapture();
   $("resultModal").classList.add("show");
   renderBracket();
@@ -3296,8 +3601,11 @@ $("btnTourney").addEventListener("click",function(){ startTournament(); });
 $("btnTourneyNext").addEventListener("click",function(){ if(TOURNEY&&TOURNEY.pendingNext) startTourneyMatch(); });
 $("btnTourneyQuit").addEventListener("click",function(){ endTournament("トーナメントを終了しました"); });
 
-$("btnRandom").addEventListener("click",function(){ startOnline(tryRandomMatch); });
-$("btnCreateRoom").addEventListener("click",function(){ startOnline(createRoom); });
+$("btnRandom").addEventListener("click",function(){ startOnline(function(){ tryRandomMatch("versus"); }); });
+$("btnRanked").addEventListener("click",function(){ startOnline(function(){ tryRandomMatch("ranked"); }); });
+$("btnDragonOnline").addEventListener("click",function(){ startOnline(function(){ tryRandomMatch("raid"); }); });
+$("btnDragonRoom").addEventListener("click",function(){ startOnline(function(){ createRoom("raid"); }); });
+$("btnCreateRoom").addEventListener("click",function(){ startOnline(function(){ createRoom("versus"); }); });
 $("btnJoin").addEventListener("click",function(){ startOnline(joinRoom); });
 $("btnCpu").addEventListener("click",function(){
   cleanupPeer(); netBusy=false; closeMatchModal();
@@ -3333,9 +3641,11 @@ $("btnRematch").addEventListener("click",function(){
     if(TOURNEY.done){ startTournament(); }
     else if(TOURNEY.pendingNext){ startTourneyMatch(); }
   }
+  else if(MODE==="dragon"&&game&&game.raidRole==="host"){ sendEvent({t:"start", mode:"raid", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, boss:BOSS_ID, bossLevel:BOSS_LEVEL}}); startRaidBattle(true, guestChar||CPU_CHARS[0]); }
+  else if(MODE==="dragon"&&game&&game.raidRole==="guest"){ sendEvent({t:"rematch"}); setGameStatus("ホストの再戦準備を待っています…","y"); if(game) game.over=false; }
   else if(MODE==="dragon"){ startDragonBattle(); }
   else if(MODE==="cpu"){ startCpuBattle(); }
-  else if(MODE==="host"){ sendEvent({t:"start", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON}}); if(guestChar) startGame([guestChar],"host","オンライン対戦中（ホスト）"); }
+  else if(MODE==="host"){ var wasRk=!!(game&&game.ranked); sendEvent({t:"start", mode:wasRk? "ranked" : "versus", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON}}); NEXT_RANKED=wasRk; if(guestChar) startGame([guestChar],"host", wasRk? "ランクマッチ中（ホスト）" : "オンライン対戦中（ホスト）"); }
   else if(MODE==="guest"){ sendEvent({t:"rematch"}); setGameStatus("相手の再戦準備を待っています…","y"); if(game) game.over=false; }
 });
 window.addEventListener("beforeunload",function(){ cleanupPeer(); });
