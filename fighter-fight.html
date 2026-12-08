@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v19-full-history-modal 2026-12-08 -->
+<!-- build: v20-tag-match 2026-12-08 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -92,6 +92,8 @@ body.inGame{overflow:hidden}
 .fighterHud .pchip{font-size:10px;font-weight:900;padding:2px 7px;border-radius:6px;flex:none;color:#10131a}
 .fighterHud .nm{font-weight:900;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
 .fighterHud .comboTag{font-size:11px;font-weight:900;color:var(--acc2);flex:none;white-space:nowrap}
+.fighterHud .teamTag{font-size:10px;font-weight:900;padding:2px 7px;border-radius:6px;flex:none;color:#10131a;white-space:nowrap}
+.fighterHud .ctrlTag{font-size:10px;font-weight:900;color:var(--acc2);flex:none;white-space:nowrap}
 .fighterHud .pct{font-family:"Orbitron","Hiragino Kaku Gothic ProN",sans-serif;font-size:27px;font-weight:900;line-height:1.15;display:inline-block;text-shadow:0 2px 10px rgba(0,0,0,.65)}
 .fighterHud .stocks{font-size:12px;letter-spacing:2px}
 @keyframes pctBump{0%{transform:scale(1)}35%{transform:scale(1.25)}100%{transform:scale(1)}}
@@ -217,6 +219,7 @@ textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-ra
 #tbSmash{right:88px;bottom:2px}
 #tbShield{right:2px;bottom:134px}
 #tbDash{right:160px;bottom:50px}
+#tbTag{right:164px;bottom:128px}
 #rotateHint{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(8,12,22,.8);border:1px solid rgba(255,207,77,.55);color:#ffe9a8;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;display:none;pointer-events:none;white-space:nowrap}
 @media(pointer:coarse) and (orientation:portrait){#rotateHint{display:block}}
 @media(pointer:coarse) and (max-height:520px){#touchBtns{bottom:76px;transform:scale(.86);transform-origin:bottom right}.gameTop{padding:4px 8px}}
@@ -280,8 +283,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v19（履歴を全版収録＋表示改善）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v19 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v20（タッグマッチ追加）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v20 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -299,6 +302,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
           <button class="btn yellow" id="btnCpu">🤖 CPUと対戦（オフライン練習）</button>
+          <button class="btn" id="btnTag" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👥 タッグマッチ（2対2チーム戦）✨新</button>
           <button class="btn" id="btnDragon" style="background:linear-gradient(135deg,#ff5030,#a1123a);color:#ffe9d9;border-color:#ff9a6a;box-shadow:0 10px 26px -8px rgba(255,60,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">👹 ボス討伐（協力レイド）</button>
           <button class="btn" id="btnDragonOnline" style="background:linear-gradient(135deg,#ff7a4d,#c21847);color:#ffe9d9;border-color:#ffb08a;box-shadow:0 10px 26px -8px rgba(255,60,60,.7),inset 0 1px 0 rgba(255,255,255,.35)">🌐 ボス討伐オンライン（ランダム協力）</button>
           <button class="btn" id="btnDragonRoom" style="background:linear-gradient(135deg,#b04dff,#5b2a86);color:#f3e8ff;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">🏠 ボス討伐ルームを作る（コードで協力）</button>
@@ -322,8 +326,9 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="bossLvSel" style="margin-top:0">ボスの強さ（ボス討伐専用）</label><select id="bossLvSel"><option value="weak">よわい（練習用：HP・攻撃ひかえめ／ダウンあり）</option><option value="normal" selected>ふつう（標準／怯まない・ダウン短め）</option><option value="hard">つよい（HP・攻撃・頻度アップ／ダウンさらに短め）</option><option value="oni">さいきょう（鬼）（HP大幅増・超高速／ダウンしない）</option></select></div>
           <div><label class="fl" for="tourneySel" style="margin-top:0">トーナメントの人数</label><select id="tourneySel"><option value="4">4人トーナメント（準決勝→決勝）</option><option value="8" selected>8人トーナメント（準々決勝→準決勝→決勝）</option></select></div>
           <div><label class="fl" for="sfxSel" style="margin-top:0">効果音 ✨新</label><select id="sfxSel"><option value="on" selected>あり</option><option value="off">なし（消音）</option></select></div>
+          <div><label class="fl" for="tagPartnerSel" style="margin-top:0">タッグのパートナー（タッグ戦専用）✨新</label><select id="tagPartnerSel"><option value="random" selected>🎲 ランダム（おまかせ）</option></select></div>
         </div>
-        <p class="small" style="margin-top:8px">※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。</p>
+        <p class="small" style="margin-top:8px">※ タッグマッチは2対2のチーム戦です。あなたとCPUパートナー（上の「タッグのパートナー」で選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。</p>
         <label class="fl">ステージ</label>
         <div class="chiprow" id="stageRow">
           <button data-stage="sky" class="on">☁️ 天空アリーナ</button>
@@ -409,6 +414,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <div><b>復帰必殺 ✨新</b><br>空中で <kbd>▲</kbd>+<kbd>K</kbd> — 上へ大きくジャンプ＋攻撃</div>
         <div><b>足場すり抜け ✨新</b><br><kbd>▼</kbd>+ジャンプ — 下の足場へ落ちる</div>
         <div><b>ダッシュ攻撃</b><br>ダッシュ中に <kbd>J</kbd> — 強いダッシュ攻撃</div>
+        <div><b>タッグ交代 ✨新（タッグ戦のみ）</b><br><kbd>T</kbd> — 操作するキャラをパートナーと交代。交代したキャラは一瞬だけ無敵になります。スマホは右側の「交代」ボタンでもOK</div>
         <div><b>横スマッシュ ✨新</b><br>方向キーをはじいてすぐ <kbd>J</kbd>（または <kbd>X</kbd>）— 強力な横吹っ飛ばし</div>
         <div><b>上スマッシュ ✨新</b><br><kbd>▲</kbd>+<kbd>J</kbd> 同時押し — 真上へ大きく吹っ飛ばす</div>
         <div><b>下スマッシュ ✨新</b><br><kbd>▼</kbd>+<kbd>J</kbd> — 両側を同時に攻撃する</div>
@@ -626,11 +632,11 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <button class="btn ghost" id="btnQuit" style="width:auto;padding:8px 14px;min-height:40px">✕ やめる</button>
       </span>
     </div>
-    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div class="hud" id="hudRow"></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
+    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div class="hud" id="hudRow"></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn" id="tbTag" data-k="tag">🔁<span>交代</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
     <p class="pauseHint">操作：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け）、右の丸ボタン＝攻撃・必殺・スマッシュ・ガード・ダッシュ（スティックを倒しながらスマッシュボタンで方向スマッシュ）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v19（履歴を全版収録＋表示改善）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v20（タッグマッチ追加）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -639,18 +645,27 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v19 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v20 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v19）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v20）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v19</p>
+    <p class="histEra">大型アップデート期 ― v13〜v20</p>
     <div class="hist">
-        <details class="now" open data-kind="std">
-          <summary><span class="hv">v19</span> バージョン履歴を全版収録＋表示を改善 <span class="hd">2026年12月8日</span><span class="hl">★ 現在の版</span></summary>
+        <details class="now" open data-kind="major">
+          <summary><span class="hv">v20</span> タッグマッチモード追加 <span class="hd">2026年12月8日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>新モード「👥 タッグマッチ（2対2チーム戦）」</b>を追加。あなたとCPUパートナーの<b>Aチーム</b>で、CPU2体の<b>Bチーム</b>と戦います</li>
+            <li><b>味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちで、片方が落ちてもパートナーが残っていれば試合は続きます</li>
+            <li><b>Tキー（スマホは「交代」ボタン）で操作キャラをパートナーと交代</b>できます。自分が落とされたときは、操作が自動でパートナーに移ります</li>
+            <li>バトル設定に<b>「タッグのパートナー」選択</b>を追加（CPUファイター10体から選べる／ランダムも可）。HUDと頭上にチーム表示（A／Bと操作中マーク）が付きました</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v19</span> バージョン履歴を全版収録＋表示を改善 <span class="hd">2026年12月8日</span></summary>
           <div class="hbody"><ul>
             <li><b>バージョン履歴に v2〜v12 を追加</b>し、v1から現在の版まで<b>全19版</b>を通して見られるようになりました</li>
             <li>履歴の置き場所を見直し、<b>ページ下部に置いていたカードを取りやめ</b>、タイトル下の「📜 バージョン履歴」ボタンから開く<b>専用の履歴画面（ダイアログ）</b>に移しました。ページを一番下までスクロールしなくても、いつでもすぐ開けます</li>
@@ -839,6 +854,8 @@ var TOTAL_POINTS = 35;
 var STAT_MIN=1, STAT_MAX=12;
 var WEAPONS={fist:{reach:26,dmg:1,kb:1,cd:0,projSpd:7.5,projCd:52,label:"こぶし"},sword:{reach:44,dmg:0.95,kb:0.95,cd:-4,projSpd:7.5,projCd:52,label:"ソード"},hammer:{reach:30,dmg:1.45,kb:1.5,cd:10,projSpd:6,projCd:60,label:"ハンマー"},wand:{reach:26,dmg:0.85,kb:0.85,cd:-2,projSpd:10,projCd:34,label:"魔法の杖"},dual:{reach:30,dmg:0.65,kb:0.7,cd:-9,projSpd:8,projCd:46,label:"双剣"}};
 var STAGE_ID="sky", CPU_LEVEL="normal", MATCH_STOCKS=3, MATCH_TIME=180, ITEMS_ON=true, PLAYER_COUNT=2, BOSS_ID="dragon", TOURNEY_SIZE=8;
+var TAG_PARTNER="random"; /* tag-match partner choice: a CPU_CHARS name, or "random" */
+var NEXT_TAG=false; /* set by startTagBattle so startGame builds a 2v2 team game */
 var bossFx=[]; /* boss hazards: laser beams, black holes, flame pillars */
 var BOSS_LEVEL="normal";
 /* Boss-only difficulty (separate from CPU_LEVEL): scales boss HP, damage,
@@ -1043,6 +1060,7 @@ $("bossSel").addEventListener("change",function(){ BOSS_ID=this.value; });
 $("bossLvSel").addEventListener("change",function(){ BOSS_LEVEL=this.value; });
 $("tourneySel").addEventListener("change",function(){ TOURNEY_SIZE=parseInt(this.value,10)||8; });
 $("sfxSel").addEventListener("change",function(){ SFX_ON=this.value!=="off"; });
+(function(){ var tps=$("tagPartnerSel"); if(!tps) return; CPU_CHARS.forEach(function(c){ var o=document.createElement("option"); o.value=c.name; o.textContent=c.name; tps.appendChild(o); }); tps.addEventListener("change",function(){ TAG_PARTNER=this.value; }); })();
 function openHistory(){ var m=$("historyModal"); if(m) m.classList.add("show"); }
 function closeHistory(){ var m=$("historyModal"); if(m) m.classList.remove("show"); }
 $("btnGoHistory").addEventListener("click",openHistory);
@@ -1476,7 +1494,7 @@ setStagePlatforms();
 var items=[], itemTimer=0, screenShake=0, hitstop=0, gamePaused=false, stageTime=0;
 var game=null, rafId=null, lastFrame=0, dragon=null;
 var FRAME_DT=1; // dt of the current frame (1 = one 60fps tick); shared with the CPU brain
-var keys={left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smash:false};
+var keys={left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smash:false,tag:false};
 var remoteKeys={left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smash:false};
 var MODE="cpu"; // cpu | host | guest
 var projectiles=[], particles=[], floatTexts=[];
@@ -1713,7 +1731,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v19";
+var APP_VERSION="v20";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -1737,7 +1755,7 @@ function buildMatchSummaryText(iWon){
   function charLine(c){ return c.name+"（パワー"+c.stats.atk+"／ガード"+c.stats.def+"／スピード"+c.stats.spd+"／ジャンプ"+c.stats.jmp+"／おもさ"+c.stats.wgt+"、武器:"+c.weapon+"、必殺:"+c.special+"）"; }
   var lines=[];
   lines.push("ゲーム: スマッシュ系対戦アクション「大闘争ファイターファイト」。攻撃で相手の蓄積%をためるほど吹っ飛びが強くなり、場外に落とすと相手のストックが減る。");
-  lines.push("モード: "+(isDragon? "ボス討伐（協力レイド）" : MODE==="tourney"? "トーナメント" : MODE==="cpu"? "CPU戦" : "オンライン対戦")+"／結果: プレイヤーは"+(iWon? "勝利" : "敗北"));
+  lines.push("モード: "+(isDragon? "ボス討伐（協力レイド）" : MODE==="tourney"? "トーナメント" : MODE==="tag"? "タッグマッチ（2対2チーム戦。プレイヤーはAチームで、1人目と2人目が味方、3人目と4人目が敵チーム）" : MODE==="cpu"? "CPU戦" : "オンライン対戦")+"／結果: プレイヤーは"+(iWon? "勝利" : "敗北"));
   lines.push("プレイヤーのキャラ: "+charLine(game.fighters[0].char));
   for(var i=1;i<n;i++) lines.push("相手"+i+": "+charLine(game.fighters[i].char));
   if(isDragon&&dragon) lines.push("ボス: "+dragon.char.name+"（討伐"+(iWon? "成功" : "失敗・残りHP約"+Math.max(0,Math.round(dragon.hp/dragon.maxHp*100))+"%")+"）");
@@ -1854,6 +1872,11 @@ function startGame(oppChars, mode, label){
     return makeFighter(ensureChar(c), x, i);
   });
   game={ fighters:fighters, p1:fighters[0], p2:fighters[1], over:false, startedAt:Date.now(), elimCounter:0 };
+  /* Tag match: fighters[0..1] are the player's team (A), fighters[2..3] the
+     enemy team (B). game.controlIdx is which team-A fighter the local
+     player is currently controlling (T key / 交代 button swaps it). */
+  game.isTag=!!NEXT_TAG; NEXT_TAG=false; game.controlIdx=0; game._tagPrev=false;
+  if(game.isTag){ fighters.forEach(function(f,fi){ f.team= fi<2? 0 : 1; }); }
   game.raidRole=NEXT_RAID_ROLE; NEXT_RAID_ROLE=null;
   game.ranked=!!NEXT_RANKED; NEXT_RANKED=false;
   game.rankedPromo=game.ranked? !!rankState.promo : false;
@@ -1862,8 +1885,10 @@ function startGame(oppChars, mode, label){
   // Remember who we are fighting so the result screen can save them into
   // the opponent collection. In the co-op raid the "opponent" is the boss,
   // stored as a playable version of the boss character.
-  lastBattleSource = mode==="cpu"? (oppChars.length>1? "CPUバトルロイヤル" : "CPU戦") : mode==="dragon"? (game.raidRole? "オンライン協力レイド" : "ボス討伐") : mode==="tourney"? "トーナメント戦" : (game.ranked? "ランクマッチ" : "オンライン対戦");
-  lastBattleOpponents = (mode==="dragon" && dragon)? [bossPlayableChar(dragon.kind)] : oppChars.map(function(c){ return cloneChar(c); });
+  lastBattleSource = mode==="cpu"? (oppChars.length>1? "CPUバトルロイヤル" : "CPU戦") : mode==="dragon"? (game.raidRole? "オンライン協力レイド" : "ボス討伐") : mode==="tourney"? "トーナメント戦" : mode==="tag"? "タッグマッチ" : (game.ranked? "ランクマッチ" : "オンライン対戦");
+  /* In a tag match only the enemy team counts as "opponents" for the
+     collection; oppChars[0] is your own partner. */
+  lastBattleOpponents = (mode==="dragon" && dragon)? [bossPlayableChar(dragon.kind)] : (mode==="tag"? oppChars.slice(1) : oppChars).map(function(c){ return cloneChar(c); });
   setStagePlatforms();
   projectiles=[]; particles=[]; floatTexts=[]; items=[]; itemTimer=500; bossFx=[]; screenShake=0; hitstop=0; gamePaused=false; stageTime=0;
   matchTime = MATCH_TIME===0 ? 9999 : MATCH_TIME; lastTickSec=-1;
@@ -1881,6 +1906,42 @@ function startCpuBattle(){
   var label = opps.length>1? "CPUバトルロイヤル（"+(opps.length+1)+"人）" : "CPU戦 — 相手："+opps[0].name;
   setNetStatus(label,"g");
   startGame(opps,"cpu",label);
+}
+/* ================= Tag match (2v2 team battle) =================
+   You + a CPU partner (team A) vs two CPUs (team B). Friendly fire is
+   off: melee targets, projectiles and explosions only ever hit the
+   enemy team. A team loses when BOTH of its fighters are eliminated.
+   The player can swap which team-A fighter they control (tag switch). */
+function startTagBattle(){
+  cleanupPeer(); netBusy=false; closeMatchModal();
+  var pool=CPU_CHARS.slice();
+  for(var i=pool.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  var partner=null;
+  if(TAG_PARTNER!=="random"){
+    for(var pi=0;pi<pool.length;pi++){ if(pool[pi].name===TAG_PARTNER){ partner=pool[pi]; pool.splice(pi,1); break; } }
+  }
+  if(!partner) partner=pool.shift();
+  var enemies=pool.slice(0,2);
+  NEXT_TAG=true;
+  var label="タッグマッチ（2対2）— パートナー："+partner.name+" ／ 敵チーム："+enemies[0].name+"＆"+enemies[1].name;
+  setNetStatus(label,"g");
+  startGame([partner].concat(enemies), "tag", label);
+}
+function doTagSwitch(){
+  if(!game||!game.isTag||game.over||game.intro) return;
+  var curIdx=game.controlIdx||0, otherIdx=curIdx===0?1:0;
+  var cur=game.fighters[curIdx], other=game.fighters[otherIdx];
+  if(!cur||!other||cur.dead||other.dead||other.respawn>0){
+    beep(160,0.09,"square",0.05);
+    floatTexts.push({x:GW/2,y:150,txt:"いまは交代できません",life:45,color:"#ff9d9d"});
+    return;
+  }
+  game.controlIdx=otherIdx;
+  other.invuln=Math.max(other.invuln,26); /* brief safety window on tag-in */
+  spawnParticles(other.x, other.y, "#ffd21f", 14);
+  floatTexts.push({x:other.x, y:other.y-72, txt:"タッグ交代！", life:52, color:"#ffd21f"});
+  setGameStatus("タッグ交代！ いま操作中："+other.char.name,"g");
+  beep(760,0.09,"sine",0.06); setTimeout(function(){ beep(1040,0.1,"sine",0.05); },70);
 }
 /* ================= Battle intro: fighter showcase -> 3,2,1,GO! ================= */
 function fighterSubText(c){
@@ -3149,6 +3210,14 @@ function ko(f){
       return;
     }
     f.dead=true; f.elimSeq=++game.elimCounter;
+    if(game.isTag){
+      /* Tag match ends only when a whole team is eliminated. */
+      var tA=game.fighters.filter(function(x){ return !x.dead && x.team===0; });
+      var tB=game.fighters.filter(function(x){ return !x.dead && x.team===1; });
+      if(!tA.length||!tB.length){ finishMatch((tA.length? tA : tB)[0]||null); }
+      else floatTexts.push({x:GW/2,y:150,txt:f.char.name+" 脱落！ 戦いはパートナーに託された！",life:65,color:f.char.accent});
+      return;
+    }
     var alive=game.fighters.filter(function(x){ return !x.dead; });
     if(alive.length<=1){ finishMatch(alive[0]||null); }
     else floatTexts.push({x:GW/2,y:150,txt:f.char.name+" 脱落！",life:65,color:f.char.accent});
@@ -3274,7 +3343,7 @@ function frame(now){
         F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-it.x)<f.r+18&&Math.abs(f.y-it.y)<f.r+18) picked=f; });
         if(picked){ if(it.kind==="heart"){ picked.pct=Math.max(0,picked.pct-35); floatTexts.push({x:picked.x,y:picked.y-55,txt:"大回復 -35%",life:55,color:"#ff6b9d"}); }
           else if(it.kind==="apple"){ picked.pct=Math.max(0,picked.pct-22); floatTexts.push({x:picked.x,y:picked.y-55,txt:"回復 -22%",life:50,color:"#2ed573"}); }
-          else if(it.kind==="bomb"){ spawnParticles(it.x,it.y,"#ff7a1a",22); screenShake=12; F.forEach(function(f){ if(f!==picked&&!f.dead&&f.respawn<=0&&Math.abs(f.x-it.x)<130&&Math.abs(f.y-it.y)<130) applyHit(picked, f, 6, 8, f.x>=it.x?1:-1); }); }
+          else if(it.kind==="bomb"){ spawnParticles(it.x,it.y,"#ff7a1a",22); screenShake=12; F.forEach(function(f){ if(f!==picked&&!f.dead&&f.respawn<=0&&!(game.isTag&&f.team===picked.team)&&Math.abs(f.x-it.x)<130&&Math.abs(f.y-it.y)<130) applyHit(picked, f, 6, 8, f.x>=it.x?1:-1); }); }
           else if(it.kind==="star"){ picked.powerUntil=Date.now()+7000; floatTexts.push({x:picked.x,y:picked.y-55,txt:"パワーUP!",life:50,color:"#ffd21f"}); }
           else if(it.kind==="shoes"){ picked.dashCd=0; picked.vx=picked.facing*10; floatTexts.push({x:picked.x,y:picked.y-55,txt:"スピード!",life:40,color:"#7ee8fa"}); }
           beep(1200,0.1,"sine",0.05); items.splice(ii,1); continue; }
@@ -3283,6 +3352,27 @@ function frame(now){
     }
     if(MODE==="cpu"||MODE==="tourney"){
       for(var ci=1;ci<F.length;ci++){ var cf=F[ci]; var cfoes=F.filter(function(o){ return o!==cf; }); stepFighter(cf, aiControl(cf, cfoes), cfoes, dt); }
+    }
+    else if(MODE==="tag"){
+      /* Tag switch (edge-triggered so holding T does not flicker), then an
+         automatic hand-over when the controlled fighter is eliminated. */
+      if(keys.tag && !game._tagPrev) doTagSwitch();
+      game._tagPrev=!!keys.tag;
+      var cIdx=game.controlIdx||0;
+      if(game.fighters[cIdx] && game.fighters[cIdx].dead){
+        var altF=game.fighters[cIdx===0?1:0];
+        if(altF && !altF.dead){
+          game.controlIdx=cIdx===0?1:0;
+          floatTexts.push({x:GW/2,y:150,txt:"操作はパートナーの "+altF.char.name+" に移りました！",life:70,color:"#ffd21f"});
+          setGameStatus("タッグマッチ中 — 操作中："+altF.char.name,"g");
+        }
+      }
+      var ctrlNow=game.fighters[game.controlIdx||0];
+      for(var ti=0;ti<F.length;ti++){
+        var tf=F[ti]; if(tf===ctrlNow) continue;
+        var tfoes=F.filter(function(o){ return o.team!==tf.team; });
+        stepFighter(tf, aiControl(tf, tfoes), tfoes, dt);
+      }
     }
     else if(MODE==="dragon"){
       if(game.raidRole==="guest"){
@@ -3302,10 +3392,14 @@ function frame(now){
     }
     else if(MODE==="host"){ stepFighter(game.p2, remoteKeys, [game.p1], dt); }
     if(MODE!=="guest" && !(MODE==="dragon"&&game.raidRole==="guest")){
-      stepFighter(game.p1, keys, MODE==="dragon"? [] : F.slice(1), dt);
+      if(MODE==="tag"){
+        var ctrlF2=game.fighters[game.controlIdx||0];
+        stepFighter(ctrlF2, keys, F.filter(function(o){ return o.team!==ctrlF2.team; }), dt);
+      }
+      else stepFighter(game.p1, keys, MODE==="dragon"? [] : F.slice(1), dt);
       // projectiles (hit any fighter except the owner; wave passes through but hits each fighter once)
       for(var i=projectiles.length-1;i>=0;i--){ var pr=projectiles[i];
-        if(pr.kind==="homing"){ var tg=null, bd=1e12; F.forEach(function(o){ if(o===pr.owner||o.dead||o.respawn>0) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); if(tg){ var hy=tg.y-pr.y; pr.vy=(pr.vy||0)+Math.sign(hy)*0.18*dt; if(pr.vy>3)pr.vy=3; if(pr.vy<-3)pr.vy=-3; } }
+        if(pr.kind==="homing"){ var tg=null, bd=1e12; F.forEach(function(o){ if(o===pr.owner||o.dead||o.respawn>0) return; if(game.isTag && pr.owner && typeof pr.owner.team==="number" && o.team===pr.owner.team) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); if(tg){ var hy=tg.y-pr.y; pr.vy=(pr.vy||0)+Math.sign(hy)*0.18*dt; if(pr.vy>3)pr.vy=3; if(pr.vy<-3)pr.vy=-3; } }
         if(pr.kind==="bomb"){ pr.vy=(pr.vy||0)+0.35*dt; }
         pr.x+=pr.vx*dt; pr.y+=(pr.vy||0)*dt; pr.life-=dt;
         if(!pr.hitSet) pr.hitSet=[];
@@ -3322,8 +3416,9 @@ function frame(now){
         for(var fi=0;fi<F.length;fi++){ var target=F[fi];
           if(target===pr.owner||target.dead||target.respawn>0||pr.hitSet.indexOf(target)>=0) continue;
           if(MODE==="dragon" && pr.owner!==dragon) continue;
+          if(game.isTag && pr.owner && typeof pr.owner.team==="number" && target.team===pr.owner.team) continue; /* no friendly fire */
           if(Math.abs(pr.x-target.x)<target.r+(pr.big?22:10) && Math.abs(pr.y-target.y)<target.r+(pr.big?22:10)){
-            if(pr.kind==="bomb"){ spawnParticles(pr.x,pr.y,"#ff7a1a",24); screenShake=12; F.forEach(function(o){ if(o!==pr.owner&&!o.dead&&o.respawn<=0&&Math.abs(o.x-pr.x)<95&&Math.abs(o.y-pr.y)<95) applyHit(pr.owner, o, 10, 7.5, o.x>=pr.x?1:-1); }); }
+            if(pr.kind==="bomb"){ spawnParticles(pr.x,pr.y,"#ff7a1a",24); screenShake=12; F.forEach(function(o){ if(o!==pr.owner&&!o.dead&&o.respawn<=0&&!(game.isTag&&pr.owner&&typeof pr.owner.team==="number"&&o.team===pr.owner.team)&&Math.abs(o.x-pr.x)<95&&Math.abs(o.y-pr.y)<95) applyHit(pr.owner, o, 10, 7.5, o.x>=pr.x?1:-1); }); }
             else applyHit(pr.owner, target, pr.big?7:8, pr.big?6.5:5.2, pr.vx>=0?1:-1);
             pr.hitSet.push(target); hitDone=true; break;
           }
@@ -3360,6 +3455,20 @@ function computeRanking(){
 function timeUp(){
   if(!game||game.over) return;
   if(MODE==="dragon"){ finishDragon(false); return; }
+  if(game.isTag){
+    /* Time-up in a tag match is decided per team: more stocks left wins,
+       then lower total accumulated %. */
+    function teamScore(tm){
+      var st=0, pc=0, rep=null;
+      game.fighters.forEach(function(f){ if(f.team!==tm) return; st+=Math.max(0,f.stocks); pc+=f.dead? 999 : f.pct; if(!rep&&!f.dead) rep=f; });
+      return {stocks:st, pct:pc, rep:rep};
+    }
+    var sA=teamScore(0), sB=teamScore(1);
+    var winTeam = (sA.stocks!==sB.stocks)? (sA.stocks>sB.stocks? 0:1) : (sA.pct<=sB.pct? 0:1);
+    var repF=(winTeam===0? sA:sB).rep || game.fighters.filter(function(f){ return f.team===winTeam; })[0] || null;
+    finishMatch(repF);
+    return;
+  }
   finishMatch(computeRanking()[0]);
 }
 function finishMatch(forcedWinner){
@@ -3368,7 +3477,7 @@ function finishMatch(forcedWinner){
   var ranking=computeRanking();
   var winner=forcedWinner||ranking[0];
   if(winner && ranking[0]!==winner){ ranking.splice(ranking.indexOf(winner),1); ranking.unshift(winner); }
-  var iWon = winner===game.p1;
+  var iWon = game.isTag? !!(winner && winner.team===0) : winner===game.p1;
   if(MODE==="host") sendEvent({t:"end", winnerIsHost:iWon, stats:battleStats});
   showResult(iWon, winner, ranking);
   beep(iWon?880:220,0.3,"square",0.07);
@@ -3378,9 +3487,9 @@ function showResult(iWon, winner, ranking){
   $("btnRematch").textContent="🔁 もう一度たたかう";
   var n=game.fighters.length;
   var myRank=ranking.indexOf(game.p1)+1;
-  $("resultTitle").textContent = iWon? "🏆 勝利！" : (n>2? "結果："+myRank+"位 ／ "+n+"人" : "💥 敗北…");
-  $("resultMsg").innerHTML = ranking.map(function(f,i){
-    return (i===0?"👑 ":"")+(i+1)+"位：<b>"+escapeHtml(f.char.name)+"</b>（残りストック "+Math.max(0,f.stocks)+"）";
+  $("resultTitle").textContent = game.isTag? (iWon? "🏆 タッグ勝利！ Aチームの勝ち！" : "💥 タッグ敗北… Bチームの勝ち") : (iWon? "🏆 勝利！" : (n>2? "結果："+myRank+"位 ／ "+n+"人" : "💥 敗北…"));
+  $("resultMsg").innerHTML = (game.isTag? "タッグマッチ結果（チームの勝敗で判定）<br>" : "") + ranking.map(function(f,i){
+    return (i===0?"👑 ":"")+(i+1)+"位：<b>"+escapeHtml(f.char.name)+"</b>"+(game.isTag? "【"+(f.team===0? "Aチーム" : "Bチーム")+"】" : "")+"（残りストック "+Math.max(0,f.stocks)+"）";
   }).join("<br>") + buildResultStatsHtml() + buildCoachHtml(iWon) + rankHtmlForResult(iWon);
   captureOpponents();
   fillResultCapture();
@@ -3410,7 +3519,8 @@ function updateHud(){
     var safeColor=/^#[0-9a-fA-F]{6}$/.test(f.char.color)?f.char.color:"#f2f5fa";
     var pctI=Math.floor(f.pct);
     var comboHtml=(f.combo>=2&&f.comboT>0)? '<span class="comboTag">'+f.combo+' COMBO!</span>':'';
-    var html='<div class="prow"><span class="pchip" style="background:'+PCOL[i%PCOL.length]+'">P'+(i+1)+'</span><span class="nm" style="color:'+safeColor+'">'+escapeHtml(f.char.name)+'</span>'+comboHtml+'</div>'+
+    var teamHtml=game.isTag? '<span class="teamTag" style="background:'+(f.team===0? "#ffb03a" : "#57b6ff")+'">'+(f.team===0? "Aチーム" : "Bチーム")+'</span>'+(((game.controlIdx||0)===i)? '<span class="ctrlTag">操作中</span>' : '') : '';
+    var html='<div class="prow"><span class="pchip" style="background:'+PCOL[i%PCOL.length]+'">P'+(i+1)+'</span>'+teamHtml+'<span class="nm" style="color:'+safeColor+'">'+escapeHtml(f.char.name)+'</span>'+comboHtml+'</div>'+
       '<div><span class="pct" style="color:'+(f.pct>100?"#ff4757":f.pct>55?"#ffd21f":"#f2f5fa")+'">'+pctI+'<span style="font-size:15px">%</span></span> '+
       '<span class="stocks">'+"●".repeat(Math.max(0,f.stocks))+'<span style="opacity:.25">'+"●".repeat(Math.max(0,MATCH_STOCKS-f.stocks))+"</span></span></div>";
     if(html!==f._hudCache){
@@ -3467,6 +3577,7 @@ function drawGame(now){
   // fighters
   game.fighters.forEach(function(f,idx){
     if(f.dead) return;
+    if(game.isTag){ ctx.save(); ctx.strokeStyle=f.team===0? "rgba(255,176,58,.9)" : "rgba(87,182,255,.9)"; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(f.x, f.y+f.r+5, f.r*0.95, 7, 0, 0, Math.PI*2); ctx.stroke(); ctx.restore(); }
     if(f.respawn>0){
       // respawn platform
       ctx.fillStyle="rgba(255,255,255,.35)"; ctx.fillRect(f.x-42,60,84,6);
@@ -3483,7 +3594,7 @@ function drawGame(now){
     ctx.fillStyle="#fff"; ctx.font="800 13px sans-serif"; ctx.textAlign="center";
     ctx.fillText(f.char.name, f.x, f.y-f.r-24);
     ctx.font="900 13px sans-serif"; ctx.fillStyle=PCOL[idx%PCOL.length];
-    ctx.fillText("P"+(idx+1)+" ・ "+Math.floor(f.pct)+"%", f.x, f.y-f.r-8);
+    ctx.fillText((game.isTag? (f.team===0? "A" : "B")+" ・ " : "")+"P"+(idx+1)+" ・ "+Math.floor(f.pct)+"%", f.x, f.y-f.r-8);
     // smash swing (bigger arc; up = overhead arc, down = ground shock arc)
     if(f.smashT>0){
       ctx.save(); ctx.strokeStyle=fxCol(f.char); ctx.lineWidth=8; ctx.lineCap="round"; ctx.shadowColor=fxCol(f.char); ctx.shadowBlur=10;
@@ -3535,7 +3646,7 @@ function drawGame(now){
 }
 
 /* ================= Input ================= */
-var KEYMAP={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",ArrowUp:"jump",KeyW:"jump",Space:"jump",ArrowDown:"down",KeyS:"down",KeyJ:"atk",KeyU:"atk",KeyK:"spc",KeyI:"spc",KeyL:"shield",KeyO:"shield",ShiftLeft:"dash",ShiftRight:"dash",KeyE:"dash",KeyX:"smash",KeyC:"smash"};
+var KEYMAP={ArrowLeft:"left",KeyA:"left",ArrowRight:"right",KeyD:"right",ArrowUp:"jump",KeyW:"jump",Space:"jump",ArrowDown:"down",KeyS:"down",KeyJ:"atk",KeyU:"atk",KeyK:"spc",KeyI:"spc",KeyL:"shield",KeyO:"shield",ShiftLeft:"dash",ShiftRight:"dash",KeyE:"dash",KeyX:"smash",KeyC:"smash",KeyT:"tag"};
 var lastTap={left:0,right:0};
 document.addEventListener("keydown",function(e){
   if((e.code==="KeyP"||e.code==="Escape") && game){ gamePaused=!gamePaused; $("pauseLabel").textContent=gamePaused?"一時停止中 — Pで再開":""; beep(600,0.06,"sine",0.04); return; }
@@ -4219,6 +4330,9 @@ $("btnCpu").addEventListener("click",function(){
   cleanupPeer(); netBusy=false; closeMatchModal();
   startCpuBattle();
 });
+$("btnTag").addEventListener("click",function(){
+  startTagBattle();
+});
 $("btnDragon").addEventListener("click",function(){
   startDragonBattle();
 });
@@ -4252,6 +4366,7 @@ $("btnRematch").addEventListener("click",function(){
   else if(MODE==="dragon"&&game&&game.raidRole==="host"){ sendEvent({t:"start", mode:"raid", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, boss:BOSS_ID, bossLevel:BOSS_LEVEL}}); startRaidBattle(true, guestChar||CPU_CHARS[0]); }
   else if(MODE==="dragon"&&game&&game.raidRole==="guest"){ sendEvent({t:"rematch"}); setGameStatus("ホストの再戦準備を待っています…","y"); if(game) game.over=false; }
   else if(MODE==="dragon"){ startDragonBattle(); }
+  else if(MODE==="tag"){ startTagBattle(); }
   else if(MODE==="cpu"){ startCpuBattle(); }
   else if(MODE==="host"){ var wasRk=!!(game&&game.ranked); sendEvent({t:"start", mode:wasRk? "ranked" : "versus", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON}}); NEXT_RANKED=wasRk; if(guestChar) startGame([guestChar],"host", wasRk? "ランクマッチ中（ホスト）" : "オンライン対戦中（ホスト）"); }
   else if(MODE==="guest"){ sendEvent({t:"rematch"}); setGameStatus("相手の再戦準備を待っています…","y"); if(game) game.over=false; }
