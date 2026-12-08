@@ -122,6 +122,14 @@ kbd{background:#0a0e14;border:1px solid var(--line);border-bottom-width:3px;bord
 .rpair,.rko{font-size:12.5px;line-height:1.85;color:var(--sub)}
 .rpair b,.rko b{color:var(--txt)}
 .rankmsg{margin-top:12px;background:linear-gradient(135deg,rgba(255,210,31,.16),rgba(255,122,26,.1));border:1px solid rgba(255,207,77,.6);border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.7;text-align:left}
+/* ===== AI coach analysis (result screen) ===== */
+.coach{margin-top:12px;background:rgba(14,26,20,.6);border:1px solid rgba(80,200,140,.5);border-radius:12px;padding:12px 14px;text-align:left}
+.coach h3{margin:0 0 6px;font-size:14px;color:#5fd68a}
+.coach h4{margin:10px 0 4px;font-size:12.5px;color:var(--sub)}
+.coach .csum{margin:0;font-size:13px;line-height:1.7}
+.coach ul{margin:4px 0 2px;padding-left:18px}
+.coach li{font-size:12.8px;line-height:1.75;margin:3px 0}
+.coach p{font-size:12.8px;line-height:1.7;margin:4px 0}
 /* ===== Fighter rank panel ===== */
 .rankPanel{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .rankBadge{font-size:52px;line-height:1;filter:drop-shadow(0 6px 16px rgba(255,180,40,.45))}
@@ -324,7 +332,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <div><b>ジャンプ（2段まで）</b><br><kbd>▲</kbd> または <kbd>W</kbd> / <kbd>Space</kbd></div>
         <div><b>通常攻撃</b><br><kbd>J</kbd> — 近くの相手を殴って吹っ飛ばす</div>
         <div><b>必殺技（飛び道具）</b><br><kbd>K</kbd> — エネルギー弾を発射</div>
-        <div><b>ガード</b><br><kbd>L</kbd> / <kbd>O</kbd> — ダメージと吹っ飛びを軽減</div>
+        <div><b>ガード</b><br><kbd>L</kbd> / <kbd>O</kbd> — ダメージと吹っ飛びを軽減。攻撃を防いだ側は少し硬直するので、防がれても即座に反撃されません。ガードを解いた直後も一瞬だけ攻撃できない隙ができます（敵も同じです）</div>
         <div><b>急降下</b><br>空中で <kbd>▼</kbd> を押す</div>
         <div><b>ダッシュ ✨新</b><br><kbd>Shift</kbd> / 方向キー2回押し — 素早く移動＆すり抜け</div>
         <div><b>復帰必殺 ✨新</b><br>空中で <kbd>▲</kbd>+<kbd>K</kbd> — 上へ大きくジャンプ＋攻撃</div>
@@ -1171,7 +1179,7 @@ var matchTime=180, lastTickSec=-1;
    victim's accumulated % at that moment. A killer of -1 means the fall was
    not credited to anyone (self-KO / stage). */
 var battleStats=null;
-function resetBattleStats(){ battleStats={dmg:{}, kos:{}, falls:{}, log:[]}; }
+function resetBattleStats(){ battleStats={dmg:{}, kos:{}, falls:{}, log:[], maxCombo:{}, comboHits:{}, blocked:{}, hits:{}}; }
 function partIndex(o){
   if(!game||!o) return -1;
   if(o===dragon||o.isDragon) return game.fighters.length;
@@ -1305,12 +1313,89 @@ function buildResultStatsHtml(){
   return html;
 }
 
+/* ================= AI coach analysis =================
+   Turns the match record (battleStats) into a short written analysis for
+   the result screen: what decided the match, what went well, and the most
+   effective fixes for next time, each grounded in the actual numbers.
+   Participant 0 is always the local player (guest stats are remapped into
+   local order before this runs). Used by every mode's result screen. */
+function buildCoachHtml(iWon){
+  if(!battleStats||!game||!game.fighters||!game.fighters.length) return "";
+  var n=game.fighters.length;
+  var isDragon=(MODE==="dragon"&&!!dragon);
+  var total=n+(isDragon?1:0);
+  function dealt(i){ var s=0; for(var v=0;v<total;v++) s+=(battleStats.dmg[i+">"+v]||0); return s; }
+  function taken(i){ var s=0; for(var a=0;a<total;a++) s+=(battleStats.dmg[a+">"+i]||0); return s; }
+  var me=0;
+  var myDealt=dealt(me), myTaken=taken(me);
+  var myFallPcts=[], myKoPcts=[];
+  (battleStats.log||[]).forEach(function(e){
+    if(e.v===me) myFallPcts.push(e.pct);
+    if(e.k===me) myKoPcts.push(e.pct);
+  });
+  var lowFalls=myFallPcts.filter(function(p){ return p<70; });
+  var avgKo=myKoPcts.length? myKoPcts.reduce(function(a,b){ return a+b; },0)/myKoPcts.length : null;
+  var maxCombo=(battleStats.maxCombo||{})[me]||0;
+  var comboHits=(battleStats.comboHits||{})[me]||0;
+  var hitsTaken=(battleStats.hits||{})[me]||0;
+  var blockedHits=(battleStats.blocked||{})[me]||0;
+  var blockRate=hitsTaken>=4? blockedHits/hitsTaken : null;
+  var good=[], fix=[];
+  function G(t){ good.push(t); }
+  function F(pri,t){ fix.push({pri:pri,t:t}); }
+
+  if(isDragon){
+    var bossIdx=n;
+    var toBoss=battleStats.dmg[me+">"+bossIdx]||0;
+    var teamToBoss=0; for(var fi=0;fi<n;fi++) teamToBoss+=(battleStats.dmg[fi+">"+bossIdx]||0);
+    var fromBoss=battleStats.dmg[bossIdx+">"+me]||0;
+    if(teamToBoss>0 && toBoss>=teamToBoss*0.45) G("ボスへの与ダメージ "+Math.round(toBoss)+"% はチーム全体の約"+Math.round(toBoss/teamToBoss*100)+"% 。火力の中心としてしっかり貢献できていました。");
+    else if(toBoss>0) G("ボスへ "+Math.round(toBoss)+"% のダメージを与えました。");
+    if(iWon && (battleStats.falls[me]||0)===0 && n>1) G("一度も落下せず最後まで戦い抜きました。レイドでは生存そのものがチームの火力になります。");
+    if(!iWon && dragon){
+      var remain=Math.max(0,Math.round(dragon.hp/dragon.maxHp*100));
+      F(4,"ボスのHPは残り "+remain+"% でした。ボスがダウンした「今がチャンス」の時間に攻撃を集中できると、あと一押しが届きます。ダウン中はダメージ1.6倍なので、必殺技はダウンに合わせて温存を。");
+    }
+    if((battleStats.falls[me]||0)>=2) F(3,"あなたの落下は "+(battleStats.falls[me]||0)+" 回でした。ボスの範囲攻撃は無理に受け止めず、一度距離を取って味方の攻撃に合わせると長く戦えます。");
+    if(fromBoss>=80 && myTaken>0 && fromBoss>=myTaken*0.65) F(2,"被ダメージ "+Math.round(myTaken)+"% の大半はボスから（"+Math.round(fromBoss)+"%）。ボスの攻撃モーションが見えたらガードか後退でやり過ごし、攻撃が終わったところへ近づくのが安全です。");
+    if(maxCombo>=5) F(1,"ボスに最大 "+maxCombo+" コンボをもらった場面がありました。連続攻撃の最中はガードを固め、吹っ飛ばされたら着地際にガードを入れると被害が減ります。");
+  } else {
+    if(myDealt>0 && myTaken>0 && myDealt>=myTaken*1.15) G("与ダメージ "+Math.round(myDealt)+"% 対 被ダメージ "+Math.round(myTaken)+"% と、ダメージ効率で相手を上回りました。");
+    if(avgKo!==null && avgKo<=120) G("相手を倒したときの蓄積は平均 "+Math.round(avgKo)+"% と早め。仕留めの判断が冴えていました。");
+    if(blockRate!==null && blockRate>=0.35) G("受けた攻撃の約"+Math.round(blockRate*100)+"% をガードで防げていました。守りが安定しています。");
+    if(myFallPcts.length && lowFalls.length===0) G("落下はすべて蓄積 "+Math.min.apply(null,myFallPcts)+"% 以上と、粘り強く戦えていました。");
+    if(lowFalls.length) F(5,"低い蓄積での落下が "+lowFalls.length+" 回ありました（"+lowFalls.join("%・")+"%）。ダメージ負けではなく復帰の負けです。吹っ飛ばされたら ①ステージ側へ寄る ②落下し始めてから2段ジャンプ ③最後に復帰必殺（▲＋K）の順番を徹底すると、この落下はかなり減ります。");
+    if(myTaken>=120 && myDealt>0 && myTaken>myDealt*1.4) F(4,"被ダメージ "+Math.round(myTaken)+"% に対して与ダメージ "+Math.round(myDealt)+"% と、打ち合いで大きく負けています。近づいて殴り合う前に必殺技（K）の弾で牽制し、相手の空振りにダッシュ攻撃で差し込むと効率が上がります。重い相手には「当てる→離れる」の繰り返しが正解です。");
+    if(maxCombo>=6 || comboHits>=3) F(3,"相手に最大 "+maxCombo+" コンボを許しました。コンボ中は攻撃ボタンの連打で抜けようとせず、吹っ飛ばされたらスティックをステージ中央へ倒し、着地際にガード。受け続けないことが先決です。");
+    if(avgKo!==null && avgKo>=150) F(2,"相手を倒したときの蓄積が平均 "+Math.round(avgKo)+"% と高めです。中央では粘られるので、相手をステージ端へ押し出してから崖際の横スマッシュで仕留めると、もっと低い%で倒せます。");
+    if(blockRate!==null && blockRate<=0.12 && hitsTaken>=6) F(1,"ガードで防いだ攻撃は約"+Math.round(blockRate*100)+"% と少なめでした。相手のスマッシュはガードすれば防いだ相手が少し硬直するので、ガード→反撃が安定します。特に自分の%が上がってきたらガード多めが安全です。");
+    if(blockRate!==null && blockRate>=0.5 && !iWon) F(1,"ガード自体はよく機能していましたが（約"+Math.round(blockRate*100)+"% 防御）、防いだ後の反撃が足りなかったかもしれません。攻撃を防ぐと相手は少し硬直するので、すかさず通常攻撃で反撃を入れてみてください。");
+  }
+  fix.sort(function(a,b){ return b.pri-a.pri; });
+  fix=fix.slice(0,3); good=good.slice(0,2);
+  var sum;
+  if(isDragon){
+    sum= iWon? "討伐成功です。数字から見たあなたの働きと、次のレイドでさらに伸ばせる点をまとめました。"
+             : "討伐まであと一歩でした。数字が示す敗因と、次に効く対策はこのあたりです。";
+  } else if(iWon){
+    sum="勝利です。勝ちにつながった点と、さらに伸ばせる点を数字から読み解きました。";
+  } else {
+    sum= fix.length? "敗因は数字にはっきり出ています。一番効く対策から順に挙げました。" : "接戦でした。数字から見えた次の一手をまとめました。";
+  }
+  var html='<div class="coach"><h3>🧑‍🏫 AIコーチの分析</h3><p class="csum">'+sum+'</p>';
+  if(good.length) html+='<h4>👍 良かった点</h4><ul>'+good.map(function(t){ return '<li>'+t+'</li>'; }).join("")+'</ul>';
+  if(fix.length) html+='<h4>🎯 '+(iWon? "さらに伸ばす点" : "敗因と対策")+'</h4><ul>'+fix.map(function(o){ return '<li>'+o.t+'</li>'; }).join("")+'</ul>';
+  if(!good.length && !fix.length) html+='<p>目立った偏りのない、バランスの取れた試合でした。この調子でいきましょう。</p>';
+  html+='</div>';
+  return html;
+}
+
 function makeFighter(char, x, slot){
   var s=char.stats;
   return {
     char:char, x:x, y:330, vx:0, vy:0, r:30*char.size, facing:x<=GW/2?1:-1, slot:slot||0,
     pct:0, stocks:MATCH_STOCKS, jumps:2, onGround:false, atkCd:0, spcCd:0, hitstun:0,
-    shield:false, respawn:0, invuln:0, aiT:0, aiDir:0, aiShieldT:0, dead:false, walkPhase:0, elimSeq:0,
+    shield:false, shieldLag:0, respawn:0, invuln:0, aiT:0, aiDir:0, aiShieldT:0, aiGuardLock:0, aiShieldCd:0, dead:false, walkPhase:0, elimSeq:0,
     dashCd:0, dashTime:0, coyote:0, jumpBuf:0, dropT:0, combo:0, comboT:0, powerUntil:0, dirT:0, smashT:0, smashKind:null, slowT:0,
     _pv:{left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smc:false}, _hudCache:"", _hudPct:0
   };
@@ -1527,7 +1612,7 @@ function finishDragon(win){
   var bname=dragon? dragon.char.name : "ボス";
   $("resultTitle").textContent= win? (dragon? dragon.emoji : "👹")+" 討伐成功！" : "💥 全滅…"+bname+"に敗北";
   $("resultMsg").innerHTML= (win? "みんなの協力で"+bname+"を倒しました！" : bname+"のHPは残り "+remain+"% でした。あと少し！")+"<br>"+
-    game.fighters.map(function(f){ return escapeHtml(f.char.name)+"：残りストック "+Math.max(0,f.stocks); }).join("<br>") + buildResultStatsHtml();
+    game.fighters.map(function(f){ return escapeHtml(f.char.name)+"：残りストック "+Math.max(0,f.stocks); }).join("<br>") + buildResultStatsHtml() + buildCoachHtml(win);
   if(game.raidRole==="host") sendEvent({t:"raidEnd", win:win, stats:battleStats});
   captureOpponents();
   fillResultCapture();
@@ -2419,7 +2504,29 @@ function applyHit(att, vic, baseDmg, baseKb, dirX, kbXf, kbYf){
   vic.vx=dirX*kb*(kbXf==null?1:kbXf); vic.vy=-kb*(kbYf==null?0.62:kbYf); vic.onGround=false;
   if(att.powerUntil && att.powerUntil>Date.now()){ kb*=1.35; dmg*=1.3; }
   vic.hitstun=Math.min(28, 6+vic.pct*0.12);
+  /* Shield stun: blocking a hit locks the blocker in place, scaling with the
+     blocked attack's power. Without this the blocker recovered in ~6 frames
+     while the attacker's own attack cooldown ran 20-50 frames, so a blocked
+     attack was instantly punished ("防がれながら叩かれる"). While stunned
+     the blocker can neither re-guard nor counterattack, which is the opening
+     the attacker gets for having their hit blocked. */
+  if(vic.shield){ vic.hitstun=Math.max(vic.hitstun, Math.min(30, Math.round(9+baseDmg*0.85))); }
   att.combo=(att.comboT>0? att.combo+1:1); att.comboT=110;
+  /* Coach-analysis feeds: how many hits each participant took, how many of
+     those were guarded, and the longest combo each participant suffered. */
+  if(battleStats){
+    var cVi=partIndex(vic);
+    if(cVi>=0){
+      var hs=battleStats.hits||(battleStats.hits={});
+      var bl=battleStats.blocked||(battleStats.blocked={});
+      var mc=battleStats.maxCombo||(battleStats.maxCombo={});
+      var ch=battleStats.comboHits||(battleStats.comboHits={});
+      hs[cVi]=(hs[cVi]||0)+1;
+      if(vic.shield) bl[cVi]=(bl[cVi]||0)+1;
+      if(att.combo>(mc[cVi]||0)) mc[cVi]=att.combo;
+      if(att.combo>=4) ch[cVi]=(ch[cVi]||0)+1;
+    }
+  }
   if(att.combo>=3){ floatTexts.push({x:att.x,y:att.y-60,txt:att.combo+" ヒット！",life:45,color:"#ffd21f"}); }
   if(kb>7){ screenShake=Math.min(14,kb); hitstop=3; }
   if(vic.shield){}
@@ -2445,6 +2552,7 @@ function stepFighter(f, inp, foes, dt){
      would stretch every duration in real time. */
   if(f.respawn>0){ f.respawn-=dt; savePrev(f,inp); return; }
   if(f.atkCd>0)f.atkCd-=dt; if(f.spcCd>0)f.spcCd-=dt; if(f.invuln>0)f.invuln-=dt; if(f.hitstun>0)f.hitstun-=dt;
+  if(f.shieldLag>0)f.shieldLag-=dt;
   if(f.dashCd>0)f.dashCd-=dt; if(f.dashTime>0)f.dashTime-=dt; if(f.dropT>0)f.dropT-=dt; if(f.comboT>0){f.comboT-=dt; if(f.comboT<=0){f.comboT=0;f.combo=0;}}
   if(f.smashT>0)f.smashT-=dt; if(f.slowT>0)f.slowT-=dt;
   if((inp.left&&!prev.left)||(inp.right&&!prev.right)) f.dirT=7; else if(f.dirT>0) f.dirT-=dt;
@@ -2455,8 +2563,14 @@ function stepFighter(f, inp, foes, dt){
   if(wantDash && f.dashCd<=0 && f.hitstun<=0){ f.dashTime=11; f.dashCd=42; f.invuln=Math.max(f.invuln,7); f.vx=f.facing*13; spawnParticles(f.x,f.y,fxCol(f.char),10); beep(700,0.07,"sine",0.04); }
   if(f.dashTime>0){ f.vx=f.facing*13; }
   var spd=moveSpeed(f)*(f.slowT>0?0.55:1)*(f.onGround?1:0.82)*(1+f.char.stats.jmp*0.012);
+  var wasShield=f.shield;
   f.shield = !!inp.shield && f.onGround && f.hitstun<=0;
-  if(f.hitstun<=0 && !f.shield){
+  /* Shield-drop lag: releasing guard on purpose leaves a short opening where
+     the fighter cannot attack or use a special. Guard and offense can no
+     longer be flicked back and forth frame-by-frame. (A shield that ends
+     because of shield stun is not double-punished: hitstun already applies.) */
+  if(wasShield && !f.shield && !inp.shield && f.hitstun<=0) f.shieldLag=7;
+  if(f.hitstun<=0 && !f.shield && f.shieldLag<=0){
     if(inp.left){ f.vx=-spd; f.facing=-1; f.walkPhase++; }
     else if(inp.right){ f.vx=spd; f.facing=1; f.walkPhase++; }
     else if(f.onGround){ f.vx*=0.6; }
@@ -2582,16 +2696,23 @@ function ko(f){
   floatTexts.push({x:f.x,y:150,txt:f.char.name+" 復活！",life:60,color:f.char.accent});
 }
 /* CPU brain: per-level parameters. recover: 0=jumps only, 1=+recovery special, 2=+dash assist & edge play */
+/* postGuard: frames after the CPU's shield ends during which it will not
+   attack back (the punish window for the player). reShield: frames before
+   the CPU may raise its shield again after dropping it or after attacking.
+   Together they stop the CPU from flicking guard and attack back and forth
+   with no commitment. */
 var AI_LV={
-  easy:{aiTMin:24,aiTMax:40,atkP:0.40,spcP:0.04,shieldP:0.03,smashP:0,   recover:0,dashP:0,   fizzle:0.45,guard:false},
-  normal:{aiTMin:14,aiTMax:26,atkP:0.60,spcP:0.07,shieldP:0.10,smashP:0.30,recover:1,dashP:0.05,fizzle:0.12,guard:false},
-  hard:{aiTMin:8, aiTMax:15,atkP:0.75,spcP:0.11,shieldP:0.22,smashP:0.60,recover:2,dashP:0.12,fizzle:0,   guard:true},
-  expert:{aiTMin:4,aiTMax:8, atkP:0.88,spcP:0.16,shieldP:0.38,smashP:0.90,recover:2,dashP:0.20,fizzle:0,   guard:true}
+  easy:{aiTMin:24,aiTMax:40,atkP:0.40,spcP:0.04,shieldP:0.03,smashP:0,   recover:0,dashP:0,   fizzle:0.45,guard:false,postGuard:30,reShield:55},
+  normal:{aiTMin:14,aiTMax:26,atkP:0.60,spcP:0.07,shieldP:0.10,smashP:0.30,recover:1,dashP:0.05,fizzle:0.12,guard:false,postGuard:24,reShield:46},
+  hard:{aiTMin:8, aiTMax:15,atkP:0.75,spcP:0.11,shieldP:0.22,smashP:0.60,recover:2,dashP:0.12,fizzle:0,   guard:true, postGuard:18,reShield:36},
+  expert:{aiTMin:4,aiTMax:8, atkP:0.88,spcP:0.16,shieldP:0.38,smashP:0.90,recover:2,dashP:0.20,fizzle:0,   guard:true, postGuard:13,reShield:28}
 };
 function aiControl(f, foes){
   var P=AI_LV[CPU_LEVEL]||AI_LV.normal;
   var inp={left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smash:false};
   if(f.respawn>0||f.dead) return inp;
+  if(f.aiGuardLock>0)f.aiGuardLock-=FRAME_DT;
+  if(f.aiShieldCd>0)f.aiShieldCd-=FRAME_DT;
   /* nearest main platform (the scroll stage has many ground segments) */
   var mp=null, mpD=1e12;
   for(var pi=0;pi<PLATFORMS.length;pi++){ var pp=PLATFORMS[pi]; if(!pp.main) continue; var pcx=Math.max(pp.x,Math.min(f.x,pp.x+pp.w)); var pdd=Math.abs(pcx-f.x); if(pdd<mpD){ mpD=pdd; mp=pp; } }
@@ -2639,7 +2760,13 @@ function aiControl(f, foes){
   if(isScroll() && f.x<camX+130){ inp.left=false; inp.right=true; }
   f.aiT-=FRAME_DT;
   if(f.aiT<=0){ f.aiT=P.aiTMin+Math.random()*(P.aiTMax-P.aiTMin); f.aiDir=Math.random(); }
-  if(f.aiShieldT>0){ f.aiShieldT-=FRAME_DT; inp.shield=true; return inp; }
+  if(f.aiShieldT>0){
+    f.aiShieldT-=FRAME_DT; inp.shield=true;
+    /* The shield just ended: commit to the opening. The CPU cannot counter
+       for postGuard frames and cannot re-guard for reShield frames. */
+    if(f.aiShieldT<=0){ f.aiGuardLock=P.postGuard; f.aiShieldCd=Math.max(f.aiShieldCd||0,P.reShield); }
+    return inp;
+  }
   var range=54+f.r*0.35;
   if(Math.abs(dx)>range){
     if(dx<0) inp.left=true; else inp.right=true;
@@ -2654,11 +2781,14 @@ function aiControl(f, foes){
   } else {
     if(dx<0) inp.left=true; else inp.right=true;
     var r=Math.random();
-    if(foe.pct>=68 && r<P.smashP) inp.smash=true;
-    else if(r<P.atkP) inp.atk=true;
-    else if(r<P.atkP+P.shieldP){ inp.shield=true; f.aiShieldT=Math.round(10+Math.random()*14); }
+    if(foe.pct>=68 && r<P.smashP){ inp.smash=true; f.aiShieldCd=Math.max(f.aiShieldCd||0,Math.round(P.reShield*0.7)); }
+    else if(r<P.atkP){ inp.atk=true; f.aiShieldCd=Math.max(f.aiShieldCd||0,Math.round(P.reShield*0.7)); }
+    else if(r<P.atkP+P.shieldP && f.aiShieldCd<=0){ inp.shield=true; f.aiShieldT=Math.round(10+Math.random()*14); }
     else if(Math.random()<0.12 && f.onGround) inp.jump=true;
   }
+  /* Just after guarding, the CPU may move but never strikes back: this is
+     the window where the player's blocked attack can be followed up. */
+  if(f.aiGuardLock>0){ inp.atk=false; inp.smash=false; inp.spc=false; }
   return inp;
 }
 function frame(now){
@@ -2786,7 +2916,7 @@ function showResult(iWon, winner, ranking){
   $("resultTitle").textContent = iWon? "🏆 勝利！" : (n>2? "結果："+myRank+"位 ／ "+n+"人" : "💥 敗北…");
   $("resultMsg").innerHTML = ranking.map(function(f,i){
     return (i===0?"👑 ":"")+(i+1)+"位：<b>"+escapeHtml(f.char.name)+"</b>（残りストック "+Math.max(0,f.stocks)+"）";
-  }).join("<br>") + buildResultStatsHtml() + rankHtmlForResult(iWon);
+  }).join("<br>") + buildResultStatsHtml() + buildCoachHtml(iWon) + rankHtmlForResult(iWon);
   captureOpponents();
   fillResultCapture();
   $("resultModal").classList.add("show");
@@ -3169,12 +3299,15 @@ function onNetData(d){
 function remapStatsForGuest(s){
   if(!s||typeof s!=="object") return battleStats;
   function sw(i){ return i===0?1 : i===1?0 : i; }
-  var out={dmg:{}, kos:{}, falls:{}, log:[]};
+  var out={dmg:{}, kos:{}, falls:{}, log:[], maxCombo:{}, comboHits:{}, blocked:{}, hits:{}};
   Object.keys(s.dmg||{}).forEach(function(k){
     var p=k.split(">"); out.dmg[sw(+p[0])+">"+sw(+p[1])]=s.dmg[k];
   });
   Object.keys(s.kos||{}).forEach(function(k){ out.kos[sw(+k)]=s.kos[k]; });
   Object.keys(s.falls||{}).forEach(function(k){ out.falls[sw(+k)]=s.falls[k]; });
+  ["maxCombo","comboHits","blocked","hits"].forEach(function(fld){
+    Object.keys(s[fld]||{}).forEach(function(k){ out[fld][sw(+k)]=s[fld][k]; });
+  });
   (s.log||[]).forEach(function(e){ out.log.push({k:(typeof e.k==="number"&&e.k>=0)? sw(e.k) : -1, v:sw(e.v), pct:e.pct}); });
   return out;
 }
@@ -3563,7 +3696,7 @@ function handleTourneyFinish(forcedWinner){
     $("resultMsg").innerHTML=tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+"で敗退… 結果は <b>"+place+"</b> でした。<br>この試合に勝ったのは <b>"+escapeHtml(winner.char.name)+"</b> です。";
     rb.textContent="🔁 もう一度トーナメント";
   }
-  $("resultMsg").innerHTML+=buildResultStatsHtml();
+  $("resultMsg").innerHTML+=buildResultStatsHtml()+buildCoachHtml(playerWon);
   fillResultCapture();
   $("resultModal").classList.add("show");
   renderBracket();
