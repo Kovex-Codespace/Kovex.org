@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v18-kaizen-history 2026-12-08 -->
+<!-- build: v19-full-history-modal 2026-12-08 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,13 +140,26 @@ kbd{background:#0a0e14;border:1px solid var(--line);border-bottom-width:3px;bord
 .realai .aimeta{font-size:11.5px;color:var(--sub);margin-top:8px;line-height:1.6}
 .verline{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:12px;background:rgba(10,14,22,.6);border:1px solid rgba(130,140,255,.5);color:#c6d0ff;font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:999px}
 .verline button{min-height:32px;padding:4px 12px;font-size:12px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px}
-/* ===== v18: session record + version history ===== */
+/* ===== session record ===== */
 .sessGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
 .sessGrid div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--sub);text-align:center}
 .sessGrid b{display:block;color:var(--txt);font-size:20px;margin-top:2px}
-.hist{margin-top:6px}
-.hist details{border:1px solid rgba(110,135,180,.35);border-radius:12px;background:rgba(10,14,22,.45);margin-top:8px;overflow:hidden}
-.hist summary{cursor:pointer;padding:11px 14px;font-weight:900;font-size:14px;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;min-height:44px;align-items:center}
+/* ===== Version history dialog (opened from the header button) ===== */
+.modal .box.histBox{max-width:720px;width:100%;text-align:left}
+.histBox h2{font-size:24px;margin:0}
+.histHead{display:flex;align-items:flex-start;gap:10px}
+.histHead .hsub{color:var(--sub);font-size:12.5px;line-height:1.7;margin:6px 0 0}
+.histClose{margin-left:auto;flex:none;width:auto;padding:8px 14px;min-height:40px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);font-size:13px}
+.histTools{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.histTools button{background:var(--bg2);border:2px solid var(--line);color:var(--txt);padding:8px 13px;font-size:12.5px;min-height:40px}
+.histTools button.on{border-color:var(--acc2);background:#2b2410;color:var(--gold)}
+.histEra{margin:18px 0 2px;font-size:12px;font-weight:900;letter-spacing:.14em;color:#a5b4ff}
+.hist{position:relative;margin-top:4px;padding-left:22px}
+.hist::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;background:linear-gradient(180deg,var(--gold),rgba(110,135,180,.35))}
+.hist details{position:relative;border:1px solid rgba(110,135,180,.35);border-radius:12px;background:rgba(10,14,22,.45);margin-top:10px}
+.hist details::before{content:"";position:absolute;left:-21px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--panel2);border:2px solid rgba(160,180,220,.7)}
+.hist details.now::before{background:var(--gold);border-color:#ffe9a8;box-shadow:0 0 10px rgba(255,190,40,.8)}
+.hist summary{cursor:pointer;padding:11px 14px;font-weight:900;font-size:14px;list-style:none;display:flex;gap:10px;flex-wrap:wrap;min-height:44px;align-items:center}
 .hist summary::-webkit-details-marker{display:none}
 .hist summary .hv{font-family:"Orbitron","Hiragino Kaku Gothic ProN",sans-serif;color:var(--gold);font-size:15px;flex:none}
 .hist summary .hd{color:var(--sub);font-size:11.5px;font-weight:700}
@@ -156,6 +169,7 @@ kbd{background:#0a0e14;border:1px solid var(--line);border-bottom-width:3px;bord
 .hist li{font-size:13px;line-height:1.8;color:var(--sub)}
 .hist li b{color:var(--txt)}
 .hist .now{border-color:rgba(255,207,77,.65);background:linear-gradient(165deg,rgba(64,48,14,.5),rgba(10,14,22,.5))}
+.hist details[hidden]{display:none}
 /* ===== Fighter rank panel ===== */
 .rankPanel{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .rankBadge{font-size:52px;line-height:1;filter:drop-shadow(0 6px 16px rgba(255,180,40,.45))}
@@ -266,8 +280,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v18（改良＋履歴追加）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v18 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は「📜 バージョン履歴」からいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v19（履歴を全版収録＋表示改善）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v19 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -431,77 +445,6 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <p class="small" id="sessMsg" style="margin-top:8px">まだ試合をしていません。まずは「CPUと対戦」からどうぞ。</p>
     </div>
 
-    <div class="card" style="margin-top:14px" id="historyCard">
-      <h2>📜 バージョンアップ履歴</h2>
-      <p class="small">「大闘争ファイターファイト」のこれまでの歩みです。新しい順に並んでいます。各バージョンを開くと、そのときの主な更新内容が見られます。</p>
-      <div class="hist">
-        <details class="now" open>
-          <summary><span class="hv">v18</span> 改良＋バージョン履歴追加 <span class="hd">2026年12月8日</span><span class="hl">★ 現在の版</span></summary>
-          <div class="hbody"><ul>
-            <li><b>トーナメント戦のCPUの強さの上がり方を緩やかに</b>しました。準々決勝は「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）になり、初戦からいきなり強敵と当たらなくなりました</li>
-            <li><b>新ステージ「🌙 月面ベース」</b>を追加。重力が約55%になり、高くふわりと跳べる低重力バトルが楽しめます</li>
-            <li><b>新アイテム「💖 ハート」</b>を追加（取ると％が35回復）。ステージの「🎲 ランダム」抽選ボタンも追加しました</li>
-            <li><b>CPUファイターが2体新加入</b>（サイバーサムライ／まほうプリンセス、全10体に）</li>
-            <li><b>「このセッションの戦績」</b>を追加。総試合数・勝敗・勝率・連勝・ボス討伐成功が自動で記録されます</li>
-            <li><b>効果音のON／OFF設定</b>を追加（バトル設定から消音できます）</li>
-            <li>対戦中に<b>別のタブへ切り替えると自動で一時停止</b>するようになりました（オンライン戦の事故防止）</li>
-            <li>この<b>バージョンアップ履歴</b>を追加しました</li>
-          </ul></div>
-        </details>
-        <details>
-          <summary><span class="hv">v17</span> 本物のAI対応 <span class="hd">2026年12月8日</span></summary>
-          <div class="hbody"><ul>
-            <li>リザルトに<b>「🤖 本物のAI分析」</b>を追加。試合記録を外部の生成AIへ送り、自由な文章で分析してもらえるようになりました</li>
-            <li>対戦画面に<b>「本物のAIコーチ」</b>カードを追加し、対戦のコツを直接質問できるようにしました（無料AIが既定／自分のAPIキーにも切替可）</li>
-            <li>従来の分析は<b>「かんたん分析」</b>と明記して区別し、両方使えるように残しました</li>
-            <li>タイトル下に<b>「現在の版」表示と「最新版に更新」ボタン</b>を追加し、開いている版が最新かどうか一目で分かるようにしました</li>
-          </ul></div>
-        </details>
-        <details>
-          <summary><span class="hv">v16</span> 詳しいリザルトとファイターランク <span class="hd">2026年12月8日</span></summary>
-          <div class="hbody"><ul>
-            <li>リザルトで<b>「だれがだれに何％ダメージを与えたか」「だれがだれを撃墜したか」</b>を全員分確認できる詳しいリザルトを追加</li>
-            <li><b>ファイターランク</b>（ブロンズ〜マスターの6段階）と、勝敗でRPが増減する<b>ランクマッチ／昇格戦</b>を追加</li>
-            <li>ルールベースで戦いを振り返る<b>AIコーチ分析</b>（後の「かんたん分析」）をリザルトに追加</li>
-            <li>素のHTMLファイルとして書き出して遊べる形にも対応しました</li>
-          </ul></div>
-        </details>
-        <details>
-          <summary><span class="hv">v15</span> ボス討伐オンラインとトーナメント戦</summary>
-          <div class="hbody"><ul>
-            <li><b>ボス討伐オンライン</b>（ランダム協力／ルームコードで協力）を追加。2人で同じボスに挑めるようになりました</li>
-            <li><b>4人／8人トーナメント戦</b>（勝ち抜き・トーナメント表つき）を追加</li>
-            <li>ボスは全7体に。<b>全ボスが形態変化</b>し、ダウン時は受けるダメージが1.6倍になりました</li>
-            <li>ボス専用の強さ<b>「よわい／ふつう／つよい／さいきょう（鬼）」</b>を追加（ふつう以上は怯まない、ダウン時間は強さで段階調整）</li>
-          </ul></div>
-        </details>
-        <details>
-          <summary><span class="hv">v14</span> ボス戦強化とガード調整</summary>
-          <div class="hbody"><ul>
-            <li>新ボス<b>「終焉竜ヴォイド」「魔王アスモデウス」</b>を追加し、ボスは計7体になりました</li>
-            <li>敵が<b>ガードと攻撃を瞬時に切り替えて反撃してくる問題</b>を調整。ガードを解いた直後には攻撃できない隙ができるようになりました（プレイヤー側も同じルールです）</li>
-            <li>オンライン対戦の不具合を修理しました</li>
-          </ul></div>
-        </details>
-        <details>
-          <summary><span class="hv">v13</span> 大改良版（キャラ作成・デコ・スマホ操作）</summary>
-          <div class="hbody"><ul>
-            <li><b>キャラ作成</b>（形・色・顔・アクセサリー・武器・必殺技・ステータス配分）を本格化</li>
-            <li><b>デコレーション工房</b>（図形や画像を自由配置）とエフェクト設定を追加</li>
-            <li><b>スマホ操作</b>（スティック＋大きな丸ボタン）に対応し、新ステージ<b>「夕焼けダッシュ」系統の強制スクロール</b>などを追加</li>
-            <li>ダッシュ、復帰必殺、横／上／下スマッシュなどの新アクションを追加</li>
-          </ul></div>
-        </details>
-        <details>
-          <summary><span class="hv">v1</span> 初版リリース</summary>
-          <div class="hbody"><ul>
-            <li>吹っ飛ばして落としたら勝ちの<b>スマッシュ系アクション</b>として公開</li>
-            <li>自分だけのファイターを作って、<b>ランダムマッチでオンライン対戦</b>（PeerJSのP2P通信・ログイン不要）ができる初版でした</li>
-          </ul></div>
-        </details>
-      </div>
-      <p class="small" style="margin-top:10px">※ v2〜v12は細かな調整・バランス修正・不具合修正を重ねた期間のため、主な節目だけを掲載しています。</p>
-    </div>
   </section>
 
   <!-- ===== CREATE TAB ===== -->
@@ -687,7 +630,183 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け）、右の丸ボタン＝攻撃・必殺・スマッシュ・ガード・ダッシュ（スティックを倒しながらスマッシュボタンで方向スマッシュ）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v18（改良＋履歴追加）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v19（履歴を全版収録＋表示改善）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+</div>
+
+<!-- Version history dialog -->
+<div class="modal" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyTitle">
+  <div class="box histBox">
+    <div class="histHead">
+      <div>
+        <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v19 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+      </div>
+      <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
+    </div>
+    <div class="histTools" role="group" aria-label="履歴の絞り込み">
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v19）</button>
+      <button type="button" data-hfilter="major">大型更新だけ</button>
+    </div>
+    <p class="histEra">大型アップデート期 ― v13〜v19</p>
+    <div class="hist">
+        <details class="now" open data-kind="std">
+          <summary><span class="hv">v19</span> バージョン履歴を全版収録＋表示を改善 <span class="hd">2026年12月8日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>バージョン履歴に v2〜v12 を追加</b>し、v1から現在の版まで<b>全19版</b>を通して見られるようになりました</li>
+            <li>履歴の置き場所を見直し、<b>ページ下部に置いていたカードを取りやめ</b>、タイトル下の「📜 バージョン履歴」ボタンから開く<b>専用の履歴画面（ダイアログ）</b>に移しました。ページを一番下までスクロールしなくても、いつでもすぐ開けます</li>
+            <li>履歴画面は<b>タイムライン形式</b>に整え、「大型アップデート期（v13〜）」「成長期（v7〜v12）」「初期（v1〜v6）」の時代区分と、<b>大型更新だけを表示する絞り込み</b>を追加しました</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v18</span> 改良＋バージョン履歴追加 <span class="hd">2026年12月8日</span><span class="hl">大型更新</span></summary>
+          <div class="hbody"><ul>
+            <li><b>トーナメント戦のCPUの強さの上がり方を緩やかに</b>しました。準々決勝は「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）になり、初戦からいきなり強敵と当たらなくなりました</li>
+            <li><b>新ステージ「🌙 月面ベース」</b>を追加。重力が約55%になり、高くふわりと跳べる低重力バトルが楽しめます</li>
+            <li><b>新アイテム「💖 ハート」</b>を追加（取ると％が35回復）。ステージの「🎲 ランダム」抽選ボタンも追加しました</li>
+            <li><b>CPUファイターが2体新加入</b>（サイバーサムライ／まほうプリンセス、全10体に）</li>
+            <li><b>「このセッションの戦績」</b>を追加。総試合数・勝敗・勝率・連勝・ボス討伐成功が自動で記録されます</li>
+            <li><b>効果音のON／OFF設定</b>を追加（バトル設定から消音できます）</li>
+            <li>対戦中に<b>別のタブへ切り替えると自動で一時停止</b>するようになりました（オンライン戦の事故防止）</li>
+            <li>この<b>バージョンアップ履歴</b>を追加しました（v19で全版収録・表示改善）</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v17</span> 本物のAI対応 <span class="hd">2026年12月8日</span><span class="hl">大型更新</span></summary>
+          <div class="hbody"><ul>
+            <li>リザルトに<b>「🤖 本物のAI分析」</b>を追加。試合記録を外部の生成AIへ送り、自由な文章で分析してもらえるようになりました</li>
+            <li>対戦画面に<b>「本物のAIコーチ」</b>カードを追加し、対戦のコツを直接質問できるようにしました（無料AIが既定／自分のAPIキーにも切替可）</li>
+            <li>従来の分析は<b>「かんたん分析」</b>と明記して区別し、両方使えるように残しました</li>
+            <li>タイトル下に<b>「現在の版」表示と「最新版に更新」ボタン</b>を追加し、開いている版が最新かどうか一目で分かるようにしました</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v16</span> 詳しいリザルトとファイターランク <span class="hd">2026年12月8日</span><span class="hl">大型更新</span></summary>
+          <div class="hbody"><ul>
+            <li>リザルトで<b>「だれがだれに何％ダメージを与えたか」「だれがだれを撃墜したか」</b>を全員分確認できる詳しいリザルトを追加</li>
+            <li><b>ファイターランク</b>（ブロンズ〜マスターの6段階）と、勝敗でRPが増減する<b>ランクマッチ／昇格戦</b>を追加</li>
+            <li>ルールベースで戦いを振り返る<b>AIコーチ分析</b>（後の「かんたん分析」）をリザルトに追加</li>
+            <li>素のHTMLファイルとして書き出して遊べる形にも対応しました</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v15</span> ボス討伐オンラインとトーナメント戦<span class="hl">大型更新</span></summary>
+          <div class="hbody"><ul>
+            <li><b>ボス討伐オンライン</b>（ランダム協力／ルームコードで協力）を追加。2人で同じボスに挑めるようになりました</li>
+            <li><b>4人／8人トーナメント戦</b>（勝ち抜き・トーナメント表つき）を追加</li>
+            <li>ボスは全7体に。<b>全ボスが形態変化</b>し、ダウン時は受けるダメージが1.6倍になりました</li>
+            <li>ボス専用の強さ<b>「よわい／ふつう／つよい／さいきょう（鬼）」</b>を追加（ふつう以上は怯まない、ダウン時間は強さで段階調整）</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v14</span> ボス戦強化とガード調整</summary>
+          <div class="hbody"><ul>
+            <li>新ボス<b>「終焉竜ヴォイド」「魔王アスモデウス」</b>を追加し、ボスは計7体になりました</li>
+            <li>敵が<b>ガードと攻撃を瞬時に切り替えて反撃してくる問題</b>を調整。ガードを解いた直後には攻撃できない隙ができるようになりました（プレイヤー側も同じルールです）</li>
+            <li>オンライン対戦の不具合を修理しました</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v13</span> 大改良版（キャラ作成・デコ・スマホ操作）<span class="hl">大型更新</span></summary>
+          <div class="hbody"><ul>
+            <li><b>キャラ作成</b>（形・色・顔・アクセサリー・武器・必殺技・ステータス配分）を本格化</li>
+            <li><b>デコレーション工房</b>（図形や画像を自由配置）とエフェクト設定を追加</li>
+            <li><b>スマホ操作</b>（スティック＋大きな丸ボタン）に対応し、新ステージ<b>「夕焼けダッシュ」系統の強制スクロール</b>などを追加</li>
+            <li>ダッシュ、復帰必殺、横／上／下スマッシュなどの新アクションを追加</li>
+          </ul></div>
+        </details>
+    </div>
+    <p class="histEra">成長期 ― v7〜v12</p>
+    <div class="hist">
+        <details data-kind="std">
+          <summary><span class="hv">v12</span> ボス討伐（協力レイド）の登場</summary>
+          <div class="hbody"><ul>
+            <li>協力モード<b>「ボス討伐」</b>を追加。チームで巨大なドラゴン1体に挑むレイドバトルが遊べるようになりました</li>
+            <li>CPU戦に<b>3〜4人バトルロイヤル</b>を追加（CPUが最大3体まで同時参戦）</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v11</span> コレクションとキャラ共有</summary>
+          <div class="hbody"><ul>
+            <li>対戦した相手のキャラを保存できる<b>「戦った相手コレクション」</b>を追加（使う／編集してアレンジも可能）</li>
+            <li>キャラの<b>セーブスロット</b>と、友達にキャラを渡せる<b>ビルドコード</b>を追加</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v10</span> CPUの強化と種類の拡充</summary>
+          <div class="hbody"><ul>
+            <li><b>CPUファイターの顔ぶれを拡充</b>し、強さの段階（やさしい／ふつう／つよい／さいきょう）を追加</li>
+            <li>CPUの復帰行動を改善し、場外に落ちにくく粘り強く戻ってくるようになりました</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v9</span> 操作感の改善</summary>
+          <div class="hbody"><ul>
+            <li><b>コヨーテタイムとジャンプの先行入力</b>を追加し、足場の端や着地直前でもジャンプが通りやすくなりました</li>
+            <li>ガードまわりのバランスを調整し、攻撃を防いだ側が即座に反撃できないようにしました</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v8</span> 必殺技のバリエーション追加</summary>
+          <div class="hbody"><ul>
+            <li>必殺技に<b>追尾弾・3方向弾・爆弾・衝撃波</b>を追加し、キャラごとに撃ち分けられるようになりました</li>
+            <li>武器（こぶし／ソード／ハンマー／魔法の杖／双剣）で攻撃の届き方と速さが変わるようになりました</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v7</span> アイテムとバトル設定の追加</summary>
+          <div class="hbody"><ul>
+            <li>バトル中に出現する<b>アイテム（回復・爆弾・強化）</b>を追加</li>
+            <li><b>ストック数と制限時間</b>を選べるバトル設定を追加しました</li>
+          </ul></div>
+        </details>
+    </div>
+    <p class="histEra">初期 ― v1〜v6</p>
+    <div class="hist">
+        <details data-kind="std">
+          <summary><span class="hv">v6</span> ステージの追加</summary>
+          <div class="hbody"><ul>
+            <li>新ステージ<b>「🏝️ 浮島アイランド」（足場が動く）</b>と<b>「🌋 火山バトル」（溶岩バウンド）</b>を追加</li>
+            <li>ステージを選んで戦えるようになりました</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v5</span> ステータス配分システム</summary>
+          <div class="hbody"><ul>
+            <li>合計ポイントを振り分ける<b>ステータス配分</b>（パワー／ガード／スピード／ジャンプ／おもさ）を追加。1つを上げると他が下がるトレードオフ式です</li>
+            <li>バランス型・パワー型などの<b>かんたんプリセット</b>を追加</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v4</span> キャラカスタマイズの初期版</summary>
+          <div class="hbody"><ul>
+            <li>ファイターの<b>形・色・顔</b>を選べるカスタマイズの初期版を追加</li>
+            <li>作ったキャラのプレビュー表示を追加しました</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v3</span> ルーム対戦の追加</summary>
+          <div class="hbody"><ul>
+            <li><b>4ケタのルームコード</b>で友達を招待して対戦できる「ルームを作る／コードで参加」を追加</li>
+            <li>マッチング中のキャンセルや、相手が見つからないときの案内を整えました</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v2</span> CPU対戦の追加</summary>
+          <div class="hbody"><ul>
+            <li>オフラインで練習できる<b>「CPUと対戦」</b>を追加。相手がいなくても一人で遊べるようになりました</li>
+            <li>対戦の基本ルール（ストック制・時間切れ判定）を整えました</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v1</span> 初版リリース<span class="hl">大型更新</span></summary>
+          <div class="hbody"><ul>
+            <li>吹っ飛ばして落としたら勝ちの<b>スマッシュ系アクション</b>として公開</li>
+            <li>自分だけのファイターを作って、<b>ランダムマッチでオンライン対戦</b>（PeerJSのP2P通信・ログイン不要）ができる初版でした</li>
+          </ul></div>
+        </details>
+    </div>
+    <button class="btn" id="btnCloseHistory2" type="button" style="margin-top:16px">閉じる</button>
+  </div>
 </div>
 
 <!-- Matching modal -->
@@ -924,7 +1043,27 @@ $("bossSel").addEventListener("change",function(){ BOSS_ID=this.value; });
 $("bossLvSel").addEventListener("change",function(){ BOSS_LEVEL=this.value; });
 $("tourneySel").addEventListener("change",function(){ TOURNEY_SIZE=parseInt(this.value,10)||8; });
 $("sfxSel").addEventListener("change",function(){ SFX_ON=this.value!=="off"; });
-$("btnGoHistory").addEventListener("click",function(){ var h=$("historyCard"); if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); });
+function openHistory(){ var m=$("historyModal"); if(m) m.classList.add("show"); }
+function closeHistory(){ var m=$("historyModal"); if(m) m.classList.remove("show"); }
+$("btnGoHistory").addEventListener("click",openHistory);
+$("btnCloseHistory").addEventListener("click",closeHistory);
+$("btnCloseHistory2").addEventListener("click",closeHistory);
+$("historyModal").addEventListener("click",function(e){ if(e.target===this) closeHistory(); });
+document.addEventListener("keydown",function(e){ if(e.key==="Escape") closeHistory(); });
+document.querySelectorAll("[data-hfilter]").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("[data-hfilter]").forEach(function(x){ x.classList.toggle("on",x===b); });
+    var majorOnly=b.getAttribute("data-hfilter")==="major";
+    document.querySelectorAll("#historyModal .hist details").forEach(function(d){
+      d.style.display=(!majorOnly||d.getAttribute("data-kind")==="major")?"":"none";
+    });
+    document.querySelectorAll("#historyModal .histEra").forEach(function(h){
+      var list=h.nextElementSibling, any=false;
+      if(list){ list.querySelectorAll("details").forEach(function(d){ if(d.style.display!=="none") any=true; }); }
+      h.style.display=any?"":"none"; if(list) list.style.display=any?"":"none";
+    });
+  });
+});
 document.addEventListener("visibilitychange",function(){
   if(document.hidden && game && !game.over && !gamePaused){
     gamePaused=true; var pl=$("pauseLabel"); if(pl) pl.textContent="自動で一時停止中 — Pで再開";
@@ -1574,7 +1713,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v18";
+var APP_VERSION="v19";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
