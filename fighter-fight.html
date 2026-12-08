@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v17-real-ai 2026-12-08 -->
+<!-- build: v18-kaizen-history 2026-12-08 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -140,6 +140,22 @@ kbd{background:#0a0e14;border:1px solid var(--line);border-bottom-width:3px;bord
 .realai .aimeta{font-size:11.5px;color:var(--sub);margin-top:8px;line-height:1.6}
 .verline{display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;margin-top:12px;background:rgba(10,14,22,.6);border:1px solid rgba(130,140,255,.5);color:#c6d0ff;font-size:12.5px;font-weight:800;padding:7px 14px;border-radius:999px}
 .verline button{min-height:32px;padding:4px 12px;font-size:12px;background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:999px}
+/* ===== v18: session record + version history ===== */
+.sessGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.sessGrid div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--sub);text-align:center}
+.sessGrid b{display:block;color:var(--txt);font-size:20px;margin-top:2px}
+.hist{margin-top:6px}
+.hist details{border:1px solid rgba(110,135,180,.35);border-radius:12px;background:rgba(10,14,22,.45);margin-top:8px;overflow:hidden}
+.hist summary{cursor:pointer;padding:11px 14px;font-weight:900;font-size:14px;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;min-height:44px;align-items:center}
+.hist summary::-webkit-details-marker{display:none}
+.hist summary .hv{font-family:"Orbitron","Hiragino Kaku Gothic ProN",sans-serif;color:var(--gold);font-size:15px;flex:none}
+.hist summary .hd{color:var(--sub);font-size:11.5px;font-weight:700}
+.hist summary .hl{margin-left:auto;font-size:11px;color:#a5b4ff;font-weight:800;flex:none}
+.hist .hbody{padding:2px 16px 13px 16px}
+.hist ul{margin:4px 0 2px;padding-left:19px}
+.hist li{font-size:13px;line-height:1.8;color:var(--sub)}
+.hist li b{color:var(--txt)}
+.hist .now{border-color:rgba(255,207,77,.65);background:linear-gradient(165deg,rgba(64,48,14,.5),rgba(10,14,22,.5))}
 /* ===== Fighter rank panel ===== */
 .rankPanel{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 .rankBadge{font-size:52px;line-height:1;filter:drop-shadow(0 6px 16px rgba(255,180,40,.45))}
@@ -250,8 +266,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v17（本物のAI対応）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v17 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v18（改良＋履歴追加）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v18 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は「📜 バージョン履歴」からいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -287,18 +303,21 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="timeSel" style="margin-top:0">制限時間</label><select id="timeSel"><option value="120">2分</option><option value="180" selected>3分</option><option value="300">5分</option><option value="0">無制限</option></select></div>
           <div><label class="fl" for="cpuLvSel" style="margin-top:0">CPUの強さ</label><select id="cpuLvSel"><option value="easy">やさしい</option><option value="normal" selected>ふつう</option><option value="hard">つよい</option><option value="expert">さいきょう（プロ級）</option></select></div>
           <div><label class="fl" for="countSel" style="margin-top:0">対戦人数（CPU戦・ドラゴン戦）</label><select id="countSel"><option value="2" selected>2人（1対1）</option><option value="3">3人バトル</option><option value="4">4人バトル</option></select></div>
-          <div><label class="fl" for="itemSel" style="margin-top:0">アイテム</label><select id="itemSel"><option value="on" selected>あり（回復・爆弾・強化）</option><option value="off">なし（真剣勝負）</option></select></div>
+          <div><label class="fl" for="itemSel" style="margin-top:0">アイテム</label><select id="itemSel"><option value="on" selected>あり（回復・大回復💖・爆弾・強化）</option><option value="off">なし（真剣勝負）</option></select></div>
           <div><label class="fl" for="bossSel" style="margin-top:0">ボス（協力レイドの相手）</label><select id="bossSel"><option value="dragon" selected>🐉 ドラゴン（炎・急降下）</option><option value="golem">🗿 鉄槌ゴーレム（ハンマー＆衝撃波）</option><option value="mage">🔮 闇の魔術師（呪文・追尾弾・メテオ）</option><option value="frost">❄️ 氷の女王フロスティア（氷弾・ブリザード・凍結ブレス）</option><option value="knight">⚔️ 暗黒騎士ダークナイト（剣の連撃・ダッシュ斬り・回転斬り）</option><option value="void">🌀 終焉竜ヴォイド【強敵】（虚空レーザー・ブラックホール）</option><option value="demon">😈 魔王アスモデウス【最強】（炎柱・召喚・瞬間移動斬り）</option></select></div>
           <div><label class="fl" for="bossLvSel" style="margin-top:0">ボスの強さ（ボス討伐専用）</label><select id="bossLvSel"><option value="weak">よわい（練習用：HP・攻撃ひかえめ／ダウンあり）</option><option value="normal" selected>ふつう（標準／怯まない・ダウン短め）</option><option value="hard">つよい（HP・攻撃・頻度アップ／ダウンさらに短め）</option><option value="oni">さいきょう（鬼）（HP大幅増・超高速／ダウンしない）</option></select></div>
           <div><label class="fl" for="tourneySel" style="margin-top:0">トーナメントの人数</label><select id="tourneySel"><option value="4">4人トーナメント（準決勝→決勝）</option><option value="8" selected>8人トーナメント（準々決勝→準決勝→決勝）</option></select></div>
+          <div><label class="fl" for="sfxSel" style="margin-top:0">効果音 ✨新</label><select id="sfxSel"><option value="on" selected>あり</option><option value="off">なし（消音）</option></select></div>
         </div>
-        <p class="small" style="margin-top:8px">※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。勝ち進むと相手のCPUもだんだん強くなります。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。</p>
+        <p class="small" style="margin-top:8px">※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。</p>
         <label class="fl">ステージ</label>
         <div class="chiprow" id="stageRow">
           <button data-stage="sky" class="on">☁️ 天空アリーナ</button>
           <button data-stage="isle">🏝️ 浮島アイランド（足場が動く）</button>
           <button data-stage="volcano">🌋 火山バトル（溶岩バウンド）</button>
           <button data-stage="scroll">🌆 強制スクロール（追いつかれるとアウト！）</button>
+          <button data-stage="moon">🌙 月面ベース（低重力）✨新</button>
+          <button data-stage="random">🎲 ランダム（押すたび抽選）</button>
         </div>
         <p class="small" style="margin-top:10px">※ ランダムマッチは「待機中のプレイヤー同士」をつなぐ方式です。相手が見つからない場合は少し待つか、CPU戦・ルーム対戦をお試しください。相手が見つかると自動でバトルが始まります。</p>
       </div>
@@ -387,7 +406,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 
     <div class="card" style="margin-top:14px">
       <h2>CPUファイター図鑑</h2>
-      <p class="small">CPU戦ではこの8体の中からランダムで登場します。「対戦人数」を増やすと最大3体まで同時参戦するバトルロイヤルになります。ステータスの配分しだいで戦い方が大きく変わります。CPUは強さ「さいきょう」だと復帰必殺で粘り強く戻り、崖際ガードやスマッシュで仕留めに来ます。</p>
+      <p class="small">CPU戦ではこの10体の中からランダムで登場します（v18で「サイバーサムライ」「まほうプリンセス」が新加入）。「対戦人数」を増やすと最大3体まで同時参戦するバトルロイヤルになります。ステータスの配分しだいで戦い方が大きく変わります。CPUは強さ「さいきょう」だと復帰必殺で粘り強く戻り、崖際ガードやスマッシュで仕留めに来ます。</p>
       <div class="roster" id="roster" style="margin-top:10px"></div>
     </div>
 
@@ -396,6 +415,92 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <p class="small">対戦が終わると、戦った相手のキャラがここに自動で保存されます（最大12体・同じキャラは1体だけ、このページを開いている間）。「使う」を押すとそのキャラがあなたのファイターになり、そのまま対戦できます。「編集する」でキャラ作成画面に読み込んでアレンジもできます。オンラインで戦った相手のキャラも、見た目・ステータス・デコ・必殺技ごと保存されます。</p>
       <div class="roster" id="collectedList" style="margin-top:10px"></div>
       <p class="small" id="collectedMsg" style="margin-top:8px"></p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>📊 このセッションの戦績 ✨新</h2>
+      <p class="small">このページを開いてから戦った試合の記録です（ページを閉じるとリセットされます）。対戦・トーナメント・ボス討伐の結果が自動でたまっていきます。</p>
+      <div class="sessGrid">
+        <div>総試合数<b id="sessMatches">0</b></div>
+        <div>勝利<b id="sessWins">0</b></div>
+        <div>敗北<b id="sessLosses">0</b></div>
+        <div>勝率<b id="sessRate">—</b></div>
+        <div>現在の連勝<b id="sessStreak">0</b></div>
+        <div>ボス討伐成功<b id="sessRaid">0</b></div>
+      </div>
+      <p class="small" id="sessMsg" style="margin-top:8px">まだ試合をしていません。まずは「CPUと対戦」からどうぞ。</p>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="historyCard">
+      <h2>📜 バージョンアップ履歴</h2>
+      <p class="small">「大闘争ファイターファイト」のこれまでの歩みです。新しい順に並んでいます。各バージョンを開くと、そのときの主な更新内容が見られます。</p>
+      <div class="hist">
+        <details class="now" open>
+          <summary><span class="hv">v18</span> 改良＋バージョン履歴追加 <span class="hd">2026年12月8日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>トーナメント戦のCPUの強さの上がり方を緩やかに</b>しました。準々決勝は「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）になり、初戦からいきなり強敵と当たらなくなりました</li>
+            <li><b>新ステージ「🌙 月面ベース」</b>を追加。重力が約55%になり、高くふわりと跳べる低重力バトルが楽しめます</li>
+            <li><b>新アイテム「💖 ハート」</b>を追加（取ると％が35回復）。ステージの「🎲 ランダム」抽選ボタンも追加しました</li>
+            <li><b>CPUファイターが2体新加入</b>（サイバーサムライ／まほうプリンセス、全10体に）</li>
+            <li><b>「このセッションの戦績」</b>を追加。総試合数・勝敗・勝率・連勝・ボス討伐成功が自動で記録されます</li>
+            <li><b>効果音のON／OFF設定</b>を追加（バトル設定から消音できます）</li>
+            <li>対戦中に<b>別のタブへ切り替えると自動で一時停止</b>するようになりました（オンライン戦の事故防止）</li>
+            <li>この<b>バージョンアップ履歴</b>を追加しました</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary><span class="hv">v17</span> 本物のAI対応 <span class="hd">2026年12月8日</span></summary>
+          <div class="hbody"><ul>
+            <li>リザルトに<b>「🤖 本物のAI分析」</b>を追加。試合記録を外部の生成AIへ送り、自由な文章で分析してもらえるようになりました</li>
+            <li>対戦画面に<b>「本物のAIコーチ」</b>カードを追加し、対戦のコツを直接質問できるようにしました（無料AIが既定／自分のAPIキーにも切替可）</li>
+            <li>従来の分析は<b>「かんたん分析」</b>と明記して区別し、両方使えるように残しました</li>
+            <li>タイトル下に<b>「現在の版」表示と「最新版に更新」ボタン</b>を追加し、開いている版が最新かどうか一目で分かるようにしました</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary><span class="hv">v16</span> 詳しいリザルトとファイターランク <span class="hd">2026年12月8日</span></summary>
+          <div class="hbody"><ul>
+            <li>リザルトで<b>「だれがだれに何％ダメージを与えたか」「だれがだれを撃墜したか」</b>を全員分確認できる詳しいリザルトを追加</li>
+            <li><b>ファイターランク</b>（ブロンズ〜マスターの6段階）と、勝敗でRPが増減する<b>ランクマッチ／昇格戦</b>を追加</li>
+            <li>ルールベースで戦いを振り返る<b>AIコーチ分析</b>（後の「かんたん分析」）をリザルトに追加</li>
+            <li>素のHTMLファイルとして書き出して遊べる形にも対応しました</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary><span class="hv">v15</span> ボス討伐オンラインとトーナメント戦</summary>
+          <div class="hbody"><ul>
+            <li><b>ボス討伐オンライン</b>（ランダム協力／ルームコードで協力）を追加。2人で同じボスに挑めるようになりました</li>
+            <li><b>4人／8人トーナメント戦</b>（勝ち抜き・トーナメント表つき）を追加</li>
+            <li>ボスは全7体に。<b>全ボスが形態変化</b>し、ダウン時は受けるダメージが1.6倍になりました</li>
+            <li>ボス専用の強さ<b>「よわい／ふつう／つよい／さいきょう（鬼）」</b>を追加（ふつう以上は怯まない、ダウン時間は強さで段階調整）</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary><span class="hv">v14</span> ボス戦強化とガード調整</summary>
+          <div class="hbody"><ul>
+            <li>新ボス<b>「終焉竜ヴォイド」「魔王アスモデウス」</b>を追加し、ボスは計7体になりました</li>
+            <li>敵が<b>ガードと攻撃を瞬時に切り替えて反撃してくる問題</b>を調整。ガードを解いた直後には攻撃できない隙ができるようになりました（プレイヤー側も同じルールです）</li>
+            <li>オンライン対戦の不具合を修理しました</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary><span class="hv">v13</span> 大改良版（キャラ作成・デコ・スマホ操作）</summary>
+          <div class="hbody"><ul>
+            <li><b>キャラ作成</b>（形・色・顔・アクセサリー・武器・必殺技・ステータス配分）を本格化</li>
+            <li><b>デコレーション工房</b>（図形や画像を自由配置）とエフェクト設定を追加</li>
+            <li><b>スマホ操作</b>（スティック＋大きな丸ボタン）に対応し、新ステージ<b>「夕焼けダッシュ」系統の強制スクロール</b>などを追加</li>
+            <li>ダッシュ、復帰必殺、横／上／下スマッシュなどの新アクションを追加</li>
+          </ul></div>
+        </details>
+        <details>
+          <summary><span class="hv">v1</span> 初版リリース</summary>
+          <div class="hbody"><ul>
+            <li>吹っ飛ばして落としたら勝ちの<b>スマッシュ系アクション</b>として公開</li>
+            <li>自分だけのファイターを作って、<b>ランダムマッチでオンライン対戦</b>（PeerJSのP2P通信・ログイン不要）ができる初版でした</li>
+          </ul></div>
+        </details>
+      </div>
+      <p class="small" style="margin-top:10px">※ v2〜v12は細かな調整・バランス修正・不具合修正を重ねた期間のため、主な節目だけを掲載しています。</p>
     </div>
   </section>
 
@@ -582,7 +687,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け）、右の丸ボタン＝攻撃・必殺・スマッシュ・ガード・ダッシュ（スティックを倒しながらスマッシュボタンで方向スマッシュ）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v17（本物のAI対応）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v18（改良＋履歴追加）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Matching modal -->
@@ -687,7 +792,9 @@ var CPU_CHARS = [
   {name:"ドクロ船長", shape:"ghost", color:"#dfe4ea", accent:"#2f3542", face:"surprise", accessory:"eyepatch", size:1, pattern:"none", weapon:"sword", special:"homing", aura:"none", stats:{atk:9,def:6,spd:8,jmp:7,wgt:5}},
   {name:"ひかりフェアリー", shape:"heart", color:"#ff9ff3", accent:"#feca57", face:"star", accessory:"ribbon", size:0.8, pattern:"stars", weapon:"wand", special:"triple", aura:"star", stats:{atk:8,def:5,spd:9,jmp:10,wgt:3}},
   {name:"ボルケーノ", shape:"slime", color:"#e84118", accent:"#fbc531", face:"ikari", accessory:"horn", size:1.25, pattern:"flame", weapon:"hammer", special:"bomb", aura:"fire", stats:{atk:11,def:8,spd:4,jmp:5,wgt:7}},
-  {name:"ムーンナイト", shape:"penta", color:"#57606f", accent:"#a29bfe", face:"cool", accessory:"scarf", size:1.02, pattern:"check", weapon:"sword", special:"blast", aura:"spark", stats:{atk:9,def:9,spd:6,jmp:6,wgt:5}}
+  {name:"ムーンナイト", shape:"penta", color:"#57606f", accent:"#a29bfe", face:"cool", accessory:"scarf", size:1.02, pattern:"check", weapon:"sword", special:"blast", aura:"spark", stats:{atk:9,def:9,spd:6,jmp:6,wgt:5}},
+  {name:"サイバーサムライ", shape:"diamond", color:"#34495e", accent:"#00e5ff", face:"ikari", accessory:"antenna", size:1, pattern:"stripes", weapon:"sword", special:"wave", aura:"spark", stats:{atk:10,def:7,spd:9,jmp:6,wgt:3}},
+  {name:"まほうプリンセス", shape:"heart", color:"#c56cf0", accent:"#ffd6ff", face:"wink", accessory:"crown", size:0.92, pattern:"dots", weapon:"wand", special:"homing", aura:"star", stats:{atk:9,def:5,spd:8,jmp:9,wgt:4}}
 ];
 function statSum(s){ return s.atk+s.def+s.spd+s.jmp+s.wgt; }
 function cloneChar(c){ return JSON.parse(JSON.stringify(c)); }
@@ -797,7 +904,11 @@ function syncCreatorControls(){
   var fxp=$("fxImgPreview"); if(fxp){ if(myChar.fxImg){ fxp.src=myChar.fxImg; fxp.style.display="block"; } else { fxp.style.display="none"; fxp.removeAttribute("src"); } }
 }
 document.querySelectorAll("#patternRow button").forEach(function(b){ b.addEventListener("click",function(){ myChar.pattern=b.getAttribute("data-pattern"); syncCreatorControls(); drawPreviews(); }); });
-document.querySelectorAll("#stageRow button").forEach(function(b){ b.addEventListener("click",function(){ STAGE_ID=b.getAttribute("data-stage"); syncCreatorControls(); }); });
+document.querySelectorAll("#stageRow button").forEach(function(b){ b.addEventListener("click",function(){
+  var v=b.getAttribute("data-stage");
+  if(v==="random"){ var pool=["sky","isle","volcano","scroll","moon"]; v=pool[Math.floor(Math.random()*pool.length)]; }
+  STAGE_ID=v; syncCreatorControls();
+}); });
 $("colorPick").addEventListener("input",function(){ myChar.color=this.value; refreshCreator(); });
 $("accentPick").addEventListener("input",function(){ myChar.accent=this.value; refreshCreator(); });
 $("weaponSel").addEventListener("change",function(){ myChar.weapon=this.value; drawPreviews(); });
@@ -812,6 +923,13 @@ $("itemSel").addEventListener("change",function(){ ITEMS_ON=this.value==="on"; }
 $("bossSel").addEventListener("change",function(){ BOSS_ID=this.value; });
 $("bossLvSel").addEventListener("change",function(){ BOSS_LEVEL=this.value; });
 $("tourneySel").addEventListener("change",function(){ TOURNEY_SIZE=parseInt(this.value,10)||8; });
+$("sfxSel").addEventListener("change",function(){ SFX_ON=this.value!=="off"; });
+$("btnGoHistory").addEventListener("click",function(){ var h=$("historyCard"); if(h) h.scrollIntoView({behavior:"smooth",block:"start"}); });
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden && game && !game.over && !gamePaused){
+    gamePaused=true; var pl=$("pauseLabel"); if(pl) pl.textContent="自動で一時停止中 — Pで再開";
+  }
+});
 $("aiProvider").addEventListener("change",function(){ $("aiKeyBox").classList.toggle("hidden", this.value!=="custom"); });
 $("btnAiAsk").addEventListener("click",function(){ runAiAsk(); });
 $("btnForceReload").addEventListener("click",function(){
@@ -1169,7 +1287,9 @@ buildStats(); buildSwatches("colorRow","color"); buildSwatches("accentRow","acce
 
 /* ================= Audio (tiny synth) ================= */
 var AC=null;
+var SFX_ON=true;
 function beep(freq,dur,type,vol){
+  if(!SFX_ON) return;
   try{
     if(!AC) AC=new (window.AudioContext||window.webkitAudioContext)();
     if(AC.state==="suspended") AC.resume();
@@ -1454,7 +1574,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v17";
+var APP_VERSION="v18";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -1786,8 +1906,32 @@ function dragonDie(){
   floatTexts.push({x:GW/2, y:200, txt:(dragon&&dragon.char? dragon.char.name : "ボス")+"討伐！", life:80, color:"#ffd21f"});
   finishDragon(true);
 }
+/* ================= Session record (v18, this page session only) ================= */
+var sessionRec={matches:0,wins:0,losses:0,streak:0,bestStreak:0,raidWin:0};
+function renderSession(){
+  var m=$("sessMatches"); if(!m) return;
+  m.textContent=sessionRec.matches;
+  $("sessWins").textContent=sessionRec.wins;
+  $("sessLosses").textContent=sessionRec.losses;
+  $("sessRate").textContent=sessionRec.matches? Math.round(sessionRec.wins/sessionRec.matches*100)+"%":"—";
+  $("sessStreak").textContent=sessionRec.streak+(sessionRec.bestStreak>1? "（最高 "+sessionRec.bestStreak+"）":"");
+  $("sessRaid").textContent=sessionRec.raidWin;
+  var msg=$("sessMsg");
+  if(msg) msg.textContent= sessionRec.matches===0? "まだ試合をしていません。まずは「CPUと対戦」からどうぞ。" :
+    (sessionRec.streak>=3? "🔥 "+sessionRec.streak+"連勝中！絶好調です。" :
+    sessionRec.wins>sessionRec.losses? "いい調子です。この勢いで連勝を伸ばそう。" :
+    sessionRec.wins===sessionRec.losses? "互角の戦いが続いています。あと一歩で勝ち越しです。" :
+    "あと少しです。リザルトのAI分析で対策を確認してみよう。");
+}
+function recordSession(win,isRaid){
+  sessionRec.matches++;
+  if(win){ sessionRec.wins++; sessionRec.streak++; if(sessionRec.streak>sessionRec.bestStreak) sessionRec.bestStreak=sessionRec.streak; if(isRaid) sessionRec.raidWin++; }
+  else { sessionRec.losses++; sessionRec.streak=0; }
+  renderSession();
+}
 function finishDragon(win){
   if(!game||game.over) return; game.over=true;
+  recordSession(win,true);
   var remain=dragon? Math.max(0, Math.round(dragon.hp/dragon.maxHp*100)) : 0;
   var bname=dragon? dragon.char.name : "ボス";
   $("resultTitle").textContent= win? (dragon? dragon.emoji : "👹")+" 討伐成功！" : "💥 全滅…"+bname+"に敗北";
@@ -2820,7 +2964,7 @@ function stepFighter(f, inp, foes, dt){
     }
   } else if(f.onGround){ f.vx*=0.8; }
   // physics
-  var grav = inp.down && !f.onGround ? 1.15 : 0.6;
+  var grav = (inp.down && !f.onGround ? 1.15 : 0.6) * ((STAGE_ID==="moon" && MODE!=="dragon") ? 0.55 : 1);
   /* Gravity MUST scale with dt, just like the position update below
      (f.y += f.vy*dt). It previously added a flat amount per rendered frame,
      so when the game ran slowly each frame moved the fighter dt-times
@@ -2986,10 +3130,11 @@ function frame(now){
     if(STAGE_ID==="volcano"){ F.forEach(function(f){ if(f.y>505 && f.respawn<=0 && !f.dead){ f.vy=-13; f.pct+=4; spawnParticles(f.x,520,"#ff5a1a",14); floatTexts.push({x:f.x,y:480,txt:"溶岩！",life:35,color:"#ff9a3d"}); beep(160,0.12,"sawtooth",0.06);} }); }
     // items
     if(ITEMS_ON && MODE!=="guest" && !(MODE==="dragon"&&game.raidRole==="guest")){
-      itemTimer-=dt; if(itemTimer<=0){ itemTimer=650+Math.random()*350; var kinds=[["apple","🍎"],["bomb","💣"],["star","⭐"],["shoes","👟"]]; var kk=kinds[Math.floor(Math.random()*kinds.length)]; items.push({x:(isScroll()? camX+200:220)+Math.random()*520,y:120,kind:kk[0],emoji:kk[1],vy:0,life:900}); }
+      itemTimer-=dt; if(itemTimer<=0){ itemTimer=650+Math.random()*350; var kinds=[["apple","🍎"],["bomb","💣"],["star","⭐"],["shoes","👟"],["heart","💖"]]; var kk=kinds[Math.floor(Math.random()*kinds.length)]; items.push({x:(isScroll()? camX+200:220)+Math.random()*520,y:120,kind:kk[0],emoji:kk[1],vy:0,life:900}); }
       for(var ii=items.length-1;ii>=0;ii--){ var it=items[ii]; it.y+=1.2*dt; if(it.y>410) it.y=410; it.life-=dt; var picked=null;
         F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-it.x)<f.r+18&&Math.abs(f.y-it.y)<f.r+18) picked=f; });
-        if(picked){ if(it.kind==="apple"){ picked.pct=Math.max(0,picked.pct-22); floatTexts.push({x:picked.x,y:picked.y-55,txt:"回復 -22%",life:50,color:"#2ed573"}); }
+        if(picked){ if(it.kind==="heart"){ picked.pct=Math.max(0,picked.pct-35); floatTexts.push({x:picked.x,y:picked.y-55,txt:"大回復 -35%",life:55,color:"#ff6b9d"}); }
+          else if(it.kind==="apple"){ picked.pct=Math.max(0,picked.pct-22); floatTexts.push({x:picked.x,y:picked.y-55,txt:"回復 -22%",life:50,color:"#2ed573"}); }
           else if(it.kind==="bomb"){ spawnParticles(it.x,it.y,"#ff7a1a",22); screenShake=12; F.forEach(function(f){ if(f!==picked&&!f.dead&&f.respawn<=0&&Math.abs(f.x-it.x)<130&&Math.abs(f.y-it.y)<130) applyHit(picked, f, 6, 8, f.x>=it.x?1:-1); }); }
           else if(it.kind==="star"){ picked.powerUntil=Date.now()+7000; floatTexts.push({x:picked.x,y:picked.y-55,txt:"パワーUP!",life:50,color:"#ffd21f"}); }
           else if(it.kind==="shoes"){ picked.dashCd=0; picked.vx=picked.facing*10; floatTexts.push({x:picked.x,y:picked.y-55,txt:"スピード!",life:40,color:"#7ee8fa"}); }
@@ -3090,6 +3235,7 @@ function finishMatch(forcedWinner){
   beep(iWon?880:220,0.3,"square",0.07);
 }
 function showResult(iWon, winner, ranking){
+  recordSession(!!iWon,false);
   $("btnRematch").textContent="🔁 もう一度たたかう";
   var n=game.fighters.length;
   var myRank=ranking.indexOf(game.p1)+1;
@@ -3148,11 +3294,13 @@ function drawGame(now){
   if(SID==="volcano"){ grd.addColorStop(0,"#2b0f14"); grd.addColorStop(0.7,"#571f16"); grd.addColorStop(1,"#7a2d12"); }
   else if(SID==="isle"){ grd.addColorStop(0,"#0e2a3a"); grd.addColorStop(0.7,"#174a5e"); grd.addColorStop(1,"#1f6a72"); }
   else if(SID==="scroll"){ grd.addColorStop(0,"#241430"); grd.addColorStop(0.55,"#5c2447"); grd.addColorStop(1,"#a34a3a"); }
+  else if(SID==="moon"){ grd.addColorStop(0,"#05070f"); grd.addColorStop(0.6,"#10182e"); grd.addColorStop(1,"#232c47"); }
   else { grd.addColorStop(0,"#101b30"); grd.addColorStop(0.7,"#1a2a47"); grd.addColorStop(1,"#24365a"); }
   ctx.fillStyle=grd; ctx.fillRect(0,0,GW,GH);
   ctx.fillStyle="rgba(255,255,255,.5)";
   for(var i=0;i<40;i++){ var sx=((i*173-Math.floor(camX*0.35))%GW+GW)%GW, sy=(i*97)%220; ctx.fillRect(sx,sy,2,2); }
-  if(SID==="scroll"){ ctx.fillStyle="#ff9d5c"; ctx.beginPath(); ctx.arc(830,96,30,0,Math.PI*2); ctx.fill(); ctx.fillStyle="#ffc98a"; ctx.beginPath(); ctx.arc(830,96,24,0,Math.PI*2); ctx.fill(); }
+  if(SID==="moon"){ ctx.fillStyle="#2e6fd8"; ctx.beginPath(); ctx.arc(830,84,30,0,Math.PI*2); ctx.fill(); ctx.fillStyle="#3fae6a"; ctx.beginPath(); ctx.arc(818,74,9,0,Math.PI*2); ctx.arc(842,94,7,0,Math.PI*2); ctx.fill(); ctx.fillStyle="rgba(255,255,255,.75)"; ctx.beginPath(); ctx.arc(822,98,6,0,Math.PI*2); ctx.arc(846,70,5,0,Math.PI*2); ctx.fill(); }
+  else if(SID==="scroll"){ ctx.fillStyle="#ff9d5c"; ctx.beginPath(); ctx.arc(830,96,30,0,Math.PI*2); ctx.fill(); ctx.fillStyle="#ffc98a"; ctx.beginPath(); ctx.arc(830,96,24,0,Math.PI*2); ctx.fill(); }
   else { ctx.fillStyle="#31456b"; ctx.beginPath(); ctx.arc(830,84,34,0,Math.PI*2); ctx.fill(); ctx.fillStyle="#e8eefc"; ctx.beginPath(); ctx.arc(830,84,28,0,Math.PI*2); ctx.fill(); }
   ctx.save(); ctx.translate(-camX,0);
   // platforms
@@ -3796,9 +3944,10 @@ renderRank();
 
 /* ================= Tournament mode (single elimination) =================
    The player's matches are played for real (MODE="tourney", CPU brain like
-   cpu mode); CPU-vs-CPU matches are simulated instantly. Later rounds use
-   stronger CPU levels. Bracket state lives in TOURNEY and is rendered into
-   the menu's tournament card. */
+   cpu mode); CPU-vs-CPU matches are simulated instantly. The CPU strength
+   ramps gently: quarterfinal = the menu's CPU setting as-is, semifinal =
+   one step up, final = two steps up (capped at expert). Bracket state
+   lives in TOURNEY and is rendered into the menu's tournament card. */
 var TOURNEY=null;
 function tourneyRoundName(ri, total){ var remain=total-ri; return remain<=1? "決勝" : remain===2? "準決勝" : remain===3? "準々決勝" : "第"+(ri+1)+"ラウンド"; }
 function shuffleArr(a){ for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var tmp=a[i]; a[i]=a[j]; a[j]=tmp; } return a; }
@@ -3829,8 +3978,14 @@ function startTourneyMatch(){
   TOURNEY.pendingNext=false;
   var opp=m.a.isPlayer? m.b : m.a;
   var remain=TOURNEY.totalRounds-TOURNEY.round;
-  CPU_LEVEL= remain<=1? "expert" : remain===2? "hard" : "normal";
-  var lvName={normal:"ふつう",hard:"つよい",expert:"さいきょう"}[CPU_LEVEL];
+  /* Gentle ramp (v18): the quarterfinal uses the CPU strength chosen in the
+     menu exactly as-is, the semifinal is one step above it, and only the
+     final is two steps above (capped at expert). */
+  var LV_ORDER=["easy","normal","hard","expert"];
+  var baseLv=LV_ORDER.indexOf(TOURNEY.savedCpuLevel); if(baseLv<0) baseLv=1;
+  var stepUp= remain<=1? 2 : remain===2? 1 : 0;
+  CPU_LEVEL=LV_ORDER[Math.min(baseLv+stepUp, LV_ORDER.length-1)];
+  var lvName={easy:"やさしい",normal:"ふつう",hard:"つよい",expert:"さいきょう"}[CPU_LEVEL];
   var label="🏆 トーナメント "+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+" — vs "+opp.char.name+"（CPU："+lvName+"）";
   setNetStatus(label,"g");
   startGame([opp.char], "tourney", label);
@@ -3845,6 +4000,7 @@ function simulateCpuMatch(m){
 function handleTourneyFinish(forcedWinner){
   var winner=forcedWinner||computeRanking()[0];
   var playerWon= winner===game.p1;
+  recordSession(playerWon,false);
   var m=tourneyPlayerMatch();
   if(m){ m.winner= playerWon? (m.a.isPlayer? m.a : m.b) : (m.a.isPlayer? m.b : m.a); m.played=true; }
   TOURNEY.rounds[TOURNEY.round].forEach(function(mm){ if(!mm.played) simulateCpuMatch(mm); });
@@ -3859,7 +4015,7 @@ function handleTourneyFinish(forcedWinner){
     var npm=tourneyPlayerMatch();
     var oppName= npm? (npm.a.isPlayer? npm.b.char.name : npm.a.char.name) : "?";
     $("resultTitle").textContent="🏆 "+tourneyRoundName(TOURNEY.round-1, TOURNEY.totalRounds)+" 突破！";
-    $("resultMsg").innerHTML="やった！ <b>"+escapeHtml(myChar.name)+"</b> が勝ち上がりました。<br>次は "+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+"、相手は <b>"+escapeHtml(oppName)+"</b> です。勝つごとにCPUも強くなります。";
+    $("resultMsg").innerHTML="やった！ <b>"+escapeHtml(myChar.name)+"</b> が勝ち上がりました。<br>次は "+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+"、相手は <b>"+escapeHtml(oppName)+"</b> です。相手のCPUは少しだけ強くなります。";
     rb.textContent="▶ 次の試合へ（"+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+"）";
   } else if(playerWon&&isFinal){
     TOURNEY.done=true; TOURNEY.champion=true; TOURNEY.pendingNext=false;
@@ -3900,7 +4056,7 @@ function renderBracket(){
   }
   box.innerHTML=html;
   var info=$("tourneyInfo");
-  if(info) info.textContent= TOURNEY.done? (TOURNEY.champion? "優勝おめでとうございます！「もう一度トーナメント」や他のモードでも遊べます。" : "トーナメントは終了しました（"+(TOURNEY.playerPlace||"")+"）。") : "進行中："+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+" — あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。勝ち進むほどCPUが強くなります。";
+  if(info) info.textContent= TOURNEY.done? (TOURNEY.champion? "優勝おめでとうございます！「もう一度トーナメント」や他のモードでも遊べます。" : "トーナメントは終了しました（"+(TOURNEY.playerPlace||"")+"）。") : "進行中："+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+" — あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。CPUの強さは準々決勝が設定どおり、準決勝・決勝で少しずつ上がります。";
   var nb=$("btnTourneyNext");
   if(nb){ nb.disabled=!TOURNEY.pendingNext; nb.textContent=TOURNEY.pendingNext? "▶ 次の試合へ（"+tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+"）" : "▶ 次の試合へ"; }
 }
