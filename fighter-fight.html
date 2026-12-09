@@ -316,6 +316,17 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 #hordeBar .dname{font-weight:900;font-size:13px;color:#7dffb0;display:flex;justify-content:space-between;gap:10px}
 #hordeBar .dtrack{height:12px;background:#0a2016;border-radius:99px;overflow:hidden;border:1px solid rgba(120,255,190,.45);margin-top:4px}
 #hordeBar .dfill{height:100%;background:linear-gradient(90deg,#2ed573,#7ee8fa,#ffd21f);transition:width .25s ease}
+/* ===== v29.1: keep the boss / horde bars clear of the touch buttons =====
+   On touch devices the button cluster owns the right ~246px of the
+   arena and rises 226px from the bottom; on a height-fitted (narrow)
+   arena the centered 86%-wide HP bar slid underneath the jump / guard
+   buttons and hid the boss's HP numbers. On wide-enough touch screens
+   the bars now anchor to the left and stop before the button zone, so
+   the two never overlap at any height. */
+@media(pointer:coarse) and (min-width:640px){
+  #dragonBar{left:10px;transform:none;width:min(620px,calc(100% - 262px))}
+  #hordeBar{left:10px;transform:none;width:min(520px,calc(100% - 262px))}
+}
 /* ===== 8-player HUD compaction (v26) ===== */
 .hud.many .fighterHud{padding:5px 6px 6px;border-width:1.5px}
 .hud.many .fighterHud .pct{font-size:19px}
@@ -463,8 +474,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29（仲間ウチ修正＆ボス降臨・形態変化アニメ／攻略説明）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29.1（ボス演出ON/OFF＆演出中はゲーム停止／ボスHPバーの重なり修正）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29.1 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -478,7 +489,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <div class="card">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <p class="small" style="margin-top:6px">🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p>
+        <p class="small" style="margin-top:6px">🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
@@ -522,6 +533,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="bossLvSel" style="margin-top:0">ボスの強さ（ボス討伐専用）</label><select id="bossLvSel"><option value="weak">よわい（練習用：HP・攻撃ひかえめ／ダウンあり）</option><option value="normal" selected>ふつう（標準／怯まない・ダウン短め）</option><option value="hard">つよい（HP・攻撃・頻度アップ／ダウンさらに短め）</option><option value="oni">さいきょう（鬼）（HP大幅増・超高速／ダウンしない）</option></select></div>
           <div><label class="fl" for="tourneySel" style="margin-top:0">トーナメントの人数</label><select id="tourneySel"><option value="4">4人トーナメント（準決勝→決勝）</option><option value="8" selected>8人トーナメント（準々決勝→準決勝→決勝）</option></select></div>
           <div><label class="fl" for="sfxSel" style="margin-top:0">効果音 ✨新</label><select id="sfxSel"><option value="on" selected>あり</option><option value="off">なし（消音）</option></select></div>
+          <div><label class="fl" for="bossCineSel" style="margin-top:0">ボス演出（降臨・形態変化）✨新（v29.1）</label><select id="bossCineSel"><option value="on" selected>あり（演出中はゲームが止まります）</option><option value="off">なし（演出なしでそのまま戦う）</option></select></div>
           <div><label class="fl" for="finalItemSel" style="margin-top:0">切り札アイテム ✨新（v22）</label><select id="finalItemSel"><option value="on" selected>あり（決戦ボール🔮が登場）</option><option value="off">なし</option></select></div>
           <div><label class="fl" for="randEventSel" style="margin-top:0">ランダムイベント ✨新（v22）</label><select id="randEventSel"><option value="off">なし</option><option value="low">少なめ</option><option value="normal" selected>ふつう</option><option value="high">多め（大荒れバトル）</option></select></div>
           <div><label class="fl" for="tagPartnerSel" style="margin-top:0">タッグのパートナー（タッグ戦専用）✨新</label><select id="tagPartnerSel"><option value="random" selected>🎲 ランダム（おまかせ）</option></select></div>
@@ -930,7 +942,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v29（仲間ウチ修正＆ボス降臨・形態変化アニメ／攻略説明）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v29.1（ボス演出ON/OFF＆演出中はゲーム停止／ボスHPバーの重なり修正）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -944,13 +956,21 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29.1）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v29</p>
+    <p class="histEra">大型アップデート期 ― v13〜v29.1</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v29</span> 仲間ウチ修正＆ボス演出（降臨・形態変化アニメ／攻略説明）・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v29.1</span> ボス演出ON/OFF＆演出中はゲーム停止／ボスHPバーの重なり修正・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>降臨・形態変化アニメーションの表示中は、ゲーム全体が止まるようになりました</b>。演出のあいだはファイター・ボス・弾・範囲攻撃・制限時間のすべてが凍結し、演出が終わってから戦闘が再開します。演出の裏で攻撃を受けたり、タイマーが進んだりすることはもうありません（オンライン協力レイドではホスト側が止まるため、ゲスト側も同じように止まって見えます）</li>
+            <li><b>ボス演出をON／OFFできる設定を追加しました</b>。バトル設定の「ボス演出（降臨・形態変化）」で「なし」を選ぶと、降臨・形態変化の演出そのものが出なくなり、止まらずにそのまま戦えます</li>
+            <li><b>ボス戦でボスHPバーとスマホのタッチボタンが重なる問題を修正しました</b>。タッチ操作の端末では、ボスHPバー（雑魚討伐の進行バーも同様）が左側に寄り、右側のボタン群（ジャンプ・ガードなど）の下に入らなくなりました。HPの数字がボタンに隠れることはもうありません</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v29</span> 仲間ウチ修正＆ボス演出（降臨・形態変化アニメ／攻略説明）・アップデート <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>ボス討伐で仲間同士がダメージを与え合う不具合（仲間ウチ）を修正しました</b>。原因はアイテムの爆弾で、拾った人の爆発がボスではなく仲間を吹っ飛ばしていました（リザルトに「ボルケーノ→メタルゴーレム 4.6%」のように記録されていたもの）。今後は爆弾アイテムは<b>ボスを爆破</b>します。あわせて、協力モード（ボス討伐・雑魚討伐・火山アスレチック）とタッグ戦では<b>味方への攻撃がどの経路でも当たらないよう中央で遮断</b>し、仲間の追尾弾もボスを追うようになりました。リザルトの「だれが→だれに」や撃墜ログに味方へのダメージ・撃墜が記録されることもなくなります</li>
             <li><b>ボスの「降臨アニメーション」を追加しました</b>。ボス討伐の紹介演出でボスの番になると、暗転と帯の演出とともに大きな「降臨」の文字、ボス名と決め台詞が表示され、試合開始時には衝撃リングとパーティクルでボスが降りてきます</li>
@@ -1628,6 +1648,7 @@ function dragonNameForCustom(){ var d=BOSS_DEFS.custom; return d? d.char.name : 
 $("bossLvSel").addEventListener("change",function(){ BOSS_LEVEL=this.value; renderBossGuide(); });
 $("tourneySel").addEventListener("change",function(){ TOURNEY_SIZE=parseInt(this.value,10)||8; });
 $("sfxSel").addEventListener("change",function(){ SFX_ON=this.value!=="off"; });
+$("bossCineSel").addEventListener("change",function(){ BOSS_CINE_ON=this.value!=="off"; });
 $("finalItemSel").addEventListener("change",function(){ FINAL_ITEM_ON=this.value!=="off"; });
 $("randEventSel").addEventListener("change",function(){ RAND_EVENT=this.value; });
 /* ================= v24: teammate designation =================
@@ -2091,6 +2112,7 @@ buildStats(); buildSwatches("colorRow","color"); buildSwatches("accentRow","acce
 /* ================= Audio (tiny synth) ================= */
 var AC=null;
 var SFX_ON=true;
+var BOSS_CINE_ON=true; /* v29.1: boss descent / phase-change cinematics (バトル設定で切替) */
 function beep(freq,dur,type,vol){
   if(!SFX_ON) return;
   try{
@@ -2137,7 +2159,7 @@ function setStagePlatforms(){
   else { PLATFORMS=[{x:180,y:430,w:600,h:22,main:true},{x:230,y:300,w:150,h:14},{x:580,y:300,w:150,h:14},{x:405,y:185,w:150,h:14}]; }
 }
 setStagePlatforms();
-var items=[], itemTimer=0, screenShake=0, hitstop=0, gamePaused=false, stageTime=0;
+var items=[], itemTimer=0, screenShake=0, hitstop=0, gamePaused=false, stageTime=0, cineFreezeT=0;
 var game=null, rafId=null, lastFrame=0, dragon=null;
 var FRAME_DT=1; // dt of the current frame (1 = one 60fps tick); shared with the CPU brain
 var keys={left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smash:false,tag:false};
@@ -2861,7 +2883,8 @@ function startGame(oppChars, mode, label){
      opponents, so nothing is saved into the opponent collection. */
   lastBattleOpponents = (mode==="horde"||mode==="athletic")? [] : (mode==="dragon" && dragon)? [bossCaptureChar(dragon)] : (mode==="tag"? oppChars.slice(1) : oppChars).map(function(c){ return cloneChar(c); });
   setStagePlatforms();
-  projectiles=[]; particles=[]; floatTexts=[]; items=[]; itemTimer=500; bossFx=[]; screenShake=0; hitstop=0; gamePaused=false; stageTime=0;
+  projectiles=[]; particles=[]; floatTexts=[]; items=[]; itemTimer=500; bossFx=[]; screenShake=0; hitstop=0; gamePaused=false; stageTime=0; cineFreezeT=0;
+  var bc0=$("bossCine"); if(bc0) bc0.classList.remove("on","phase","p2","p3"); if(bossCineTimer){ clearTimeout(bossCineTimer); bossCineTimer=null; }
   meteors=[]; game.evNext=randEventInterval(); game.evWindT=0; game.evWindDir=1; game.evGravT=0;
   matchTime = MATCH_TIME===0 ? 9999 : MATCH_TIME; lastTickSec=-1;
   if(window.__syncViewport) window.__syncViewport(); try{ window.scrollTo(0,0); }catch(e){}
@@ -3077,6 +3100,7 @@ function renderBossGuide(){
 var bossCineTimer=null;
 function showBossCine(kind, phase){
   var ov=$("bossCine"); if(!ov||!dragon) return;
+  if(!BOSS_CINE_ON) return; /* v29.1: cinematics switched off in バトル設定 — no overlay, no freeze */
   var g=bossGuideData(dragon.bossId||BOSS_ID);
   var title=$("bossCineTitle"), nm=$("bossCineName"), sub=$("bossCineSub");
   ov.classList.remove("on","phase","p2","p3"); void ov.offsetWidth;
@@ -3094,6 +3118,12 @@ function showBossCine(kind, phase){
     beep(90,0.4,"sawtooth",0.1); setTimeout(function(){ beep(1400,0.18,"sawtooth",0.06); },130);
   }
   ov.classList.add("on");
+  /* v29.1: freeze the whole simulation for exactly as long as the
+     overlay stays up (120 units ≈ 2.0s for 降臨， 96 ≈ 1.6s for a
+     phase change), so nothing can move — or hurt anyone — behind the
+     title. frame() still draws every frame, so the boss's phase rings
+     and landing pulse keep animating over the frozen field. */
+  cineFreezeT = kind==="descend"? 120 : 96;
   if(bossCineTimer) clearTimeout(bossCineTimer);
   bossCineTimer=setTimeout(function(){ ov.classList.remove("on","phase","p2","p3"); }, kind==="descend"? 2000 : 1600);
 }
@@ -5478,6 +5508,12 @@ function frame(now){
   if(!game) return;
   var dt=Math.min(2,(now-lastFrame)/16.67); if(!(dt>0)) dt=0.01; lastFrame=now; FRAME_DT=dt;
   if(gamePaused){ drawGame(now); updateHud(); rafId=requestAnimationFrame(frame); return; }
+  /* v29.1: while a boss cinematic （降臨 / 形態変化） is on screen the
+     simulation is frozen solid — fighters, boss, projectiles, hazards,
+     the intro showcase / countdown and the match timer all wait until
+     the overlay ends. Set from showBossCine; skipped entirely when the
+     cinematic setting is off. */
+  if(cineFreezeT>0){ cineFreezeT-=dt; drawGame(now); updateHud(); rafId=requestAnimationFrame(frame); return; }
   if(game.intro){ stepIntro(dt, now); drawGame(now); updateHud(); rafId=requestAnimationFrame(frame); return; }
   if(hitstop>0){ hitstop-=dt; drawGame(now); rafId=requestAnimationFrame(frame); return; }
   if(!game.over){
