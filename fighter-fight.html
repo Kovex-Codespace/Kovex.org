@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v28-custom-boss-moves-fx 2026-12-09 -->
+<!-- build: v29-friendly-fire-fix-boss-cine-guide 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -359,6 +359,40 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 #introCount.pop{animation:countPop .5s ease}
 @media(prefers-reduced-motion:reduce){#introOverlay.pop #introFig,#introCount.pop{animation:none}}
 
+/* ===== v29: boss descent / phase-change cinematic overlay ===== */
+#bossCine{position:absolute;inset:0;z-index:6;display:none;overflow:hidden;pointer-events:none;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+#bossCine.on{display:flex}
+#bossCine .cineShade{position:absolute;inset:0;background:radial-gradient(800px 460px at 50% 42%,rgba(60,8,16,.55),rgba(3,4,9,.88));opacity:0}
+#bossCine.on .cineShade{animation:cineShadeIn 1.9s ease forwards}
+#bossCine.phase.on .cineShade{animation-duration:1.5s}
+@keyframes cineShadeIn{0%{opacity:0}14%{opacity:1}72%{opacity:1}100%{opacity:0}}
+#bossCine .cineBar{position:absolute;left:-6%;right:-6%;top:50%;height:104px;transform:translateY(-50%) skewX(-12deg) scaleX(0);background:linear-gradient(90deg,transparent,rgba(255,80,40,.85) 18%,rgba(160,20,60,.92) 50%,rgba(255,80,40,.85) 82%,transparent);box-shadow:0 0 44px rgba(255,70,40,.55)}
+#bossCine.on .cineBar{animation:cineBarIn 1.9s cubic-bezier(.2,.8,.25,1) forwards}
+#bossCine.phase.on .cineBar{animation-duration:1.5s}
+#bossCine.p3 .cineBar{background:linear-gradient(90deg,transparent,rgba(150,60,255,.85) 18%,rgba(200,20,80,.95) 50%,rgba(150,60,255,.85) 82%,transparent);box-shadow:0 0 52px rgba(190,60,255,.6)}
+@keyframes cineBarIn{0%{transform:translateY(-50%) skewX(-12deg) scaleX(0)}16%{transform:translateY(-50%) skewX(-12deg) scaleX(1)}78%{transform:translateY(-50%) skewX(-12deg) scaleX(1);opacity:1}100%{transform:translateY(-50%) skewX(-12deg) scaleX(1);opacity:0}}
+#bossCine .cineTitle{position:relative;font-family:"Orbitron","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900;font-size:clamp(46px,10vw,96px);letter-spacing:.14em;color:#fff;text-shadow:0 5px 0 rgba(0,0,0,.55),0 0 46px rgba(255,120,40,.9);opacity:0}
+#bossCine.on .cineTitle{animation:cineTitleIn 1.9s ease forwards}
+#bossCine.phase.on .cineTitle{animation-duration:1.5s}
+#bossCine.p3 .cineTitle{text-shadow:0 5px 0 rgba(0,0,0,.55),0 0 52px rgba(200,80,255,.95)}
+@keyframes cineTitleIn{0%{opacity:0;transform:scale(2.3)}14%{opacity:1;transform:scale(1)}24%{transform:scale(1.05)}32%{transform:scale(1)}76%{opacity:1}100%{opacity:0;transform:scale(.97)}}
+#bossCine .cineName{position:relative;margin-top:10px;font-weight:900;font-size:clamp(17px,3.4vw,27px);color:#ffd9a0;text-shadow:0 2px 8px rgba(0,0,0,.8);opacity:0}
+#bossCine .cineSub{position:relative;margin-top:5px;font-weight:800;font-size:clamp(12px,2.4vw,16px);color:#f2f5fa;text-shadow:0 2px 6px rgba(0,0,0,.85);opacity:0;max-width:86%}
+#bossCine.on .cineName{animation:cineFadeIn 1.9s ease .12s forwards}
+#bossCine.on .cineSub{animation:cineFadeIn 1.9s ease .22s forwards}
+#bossCine.phase.on .cineName,#bossCine.phase.on .cineSub{animation-duration:1.5s}
+@keyframes cineFadeIn{0%{opacity:0;transform:translateY(10px)}16%{opacity:1;transform:translateY(0)}76%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){#bossCine.on .cineShade,#bossCine.on .cineBar,#bossCine.on .cineTitle,#bossCine.on .cineName,#bossCine.on .cineSub{animation-duration:.01s}}
+
+/* ===== v29: boss strategy guide panel ===== */
+.bossGuide{margin-top:12px;background:var(--bg2);border:1px solid rgba(255,150,80,.45);border-radius:12px;padding:12px 14px;text-align:left}
+.bossGuide h3{margin:0 0 4px;font-size:15px;color:#ffb03a}
+.bossGuide .bgCatch{font-weight:900;color:var(--txt);font-size:13.5px;margin:2px 0 6px}
+.bossGuide .bgMeta{font-size:12px;color:var(--sub);font-weight:800;margin-bottom:8px}
+.bossGuide dl{margin:0;display:grid;gap:7px}
+.bossGuide dt{font-size:12px;font-weight:900;color:#ff9d7d;letter-spacing:.04em}
+.bossGuide dd{margin:2px 0 0;font-size:13px;line-height:1.75;color:var(--txt)}
+
 /* ===== Online error codes & keep-alive notes (v25.2) ===== */
 .netErr{margin-top:10px;background:rgba(46,12,16,.65);border:1px solid rgba(255,90,100,.6);border-radius:12px;padding:12px 14px;text-align:left}
 .netErrHead{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
@@ -429,8 +463,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v28（カスタムボスJSON・技＆エフェクト対応）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v28 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29（仲間ウチ修正＆ボス降臨・形態変化アニメ／攻略説明）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -444,7 +478,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <div class="card">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <p class="small" style="margin-top:6px">🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p>
+        <p class="small" style="margin-top:6px">🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
@@ -496,6 +530,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="raidMateSel3" style="margin-top:0">ボス討伐の仲間3（ボス討伐専用）✨新（v24）</label><select id="raidMateSel3"><option value="random" selected>🎲 ランダム（おまかせ）</option></select></div>
           <div><label class="fl" for="hordeLvSel" style="margin-top:0">雑魚討伐のレベル（ソロ専用）</label><select id="hordeLvSel"><option value="1" selected>Lv1 ― 8体（やさしい雑魚）</option><option value="2">Lv2 ― 12体</option><option value="3">Lv3 ― 16体</option><option value="4">Lv4 ― 20体（手強い）</option><option value="5">Lv5 ― 26体（最強の群れ）</option></select></div>
         </div>
+        <div class="bossGuide" id="bossGuide" aria-live="polite"></div>
         <div style="margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px">
           <label class="fl" for="bossJsonText" style="margin-top:0">📥 カスタムボス（JSONで作ったボスを読み込む）✨新（v28：技＆エフェクト対応）</label>
           <p class="small" style="margin:0 0 6px">JSONで作ったボスキャラを読み込むと、上の「ボス（協力レイドの相手）」に <b style="color:var(--txt)">カスタムボス</b> として追加され、いつもの「👹 ボス討伐」ボタンで戦えます。ボスの強さ・仲間の設定もそのまま使えます。オンライン協力レイドでは、ホストのカスタムボスがゲストにも自動で送られます。<b style="color:var(--txt)">v28では、JSONに moves（新しい技）と effects（エフェクトの色）を書けるようになりました</b>。技は base の技に「追加」で使われます。サンプルJSONに技とエフェクトの例が入っています。</p>
@@ -890,12 +925,12 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <button class="btn ghost" id="btnQuit" style="width:auto;padding:8px 14px;min-height:40px">✕ やめる</button>
       </span>
     </div>
-    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div id="hordeBar" class="hidden"><div class="dname"><span id="hordeName">👾 雑魚敵を蹴散らせ！</span><span id="hordeTxt"></span></div><div class="dtrack"><div class="dfill" id="hordeFill" style="width:0%"></div></div><div class="small" id="hordeSub" style="color:#7dffb0;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbJump" data-k="jump" aria-label="ジャンプ">⬆<span>ジャンプ</span></button><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn" id="tbTag" data-k="tag">🔁<span>交代</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
+    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div id="hordeBar" class="hidden"><div class="dname"><span id="hordeName">👾 雑魚敵を蹴散らせ！</span><span id="hordeTxt"></span></div><div class="dtrack"><div class="dfill" id="hordeFill" style="width:0%"></div></div><div class="small" id="hordeSub" style="color:#7dffb0;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="bossCine" aria-hidden="true"><div class="cineShade"></div><div class="cineBar"></div><div class="cineTitle" id="bossCineTitle">降臨</div><div class="cineName" id="bossCineName"></div><div class="cineSub" id="bossCineSub"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbJump" data-k="jump" aria-label="ジャンプ">⬆<span>ジャンプ</span></button><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn" id="tbTag" data-k="tag">🔁<span>交代</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
     <div class="hud" id="hudRow"></div>
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v28（カスタムボスJSON・技＆エフェクト対応）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v29（仲間ウチ修正＆ボス降臨・形態変化アニメ／攻略説明）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -904,18 +939,27 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v28 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v29 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v28）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v28</p>
+    <p class="histEra">大型アップデート期 ― v13〜v29</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v28</span> カスタムボスJSON高度化（技＆エフェクト）・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v29</span> 仲間ウチ修正＆ボス演出（降臨・形態変化アニメ／攻略説明）・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>ボス討伐で仲間同士がダメージを与え合う不具合（仲間ウチ）を修正しました</b>。原因はアイテムの爆弾で、拾った人の爆発がボスではなく仲間を吹っ飛ばしていました（リザルトに「ボルケーノ→メタルゴーレム 4.6%」のように記録されていたもの）。今後は爆弾アイテムは<b>ボスを爆破</b>します。あわせて、協力モード（ボス討伐・雑魚討伐・火山アスレチック）とタッグ戦では<b>味方への攻撃がどの経路でも当たらないよう中央で遮断</b>し、仲間の追尾弾もボスを追うようになりました。リザルトの「だれが→だれに」や撃墜ログに味方へのダメージ・撃墜が記録されることもなくなります</li>
+            <li><b>ボスの「降臨アニメーション」を追加しました</b>。ボス討伐の紹介演出でボスの番になると、暗転と帯の演出とともに大きな「降臨」の文字、ボス名と決め台詞が表示され、試合開始時には衝撃リングとパーティクルでボスが降りてきます</li>
+            <li><b>第2形態・最終形態への「形態変化アニメーション」を追加しました</b>。変化の瞬間に専用演出（暗転＋大タイトル＋形態ごとの説明）が入り、ボスの周囲に衝撃リングが広がって一瞬大きく脈動します。第2形態以降はボスの周囲にオーラリングが常時表示され（最終形態は二重リング）、今の形態が一目で分かります。オンライン協力レイドのゲスト側でも同じ演出が出ます</li>
+            <li><b>各ボスの「攻略説明」を追加しました</b>。バトル設定のボス選択の下に、選んだボスの特徴・攻撃の傾向・弱点や立ち回りのヒント・形態変化の内容が表示されます。目安HPと形態変化のHPラインは、ボスの強さと対戦人数に合わせて自動で変わります。カスタムボスでは、もとになったボスの攻略に加えて、JSONのカスタム技の一覧も説明に表示されます</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v28</span> カスタムボスJSON高度化（技＆エフェクト）・アップデート <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>カスタムボスJSONで、新しい技とエフェクトも追加できるようになりました</b>。JSONに <b>moves</b>（技の配列・最大8個）を書くと、base のもとになるボスの技に「追加」で、その技も使うようになります。技を使う間隔は <b>moveGap</b> で調整できます</li>
             <li>技は9タイプ：<b>shot</b>（狙撃。連射数・同時発射数・扇の広がり・弾速・弾の種類＝まっすぐ／追尾／爆弾／衝撃波を指定可能）／ <b>ring</b>（全方位バースト）／ <b>rain</b>（隕石の雨）／ <b>wave</b>（衝撃波・両方向可）／ <b>nova</b>（周囲の爆発）／ <b>circle</b>（警告つき爆発サークル）／ <b>laser</b>（横一直線レーザー）／ <b>hole</b>（ブラックホール）／ <b>pillar</b>（全員の足元の炎柱）。各技に <b>名前（使うときに表示）・ダメージ・吹っ飛ばし・色・使う形態（phase）・再使用間隔（cd）・選ばれやすさ（weight）</b> を指定できます。ダメージはボスの強さ設定でも増減します</li>
@@ -1546,9 +1590,9 @@ $("sizeRange").addEventListener("input",function(){ myChar.size=parseFloat(this.
 $("stockSel").addEventListener("change",function(){ MATCH_STOCKS=parseInt(this.value,10); });
 $("timeSel").addEventListener("change",function(){ MATCH_TIME=parseInt(this.value,10); });
 $("cpuLvSel").addEventListener("change",function(){ CPU_LEVEL=this.value; });
-$("countSel").addEventListener("change",function(){ PLAYER_COUNT=parseInt(this.value,10)||2; });
+$("countSel").addEventListener("change",function(){ PLAYER_COUNT=parseInt(this.value,10)||2; renderBossGuide(); });
 $("itemSel").addEventListener("change",function(){ ITEMS_ON=this.value==="on"; });
-$("bossSel").addEventListener("change",function(){ BOSS_ID=this.value; });
+$("bossSel").addEventListener("change",function(){ BOSS_ID=this.value; renderBossGuide(); });
 /* v27: custom boss (JSON) panel wiring */
 function bossJsonMsg(t){ var m=$("bossJsonMsg"); if(m) m.textContent=t; }
 function tryLoadBossJson(silent){
@@ -1581,7 +1625,7 @@ $("btnBossJsonFight").addEventListener("click",function(){
   startDragonBattle();
 });
 function dragonNameForCustom(){ var d=BOSS_DEFS.custom; return d? d.char.name : "カスタムボス"; }
-$("bossLvSel").addEventListener("change",function(){ BOSS_LEVEL=this.value; });
+$("bossLvSel").addEventListener("change",function(){ BOSS_LEVEL=this.value; renderBossGuide(); });
 $("tourneySel").addEventListener("change",function(){ TOURNEY_SIZE=parseInt(this.value,10)||8; });
 $("sfxSel").addEventListener("change",function(){ SFX_ON=this.value!=="off"; });
 $("finalItemSel").addEventListener("change",function(){ FINAL_ITEM_ON=this.value!=="off"; });
@@ -2594,7 +2638,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v28";
+var APP_VERSION="v29";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -2891,6 +2935,11 @@ function startIntro(){
 function showIntroEntry(){
   var it=game&&game.intro; if(!it) return;
   var e=it.entries[it.idx]; if(!e) return;
+  /* v29: when the showcase reaches the boss, the 降臨 (descent)
+     cinematic plays over the portrait: dark shade, sweeping bar and
+     the huge 「降臨」 title with the boss's catchphrase from its
+     strategy guide. */
+  if(e.isDragon) showBossCine("descend");
   var ov=$("introOverlay"); if(!ov) return;
   ov.classList.toggle("flip", !!e.flip);
   $("introFig").style.display=""; $("introName").style.display=""; $("introBand").style.display="";
@@ -2928,6 +2977,16 @@ function stepIntro(dt, now){
 }
 function endIntro(){
   if(game) game.intro=null;
+  /* v29: the descent lands as the fight starts — the boss drops in
+     with expanding rings (phaseFxT), a particle burst and a shake. */
+  if(game && MODE==="dragon" && dragon && !dragon.dead){
+    dragon.phaseFxT=95;
+    screenShake=Math.max(screenShake,13);
+    spawnParticles(dragon.x, dragon.y, fxCol(dragon.char), 30);
+    spawnParticles(dragon.x, dragon.y, dragon.char.accent||"#ffd21f", 20);
+    spawnParticles(dragon.x, dragon.y, "#ffffff", 10);
+    floatTexts.push({x:GW/2, y:120, txt:(dragon.emoji||"👹")+" "+dragon.char.name+" 降臨！", life:80, color:"#ff9d7d"});
+  }
   var ov=$("introOverlay"); if(ov) ov.classList.remove("on");
   var c=$("introCount"); if(c) c.classList.remove("on");
   if(game){ game.startedAt=Date.now(); lastTickSec=-1; }
@@ -2959,6 +3018,86 @@ var BOSS_DEFS={
   void:{char:VOID_CHAR, emoji:"🌀", hpBase:640, hpPer:190},
   demon:{char:DEMON_CHAR, emoji:"😈", hpBase:720, hpPer:210}
 };
+/* ================= v29: boss strategy guides （攻略説明） =================
+   One guide per built-in boss, shown in the バトル設定 panel under the
+   boss select and refreshed whenever the boss / boss level / player
+   count changes. A custom boss reuses its base boss's guide plus a
+   generated section describing its JSON stats and custom moves. The
+   catch / phase lines are also reused by the descent & phase-change
+   cinematics, so what the player read is what the animation announces. */
+var BOSS_GUIDES={
+  dragon:{catch:"炎と急降下で空を支配する、討伐の入門ボス", traits:"空を飛び回る標準型のボス。HPは全ボスの中で低めで、動きも素直。まずこのボスで「仲間と一緒に1体を狙う」「ダウン中に集中攻撃する」という討伐の基本を覚えるのがおすすめです。", attacks:"炎弾の3連射、一直線に突っ込む急降下（スウープ）、正面に炎を吐き続けるブレスが中心です。ブレスは目の前に居続けると連続で当たるので、横に居続けないことが大切です。", tips:"ブレス中はボスの向きが固定されるので、背後や上下から攻撃するチャンスです。急降下は軌道が直線的なので、見えたら横にダッシュでかわしましょう。攻撃を当て続けるとダウンしてダメージ1.6倍の大チャンスになります（強さ「ふつう」以上ではダウンしにくくなります）。", phase2:"第2形態からは攻撃の間隔が短くなり、炎弾と急降下が矢継ぎ早に来ます。", phase3:"最終形態は速度・威力がさらに上昇。形態変化の瞬間の全方位弾をかわしてから仕切り直しましょう。"},
+  golem:{catch:"鈍重な一撃がすべてを砕く、最重量級の岩塊", traits:"地上を歩く最重量級のボスで、HPは高め。移動は遅く攻撃範囲も読みやすい反面、一撃のダメージと吹っ飛ばしが非常に大きいタイプです。", attacks:"ハンマーを大きく振り上げて叩きつける攻撃と、跳び上がって着地する衝撃波が主力です。振り上げ（予備動作）が長いのが特徴で、その間に近づきすぎると叩きつけをまともに受けます。", tips:"振り上げが見えたら一歩引いて、叩きつけ後の「お疲れ」状態に近接攻撃を入れるのが安全です。衝撃波はジャンプで越えられます。足場の端に追い詰められないよう、ボスをステージ中央側に寄せて戦いましょう。", phase2:"第2形態からは振り上げが速くなり、衝撃波の頻度も上がります。", phase3:"最終形態は連撃気味に叩いてきます。ガードで1発目を受けてから離れる判断が大切です。"},
+  mage:{catch:"詠唱の隙を突けるか。追尾弾と隕石の魔術師", traits:"空中を漂う魔術型で、HPは低め。その代わり直接殴りに来ることは少なく、距離を取って呪文を連発してきます。詠唱中はほぼ無防備です。", attacks:"追尾弾（ホーミングする弾）、空から降る隕石（メテオ）、狙撃の呪文弾が中心です。追尾弾はまっすぐ逃げると当たり続けるので、直前でダッシュや方向転換でいなすのが有効です。", tips:"紫の魔法陣が見える詠唱中が最大の攻撃チャンス。全員で一気に近づいて叩きましょう。隕石は落下地点を見て移動し続ければ当たりません。追尾弾はガードでも防げます。", phase2:"第2形態からは追尾弾の数と隕石の密度が増えます。詠唱を止めにいく意識を強めに。", phase3:"最終形態は呪文の雨あられ状態。ダウンを取れたら一気に畳みかけましょう。"},
+  frost:{catch:"触れるものを鈍らせる、氷の女王", traits:"空中型のテクニカルなボス。氷の攻撃には当たったファイターの動きを鈍らせる（スロー）効果があり、鈍ったところへ次の攻撃を重ねてくるのが怖い相手です。", attacks:"氷弾の3方向散射、広範囲のブリザード、正面への凍結ブレスが中心です。凍結ブレスは当たるとしばらく移動も攻撃も鈍くなります。", tips:"ブレスはボスの正面に立たないのが鉄則。背後・真上から攻めましょう。鈍らされてしまったら無理に攻めず、効果が切れるまで距離を取るのが安全です。ブリザード中は弾の切れ目を見て前進を。", phase2:"第2形態からは氷弾の散射が広がり、ブレスの頻度も上がります。", phase3:"最終形態は鈍足とのコンボが苛烈に。回復アイテムの取り合いも意識しましょう。"},
+  knight:{catch:"予告線の先に死がある、剣の連撃者", traits:"地上型の剣士ボス。HP・攻撃力ともに高く、剣の連撃の回転率が速いので、正面での殴り合いは最も危険な相手のひとりです。", attacks:"剣の連撃、赤い予告線のあとに突っ込むダッシュ斬り、周囲を薙ぐ回転斬りが中心です。ダッシュ斬りは予告線がまっすぐ伸びるので、その線上から外れれば安全です。", tips:"ダッシュ斬りの予告が見えたら、線の上下へジャンプかダッシュで離脱。回転斬りは範囲が広いので、近づくなら斬り終わった直後だけに絞りましょう。連撃はガードで受けて、硬直に反撃を。", phase2:"第2形態からは連撃の段数とダッシュ斬りの頻度が上がります。", phase3:"最終形態はほぼ休みなく斬り続けてきます。仲間と交互に囮と攻撃を分担すると安定します。"},
+  void:{catch:"虚空のレーザーと黒い穴を従える、終焉の竜【強敵】", traits:"【強敵】HPが高く、広範囲の特殊攻撃を何種類も持つ後半向けのボス。攻撃の種類を覚えて対処する「覚えゲー」寄りの相手です。", attacks:"螺旋状の弾幕、警告のあとに放たれる横一直線の虚空レーザー、引き寄せるブラックホール、急降下、追尾する召喚弾を組み合わせてきます。レーザーは警告表示中にボスの高さから上下に離れるのが正解です。", tips:"ブラックホールは外向きにダッシュし続ければ抜け出せます。レーザーの警告が見えたら、その高さの足場からすぐ移動を。弾幕は密度が薄い角度が必ずあるので、画面全体を見て動くことが大切です。", phase2:"第2形態で虚空レーザーが解禁されます。警告表示を見逃さないでください。", phase3:"最終形態でブラックホールが解禁。引き寄せ＋弾幕の合わせ技に注意です。"},
+  demon:{catch:"炎柱と瞬間移動で全員を焼き尽くす、最強の魔王【最強】", traits:"【最強】全ボス最大級のHPと攻撃力を持つ最終目標。地上型で体も大きく、攻撃範囲そのものが広いので、油断すると一瞬でチームが崩れます。", attacks:"全員の足元から噴き上がる炎柱、追尾する召喚弾、そして姿を消して背後に回り込む瞬間移動斬りが中心です。炎柱は立ち止まっていると必ず当たるので、常に動き続けることが前提になります。", tips:"炎柱対策は「止まらないこと」。瞬間移動の気配（ボスが消えた瞬間）は背後への斬撃の合図なので、即ガードかダッシュで距離を取りましょう。ダウンは強さ次第でほぼ発生しないので、地力で削り切る長期戦のつもりで回復アイテムを温存気味に。", phase2:"第2形態からは炎柱と召喚の合わせ技が増え、床が常に危険になります。", phase3:"最終形態は瞬間移動斬りの頻度が跳ね上がります。全員の残りストック管理が勝敗を分けます。"}
+};
+var CUSTOM_MOVE_TYPE_NAMES={shot:"狙撃", ring:"全方位バースト", rain:"隕石の雨", wave:"衝撃波", nova:"爆発ノヴァ", circle:"爆発サークル", laser:"レーザー", hole:"ブラックホール", pillar:"炎柱"};
+function bossGuideData(kind){
+  if(kind==="custom" && BOSS_DEFS.custom){
+    var spec=CUSTOM_BOSS_SPEC;
+    var baseKind=(spec&&spec.base)||BOSS_DEFS.custom.baseKind||"dragon";
+    var bg=BOSS_GUIDES[baseKind]||BOSS_GUIDES.dragon;
+    var baseName=((BOSS_DEFS[baseKind]||{}).char||{}).name||baseKind;
+    var mvTxt="カスタム技はありません。"+baseName+"と同じ技と動きで戦います。";
+    if(spec&&spec.moves&&spec.moves.length){
+      mvTxt="JSONで追加されたカスタム技："+spec.moves.map(function(m){ return "「"+(m.name||CUSTOM_MOVE_TYPE_NAMES[m.type]||m.type)+"」（"+(CUSTOM_MOVE_TYPE_NAMES[m.type]||m.type)+(m.phase>1? "・第"+m.phase+"形態から":"")+"）"; }).join("、")+"。これらが "+baseName+" の技に加えて、約"+(spec.moveGap||3.2)+"秒間隔で放たれます。";
+    }
+    return {catch:"JSONで生み出されたカスタムボス（もとの動き："+baseName+"）", traits:"見た目・ステータス・HPはJSONの定義どおりです。基本の動きと通常攻撃は "+baseName+" のものを引き継いでいます。", attacks:mvTxt, tips:bg.tips, phase2:bg.phase2, phase3:bg.phase3, custom:true};
+  }
+  return BOSS_GUIDES[kind]||BOSS_GUIDES.dragon;
+}
+function renderBossGuide(){
+  var el=$("bossGuide"); if(!el) return;
+  var def=BOSS_DEFS[BOSS_ID]||BOSS_DEFS.dragon;
+  var g=bossGuideData(BOSS_ID);
+  var L=bossLv();
+  var n=Math.max(2, Math.min(4, PLAYER_COUNT));
+  var hp=Math.round((def.hpBase+def.hpPer*(n-1))*L.hp);
+  el.innerHTML="<h3>📖 攻略説明 ― "+escapeHtml(def.emoji||"👹")+" "+escapeHtml(def.char.name)+"</h3>"+
+    "<p class=\"bgCatch\">"+escapeHtml(g.catch)+"</p>"+
+    "<p class=\"bgMeta\">目安HP 約"+hp+"（チーム"+n+"人・強さ「"+escapeHtml(L.label)+"」の場合）／ 第2形態：HP "+Math.round(L.p2*100)+"%以下 ／ 最終形態：HP "+Math.round(L.p3*100)+"%以下</p>"+
+    "<dl>"+
+    "<div><dt>特徴</dt><dd>"+escapeHtml(g.traits)+"</dd></div>"+
+    "<div><dt>攻撃の傾向</dt><dd>"+escapeHtml(g.attacks)+"</dd></div>"+
+    "<div><dt>弱点・立ち回りのヒント</dt><dd>"+escapeHtml(g.tips)+"</dd></div>"+
+    "<div><dt>形態変化</dt><dd>"+escapeHtml(g.phase2)+" "+escapeHtml(g.phase3)+" 形態が進むごとに攻撃は速く・強くなり、変化の瞬間には全方位弾を放ちます。</dd></div>"+
+    "</dl>"+
+    "<p class=\"bgMeta\" style=\"margin:8px 0 0\">※ ボス討伐は協力モードです。仲間同士の攻撃は当たりません（v29で修正）。爆弾アイテムは仲間ではなくボスを爆破します。</p>";
+}
+/* ================= v29: boss descent / phase-change cinematics =================
+   showBossCine drives the #bossCine overlay (dark shade, sweeping bar,
+   huge title). It fires when the intro showcase reaches the boss
+   （降臨）, from checkBossPhase on the host / solo sim, and on online
+   guests when a streamed state first shows the new phase. The canvas
+   side (expanding rings + scale pulse + aura) is driven by
+   dragon.phaseFxT, ticked down in drawGame so guests see it too. */
+var bossCineTimer=null;
+function showBossCine(kind, phase){
+  var ov=$("bossCine"); if(!ov||!dragon) return;
+  var g=bossGuideData(dragon.bossId||BOSS_ID);
+  var title=$("bossCineTitle"), nm=$("bossCineName"), sub=$("bossCineSub");
+  ov.classList.remove("on","phase","p2","p3"); void ov.offsetWidth;
+  if(kind==="descend"){
+    title.textContent="降 臨";
+    nm.textContent=(dragon.emoji||"👹")+" "+dragon.char.name;
+    sub.textContent=g.catch;
+    beep(70,0.5,"sawtooth",0.09); setTimeout(function(){ beep(520,0.22,"square",0.06); },160);
+  } else {
+    var p3=phase>=3;
+    ov.classList.add("phase", p3? "p3" : "p2");
+    title.textContent=p3? "最終形態" : "第2形態";
+    nm.textContent=(dragon.emoji||"👹")+" "+dragon.char.name+" ― "+(p3? "最終形態に変化！" : "第2形態に変化！");
+    sub.textContent=p3? g.phase3 : g.phase2;
+    beep(90,0.4,"sawtooth",0.1); setTimeout(function(){ beep(1400,0.18,"sawtooth",0.06); },130);
+  }
+  ov.classList.add("on");
+  if(bossCineTimer) clearTimeout(bossCineTimer);
+  bossCineTimer=setTimeout(function(){ ov.classList.remove("on","phase","p2","p3"); }, kind==="descend"? 2000 : 1600);
+}
+renderBossGuide();
 function makeBoss(kind, teamSize){
   var def=BOSS_DEFS[kind]||BOSS_DEFS.dragon;
   /* v27: a custom boss (BOSS_DEFS.custom) borrows a built-in boss's
@@ -3109,6 +3248,7 @@ function applyCustomBoss(spec){
   }
   BOSS_ID="custom";
   renderArchive();
+  renderBossGuide();
   return spec;
 }
 function loadCustomBossFromText(text){
@@ -3467,8 +3607,13 @@ function checkBossPhase(d){
   var np = ratio>L.p2? 1 : (ratio>L.p3? 2 : 3);
   if(np>(d.phase||1)){
     d.phase=np;
-    screenShake=Math.max(screenShake,15); hitstop=Math.max(hitstop,5);
-    spawnParticles(d.x, d.y, "#ff5030", 30); spawnParticles(d.x, d.y, "#b967ff", 18);
+    /* v29: dedicated phase-change cinematic — overlay title, expanding
+       canvas rings + scale pulse (phaseFxT), a bigger particle burst
+       and a longer hitstop, so the transformation is unmissable. */
+    d.phaseFxT=115;
+    showBossCine("phase", np);
+    screenShake=Math.max(screenShake,17); hitstop=Math.max(hitstop,6);
+    spawnParticles(d.x, d.y, "#ff5030", 42); spawnParticles(d.x, d.y, "#b967ff", 30); spawnParticles(d.x, d.y, "#ffd21f", 20); spawnParticles(d.x, d.y, "#ffffff", 12);
     floatTexts.push({x:GW/2, y:170, txt:np===2? d.char.name+" 第2形態！" : d.char.name+" 最終形態！！", life:85, color:"#ff7a5c"});
     beep(90,0.4,"sawtooth",0.1); setTimeout(function(){ beep(1400,0.18,"sawtooth",0.06); },130);
     /* phase burst: a ring of shots the team must dodge (more on higher levels) */
@@ -4896,7 +5041,25 @@ function endGameLocal(){
 function setGameStatus(txt,cls){ $("gameStatus").textContent=txt; $("gameDot").className="dot "+(cls||""); }
 function setNetStatus(txt,cls){ $("netStatus").textContent=txt; $("netDot").className="dot "+(cls||""); }
 
+/* ================= v29: no friendly fire in co-op modes =================
+   In the tag match the two teams are marked with f.team; in the boss
+   raid / horde / athletic co-op modes EVERY fighter in game.fighters
+   is on the same team (the boss, the horde mobs and environment
+   sources like METEOR_SRC are not in game.fighters). Any fighter ->
+   fighter hit in those modes is friendly fire and is dropped here,
+   centrally, so no present or future attack path (melee, projectiles,
+   item explosions, the 決戦スマッシュ shockwave, boss-hazard
+   misattribution…) can damage a teammate, build their %, set them as
+   lastHitBy, or pollute the detailed result's pair / KO records. */
+function isTeamFighter(o){ return !!(game && o && game.fighters && game.fighters.indexOf(o)>=0); }
+function isFriendlyFire(att, vic){
+  if(!game || !att || !vic || att===vic) return false;
+  if(game.isTag && typeof att.team==="number" && typeof vic.team==="number") return att.team===vic.team;
+  if(MODE==="dragon" || MODE==="horde" || MODE==="athletic") return isTeamFighter(att) && isTeamFighter(vic);
+  return false;
+}
 function applyHit(att, vic, baseDmg, baseKb, dirX, kbXf, kbYf){
+  if(isFriendlyFire(att, vic)) return;
   if(vic.invuln>0 || vic.dead) return;
   var dmg=baseDmg*dmgMult(att)*takenMult(vic);
   if(att&&att.isDragon) dmg*=bossDmgMul(); /* boss-only difficulty scales boss damage */
@@ -5331,7 +5494,19 @@ function frame(now){
         F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-it.x)<f.r+18&&Math.abs(f.y-it.y)<f.r+18) picked=f; });
         if(picked){ if(it.kind==="heart"){ picked.pct=Math.max(0,picked.pct-35); floatTexts.push({x:picked.x,y:picked.y-55,txt:"大回復 -35%",life:55,color:"#ff6b9d"}); }
           else if(it.kind==="apple"){ picked.pct=Math.max(0,picked.pct-22); floatTexts.push({x:picked.x,y:picked.y-55,txt:"回復 -22%",life:50,color:"#2ed573"}); }
-          else if(it.kind==="bomb"){ spawnParticles(it.x,it.y,"#ff7a1a",22); screenShake=12; F.forEach(function(f){ if(f!==picked&&!f.dead&&f.respawn<=0&&MODE!=="horde"&&MODE!=="athletic"&&!(game.isTag&&f.team===picked.team)&&Math.abs(f.x-it.x)<130&&Math.abs(f.y-it.y)<130) applyHit(picked, f, 6, 8, f.x>=it.x?1:-1); }); if(MODE==="horde"||MODE==="athletic"){ mobs.forEach(function(mb){ if(!mb.dead&&Math.abs(mb.x-it.x)<130&&Math.abs(mb.y-it.y)<130) applyHit(picked, mb, 6, 8, mb.x>=it.x?1:-1); }); } }
+          else if(it.kind==="bomb"){ spawnParticles(it.x,it.y,"#ff7a1a",22); screenShake=12;
+            /* v29: in the co-op raid the bomb item used to explode on the
+               TEAM (it never even reached the boss) — the reported
+               friendly-fire bug, visible in the result as ally -> ally
+               damage of exactly 6 x attack/defense scaling and teammate
+               KOs. Now it blasts the boss instead, like the horde mode
+               blasts mobs. Versus / tag modes keep the old behaviour
+               (tag still respects teams, and applyHit's central guard
+               backstops every mode). */
+            if(MODE==="dragon"){ if(dragon&&!dragon.dead&&Math.abs(dragon.x-it.x)<175&&Math.abs(dragon.y-it.y)<175) applyDragonHit(picked, 10); }
+            else if(MODE==="horde"||MODE==="athletic"){ mobs.forEach(function(mb){ if(!mb.dead&&Math.abs(mb.x-it.x)<130&&Math.abs(mb.y-it.y)<130) applyHit(picked, mb, 6, 8, mb.x>=it.x?1:-1); }); }
+            else F.forEach(function(f){ if(f!==picked&&!f.dead&&f.respawn<=0&&!(game.isTag&&f.team===picked.team)&&Math.abs(f.x-it.x)<130&&Math.abs(f.y-it.y)<130) applyHit(picked, f, 6, 8, f.x>=it.x?1:-1); });
+          }
           else if(it.kind==="star"){ picked.powerUntil=Date.now()+7000; floatTexts.push({x:picked.x,y:picked.y-55,txt:"パワーUP!",life:50,color:"#ffd21f"}); }
           else if(it.kind==="shoes"){ picked.dashCd=0; picked.vx=picked.facing*10; floatTexts.push({x:picked.x,y:picked.y-55,txt:"スピード!",life:40,color:"#7ee8fa"}); }
           else if(it.kind==="orb"){ picked.superReady=true; floatTexts.push({x:picked.x,y:picked.y-60,txt:"🔮 切り札ゲット！ 必殺(K)で「決戦スマッシュ」",life:70,color:"#ff8ae2"}); spawnParticles(picked.x,picked.y,"#ff8ae2",16); beep(1320,0.12,"square",0.06); setTimeout(function(){ beep(1760,0.14,"square",0.05); },100); }
@@ -5415,7 +5590,7 @@ function frame(now){
       else stepFighter(game.p1, keys, MODE==="dragon"? [] : (MODE==="horde"||MODE==="athletic")? mobs.filter(function(m){ return !m.dead; }) : F.slice(1), dt);
       // projectiles (hit any fighter except the owner; wave passes through but hits each fighter once)
       for(var i=projectiles.length-1;i>=0;i--){ var pr=projectiles[i];
-        if(pr.kind==="homing"){ var tg=null, bd=1e12; F.forEach(function(o){ if(o===pr.owner||o.dead||o.respawn>0) return; if(game.isTag && pr.owner && typeof pr.owner.team==="number" && o.team===pr.owner.team) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); if((MODE==="horde"||MODE==="athletic") && pr.owner && !pr.owner.isMob){ /* v26: team homing rounds chase mobs, not teammates */ tg=null; bd=1e12; mobs.forEach(function(o){ if(o.dead) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); } if(tg){ var hy=tg.y-pr.y; pr.vy=(pr.vy||0)+Math.sign(hy)*0.18*dt; if(pr.vy>3)pr.vy=3; if(pr.vy<-3)pr.vy=-3; } }
+        if(pr.kind==="homing"){ var tg=null, bd=1e12; F.forEach(function(o){ if(o===pr.owner||o.dead||o.respawn>0) return; if(game.isTag && pr.owner && typeof pr.owner.team==="number" && o.team===pr.owner.team) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); if((MODE==="horde"||MODE==="athletic") && pr.owner && !pr.owner.isMob){ /* v26: team homing rounds chase mobs, not teammates */ tg=null; bd=1e12; mobs.forEach(function(o){ if(o.dead) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); } if(MODE==="dragon" && dragon && !dragon.dead && pr.owner && pr.owner!==dragon && isTeamFighter(pr.owner)){ /* v29: a teammate's homing shot homes on the BOSS, never on a teammate (it used to chase allies around the stage) */ tg=dragon; } if(tg){ var hy=tg.y-pr.y; pr.vy=(pr.vy||0)+Math.sign(hy)*0.18*dt; if(pr.vy>3)pr.vy=3; if(pr.vy<-3)pr.vy=-3; } }
         if(pr.kind==="bomb"){ pr.vy=(pr.vy||0)+0.35*dt; }
         pr.x+=pr.vx*dt; pr.y+=(pr.vy||0)*dt; pr.life-=dt;
         if(!pr.hitSet) pr.hitSet=[];
@@ -5770,7 +5945,43 @@ function drawGame(now){
   }
   // dragon boss (co-op raid)
   if(MODE==="dragon"&&dragon&&!dragon.dead){
-    drawDragonShape(ctx, dragon, now);
+    /* v29: phase aura — from phase 2 the boss wears a pulsing aura ring
+       (final form: a double ring), so the current form reads at a
+       glance even between cinematics. */
+    var dph=dragon.phase||1;
+    if(dph>=2){
+      ctx.save();
+      ctx.globalAlpha=0.30+0.13*Math.sin(now/170);
+      ctx.strokeStyle=dph>=3? "#c44dff" : "#ff7a1a"; ctx.lineWidth=3.5;
+      ctx.shadowColor=dph>=3? "#b967ff" : "#ff8a3d"; ctx.shadowBlur=16;
+      ctx.beginPath(); ctx.arc(dragon.x, dragon.y, dragon.r*1.28, 0, Math.PI*2); ctx.stroke();
+      if(dph>=3){ ctx.globalAlpha=0.20+0.10*Math.sin(now/170+1.4); ctx.strokeStyle="#ff2e63"; ctx.beginPath(); ctx.arc(dragon.x, dragon.y, dragon.r*1.48, 0, Math.PI*2); ctx.stroke(); }
+      ctx.restore();
+    }
+    /* v29: descent / phase-change burst — expanding rings + a scale
+       pulse on the boss while phaseFxT runs down. Ticked here (in the
+       renderer) so online guests, who never run updateDragon, see the
+       same animation as the host. */
+    if(dragon.phaseFxT>0){
+      var fxMax=(dragon.phaseFxT>100)? 115 : 95;
+      var prog=1-Math.max(0,dragon.phaseFxT)/fxMax;
+      ctx.save();
+      for(var ri=0;ri<2;ri++){
+        var rp=((prog+ri*0.5)%1);
+        ctx.globalAlpha=Math.max(0,0.85*(1-rp));
+        ctx.strokeStyle=(dph>=3)? (ri? "#ff2e63":"#b967ff") : (ri? "#ffd21f":"#ff7a1a");
+        ctx.lineWidth=4-2*rp;
+        ctx.beginPath(); ctx.arc(dragon.x, dragon.y, dragon.r*(1.1+rp*2.3), 0, Math.PI*2); ctx.stroke();
+      }
+      ctx.restore();
+      var pulse=1+0.15*Math.sin(Math.min(1,prog)*Math.PI);
+      ctx.save(); ctx.translate(dragon.x, dragon.y); ctx.scale(pulse,pulse); ctx.translate(-dragon.x,-dragon.y);
+      drawDragonShape(ctx, dragon, now);
+      ctx.restore();
+      dragon.phaseFxT-=FRAME_DT;
+    } else {
+      drawDragonShape(ctx, dragon, now);
+    }
     ctx.fillStyle="rgba(0,0,0,.55)"; ctx.fillRect(dragon.x-65, dragon.y-dragon.r-27, 130, 9);
     ctx.fillStyle="#ff5030"; ctx.fillRect(dragon.x-64, dragon.y-dragon.r-26, 128*Math.max(0,dragon.hp/dragon.maxHp), 7);
     ctx.fillStyle="#fff"; ctx.font="800 12px sans-serif"; ctx.textAlign="center";
@@ -6461,8 +6672,12 @@ function applyState(d){
   // and p2 is the host, so the two must be swapped when applying.
   unpack(game.p2,d.p1); unpack(game.p1,d.p2);
   if(d.boss&&dragon){
+    /* v29: a streamed phase increase on the guest fires the same
+       phase-change cinematic the host played in checkBossPhase. */
+    var prevPhase=dragon.phase||1;
     dragon.x=d.boss.x; dragon.y=d.boss.y; dragon.hp=d.boss.hp; dragon.pct=d.boss.pct;
     dragon.phase=d.boss.phase; dragon.staggerT=d.boss.staggerT; dragon.facing=d.boss.facing;
+    if((d.boss.phase||1)>prevPhase){ dragon.phaseFxT=115; showBossCine("phase", d.boss.phase); }
     dragon.state=d.boss.state; dragon.dead=!!d.boss.dead; dragon.hitFlash=d.boss.hitFlash||0;
   }
   if(d.bf){ bossFx=d.bf.map(function(fx){ return {kind:fx.kind,x:fx.x,y:fx.y,t:fx.t,dur:fx.dur,r:fx.r||0,color:fx.color||"",dmg:fx.dmg||0,kb:fx.kb||0}; }); }
