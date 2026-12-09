@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v22-final-orb-random-events-missions 2026-12-09 -->
+<!-- build: v23-ghost-post-battle 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -315,6 +315,15 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 #introCount.pop{animation:countPop .5s ease}
 @media(prefers-reduced-motion:reduce){#introOverlay.pop #introFig,#introCount.pop{animation:none}}
 
+/* ===== Ghost system (v23) ===== */
+.ghostDraft{background:rgba(20,16,44,.55);border:1px solid rgba(165,180,255,.45);border-radius:12px;padding:12px 14px;margin-top:10px;text-align:left}
+.ghostDraft h3{margin:0 0 6px;font-size:14px;color:#c6d0ff}
+.gstyle{display:inline-block;background:linear-gradient(135deg,#7b6cff,#b04dff);color:#fff;font-weight:900;font-size:12px;padding:3px 10px;border-radius:999px}
+.grating{font-family:"Orbitron",sans-serif;color:var(--gold);font-weight:900}
+.ghostReport{margin:6px 0 0;padding-left:18px}
+.ghostReport li{font-size:12.8px;line-height:1.75;color:var(--sub)}
+#resultGhost{margin-top:12px}
+#resultGhost .ghostDraft{margin-top:0}
 </style>
 </head>
 <body>
@@ -323,8 +332,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v22（決戦ボール＆ランダムイベント）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v22 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v23（ゴースト投稿＆ゴーストバトル）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v23 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -342,6 +351,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
           <button class="btn yellow" id="btnCpu">🤖 CPUと対戦（オフライン練習）</button>
+          <button class="btn" id="btnGoGhost" style="background:linear-gradient(135deg,#7b6cff,#b04dff);color:#f3e8ff;border-color:#c9a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">👻 ゴーストバトル（自分のゴーストと対戦）✨新</button>
           <button class="btn" id="btnTag" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👥 タッグマッチ（2対2チーム戦）✨新</button>
           <button class="btn" id="btnDragon" style="background:linear-gradient(135deg,#ff5030,#a1123a);color:#ffe9d9;border-color:#ff9a6a;box-shadow:0 10px 26px -8px rgba(255,60,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">👹 ボス討伐（協力レイド）</button>
           <button class="btn" id="btnDragonOnline" style="background:linear-gradient(135deg,#ff7a4d,#c21847);color:#ffe9d9;border-color:#ffb08a;box-shadow:0 10px 26px -8px rgba(255,60,60,.7),inset 0 1px 0 rgba(255,255,255,.35)">🌐 ボス討伐オンライン（ランダム協力）</button>
@@ -459,6 +469,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <div><b>タッグ交代 ✨新（タッグ戦のみ）</b><br><kbd>T</kbd> — 操作するキャラをパートナーと交代。交代したキャラは一瞬だけ無敵になります。スマホは右側の「交代」ボタンでもOK</div>
         <div><b>切り札「決戦スマッシュ」 ✨新（v22）</b><br>決戦ボール🔮を取ったあと <kbd>K</kbd> — 周囲をまとめて吹っ飛ばす超必殺（1回だけ）。取ると体がピンクに光り、HUDに「🔮切り札OK」が出ます</div>
         <div><b>ランダムイベント ✨新（v22）</b><br>突風・低重力・流星群（赤い円は落下地点！）・アイテムラッシュ・フィーバーが時々発生します。バトル設定でON/OFFと頻度を変更できます</div>
+        <div><b>ゴーストバトル ✨新（v23）</b><br>試合後にAIがあなたの動きを分析して作る「ゴースト」を投稿すると、その戦い方を再現する相手と戦えます。詳しくは対戦タブの「👻 ゴースト工房」へ</div>
         <div><b>横スマッシュ ✨新</b><br>方向キーをはじいてすぐ <kbd>J</kbd>（または <kbd>X</kbd>）— 強力な横吹っ飛ばし</div>
         <div><b>上スマッシュ ✨新</b><br><kbd>▲</kbd>+<kbd>J</kbd> 同時押し — 真上へ大きく吹っ飛ばす</div>
         <div><b>下スマッシュ ✨新</b><br><kbd>▼</kbd>+<kbd>J</kbd> — 両側を同時に攻撃する</div>
@@ -487,6 +498,19 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <p class="small">対戦が終わると、戦った相手のキャラがここに自動で保存されます（最大12体・同じキャラは1体だけ、このページを開いている間）。「使う」を押すとそのキャラがあなたのファイターになり、そのまま対戦できます。「編集する」でキャラ作成画面に読み込んでアレンジもできます。オンラインで戦った相手のキャラも、見た目・ステータス・デコ・必殺技ごと保存されます。</p>
       <div class="roster" id="collectedList" style="margin-top:10px"></div>
       <p class="small" id="collectedMsg" style="margin-top:8px"></p>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="ghostCard">
+      <h2>👻 ゴースト工房（ゴースト投稿＆ゴーストバトル）✨新</h2>
+      <p class="small">自作キャラで試合をすると、あなたの操作（攻撃・必殺・スマッシュ・ガード・ダッシュ・ジャンプ・復帰のしかた）を記録し、<b style="color:var(--txt)">AIが動きを分析</b>して「戦い方のクセ」を再現するゴーストを作れます。分析できたら<b style="color:var(--txt)">ゴーストを投稿</b>して、ゴーストボードからいつでもそのゴーストに挑戦できます。投稿と記録はこのページを開いている間のものです。オンライン対戦は相手側で試合が進むため対象外で、CPU戦・トーナメント・タッグマッチ・ボス討伐・ゴースト戦が対象です（10秒以上の試合が対象）。</p>
+      <div class="ghostDraft" id="ghostDraftBox"></div>
+      <label class="fl" for="ghostComment">ゴーストへの一言（任意・30文字まで）</label>
+      <input type="text" id="ghostComment" maxlength="30" placeholder="例：ガードのあとに反撃してくるタイプです">
+      <button class="btn" id="btnPostGhost" type="button" style="margin-top:10px;background:linear-gradient(135deg,#7b6cff,#b04dff);color:#f3e8ff;border-color:#c9a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">👻 直近の試合のゴーストを投稿する</button>
+      <p class="small" id="ghostMsg" style="margin-top:8px"></p>
+      <h3>👻 ゴーストボード（投稿したゴースト）</h3>
+      <p class="small" style="margin-top:0">投稿したゴーストがここに並びます。「⚔️ 戦う」を押すと、そのゴーストがあなたのキャラと戦い方そのままに相手をします。ゴースト戦の勝敗は各ゴーストの記録に残ります。</p>
+      <div class="roster" id="ghostList" style="margin-top:10px"></div>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -704,7 +728,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v22（決戦ボール＆ランダムイベント）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v23（ゴースト投稿＆ゴーストバトル）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -713,18 +737,27 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v22 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v23 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v22）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v23）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v22</p>
+    <p class="histEra">大型アップデート期 ― v13〜v23</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v22</span> 決戦ボール＆ランダムイベント・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v23</span> ゴースト投稿＆ゴーストバトル・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>自分のゴーストを投稿できる「👻 ゴースト工房」</b>を追加しました。自作キャラで試合をすると、攻撃・必殺・スマッシュ・ガード・ダッシュ・ジャンプ・復帰などの操作を記録し、<b>AIが動きを分析</b>してあなたの戦い方のクセを再現するゴーストを作れます</li>
+            <li>ゴーストの<b>戦型</b>（猛攻アタッカー／必殺スナイパー／堅守カウンター／空中アクロバット／復帰マスター／バランスファイター）と<b>強さ（★〜★★★★★）</b>は、試合内容の数字から自動で判定されます。分析レポートでは、攻撃頻度・間合い・ガード率・復帰成功率まで確認できます</li>
+            <li>投稿したゴーストは<b>ゴーストボード</b>に並び、<b>「⚔️ 戦う」でそのゴーストと対戦</b>できます。ゴーストは半透明の姿と dashed リングで登場し、挑戦回数とゴーストの勝敗も記録されます</li>
+            <li>試合後の<b>リザルト画面からそのままゴーストを投稿</b>することもできます。対象はCPU戦・トーナメント・タッグマッチ・ボス討伐・ゴースト戦です（オンライン対戦は対象外）</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v22</span> 決戦ボール＆ランダムイベント・アップデート <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>切り札アイテム「決戦ボール🔮」</b>を追加しました。バトル中にまれに出現し、取ったファイターは必殺（K）で周囲をまとめて吹っ飛ばす超必殺<b>「決戦スマッシュ」</b>を1回放てます（ボス討伐ではボスに大ダメージ）。バトル設定で<b>あり／なし</b>を選べます</li>
             <li><b>ランダムイベント</b>を追加しました。突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類がバトルの途中で時々発生し、試合の流れが大きく変わります。バトル設定で<b>なし／少なめ／ふつう／多め</b>の頻度が選べます</li>
@@ -937,6 +970,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <h2 id="resultTitle">🏆 勝利！</h2>
     <p id="resultMsg" style="font-size:15px;line-height:1.7"></p>
     <div id="resultCapture"></div>
+    <div id="resultGhost"></div>
     <button class="btn primary" id="btnRematch">🔁 もう一度たたかう</button>
     <button class="btn" id="btnBackMenu" style="margin-top:8px">メニューに戻る</button>
   </div>
@@ -1624,7 +1658,7 @@ var matchTime=180, lastTickSec=-1;
    victim's accumulated % at that moment. A killer of -1 means the fall was
    not credited to anyone (self-KO / stage). */
 var battleStats=null;
-function resetBattleStats(){ battleStats={dmg:{}, kos:{}, falls:{}, log:[], maxCombo:{}, comboHits:{}, blocked:{}, hits:{}}; }
+function resetBattleStats(){ battleStats={dmg:{}, kos:{}, falls:{}, log:[], maxCombo:{}, comboHits:{}, blocked:{}, hits:{}}; resetGhostTrack(); }
 function partIndex(o){
   if(!game||!o) return -1;
   if(o===dragon||o.isDragon) return game.fighters.length;
@@ -1648,6 +1682,202 @@ function recordKO(killer, victim, pctAt){
   battleStats.falls[victim]=(battleStats.falls[victim]||0)+1;
   battleStats.log.push({k:killer, v:victim, pct:Math.round(pctAt||0)});
 }
+/* ================= Ghost system (v23) =================
+   While the player fights (offline modes), trackGhost() records how they
+   actually play: attack / special / smash / guard / dash / jump inputs,
+   the distance they keep, and how their offstage recoveries end. After
+   the match, buildGhostDraft() turns that record plus battleStats into
+   an analysis and a set of CPU-brain parameters (the "ghost profile").
+   Posting stores the ghost on this page's ghost board; challenging it
+   starts MODE="ghost", where the fighter is driven by aiControl() with
+   its own profile instead of the menu's CPU level, and is drawn
+   translucent with a dashed ring. Ghosts live for this page session,
+   like the match history and the opponent collection. */
+var ghostBoard=[];
+var lastGhostDraft=null;
+var lastGhostNote="";
+var ghostSeq=0;
+var ghostTrack=null;
+var NEXT_GHOST=null;
+var CURRENT_GHOST=null;
+function ghostClamp01(v){ return Math.max(0, Math.min(1, v)); }
+function ghostClamp(v,lo,hi){ return Math.max(lo, Math.min(hi, v)); }
+function resetGhostTrack(){ ghostTrack={frames:0,atk:0,spc:0,smash:0,shieldUses:0,shieldFrames:0,jumpUses:0,dashUses:0,moveFrames:0,closeFrames:0,farFrames:0,offFrames:0,recTry:0,recOk:0,wasOff:false,distSum:0,distN:0}; }
+resetGhostTrack();
+function ghostEligibleMode(){ return (MODE==="cpu"||MODE==="tourney"||MODE==="tag"||MODE==="dragon"||MODE==="ghost") && !(game&&game.raidRole); }
+function trackGhost(f, inp, prev, foes, dt){
+  if(!ghostTrack||!game||!ghostEligibleMode()) return;
+  var pf = MODE==="tag"? game.fighters[game.controlIdx||0] : game.p1;
+  if(!pf||f!==pf) return;
+  var t=ghostTrack;
+  t.frames+=dt;
+  if(inp.atk&&!prev.atk) t.atk++;
+  if(inp.spc&&!prev.spc) t.spc++;
+  if(inp.smash&&!prev.smc) t.smash++;
+  if(inp.jump&&!prev.jump) t.jumpUses++;
+  if(inp.dash&&!prev.dash) t.dashUses++;
+  if(inp.shield&&!prev.shield) t.shieldUses++;
+  if(inp.shield) t.shieldFrames+=dt;
+  if(inp.left||inp.right) t.moveFrames+=dt;
+  var bd=1e12, has=false;
+  (foes||[]).forEach(function(o){ if(o&&!o.dead){ var d=Math.abs(o.x-f.x)+Math.abs(o.y-f.y)*0.7; if(d<bd) bd=d; has=true; } });
+  if(MODE==="dragon"&&dragon&&!dragon.dead){ var dd=Math.abs(dragon.x-f.x)+Math.abs(dragon.y-f.y)*0.7; if(dd<bd) bd=dd; has=true; }
+  if(has){ t.distSum+=bd; t.distN++; if(bd<120) t.closeFrames+=dt; else if(bd>280) t.farFrames+=dt; }
+  if(!f.onGround&&f.y>448){ if(!t.wasOff){ t.wasOff=true; t.recTry++; } t.offFrames+=dt; }
+  else if(t.wasOff&&f.onGround){ t.wasOff=false; t.recOk++; }
+}
+function ghostTotals(){
+  var n=game? game.fighters.length:0;
+  var total=n+((MODE==="dragon"&&dragon)?1:0);
+  function dealt(i){ var s2=0; for(var v=0;v<total;v++) s2+=(battleStats.dmg[i+">"+v]||0); return s2; }
+  function taken(i){ var s2=0; for(var a=0;a<total;a++) s2+=(battleStats.dmg[a+">"+i]||0); return s2; }
+  return {dealt:dealt(0), taken:taken(0), kos:battleStats.kos[0]||0, falls:battleStats.falls[0]||0, hits:(battleStats.hits||{})[0]||0, blocked:(battleStats.blocked||{})[0]||0};
+}
+function buildGhostDraft(iWon){
+  lastGhostDraft=null;
+  if(!game||!battleStats||!ghostTrack){ lastGhostNote=""; renderGhostPanel(); fillResultGhost(); return; }
+  if(!ghostEligibleMode()){ lastGhostNote="オンライン対戦は、試合の進行を相手側が担当するためゴースト記録の対象外です。CPU戦・トーナメント・タッグマッチ・ボス討伐・ゴースト戦で記録できます。"; renderGhostPanel(); fillResultGhost(); return; }
+  if(ghostTrack.frames<600){ lastGhostNote="試合時間が短かったため（約10秒未満）、ゴースト化に必要な動きの記録が足りませんでした。もう少し長い試合で分析できます。"; renderGhostPanel(); fillResultGhost(); return; }
+  var t=ghostTrack, tot=ghostTotals();
+  var mins=Math.max(0.2, t.frames/3600);
+  var atkPM=t.atk/mins, spcPM=t.spc/mins, smashPM=t.smash/mins, dashPM=t.dashUses/mins, jumpPM=t.jumpUses/mins;
+  var shieldRatio=t.frames>0? t.shieldFrames/t.frames:0;
+  var moveRatio=t.frames>0? t.moveFrames/t.frames:0;
+  var blockRate=tot.hits>=4? tot.blocked/tot.hits:null;
+  var closeDen=t.closeFrames+t.farFrames;
+  var closeRatio=closeDen>0? t.closeFrames/closeDen:0.5;
+  var avgDist=t.distN>0? Math.round(t.distSum/t.distN):0;
+  var recScore= t.recTry>0? t.recOk/t.recTry : (tot.falls===0?0.7:0.45);
+  if(tot.falls>=3) recScore*=0.7;
+  var off=ghostClamp01(atkPM/38*0.6+smashPM/10*0.4);
+  var spcS=ghostClamp01(spcPM/16);
+  var guardS=ghostClamp01(shieldRatio*5+(blockRate||0)*0.45);
+  var mobS=ghostClamp01(dashPM/10*0.45+jumpPM/22*0.35+moveRatio*0.2);
+  var styleScores=[
+    {style:"猛攻アタッカー", score:off*1.1+(closeRatio-0.5)*0.2},
+    {style:"必殺スナイパー", score:spcS*1.05+(1-closeRatio)*0.25},
+    {style:"堅守カウンター", score:guardS*1.05},
+    {style:"空中アクロバット", score:mobS+recScore*0.15},
+    {style:"復帰マスター", score:recScore*0.95+(tot.falls<=1?0.1:0)}
+  ];
+  styleScores.sort(function(a,b){ return b.score-a.score; });
+  var style=(styleScores[0].score<0.35)? "バランスファイター" : styleScores[0].style;
+  var perf=tot.dealt*0.25+tot.kos*28-tot.falls*10+(iWon?35:0)+recScore*18+off*10;
+  var lvKey, lvLabel;
+  if(perf>=170){ lvKey="expert"; lvLabel="★★★★★ さいきょう級"; }
+  else if(perf>=120){ lvKey="hard"; lvLabel="★★★★ つよい級"; }
+  else if(perf>=70){ lvKey="normal"; lvLabel="★★★ ふつう級"; }
+  else if(perf>=30){ lvKey="easy"; lvLabel="★★ やさしい級"; }
+  else { lvKey="easy"; lvLabel="★ 見習い級"; }
+  var base=AI_LV[lvKey]||AI_LV.normal;
+  var smashScore=ghostClamp01(smashPM/10);
+  var P={ aiTMin:Math.max(3,Math.round(base.aiTMin*(1.12-mobS*0.35))), aiTMax:Math.max(6,Math.round(base.aiTMax*(1.12-mobS*0.35))),
+    atkP:ghostClamp(base.atkP*(0.65+off*0.75),0.12,0.97), spcP:ghostClamp(base.spcP+spcS*0.09,0.02,0.32),
+    shieldP:ghostClamp(base.shieldP*(0.5+guardS*1.1),0.02,0.5), smashP:ghostClamp(base.smashP*(0.5+smashScore*0.9),0,0.95),
+    recover: recScore>=0.66?2:(recScore>=0.36?1:0), dashP:ghostClamp(base.dashP+mobS*0.10,0,0.35),
+    fizzle:ghostClamp(base.fizzle*(1.15-recScore*0.5),0,0.6), guard: guardS>=0.34||!!base.guard,
+    postGuard:base.postGuard, reShield:base.reShield,
+    jumpP:ghostClamp(0.06+mobS*0.22,0.05,0.32), rangePref:(spcS>off&&closeRatio<0.45)?"far":"close", expertPref:lvKey==="expert" };
+  if(lvLabel==="★ 見習い級"){ P.atkP*=0.8; P.fizzle=Math.min(0.6,P.fizzle+0.12); }
+  var report=[];
+  report.push("戦型は「"+style+"」と判定。通常攻撃は1分あたり約"+Math.round(atkPM)+"回、スマッシュは約"+Math.round(smashPM)+"回でした。");
+  report.push("必殺技は1分あたり約"+Math.round(spcPM)+"回。相手との平均距離は約"+avgDist+"pxで、"+(closeRatio>=0.55? "近距離で戦う時間が長め" : closeRatio<=0.35? "距離を取って戦う時間が長め" : "間合いはバランス型")+"です。");
+  report.push("ガードしていた時間は全体の約"+Math.round(shieldRatio*100)+"%"+(blockRate!==null? "、受けた攻撃の約"+Math.round(blockRate*100)+"%をガードで防いでいます" : "")+"。");
+  report.push("ダッシュは1分あたり約"+Math.round(dashPM)+"回、ジャンプは約"+Math.round(jumpPM)+"回。機動力のスコアは "+Math.round(mobS*100)+" / 100 です。");
+  report.push(t.recTry>0? "場外へ出た場面は "+t.recTry+" 回、そのうち復帰できたのは "+t.recOk+" 回でした。" : "場外へ出る場面は記録されませんでした（落下 "+tot.falls+" 回）。");
+  report.push("試合結果：与ダメージ "+Math.round(tot.dealt)+"% ／ 被ダメージ "+Math.round(tot.taken)+"% ／ 撃墜 "+tot.kos+" ／ 落下 "+tot.falls+"（"+(iWon?"勝利":"敗北")+"／"+(lastBattleSource||"対戦")+"）");
+  lastGhostDraft={ char:cloneChar(game.p1.char), name:(game.p1.char.name||"ファイター")+"のゴースト", style:style, rating:lvLabel, perf:Math.round(perf),
+    ai:P, report:report, source:lastBattleSource||"対戦", win:!!iWon, dealt:Math.round(tot.dealt), taken:Math.round(tot.taken), kos:tot.kos, falls:tot.falls,
+    timeSec:matchDurationSec(), posted:false, postedId:0,
+    scores:{off:Math.round(off*100), spc:Math.round(spcS*100), guard:Math.round(guardS*100), mob:Math.round(mobS*100), rec:Math.round(recScore*100)} };
+  lastGhostNote="";
+  renderGhostPanel(); fillResultGhost();
+}
+function fillResultGhost(){
+  var box=$("resultGhost"); if(!box) return;
+  if(!lastGhostDraft){
+    box.innerHTML= lastGhostNote? '<div class="ghostDraft"><h3>👻 ゴースト分析</h3><p class="small" style="margin:0">'+escapeHtml(lastGhostNote)+'</p></div>' : "";
+    return;
+  }
+  var d=lastGhostDraft;
+  if(d.posted){
+    box.innerHTML='<div class="ghostDraft"><h3>👻 ゴースト投稿済み</h3><p class="small" style="margin:0">「'+escapeHtml(d.name)+'」をゴーストボードに投稿しました。メニューに戻ると、いつでもこのゴーストと戦えます。</p></div>';
+    return;
+  }
+  box.innerHTML='<div class="ghostDraft"><h3>👻 AIがあなたの動きを分析しました</h3><p style="margin:0 0 4px"><span class="gstyle">'+escapeHtml(d.style)+'</span> <span class="grating">'+escapeHtml(d.rating)+'</span></p><p class="small" style="margin:0 0 8px">'+escapeHtml(d.report[0])+' この戦い方を再現するゴーストを投稿できます。</p><button class="btn" data-post-ghost="1" type="button" style="background:linear-gradient(135deg,#7b6cff,#b04dff);color:#f3e8ff;border-color:#c9a6ff">👻 このゴーストを投稿する</button></div>';
+  var b=box.querySelector("[data-post-ghost]");
+  if(b) b.addEventListener("click",function(){ postGhost(); });
+}
+function postGhost(){
+  if(!lastGhostDraft||lastGhostDraft.posted) return;
+  var g=JSON.parse(JSON.stringify(lastGhostDraft));
+  g.id=++ghostSeq; g.postedAt=Date.now(); g.fights=0; g.ghostWins=0;
+  var cm=$("ghostComment"); g.comment= cm? (cm.value||"").slice(0,30) : "";
+  delete g.posted; delete g.postedId;
+  ghostBoard.unshift(g);
+  while(ghostBoard.length>10) ghostBoard.pop();
+  lastGhostDraft.posted=true; lastGhostDraft.postedId=g.id;
+  renderGhostPanel(); fillResultGhost();
+  var m=$("ghostMsg"); if(m) m.textContent="「"+g.name+"」をゴーストボードに投稿しました！下の「⚔️ 戦う」からいつでも挑戦できます。";
+}
+function renderGhostPanel(){
+  var dbox=$("ghostDraftBox");
+  if(dbox){
+    if(!lastGhostDraft){
+      dbox.innerHTML='<h3>🔍 直近の試合のAI分析</h3><p class="small" style="margin:0">'+(lastGhostNote? escapeHtml(lastGhostNote) : "まだ分析できる試合がありません。CPU戦・トーナメント・タッグマッチ・ボス討伐・ゴースト戦のいずれかで1試合すると、ここにAI分析が出て、ゴーストを投稿できるようになります。")+'</p>';
+    } else {
+      var d=lastGhostDraft, sc=d.scores;
+      dbox.innerHTML='<h3>🔍 直近の試合のAI分析 — '+escapeHtml(d.name)+'</h3>'+
+        '<p style="margin:0 0 4px"><span class="gstyle">'+escapeHtml(d.style)+'</span> <span class="grating">'+escapeHtml(d.rating)+'</span> <span class="small">'+escapeHtml(d.source)+'／'+(d.win?"勝利":"敗北")+'／与'+d.dealt+'%・被'+d.taken+'%・撃墜'+d.kos+'・落下'+d.falls+'</span></p>'+
+        '<p class="small" style="margin:0">攻撃 '+sc.off+' ／ 必殺 '+sc.spc+' ／ 守備 '+sc.guard+' ／ 機動 '+sc.mob+' ／ 復帰 '+sc.rec+'（各100点満点）</p>'+
+        '<ul class="ghostReport">'+d.report.map(function(r){ return '<li>'+escapeHtml(r)+'</li>'; }).join("")+'</ul>'+
+        (d.posted? '<p class="small" style="margin:6px 0 0;color:#5fd68a;font-weight:800">✅ このゴーストは投稿済みです（ゴーストボードから戦えます）</p>' : "");
+    }
+  }
+  var pb=$("btnPostGhost");
+  if(pb){ pb.disabled=!lastGhostDraft||!!(lastGhostDraft&&lastGhostDraft.posted); pb.textContent= (lastGhostDraft&&lastGhostDraft.posted)? "👻 この試合のゴーストは投稿済みです" : "👻 直近の試合のゴーストを投稿する"; }
+  var box=$("ghostList"); if(!box) return;
+  box.innerHTML="";
+  if(!ghostBoard.length){
+    box.style.display="block";
+    box.innerHTML='<p class="small">まだ投稿されたゴーストはありません。試合をしてAI分析が出たら、上のボタンから投稿してください。</p>';
+    return;
+  }
+  box.style.display="";
+  ghostBoard.forEach(function(g,i){
+    var c=g.char;
+    var dv=document.createElement("div"); dv.className="rc";
+    var cv=document.createElement("canvas"); cv.width=160; cv.height=110; cv.style.width="100%";
+    dv.appendChild(cv);
+    var b=document.createElement("b"); b.textContent="👻 "+g.name; dv.appendChild(b);
+    var s1=document.createElement("span"); s1.className="small"; s1.style.display="block"; s1.textContent=g.style+" ／ "+g.rating; dv.appendChild(s1);
+    var s2=document.createElement("span"); s2.className="small"; s2.style.display="block"; s2.textContent="出典："+g.source+"（"+(g.win?"勝利":"敗北")+"）／ 挑戦 "+(g.fights||0)+" 回 ・ ゴーストの勝利 "+(g.ghostWins||0)+" 回"; dv.appendChild(s2);
+    if(g.comment){ var s3=document.createElement("span"); s3.className="small"; s3.style.display="block"; s3.textContent="💬 "+g.comment; dv.appendChild(s3); }
+    var s4=document.createElement("span"); s4.className="small"; s4.style.display="block"; s4.textContent="パワー"+c.stats.atk+" ガード"+c.stats.def+" スピード"+c.stats.spd+" ジャンプ"+c.stats.jmp+" おもさ"+c.stats.wgt; dv.appendChild(s4);
+    var row=document.createElement("div"); row.style.cssText="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap";
+    var bF=document.createElement("button"); bF.className="btn primary"; bF.textContent="⚔️ 戦う"; bF.style.cssText="flex:1;padding:9px 6px;font-size:13px;min-height:40px";
+    bF.addEventListener("click",function(){ startGhostBattle(ghostBoard[i].id); });
+    var bD=document.createElement("button"); bD.className="btn ghost"; bD.textContent="🗑️"; bD.setAttribute("aria-label",g.name+"を削除"); bD.style.cssText="padding:9px 10px;font-size:13px;min-height:40px";
+    bD.addEventListener("click",function(){ var nm=ghostBoard[i].name; ghostBoard.splice(i,1); renderGhostPanel(); var m=$("ghostMsg"); if(m) m.textContent="「"+nm+"」をゴーストボードから削除しました。"; });
+    row.appendChild(bF); row.appendChild(bD); dv.appendChild(row);
+    box.appendChild(dv);
+    var ctx=cv.getContext("2d"); ctx.fillStyle="#2c3550"; ctx.fillRect(20,92,120,6);
+    ctx.save(); ctx.globalAlpha=0.75; drawFighterShape(ctx,c,80,58,32*c.size,1,600); ctx.restore();
+  });
+}
+function startGhostBattle(id){
+  var g=null;
+  for(var i=0;i<ghostBoard.length;i++){ if(ghostBoard[i].id===id) g=ghostBoard[i]; }
+  if(!g){ var m=$("ghostMsg"); if(m) m.textContent="ゴーストが見つかりませんでした。"; return; }
+  cleanupPeer(); netBusy=false; closeMatchModal();
+  NEXT_GHOST=g;
+  var label="👻 ゴーストバトル — 相手："+g.name+"（"+g.style+"）";
+  setNetStatus(label,"g");
+  startGame([cloneChar(g.char)], "ghost", label);
+}
+var _bpGhost=$("btnPostGhost"); if(_bpGhost) _bpGhost.addEventListener("click",function(){ postGhost(); });
+var _bgGhost=$("btnGoGhost"); if(_bgGhost) _bgGhost.addEventListener("click",function(){ var el=$("ghostCard"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
+renderGhostPanel();
 /* ================= Fighter rank system =================
    Ranked matches are online-only (their own PeerJS lobby). Winning earns
    RP; reaching the next rank's RP triggers a promotion match （昇格戦）:
@@ -1913,7 +2143,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v22";
+var APP_VERSION="v23";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -2113,6 +2343,7 @@ function startGame(oppChars, mode, label){
      player is currently controlling (T key / 交代 button swaps it). */
   game.isTag=!!NEXT_TAG; NEXT_TAG=false; game.controlIdx=0; game._tagPrev=false;
   if(game.isTag){ fighters.forEach(function(f,fi){ f.team= fi<2? 0 : 1; }); }
+  if(mode==="ghost" && NEXT_GHOST){ fighters[1].isGhost=true; fighters[1].ghostProfile=NEXT_GHOST; fighters[1].char.name=NEXT_GHOST.name; CURRENT_GHOST=NEXT_GHOST; NEXT_GHOST=null; }
   game.raidRole=NEXT_RAID_ROLE; NEXT_RAID_ROLE=null;
   game.ranked=!!NEXT_RANKED; NEXT_RANKED=false;
   game.rankedPromo=game.ranked? !!rankState.promo : false;
@@ -2121,7 +2352,7 @@ function startGame(oppChars, mode, label){
   // Remember who we are fighting so the result screen can save them into
   // the opponent collection. In the co-op raid the "opponent" is the boss,
   // stored as a playable version of the boss character.
-  lastBattleSource = mode==="cpu"? (oppChars.length>1? "CPUバトルロイヤル" : "CPU戦") : mode==="dragon"? (game.raidRole? "オンライン協力レイド" : "ボス討伐") : mode==="tourney"? "トーナメント戦" : mode==="tag"? "タッグマッチ" : (game.ranked? "ランクマッチ" : "オンライン対戦");
+  lastBattleSource = mode==="cpu"? (oppChars.length>1? "CPUバトルロイヤル" : "CPU戦") : mode==="dragon"? (game.raidRole? "オンライン協力レイド" : "ボス討伐") : mode==="tourney"? "トーナメント戦" : mode==="tag"? "タッグマッチ" : mode==="ghost"? "ゴーストバトル" : (game.ranked? "ランクマッチ" : "オンライン対戦");
   /* In a tag match only the enemy team counts as "opponents" for the
      collection; oppChars[0] is your own partner. */
   lastBattleOpponents = (mode==="dragon" && dragon)? [bossPlayableChar(dragon.kind)] : (mode==="tag"? oppChars.slice(1) : oppChars).map(function(c){ return cloneChar(c); });
@@ -2607,6 +2838,7 @@ function finishDragon(win){
   var bname=dragon? dragon.char.name : "ボス";
   var missionEv=recordBossResult(win, remain);
   recordMatchHistory({mode: game.raidRole? "ボス討伐オンライン" : "ボス討伐", win:win, result: win? "討伐成功" : "討伐失敗", detail: bname+"（強さ："+bossLv().label+"）／ "+game.fighters.length+"人チーム", rank: missionEv? missionEv.rank : null, timeSec: matchDurationSec()});
+  buildGhostDraft(win);
   $("resultTitle").textContent= win? (dragon? dragon.emoji : "👹")+" 討伐成功！" : "💥 全滅…"+bname+"に敗北";
   $("resultMsg").innerHTML= (win? "みんなの協力で"+bname+"を倒しました！" : bname+"のHPは残り "+remain+"% でした。あと少し！")+"<br>"+
     game.fighters.map(function(f){ return escapeHtml(f.char.name)+"：残りストック "+Math.max(0,f.stocks); }).join("<br>") + bossRankHtml(missionEv, win) + buildResultStatsHtml() + buildCoachHtml(win);
@@ -3548,6 +3780,7 @@ function stepFighter(f, inp, foes, dt){
      rendered frame: on a slow device frames arrive late, so counting frames
      would stretch every duration in real time. */
   if(f.respawn>0){ f.respawn-=dt; savePrev(f,inp); return; }
+  trackGhost(f,inp,prev,foes,dt);
   if(f.atkCd>0)f.atkCd-=dt; if(f.spcCd>0)f.spcCd-=dt; if(f.invuln>0)f.invuln-=dt; if(f.hitstun>0)f.hitstun-=dt;
   if(f.shieldLag>0)f.shieldLag-=dt;
   if(f.dashCd>0)f.dashCd-=dt; if(f.dashTime>0)f.dashTime-=dt; if(f.dropT>0)f.dropT-=dt; if(f.comboT>0){f.comboT-=dt; if(f.comboT<=0){f.comboT=0;f.combo=0;}}
@@ -3727,8 +3960,8 @@ var AI_LV={
   hard:{aiTMin:8, aiTMax:15,atkP:0.75,spcP:0.11,shieldP:0.22,smashP:0.60,recover:2,dashP:0.12,fizzle:0,   guard:true, postGuard:18,reShield:36},
   expert:{aiTMin:4,aiTMax:8, atkP:0.88,spcP:0.16,shieldP:0.38,smashP:0.90,recover:2,dashP:0.20,fizzle:0,   guard:true, postGuard:13,reShield:28}
 };
-function aiControl(f, foes){
-  var P=AI_LV[CPU_LEVEL]||AI_LV.normal;
+function aiControl(f, foes, prof){
+  var P=prof||AI_LV[CPU_LEVEL]||AI_LV.normal;
   var inp={left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smash:false};
   if(f.respawn>0||f.dead) return inp;
   if(f.aiGuardLock>0)f.aiGuardLock-=FRAME_DT;
@@ -3756,12 +3989,18 @@ function aiControl(f, foes){
   /* ---- Target: nearest living foe (expert prefers finishing a high-% foe) ---- */
   var foe=null, best=1e12;
   foes.forEach(function(o){ if(o.dead||o.respawn>0) return; var d=Math.abs(o.x-f.x)+Math.abs(o.y-f.y)*0.7; if(d<best){ best=d; foe=o; } });
-  if(CPU_LEVEL==="expert"){ foes.forEach(function(o){ if(!o.dead&&o.respawn<=0&&o.pct>=85&&Math.abs(o.x-f.x)<340) foe=o; }); }
+  if(CPU_LEVEL==="expert"||P.expertPref){ foes.forEach(function(o){ if(!o.dead&&o.respawn<=0&&o.pct>=85&&Math.abs(o.x-f.x)<340) foe=o; }); }
   if(!foe) return inp;
   var dx=foe.x-f.x, dy=foe.y-f.y;
   /* v22: a CPU holding the 切り札 fires its 決戦スマッシュ as soon as a foe
      is inside the shockwave radius */
   if(f.superReady && Math.abs(dx)<230 && Math.abs(dy)<130){ inp.spc=true; return inp; }
+  /* v23 ghost profile: a special-heavy ghost keeps its distance and
+     pokes with projectiles instead of walking into melee range */
+  if(P.rangePref==="far"){
+    if(Math.abs(dx)<85 && Math.abs(dy)<80){ if(dx<0) inp.right=true; else inp.left=true; if(Math.random()<P.spcP*1.4) inp.spc=true; return inp; }
+    if(Math.abs(dx)>175 && Math.abs(dy)<75 && Math.random()<P.spcP*1.5){ inp.spc=true; return inp; }
+  }
   /* ---- Foe is offstage recovering: guard the edge (hard+) or stay centered ---- */
   var foeOff=!foe.onGround && (foe.x<mp.x-8||foe.x>mp.x+mp.w+8||foe.y>mp.y+30);
   if(foeOff){
@@ -3807,7 +4046,7 @@ function aiControl(f, foes){
     if(foe.pct>=68 && r<P.smashP){ inp.smash=true; f.aiShieldCd=Math.max(f.aiShieldCd||0,Math.round(P.reShield*0.7)); }
     else if(r<P.atkP){ inp.atk=true; f.aiShieldCd=Math.max(f.aiShieldCd||0,Math.round(P.reShield*0.7)); }
     else if(r<P.atkP+P.shieldP && f.aiShieldCd<=0){ inp.shield=true; f.aiShieldT=Math.round(10+Math.random()*14); }
-    else if(Math.random()<0.12 && f.onGround) inp.jump=true;
+    else if(Math.random()<(P.jumpP!=null?P.jumpP:0.12) && f.onGround) inp.jump=true;
   }
   /* Just after guarding, the CPU may move but never strikes back: this is
      the window where the player's blocked attack can be followed up. */
@@ -3866,6 +4105,9 @@ function frame(now){
     }
     if(MODE==="cpu"||MODE==="tourney"){
       for(var ci=1;ci<F.length;ci++){ var cf=F[ci]; var cfoes=F.filter(function(o){ return o!==cf; }); stepFighter(cf, aiControl(cf, cfoes), cfoes, dt); }
+    }
+    else if(MODE==="ghost"){
+      for(var gi=1;gi<F.length;gi++){ var gf=F[gi]; var gfoes=F.filter(function(o){ return o!==gf; }); stepFighter(gf, aiControl(gf, gfoes, gf.ghostProfile? gf.ghostProfile.ai : null), gfoes, dt); }
     }
     else if(MODE==="tag"){
       /* Tag switch (edge-triggered so holding T does not flicker), then an
@@ -4043,6 +4285,8 @@ function showResult(iWon, winner, ranking){
   if(game.isTag){ var hpf=game.fighters; histDetail="パートナー："+(hpf[1]? hpf[1].char.name : "?")+" ／ 敵："+hpf.slice(2).map(function(f){ return f.char.name; }).join("＆"); }
   else histDetail="vs "+game.fighters.slice(1).map(function(f){ return f.char.name; }).join("・");
   recordMatchHistory({mode: lastBattleSource||"対戦", win:!!iWon, result: game.isTag? (iWon? "勝利" : "敗北") : (n>2? myRank+"位" : (iWon? "勝利" : "敗北")), detail: histDetail, rank:null, timeSec: matchDurationSec()});
+  if(MODE==="ghost" && CURRENT_GHOST){ CURRENT_GHOST.fights=(CURRENT_GHOST.fights||0)+1; if(!iWon) CURRENT_GHOST.ghostWins=(CURRENT_GHOST.ghostWins||0)+1; }
+  buildGhostDraft(!!iWon);
   $("resultTitle").textContent = game.isTag? (iWon? "🏆 タッグ勝利！ Aチームの勝ち！" : "💥 タッグ敗北… Bチームの勝ち") : (iWon? "🏆 勝利！" : (n>2? "結果："+myRank+"位 ／ "+n+"人" : "💥 敗北…"));
   $("resultMsg").innerHTML = (game.isTag? "タッグマッチ結果（チームの勝敗で判定）<br>" : "") + ranking.map(function(f,i){
     return (i===0?"👑 ":"")+(i+1)+"位：<b>"+escapeHtml(f.char.name)+"</b>"+(game.isTag? "【"+(f.team===0? "Aチーム" : "Bチーム")+"】" : "")+"（残りストック "+Math.max(0,f.stocks)+"）";
@@ -4158,6 +4402,7 @@ function drawGame(now){
     }
     if(f.invuln>0 && Math.floor(now/90)%2===0 && f.respawn<=0){ ctx.save(); ctx.globalAlpha=0.45; drawFighterShape(ctx,f.char,f.x,f.y,f.r,f.facing,now); ctx.restore(); }
     else drawFighterShape(ctx,f.char,f.x,f.y,f.r,f.facing,now);
+    if(f.isGhost){ ctx.save(); ctx.strokeStyle="rgba(126,232,250,.85)"; ctx.lineWidth=2.5; ctx.setLineDash([6,5]); ctx.beginPath(); ctx.arc(f.x,f.y,f.r+9+Math.sin(now/150)*2,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]); ctx.font="15px sans-serif"; ctx.textAlign="center"; ctx.fillText("👻", f.x, f.y-f.r-40); ctx.restore(); }
     // shield bubble
     if(f.shield){ ctx.save(); ctx.strokeStyle="rgba(120,200,255,.9)"; ctx.fillStyle="rgba(90,170,255,.18)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(f.x,f.y,f.r+11,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.restore(); }
     // v22: pulsing pink ring while the fighter holds the 切り札
@@ -4874,6 +5119,7 @@ function handleTourneyFinish(forcedWinner){
     $("resultMsg").innerHTML=tourneyRoundName(TOURNEY.round, TOURNEY.totalRounds)+"で敗退… 結果は <b>"+place+"</b> でした。<br>この試合に勝ったのは <b>"+escapeHtml(winner.char.name)+"</b> です。";
     rb.textContent="🔁 もう一度トーナメント";
   }
+  buildGhostDraft(playerWon);
   $("resultMsg").innerHTML+=buildResultStatsHtml()+buildCoachHtml(playerWon);
   recordMatchHistory({mode:"トーナメント", win:playerWon, result: TOURNEY.champion? "優勝" : playerWon? "勝ち上がり" : (TOURNEY.playerPlace||"敗退"), detail: TOURNEY.size+"人トーナメント", rank:null, timeSec: matchDurationSec()});
   fillResultCapture();
@@ -4961,6 +5207,7 @@ $("btnRematch").addEventListener("click",function(){
   else if(MODE==="dragon"){ startDragonBattle(); }
   else if(MODE==="tag"){ startTagBattle(); }
   else if(MODE==="cpu"){ startCpuBattle(); }
+  else if(MODE==="ghost"){ if(CURRENT_GHOST) startGhostBattle(CURRENT_GHOST.id); else startCpuBattle(); }
   else if(MODE==="host"){ var wasRk=!!(game&&game.ranked); sendEvent({t:"start", mode:wasRk? "ranked" : "versus", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, finalItem:FINAL_ITEM_ON, randEvent:RAND_EVENT}}); NEXT_RANKED=wasRk; if(guestChar) startGame([guestChar],"host", wasRk? "ランクマッチ中（ホスト）" : "オンライン対戦中（ホスト）"); }
   else if(MODE==="guest"){ sendEvent({t:"rematch"}); setGameStatus("相手の再戦準備を待っています…","y"); if(game) game.over=false; }
 });
