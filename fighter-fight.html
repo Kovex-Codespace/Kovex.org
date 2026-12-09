@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v21.1-mobile-jump-ai-copy 2026-12-09 -->
+<!-- build: v22-final-orb-random-events-missions 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -323,8 +323,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v21.1（ジャンプボタン＋AI解説コピー）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v21.1 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v22（決戦ボール＆ランダムイベント）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v22 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -366,9 +366,11 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="bossLvSel" style="margin-top:0">ボスの強さ（ボス討伐専用）</label><select id="bossLvSel"><option value="weak">よわい（練習用：HP・攻撃ひかえめ／ダウンあり）</option><option value="normal" selected>ふつう（標準／怯まない・ダウン短め）</option><option value="hard">つよい（HP・攻撃・頻度アップ／ダウンさらに短め）</option><option value="oni">さいきょう（鬼）（HP大幅増・超高速／ダウンしない）</option></select></div>
           <div><label class="fl" for="tourneySel" style="margin-top:0">トーナメントの人数</label><select id="tourneySel"><option value="4">4人トーナメント（準決勝→決勝）</option><option value="8" selected>8人トーナメント（準々決勝→準決勝→決勝）</option></select></div>
           <div><label class="fl" for="sfxSel" style="margin-top:0">効果音 ✨新</label><select id="sfxSel"><option value="on" selected>あり</option><option value="off">なし（消音）</option></select></div>
+          <div><label class="fl" for="finalItemSel" style="margin-top:0">切り札アイテム ✨新（v22）</label><select id="finalItemSel"><option value="on" selected>あり（決戦ボール🔮が登場）</option><option value="off">なし</option></select></div>
+          <div><label class="fl" for="randEventSel" style="margin-top:0">ランダムイベント ✨新（v22）</label><select id="randEventSel"><option value="off">なし</option><option value="low">少なめ</option><option value="normal" selected>ふつう</option><option value="high">多め（大荒れバトル）</option></select></div>
           <div><label class="fl" for="tagPartnerSel" style="margin-top:0">タッグのパートナー（タッグ戦専用）✨新</label><select id="tagPartnerSel"><option value="random" selected>🎲 ランダム（おまかせ）</option></select></div>
         </div>
-        <p class="small" style="margin-top:8px">※ タッグマッチは2対2のチーム戦です。あなたとCPUパートナー（上の「タッグのパートナー」で選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。</p>
+        <p class="small" style="margin-top:8px">※ タッグマッチは2対2のチーム戦です。あなたとCPUパートナー（上の「タッグのパートナー」で選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。<br>※ <b style="color:var(--txt)">v22新要素</b>：「切り札アイテム」をONにすると、バトル中にまれに<b style="color:var(--txt)">決戦ボール🔮</b>が出現します。取ったファイターは必殺（Kキー）で、周囲をまとめて吹っ飛ばす超必殺<b style="color:var(--txt)">「決戦スマッシュ」</b>を1回だけ放てます（ボス討伐ではボスに大ダメージ）。「ランダムイベント」は、突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類が時々起こる仕組みで、なし／少なめ／ふつう／多めから頻度を選べます。<b style="color:var(--txt)">オンライン対戦では、切り札アイテムとランダムイベントの設定はホストのものがゲストに自動で同期されます</b>（再戦時も同じです）。</p>
         <label class="fl">ステージ</label>
         <div class="chiprow" id="stageRow">
           <button data-stage="sky" class="on">☁️ 天空アリーナ</button>
@@ -455,6 +457,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <div><b>足場すり抜け ✨新</b><br><kbd>▼</kbd>+ジャンプ — 下の足場へ落ちる</div>
         <div><b>ダッシュ攻撃</b><br>ダッシュ中に <kbd>J</kbd> — 強いダッシュ攻撃</div>
         <div><b>タッグ交代 ✨新（タッグ戦のみ）</b><br><kbd>T</kbd> — 操作するキャラをパートナーと交代。交代したキャラは一瞬だけ無敵になります。スマホは右側の「交代」ボタンでもOK</div>
+        <div><b>切り札「決戦スマッシュ」 ✨新（v22）</b><br>決戦ボール🔮を取ったあと <kbd>K</kbd> — 周囲をまとめて吹っ飛ばす超必殺（1回だけ）。取ると体がピンクに光り、HUDに「🔮切り札OK」が出ます</div>
+        <div><b>ランダムイベント ✨新（v22）</b><br>突風・低重力・流星群（赤い円は落下地点！）・アイテムラッシュ・フィーバーが時々発生します。バトル設定でON/OFFと頻度を変更できます</div>
         <div><b>横スマッシュ ✨新</b><br>方向キーをはじいてすぐ <kbd>J</kbd>（または <kbd>X</kbd>）— 強力な横吹っ飛ばし</div>
         <div><b>上スマッシュ ✨新</b><br><kbd>▲</kbd>+<kbd>J</kbd> 同時押し — 真上へ大きく吹っ飛ばす</div>
         <div><b>下スマッシュ ✨新</b><br><kbd>▼</kbd>+<kbd>J</kbd> — 両側を同時に攻撃する</div>
@@ -474,7 +478,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 
     <div class="card" style="margin-top:14px">
       <h2>CPUファイター図鑑</h2>
-      <p class="small">CPU戦ではこの10体の中からランダムで登場します（v18で「サイバーサムライ」「まほうプリンセス」が新加入）。「対戦人数」を増やすと最大3体まで同時参戦するバトルロイヤルになります。ステータスの配分しだいで戦い方が大きく変わります。CPUは強さ「さいきょう」だと復帰必殺で粘り強く戻り、崖際ガードやスマッシュで仕留めに来ます。</p>
+      <p class="small">CPU戦ではこの12体の中からランダムで登場します（v22で「でんげきボルト」「ようかいタヌキ」が新加入）。「対戦人数」を増やすと最大3体まで同時参戦するバトルロイヤルになります。ステータスの配分しだいで戦い方が大きく変わります。CPUは強さ「さいきょう」だと復帰必殺で粘り強く戻り、崖際ガードやスマッシュで仕留めに来ます。</p>
       <div class="roster" id="roster" style="margin-top:10px"></div>
     </div>
 
@@ -497,6 +501,12 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <div>ボス討伐成功<b id="sessRaid">0</b></div>
       </div>
       <p class="small" id="sessMsg" style="margin-top:8px">まだ試合をしていません。まずは「CPUと対戦」からどうぞ。</p>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h2>🎯 今日のミッション ✨新（v22）</h2>
+      <p class="small">日替わりで3つのミッションが出ます。進み具合はこのページを開いている間の記録です。全部達成して、今日のバトルを締めくくろう！</p>
+      <div id="missionList" style="margin-top:8px"></div>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -694,7 +704,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v21.1（ジャンプボタン＋AI解説コピー）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v22（決戦ボール＆ランダムイベント）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -703,18 +713,28 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v21.1 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v22 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v21.1）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v22）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v21.1</p>
+    <p class="histEra">大型アップデート期 ― v13〜v22</p>
     <div class="hist">
-        <details class="now" open data-kind="std">
-          <summary><span class="hv">v21.1</span> スマホにジャンプボタン追加＋AI解説コピー <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+        <details class="now" open data-kind="major">
+          <summary><span class="hv">v22</span> 決戦ボール＆ランダムイベント・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>切り札アイテム「決戦ボール🔮」</b>を追加しました。バトル中にまれに出現し、取ったファイターは必殺（K）で周囲をまとめて吹っ飛ばす超必殺<b>「決戦スマッシュ」</b>を1回放てます（ボス討伐ではボスに大ダメージ）。バトル設定で<b>あり／なし</b>を選べます</li>
+            <li><b>ランダムイベント</b>を追加しました。突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類がバトルの途中で時々発生し、試合の流れが大きく変わります。バトル設定で<b>なし／少なめ／ふつう／多め</b>の頻度が選べます</li>
+            <li>切り札アイテムとランダムイベントの設定は、<b>オンライン対戦ではホストの設定がゲストに自動で同期</b>されます（再戦時も同じ）</li>
+            <li><b>「🎯 今日のミッション」</b>を追加しました。日替わりの3ミッション（勝利数・撃墜数・ボス討伐・切り札発動など）に挑戦できます</li>
+            <li><b>CPUファイターが2体新加入</b>（でんげきボルト／ようかいタヌキ、全12体に）</li>
+          </ul></div>
+        </details>
+        <details data-kind="std">
+          <summary><span class="hv">v21.1</span> スマホにジャンプボタン追加＋AI解説コピー <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>スマホ・タブレット専用の「ジャンプ」ボタンを追加</b>しました。対戦画面の右側ボタン群に緑色の大きな丸ボタンが加わり、スティックを上に倒さなくてもボタンひとつでジャンプできます（2段ジャンプや、必殺ボタンと組み合わせた復帰必殺の入力にも使えます）。スティックを上に倒す従来のジャンプもそのまま使えます</li>
             <li><b>AIの解説をコピーできるように</b>しました。リザルトの「かんたん分析」と「本物のAI分析」、そして「本物のAIコーチ」カードの回答に<b>「📋 コピー」ボタン</b>が付き、ワンタップで解説文をクリップボードへコピーして、メモやメッセージに貼り付けられます</li>
@@ -930,6 +950,16 @@ var STAT_MIN=1, STAT_MAX=12;
 var WEAPONS={fist:{reach:26,dmg:1,kb:1,cd:0,projSpd:7.5,projCd:52,label:"こぶし"},sword:{reach:44,dmg:0.95,kb:0.95,cd:-4,projSpd:7.5,projCd:52,label:"ソード"},hammer:{reach:30,dmg:1.45,kb:1.5,cd:10,projSpd:6,projCd:60,label:"ハンマー"},wand:{reach:26,dmg:0.85,kb:0.85,cd:-2,projSpd:10,projCd:34,label:"魔法の杖"},dual:{reach:30,dmg:0.65,kb:0.7,cd:-9,projSpd:8,projCd:46,label:"双剣"}};
 var STAGE_ID="sky", CPU_LEVEL="normal", MATCH_STOCKS=3, MATCH_TIME=180, ITEMS_ON=true, PLAYER_COUNT=2, BOSS_ID="dragon", TOURNEY_SIZE=8;
 var TAG_PARTNER="random"; /* tag-match partner choice: a CPU_CHARS name, or "random" */
+/* ===== v22: final-smash orb (決戦ボール) & random events =====
+   Both are battle settings. Online, the host's values ride in the start
+   message's settings and the guest adopts them (see onNetData). */
+var FINAL_ITEM_ON=true; /* 切り札アイテム: whether the 決戦ボール spawns */
+var RAND_EVENT="normal"; /* ランダムイベント: off | low | normal | high */
+var meteors=[]; /* falling meteors from the 流星群 random event */
+/* Dummy attacker for meteor hits: applyHit only needs a char (for damage
+   scaling / effect colour) and combo fields; partIndex() returns -1 for
+   it, so meteor damage is credited to nobody in the detailed result. */
+var METEOR_SRC={char:{name:"流星", stats:{atk:8,def:7,spd:7,jmp:7,wgt:7}, fxColor:"#ff9d3d", fxImg:null, accent:"#ff9d3d"}, combo:0, comboT:0, powerUntil:0};
 var NEXT_TAG=false; /* set by startTagBattle so startGame builds a 2v2 team game */
 var bossFx=[]; /* boss hazards: laser beams, black holes, flame pillars */
 var BOSS_LEVEL="normal";
@@ -1005,7 +1035,9 @@ var CPU_CHARS = [
   {name:"ボルケーノ", shape:"slime", color:"#e84118", accent:"#fbc531", face:"ikari", accessory:"horn", size:1.25, pattern:"flame", weapon:"hammer", special:"bomb", aura:"fire", stats:{atk:11,def:8,spd:4,jmp:5,wgt:7}},
   {name:"ムーンナイト", shape:"penta", color:"#57606f", accent:"#a29bfe", face:"cool", accessory:"scarf", size:1.02, pattern:"check", weapon:"sword", special:"blast", aura:"spark", stats:{atk:9,def:9,spd:6,jmp:6,wgt:5}},
   {name:"サイバーサムライ", shape:"diamond", color:"#34495e", accent:"#00e5ff", face:"ikari", accessory:"antenna", size:1, pattern:"stripes", weapon:"sword", special:"wave", aura:"spark", stats:{atk:10,def:7,spd:9,jmp:6,wgt:3}},
-  {name:"まほうプリンセス", shape:"heart", color:"#c56cf0", accent:"#ffd6ff", face:"wink", accessory:"crown", size:0.92, pattern:"dots", weapon:"wand", special:"homing", aura:"star", stats:{atk:9,def:5,spd:8,jmp:9,wgt:4}}
+  {name:"まほうプリンセス", shape:"heart", color:"#c56cf0", accent:"#ffd6ff", face:"wink", accessory:"crown", size:0.92, pattern:"dots", weapon:"wand", special:"homing", aura:"star", stats:{atk:9,def:5,spd:8,jmp:9,wgt:4}},
+  {name:"でんげきボルト", shape:"star", color:"#ffe259", accent:"#3b9eff", face:"star", accessory:"antenna", size:0.88, pattern:"dots", weapon:"dual", special:"blast", aura:"spark", stats:{atk:8,def:5,spd:11,jmp:8,wgt:3}},
+  {name:"ようかいタヌキ", shape:"round", color:"#b07d4f", accent:"#2ed573", face:"wink", accessory:"leaf", size:1.08, pattern:"stripes", weapon:"wand", special:"bomb", aura:"sakura", stats:{atk:8,def:8,spd:6,jmp:9,wgt:4}}
 ];
 function statSum(s){ return s.atk+s.def+s.spd+s.jmp+s.wgt; }
 function cloneChar(c){ return JSON.parse(JSON.stringify(c)); }
@@ -1135,6 +1167,8 @@ $("bossSel").addEventListener("change",function(){ BOSS_ID=this.value; });
 $("bossLvSel").addEventListener("change",function(){ BOSS_LEVEL=this.value; });
 $("tourneySel").addEventListener("change",function(){ TOURNEY_SIZE=parseInt(this.value,10)||8; });
 $("sfxSel").addEventListener("change",function(){ SFX_ON=this.value!=="off"; });
+$("finalItemSel").addEventListener("change",function(){ FINAL_ITEM_ON=this.value!=="off"; });
+$("randEventSel").addEventListener("change",function(){ RAND_EVENT=this.value; });
 (function(){ var tps=$("tagPartnerSel"); if(!tps) return; CPU_CHARS.forEach(function(c){ var o=document.createElement("option"); o.value=c.name; o.textContent=c.name; tps.appendChild(o); }); tps.addEventListener("change",function(){ TAG_PARTNER=this.value; }); })();
 function openHistory(){ var m=$("historyModal"); if(m) m.classList.add("show"); }
 function closeHistory(){ var m=$("historyModal"); if(m) m.classList.remove("show"); }
@@ -1879,7 +1913,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v21.1";
+var APP_VERSION="v22";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -2055,7 +2089,7 @@ function makeFighter(char, x, slot){
     char:char, x:x, y:330, vx:0, vy:0, r:30*char.size, facing:x<=GW/2?1:-1, slot:slot||0,
     pct:0, stocks:MATCH_STOCKS, jumps:2, onGround:false, atkCd:0, spcCd:0, hitstun:0,
     shield:false, shieldLag:0, respawn:0, invuln:0, aiT:0, aiDir:0, aiShieldT:0, aiGuardLock:0, aiShieldCd:0, dead:false, walkPhase:0, elimSeq:0,
-    dashCd:0, dashTime:0, coyote:0, jumpBuf:0, dropT:0, combo:0, comboT:0, powerUntil:0, dirT:0, smashT:0, smashKind:null, slowT:0,
+    dashCd:0, dashTime:0, coyote:0, jumpBuf:0, dropT:0, combo:0, comboT:0, powerUntil:0, dirT:0, smashT:0, smashKind:null, slowT:0, superReady:false,
     _pv:{left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smc:false}, _hudCache:"", _hudPct:0
   };
 }
@@ -2093,6 +2127,7 @@ function startGame(oppChars, mode, label){
   lastBattleOpponents = (mode==="dragon" && dragon)? [bossPlayableChar(dragon.kind)] : (mode==="tag"? oppChars.slice(1) : oppChars).map(function(c){ return cloneChar(c); });
   setStagePlatforms();
   projectiles=[]; particles=[]; floatTexts=[]; items=[]; itemTimer=500; bossFx=[]; screenShake=0; hitstop=0; gamePaused=false; stageTime=0;
+  meteors=[]; game.evNext=randEventInterval(); game.evWindT=0; game.evWindDir=1; game.evGravT=0;
   matchTime = MATCH_TIME===0 ? 9999 : MATCH_TIME; lastTickSec=-1;
   $("gameWrap").style.display="flex"; document.body.classList.add("inGame"); $("secFight").classList.add("hidden"); $("secCreate").classList.add("hidden");
   buildHud();
@@ -2331,6 +2366,43 @@ function recordSession(win,isRaid){
   else { sessionRec.losses++; sessionRec.streak=0; }
   renderSession();
 }
+/* ================= Daily missions (v22) =================
+   Three missions are picked deterministically from the date, so every
+   player sees the same set on the same day. Progress is this page
+   session only, like the session record and the tactical archive. */
+var MISSION_POOL=[
+  {key:"wins", label:"🏆 3勝する", target:3},
+  {key:"matches", label:"⚔️ 5試合プレイする", target:5},
+  {key:"kos", label:"💥 合計10回 撃墜する", target:10},
+  {key:"raid", label:"👹 ボスを1体 討伐する", target:1},
+  {key:"super", label:"🔮 切り札「決戦スマッシュ」を1回 発動する", target:1},
+  {key:"events", label:"🎲 ランダムイベントを3回 体験する", target:3},
+  {key:"tagwin", label:"👥 タッグマッチで1勝する", target:1}
+];
+var missionProg={wins:0,matches:0,kos:0,raid:0,super:0,events:0,tagwin:0};
+var missionDone={};
+var TODAYS_MISSIONS=(function(){
+  var d=new Date(); var seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  var idx=MISSION_POOL.map(function(_,i){ return i; });
+  for(var i=idx.length-1;i>0;i--){ seed=(seed*1103515245+12345)%2147483648; var j=seed%(i+1); var t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+  return idx.slice(0,3).map(function(i){ return MISSION_POOL[i]; });
+})();
+function renderMissions(){
+  var box=$("missionList"); if(!box) return;
+  box.innerHTML=TODAYS_MISSIONS.map(function(m){
+    var p=Math.min(m.target, missionProg[m.key]||0); var done=!!missionDone[m.key];
+    return '<div class="hrow"><span style="font-size:16px">'+(done? "✅" : "🎯")+'</span><span style="flex:1;min-width:140px;font-weight:800">'+m.label+'</span><span class="hdur">'+p+" / "+m.target+'</span>'+(done? '<span class="hres win">達成！</span>' : '')+'</div>';
+  }).join("");
+}
+function addMissionProg(key,n){
+  if(!(key in missionProg)) return;
+  missionProg[key]+=n;
+  var newly=false;
+  TODAYS_MISSIONS.forEach(function(m){ if(m.key===key && !missionDone[m.key] && missionProg[m.key]>=m.target){ missionDone[m.key]=true; newly=true; } });
+  renderMissions();
+  if(newly){ beep(1320,0.12,"square",0.06); setTimeout(function(){ beep(1760,0.16,"square",0.05); },120); }
+}
+renderMissions();
 /* ================= Key configuration (v21) =================
    Every battle action can be rebound from the 「キー配置」 card. KEYBINDS
    maps an action to the KeyboardEvent.code values that trigger it, and
@@ -2530,6 +2602,7 @@ renderArchive();
 function finishDragon(win){
   if(!game||game.over) return; game.over=true;
   recordSession(win,true);
+  addMissionProg("matches",1); addMissionProg("kos", battleStats.kos[0]||0); if(win){ addMissionProg("wins",1); addMissionProg("raid",1); }
   var remain=dragon? Math.max(0, Math.round(dragon.hp/dragon.maxHp*100)) : 0;
   var bname=dragon? dragon.char.name : "ボス";
   var missionEv=recordBossResult(win, remain);
@@ -3545,7 +3618,20 @@ function stepFighter(f, inp, foes, dt){
     }
     if(inp.down && f.jumpBuf>0 && f.onGround){ f.dropT=14; f.y+=6; f.onGround=false; f.jumpBuf=0; }
     else if(f.jumpBuf>0 && (f.jumps>0 || f.coyote>0)){ if(f.coyote>0 && !f.onGround && f.jumps===2){ } f.vy=-jumpPower(f); if(!(f.coyote>0&&f.jumps===2)) f.jumps--; else f.jumps=1; f.coyote=0; f.jumpBuf=0; f.onGround=false; beep(500,0.05,"sine",0.03); }
-    if(inp.spc && !prev.spc && f.spcCd<=0){
+    if(inp.spc && !prev.spc && f.superReady){
+      /* v22 切り札「決戦スマッシュ」: the fighter who picked up the 決戦ボール
+         trades their next special for a huge shockwave that launches every
+         foe around them. One use only; the charge is spent either way. */
+      f.superReady=false; f.spcCd=55;
+      screenShake=16; hitstop=Math.max(hitstop,5);
+      spawnParticles(f.x,f.y,"#ffd21f",30); spawnParticles(f.x,f.y,"#ff8ae2",22); spawnParticles(f.x,f.y,"#ffffff",14);
+      floatTexts.push({x:f.x,y:f.y-84,txt:"決戦スマッシュ！！",life:70,color:"#ff8ae2"});
+      foes.forEach(function(foe){ if(foe.dead||foe.respawn>0) return; var dx=foe.x-f.x, dy=foe.y-f.y; if(dx*dx+dy*dy<250*250) applyHit(f, foe, 17, 12.5, dx>=0?1:-1, 1, 0.85); });
+      if(MODE==="dragon") applyDragonHit(f, 55);
+      beep(70,0.4,"sawtooth",0.1); setTimeout(function(){ beep(1250,0.2,"square",0.06); },90);
+      if(game && (game.isTag? (game.fighters[game.controlIdx||0]===f) : (f===game.p1))) addMissionProg("super",1);
+    }
+    else if(inp.spc && !prev.spc && f.spcCd<=0){
       var wp2=WEAPONS[f.char.weapon||"fist"]||WEAPONS.fist;
       var upHeld = inp.jump; // recovery special: hold up while pressing special in air
       if(upHeld && !f.onGround){
@@ -3564,7 +3650,7 @@ function stepFighter(f, inp, foes, dt){
     }
   } else if(f.onGround){ f.vx*=0.8; }
   // physics
-  var grav = (inp.down && !f.onGround ? 1.15 : 0.6) * ((STAGE_ID==="moon" && MODE!=="dragon") ? 0.55 : 1);
+  var grav = (inp.down && !f.onGround ? 1.15 : 0.6) * ((STAGE_ID==="moon" && MODE!=="dragon") ? 0.55 : 1) * ((game && game.evGravT>0) ? 0.5 : 1);
   /* Gravity MUST scale with dt, just like the position update below
      (f.y += f.vy*dt). It previously added a flat amount per rendered frame,
      so when the game ran slowly each frame moved the fighter dt-times
@@ -3572,6 +3658,8 @@ function stepFighter(f, inp, foes, dt){
      stretched and the fighter floated far higher than intended. */
   f.vy+=grav*dt; if(f.vy>17) f.vy=17;
   f.x+=f.vx*dt; f.y+=f.vy*dt;
+  /* v22 突風 event: a steady push on everybody while it lasts */
+  if(game && game.evWindT>0 && f.respawn<=0) f.x+=game.evWindDir*1.15*dt;
   var wasGround=f.onGround; f.onGround=false;
   if(f.vy>=0 && f.dropT<=0){
     for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i];
@@ -3671,6 +3759,9 @@ function aiControl(f, foes){
   if(CPU_LEVEL==="expert"){ foes.forEach(function(o){ if(!o.dead&&o.respawn<=0&&o.pct>=85&&Math.abs(o.x-f.x)<340) foe=o; }); }
   if(!foe) return inp;
   var dx=foe.x-f.x, dy=foe.y-f.y;
+  /* v22: a CPU holding the 切り札 fires its 決戦スマッシュ as soon as a foe
+     is inside the shockwave radius */
+  if(f.superReady && Math.abs(dx)<230 && Math.abs(dy)<130){ inp.spc=true; return inp; }
   /* ---- Foe is offstage recovering: guard the edge (hard+) or stay centered ---- */
   var foeOff=!foe.onGround && (foe.x<mp.x-8||foe.x>mp.x+mp.w+8||foe.y>mp.y+30);
   if(foeOff){
@@ -3738,7 +3829,7 @@ function frame(now){
     if(STAGE_ID==="volcano"){ F.forEach(function(f){ if(f.y>505 && f.respawn<=0 && !f.dead){ f.vy=-13; f.pct+=4; spawnParticles(f.x,520,"#ff5a1a",14); floatTexts.push({x:f.x,y:480,txt:"溶岩！",life:35,color:"#ff9a3d"}); beep(160,0.12,"sawtooth",0.06);} }); }
     // items
     if(ITEMS_ON && MODE!=="guest" && !(MODE==="dragon"&&game.raidRole==="guest")){
-      itemTimer-=dt; if(itemTimer<=0){ itemTimer=650+Math.random()*350; var kinds=[["apple","🍎"],["bomb","💣"],["star","⭐"],["shoes","👟"],["heart","💖"]]; var kk=kinds[Math.floor(Math.random()*kinds.length)]; items.push({x:(isScroll()? camX+200:220)+Math.random()*520,y:120,kind:kk[0],emoji:kk[1],vy:0,life:900}); }
+      itemTimer-=dt; if(itemTimer<=0){ itemTimer=650+Math.random()*350; var kinds=[["apple","🍎"],["bomb","💣"],["star","⭐"],["shoes","👟"],["heart","💖"]]; var kk=kinds[Math.floor(Math.random()*kinds.length)]; if(FINAL_ITEM_ON && Math.random()<0.12) kk=["orb","🔮"]; items.push({x:(isScroll()? camX+200:220)+Math.random()*520,y:120,kind:kk[0],emoji:kk[1],vy:0,life:900}); }
       for(var ii=items.length-1;ii>=0;ii--){ var it=items[ii]; it.y+=1.2*dt; if(it.y>410) it.y=410; it.life-=dt; var picked=null;
         F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-it.x)<f.r+18&&Math.abs(f.y-it.y)<f.r+18) picked=f; });
         if(picked){ if(it.kind==="heart"){ picked.pct=Math.max(0,picked.pct-35); floatTexts.push({x:picked.x,y:picked.y-55,txt:"大回復 -35%",life:55,color:"#ff6b9d"}); }
@@ -3746,8 +3837,31 @@ function frame(now){
           else if(it.kind==="bomb"){ spawnParticles(it.x,it.y,"#ff7a1a",22); screenShake=12; F.forEach(function(f){ if(f!==picked&&!f.dead&&f.respawn<=0&&!(game.isTag&&f.team===picked.team)&&Math.abs(f.x-it.x)<130&&Math.abs(f.y-it.y)<130) applyHit(picked, f, 6, 8, f.x>=it.x?1:-1); }); }
           else if(it.kind==="star"){ picked.powerUntil=Date.now()+7000; floatTexts.push({x:picked.x,y:picked.y-55,txt:"パワーUP!",life:50,color:"#ffd21f"}); }
           else if(it.kind==="shoes"){ picked.dashCd=0; picked.vx=picked.facing*10; floatTexts.push({x:picked.x,y:picked.y-55,txt:"スピード!",life:40,color:"#7ee8fa"}); }
+          else if(it.kind==="orb"){ picked.superReady=true; floatTexts.push({x:picked.x,y:picked.y-60,txt:"🔮 切り札ゲット！ 必殺(K)で「決戦スマッシュ」",life:70,color:"#ff8ae2"}); spawnParticles(picked.x,picked.y,"#ff8ae2",16); beep(1320,0.12,"square",0.06); setTimeout(function(){ beep(1760,0.14,"square",0.05); },100); }
           beep(1200,0.1,"sine",0.05); items.splice(ii,1); continue; }
         if(it.life<=0) items.splice(ii,1);
+      }
+    }
+    /* v22 random events: host-simulated only (same authority as items), so
+       online guests see the effects through the streamed state. The
+       wind / low-gravity timers live on game and are read by stepFighter. */
+    if(RAND_EVENT!=="off" && MODE!=="guest" && !(MODE==="dragon"&&game.raidRole==="guest")){
+      if(game.evWindT>0) game.evWindT-=dt;
+      if(game.evGravT>0) game.evGravT-=dt;
+      if(typeof game.evNext!=="number") game.evNext=randEventInterval();
+      if(stageTime>=game.evNext){ game.evNext=stageTime+randEventInterval(); triggerRandomEvent(); }
+      for(var mi=meteors.length-1;mi>=0;mi--){ var mt=meteors[mi];
+        if(mt.warn>0){ mt.warn-=dt; }
+        else {
+          mt.vy=Math.min(15,(mt.vy||0)+0.55*dt); mt.y+=mt.vy*dt;
+          if(mt.y>=428){
+            spawnParticles(mt.x,430,"#ff7a1a",20); spawnParticles(mt.x,430,"#ffd21f",10); screenShake=Math.max(screenShake,9);
+            F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-mt.x)<92&&Math.abs(f.y-430)<140) applyHit(METEOR_SRC, f, 7, 7.5, f.x>=mt.x?1:-1); });
+            if(MODE==="dragon"&&dragon&&!dragon.dead&&Math.abs(dragon.x-mt.x)<115) applyDragonHit(METEOR_SRC, 12);
+            beep(110,0.16,"sawtooth",0.07);
+            meteors.splice(mi,1);
+          }
+        }
       }
     }
     if(MODE==="cpu"||MODE==="tourney"){
@@ -3838,6 +3952,41 @@ function frame(now){
   updateParticles(dt); drawGame(now); updateHud();
   rafId=requestAnimationFrame(frame);
 }
+/* ================= Random events (v22) =================
+   Five event kinds shake up a battle mid-match: 突風 (wind), 低重力
+   (low gravity), 流星群 (meteors), アイテムラッシュ (item rush) and
+   フィーバー (everyone powers up). Frequency comes from the RAND_EVENT
+   battle setting; online, the host's setting is synced to the guest. */
+function randEventInterval(){
+  var base = RAND_EVENT==="low"? 1560 : RAND_EVENT==="high"? 640 : 1020;
+  return base*(0.75+Math.random()*0.5);
+}
+function triggerRandomEvent(){
+  if(!game||game.over) return;
+  var kinds=["wind","grav","rush","fever","meteor"];
+  var kind=kinds[Math.floor(Math.random()*kinds.length)];
+  var cx=isScroll()? camX+GW/2 : GW/2;
+  function announce(txt,color){ floatTexts.push({x:cx,y:104,txt:txt,life:100,color:color}); }
+  if(kind==="wind"){
+    game.evWindDir=Math.random()<0.5?-1:1; game.evWindT=430;
+    announce("🍃 ランダムイベント：突風！ "+(game.evWindDir<0?"◀◀ 左":"右 ▶▶")+"へ流される！","#7ee8fa");
+  } else if(kind==="grav"){
+    game.evGravT=500;
+    announce("🌌 ランダムイベント：低重力！ ふわりと浮く！","#a5b4ff");
+  } else if(kind==="rush"){
+    var pool=[["apple","🍎"],["bomb","💣"],["star","⭐"],["shoes","👟"],["heart","💖"]];
+    for(var i=0;i<4;i++){ var kk=pool[Math.floor(Math.random()*pool.length)]; items.push({x:(isScroll()? camX+140:160)+Math.random()*640,y:80+Math.random()*70,kind:kk[0],emoji:kk[1],vy:0,life:900}); }
+    announce("🎁 ランダムイベント：アイテムラッシュ！","#2ed573");
+  } else if(kind==="fever"){
+    game.fighters.forEach(function(f){ f.powerUntil=Date.now()+8000; });
+    announce("🔥 ランダムイベント：フィーバー！ 全員パワーUP（8秒）","#ff9d3d");
+  } else {
+    for(var m=0;m<5;m++) meteors.push({x:(isScroll()? camX+80:80)+Math.random()*(GW-160), y:-30-Math.random()*40, warn:50+m*16, vy:0});
+    announce("🌠 ランダムイベント：流星群！ 赤い円から離れて！","#ff8a5c");
+  }
+  beep(1180,0.12,"square",0.06); setTimeout(function(){ beep(1560,0.14,"square",0.05); },110);
+  addMissionProg("events",1);
+}
 function updateParticles(dt){
   for(var i=particles.length-1;i>=0;i--){ var p=particles[i]; p.x+=p.vx*dt; p.y+=p.vy*dt; p.vy+=0.12*dt; p.life-=dt; if(p.life<=0) particles.splice(i,1); }
   for(var j=floatTexts.length-1;j>=0;j--){ floatTexts[j].y-=0.7*dt; floatTexts[j].life-=dt; if(floatTexts[j].life<=0) floatTexts.splice(j,1); }
@@ -3884,6 +4033,9 @@ function finishMatch(forcedWinner){
 }
 function showResult(iWon, winner, ranking){
   recordSession(!!iWon,false);
+  addMissionProg("matches",1); if(iWon) addMissionProg("wins",1);
+  addMissionProg("kos", (battleStats.kos[0]||0) + (game.isTag? (battleStats.kos[1]||0) : 0));
+  if(game.isTag && iWon) addMissionProg("tagwin",1);
   $("btnRematch").textContent="🔁 もう一度たたかう";
   var n=game.fighters.length;
   var myRank=ranking.indexOf(game.p1)+1;
@@ -3923,8 +4075,9 @@ function updateHud(){
     var safeColor=/^#[0-9a-fA-F]{6}$/.test(f.char.color)?f.char.color:"#f2f5fa";
     var pctI=Math.floor(f.pct);
     var comboHtml=(f.combo>=2&&f.comboT>0)? '<span class="comboTag">'+f.combo+' COMBO!</span>':'';
+    var superHtml=f.superReady? '<span class="ctrlTag" style="color:#ff8ae2">🔮切り札OK</span>' : '';
     var teamHtml=game.isTag? '<span class="teamTag" style="background:'+(f.team===0? "#ffb03a" : "#57b6ff")+'">'+(f.team===0? "Aチーム" : "Bチーム")+'</span>'+(((game.controlIdx||0)===i)? '<span class="ctrlTag">操作中</span>' : '') : '';
-    var html='<div class="prow"><span class="pchip" style="background:'+PCOL[i%PCOL.length]+'">P'+(i+1)+'</span>'+teamHtml+'<span class="nm" style="color:'+safeColor+'">'+escapeHtml(f.char.name)+'</span>'+comboHtml+'</div>'+
+    var html='<div class="prow"><span class="pchip" style="background:'+PCOL[i%PCOL.length]+'">P'+(i+1)+'</span>'+teamHtml+'<span class="nm" style="color:'+safeColor+'">'+escapeHtml(f.char.name)+'</span>'+superHtml+comboHtml+'</div>'+
       '<div><span class="pct" style="color:'+(f.pct>100?"#ff4757":f.pct>55?"#ffd21f":"#f2f5fa")+'">'+pctI+'<span style="font-size:15px">%</span></span> '+
       '<span class="stocks">'+"●".repeat(Math.max(0,f.stocks))+'<span style="opacity:.25">'+"●".repeat(Math.max(0,MATCH_STOCKS-f.stocks))+"</span></span></div>";
     if(html!==f._hudCache){
@@ -3965,6 +4118,21 @@ function drawGame(now){
   if(SID==="volcano"){ ctx.fillStyle="#ff5a1a"; ctx.fillRect(0,522,GW,18); ctx.fillStyle="#ffd21f"; ctx.fillRect(0,522,GW,4); }
   // items
   items.forEach(function(it){ ctx.save(); ctx.shadowColor="#ffd21f"; ctx.shadowBlur=12; ctx.font="30px sans-serif"; ctx.textAlign="center"; ctx.fillText(it.emoji,it.x,it.y+10); ctx.restore(); });
+  // v22 meteors: red target ring while warning, fireball while falling
+  meteors.forEach(function(mt){
+    if(mt.warn>0){
+      ctx.save(); ctx.strokeStyle="rgba(255,80,60,.9)"; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.ellipse(mt.x,432,46,10,0,0,Math.PI*2); ctx.stroke();
+      ctx.fillStyle="rgba(255,80,60,.22)"; ctx.beginPath(); ctx.ellipse(mt.x,432,46,10,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle="#ff6b5c"; ctx.font="900 20px sans-serif"; ctx.textAlign="center"; ctx.fillText("！", mt.x, 406);
+      ctx.restore();
+    } else {
+      ctx.save(); ctx.shadowColor="#ff7a1a"; ctx.shadowBlur=16; ctx.fillStyle="#ffb03a";
+      ctx.beginPath(); ctx.arc(mt.x,mt.y,11,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(mt.x,mt.y,4.5,0,Math.PI*2); ctx.fill();
+      ctx.restore();
+    }
+  });
   // projectiles
   projectiles.forEach(function(pr){
     var pchar = pr.owner? pr.owner.char : (typeof pr.own==="number"&&game? (pr.own===2? (dragon? dragon.char : null) : (pr.own===0?game.p1.char:game.p2.char)) : null);
@@ -3992,6 +4160,8 @@ function drawGame(now){
     else drawFighterShape(ctx,f.char,f.x,f.y,f.r,f.facing,now);
     // shield bubble
     if(f.shield){ ctx.save(); ctx.strokeStyle="rgba(120,200,255,.9)"; ctx.fillStyle="rgba(90,170,255,.18)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(f.x,f.y,f.r+11,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.restore(); }
+    // v22: pulsing pink ring while the fighter holds the 切り札
+    if(f.superReady){ ctx.save(); ctx.strokeStyle="rgba(255,138,226,.95)"; ctx.lineWidth=3; ctx.shadowColor="#ff8ae2"; ctx.shadowBlur=14; ctx.beginPath(); ctx.arc(f.x,f.y,f.r+15+Math.sin(now/120)*2.5,0,Math.PI*2); ctx.stroke(); ctx.restore(); }
     // frozen slow (Frost Queen's breath)
     if(f.slowT>0){ ctx.save(); ctx.strokeStyle="rgba(160,230,255,.85)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(f.x,f.y,f.r+6,0,Math.PI*2); ctx.stroke(); ctx.font="12px sans-serif"; ctx.textAlign="center"; ctx.fillText("❄", f.x+f.r*0.72, f.y-f.r*0.55); ctx.restore(); }
     // name + pct above head
@@ -4032,6 +4202,9 @@ function drawGame(now){
   ctx.globalAlpha=1;
   floatTexts.forEach(function(t){ ctx.globalAlpha=Math.min(1,t.life/25); ctx.fillStyle=t.color; ctx.font="900 17px sans-serif"; ctx.textAlign="center"; ctx.fillText(t.txt,t.x,t.y); });
   ctx.globalAlpha=1;
+  // v22: active random-event banners (wind / low gravity)
+  if(game.evWindT>0){ ctx.fillStyle="rgba(126,232,250,.9)"; ctx.font="900 24px sans-serif"; ctx.textAlign="center"; ctx.fillText(game.evWindDir<0? "🍃 ◀◀◀ 突風" : "突風 ▶▶▶ 🍃", camX+GW/2, 56); }
+  if(game.evGravT>0){ ctx.fillStyle="rgba(165,180,255,.9)"; ctx.font="900 24px sans-serif"; ctx.textAlign="center"; ctx.fillText("🌌 低重力中", camX+GW/2, game.evWindT>0? 88 : 56); }
   // advancing wall of the scroll stage (touching it is a KO)
   if(isScroll()){
     var wpulse=0.42+Math.sin(now/140)*0.16;
@@ -4221,12 +4394,12 @@ function onNetData(d){
     guestChar=ensureChar(d.char);
     closeMatchModal();
     if(NET_KIND==="raid"){
-      conn.send({t:"start", mode:"raid", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, boss:BOSS_ID, bossLevel:BOSS_LEVEL}});
+      conn.send({t:"start", mode:"raid", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, boss:BOSS_ID, bossLevel:BOSS_LEVEL, finalItem:FINAL_ITEM_ON, randEvent:RAND_EVENT}});
       setNetStatus("協力レイド成立！（ホスト）","g");
       startRaidBattle(true, guestChar);
     } else {
       var rankedHost = NET_KIND==="ranked";
-      conn.send({t:"start", mode:rankedHost? "ranked" : "versus", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON}});
+      conn.send({t:"start", mode:rankedHost? "ranked" : "versus", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, finalItem:FINAL_ITEM_ON, randEvent:RAND_EVENT}});
       setNetStatus(rankedHost? "ランクマッチ成立！（ホスト）" : "マッチング成立！（ホスト）","g");
       NEXT_RANKED=rankedHost;
       startGame([guestChar],"host", rankedHost? "ランクマッチ中（ホスト）" : "オンライン対戦中（ホスト）");
@@ -4239,6 +4412,9 @@ function onNetData(d){
       MATCH_STOCKS=d.settings.stocks||3;
       MATCH_TIME=(typeof d.settings.time==="number")? d.settings.time:180;
       ITEMS_ON=d.settings.items!==false;
+      /* v22: the host's 切り札アイテム / ランダムイベント settings sync too */
+      if(typeof d.settings.finalItem==="boolean"){ FINAL_ITEM_ON=d.settings.finalItem; var fi=$("finalItemSel"); if(fi) fi.value=FINAL_ITEM_ON? "on" : "off"; }
+      if(typeof d.settings.randEvent==="string" && ["off","low","normal","high"].indexOf(d.settings.randEvent)>=0){ RAND_EVENT=d.settings.randEvent; var re=$("randEventSel"); if(re) re.value=RAND_EVENT; }
       if(d.settings.boss && BOSS_DEFS[d.settings.boss]){ BOSS_ID=d.settings.boss; var bs=$("bossSel"); if(bs) bs.value=BOSS_ID; }
       if(d.settings.bossLevel && BOSS_LV[d.settings.bossLevel]){ BOSS_LEVEL=d.settings.bossLevel; var bl=$("bossLvSel"); if(bl) bl.value=BOSS_LEVEL; }
       var ss=$("stockSel"); if(ss) ss.value=String(MATCH_STOCKS);
@@ -4274,11 +4450,11 @@ function onNetData(d){
     $("resultModal").classList.remove("show");
     if(isHost){
       if(NET_KIND==="raid" || (game&&game.raidRole==="host")){
-        conn.send({t:"start", mode:"raid", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, boss:BOSS_ID, bossLevel:BOSS_LEVEL}});
+        conn.send({t:"start", mode:"raid", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, boss:BOSS_ID, bossLevel:BOSS_LEVEL, finalItem:FINAL_ITEM_ON, randEvent:RAND_EVENT}});
         startRaidBattle(true, guestChar||CPU_CHARS[0]);
       } else {
         var wasRanked = NET_KIND==="ranked" || (game&&game.ranked);
-        conn.send({t:"start", mode:wasRanked? "ranked" : "versus", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON}});
+        conn.send({t:"start", mode:wasRanked? "ranked" : "versus", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, finalItem:FINAL_ITEM_ON, randEvent:RAND_EVENT}});
         NEXT_RANKED=wasRanked;
         startGame([guestChar||CPU_CHARS[0]],"host", wasRanked? "ランクマッチ中（ホスト）" : "オンライン対戦中（ホスト）");
       }
@@ -4317,7 +4493,7 @@ function startRaidBattle(asHost, otherChar){
 function sendState(){
   if(!conn||!conn.open||!game) return;
   var now=performance.now(); if(now-stateSendT<50) return; stateSendT=now;
-  function pack(f){ return {x:Math.round(f.x),y:Math.round(f.y),vx:+f.vx.toFixed(2),vy:+f.vy.toFixed(2),pct:+f.pct.toFixed(1),stocks:f.stocks,facing:f.facing,dead:f.dead,respawn:f.respawn,invuln:f.invuln>0?1:0,shield:f.shield?1:0,atkCd:f.atkCd}; }
+  function pack(f){ return {x:Math.round(f.x),y:Math.round(f.y),vx:+f.vx.toFixed(2),vy:+f.vy.toFixed(2),pct:+f.pct.toFixed(1),stocks:f.stocks,facing:f.facing,dead:f.dead,respawn:f.respawn,invuln:f.invuln>0?1:0,shield:f.shield?1:0,atkCd:f.atkCd,sup:f.superReady?1:0}; }
   var bossPack=null, bfPack=null;
   if(MODE==="dragon"&&dragon){
     bossPack={x:Math.round(dragon.x),y:Math.round(dragon.y),hp:Math.round(dragon.hp),pct:dragon.pct,phase:dragon.phase||1,staggerT:Math.round(dragon.staggerT||0),facing:dragon.facing,state:dragon.state,dead:dragon.dead?1:0,hitFlash:dragon.hitFlash||0};
@@ -4332,7 +4508,7 @@ function sendInput(){
   try{ conn.send({t:"input", k:{left:keys.left,right:keys.right,jump:keys.jump,down:keys.down,atk:keys.atk,spc:keys.spc,shield:keys.shield,dash:keys.dash,smash:keys.smash}}); }catch(e){}
 }
 function applyState(d){
-  function unpack(f,s){ if(!s) return; f.x=s.x; f.y=s.y; f.vx=s.vx; f.vy=s.vy; f.pct=s.pct; f.stocks=s.stocks; f.facing=s.facing; f.dead=s.dead; f.respawn=s.respawn; f.invuln=s.invuln; f.shield=!!s.shield; f.atkCd=s.atkCd; }
+  function unpack(f,s){ if(!s) return; f.x=s.x; f.y=s.y; f.vx=s.vx; f.vy=s.vy; f.pct=s.pct; f.stocks=s.stocks; f.facing=s.facing; f.dead=s.dead; f.respawn=s.respawn; f.invuln=s.invuln; f.shield=!!s.shield; f.atkCd=s.atkCd; f.superReady=!!s.sup; }
   // Host sends p1=host, p2=guest. On the guest screen p1 is the guest (local)
   // and p2 is the host, so the two must be swapped when applying.
   unpack(game.p2,d.p1); unpack(game.p1,d.p2);
@@ -4666,6 +4842,7 @@ function handleTourneyFinish(forcedWinner){
   var winner=forcedWinner||computeRanking()[0];
   var playerWon= winner===game.p1;
   recordSession(playerWon,false);
+  addMissionProg("matches",1); if(playerWon) addMissionProg("wins",1); addMissionProg("kos", battleStats.kos[0]||0);
   var m=tourneyPlayerMatch();
   if(m){ m.winner= playerWon? (m.a.isPlayer? m.a : m.b) : (m.a.isPlayer? m.b : m.a); m.played=true; }
   TOURNEY.rounds[TOURNEY.round].forEach(function(mm){ if(!mm.played) simulateCpuMatch(mm); });
@@ -4779,12 +4956,12 @@ $("btnRematch").addEventListener("click",function(){
     if(TOURNEY.done){ startTournament(); }
     else if(TOURNEY.pendingNext){ startTourneyMatch(); }
   }
-  else if(MODE==="dragon"&&game&&game.raidRole==="host"){ sendEvent({t:"start", mode:"raid", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, boss:BOSS_ID, bossLevel:BOSS_LEVEL}}); startRaidBattle(true, guestChar||CPU_CHARS[0]); }
+  else if(MODE==="dragon"&&game&&game.raidRole==="host"){ sendEvent({t:"start", mode:"raid", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, boss:BOSS_ID, bossLevel:BOSS_LEVEL, finalItem:FINAL_ITEM_ON, randEvent:RAND_EVENT}}); startRaidBattle(true, guestChar||CPU_CHARS[0]); }
   else if(MODE==="dragon"&&game&&game.raidRole==="guest"){ sendEvent({t:"rematch"}); setGameStatus("ホストの再戦準備を待っています…","y"); if(game) game.over=false; }
   else if(MODE==="dragon"){ startDragonBattle(); }
   else if(MODE==="tag"){ startTagBattle(); }
   else if(MODE==="cpu"){ startCpuBattle(); }
-  else if(MODE==="host"){ var wasRk=!!(game&&game.ranked); sendEvent({t:"start", mode:wasRk? "ranked" : "versus", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON}}); NEXT_RANKED=wasRk; if(guestChar) startGame([guestChar],"host", wasRk? "ランクマッチ中（ホスト）" : "オンライン対戦中（ホスト）"); }
+  else if(MODE==="host"){ var wasRk=!!(game&&game.ranked); sendEvent({t:"start", mode:wasRk? "ranked" : "versus", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, finalItem:FINAL_ITEM_ON, randEvent:RAND_EVENT}}); NEXT_RANKED=wasRk; if(guestChar) startGame([guestChar],"host", wasRk? "ランクマッチ中（ホスト）" : "オンライン対戦中（ホスト）"); }
   else if(MODE==="guest"){ sendEvent({t:"rematch"}); setGameStatus("相手の再戦準備を待っています…","y"); if(game) game.over=false; }
 });
 window.addEventListener("beforeunload",function(){ cleanupPeer(); });
