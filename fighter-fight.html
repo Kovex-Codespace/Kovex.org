@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v27-custom-boss-json 2026-12-09 -->
+<!-- build: v28-custom-boss-moves-fx 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -429,8 +429,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v27（カスタムボスJSON読み込み）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v27 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v28（カスタムボスJSON・技＆エフェクト対応）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v28 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -444,7 +444,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <div class="card">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <p class="small" style="margin-top:6px">🆕 v27：<b>JSONで作ったボスキャラを読み込んで戦えるようになりました</b>。バトル設定の「📥 カスタムボス」にJSONを貼る（またはファイルから読み込む）と、そのボスが「ボス（協力レイドの相手）」に追加され、いつものボス討伐で戦えます。サンプルJSONや、既存ボスのJSON化（書き換えのもと）も用意しています。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p>
+        <p class="small" style="margin-top:6px">🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
@@ -497,8 +497,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="hordeLvSel" style="margin-top:0">雑魚討伐のレベル（ソロ専用）</label><select id="hordeLvSel"><option value="1" selected>Lv1 ― 8体（やさしい雑魚）</option><option value="2">Lv2 ― 12体</option><option value="3">Lv3 ― 16体</option><option value="4">Lv4 ― 20体（手強い）</option><option value="5">Lv5 ― 26体（最強の群れ）</option></select></div>
         </div>
         <div style="margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px">
-          <label class="fl" for="bossJsonText" style="margin-top:0">📥 カスタムボス（JSONで作ったボスを読み込む）✨新（v27）</label>
-          <p class="small" style="margin:0 0 6px">JSONで作ったボスキャラを読み込むと、上の「ボス（協力レイドの相手）」に <b style="color:var(--txt)">カスタムボス</b> として追加され、いつもの「👹 ボス討伐」ボタンで戦えます。ボスの強さ・仲間の設定もそのまま使えます。オンライン協力レイドでは、ホストのカスタムボスがゲストにも自動で送られます。</p>
+          <label class="fl" for="bossJsonText" style="margin-top:0">📥 カスタムボス（JSONで作ったボスを読み込む）✨新（v28：技＆エフェクト対応）</label>
+          <p class="small" style="margin:0 0 6px">JSONで作ったボスキャラを読み込むと、上の「ボス（協力レイドの相手）」に <b style="color:var(--txt)">カスタムボス</b> として追加され、いつもの「👹 ボス討伐」ボタンで戦えます。ボスの強さ・仲間の設定もそのまま使えます。オンライン協力レイドでは、ホストのカスタムボスがゲストにも自動で送られます。<b style="color:var(--txt)">v28では、JSONに moves（新しい技）と effects（エフェクトの色）を書けるようになりました</b>。技は base の技に「追加」で使われます。サンプルJSONに技とエフェクトの例が入っています。</p>
           <textarea id="bossJsonText" rows="7" placeholder="ここにボスのJSONを貼り付けます（「🧪 サンプルJSONを入れる」から書き換えるのがおすすめです）" style="width:100%;font-family:ui-monospace,monospace;font-size:12px"></textarea>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
             <button class="btn primary" id="btnBossJsonLoad" type="button" style="width:auto">📥 JSONを読み込んでボスに設定</button>
@@ -510,6 +510,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <input type="file" id="bossJsonFileInput" accept=".json,application/json,text/plain" class="hidden">
           <p class="small" id="bossJsonMsg" style="margin:8px 0 0"></p>
           <p class="small" style="margin:6px 0 0">書ける項目：<b style="color:var(--txt)">name</b>（名前・10文字まで）／ <b style="color:var(--txt)">emoji</b>（絵文字）／ <b style="color:var(--txt)">base</b>（技と動きのもとになるボス：dragon・golem・mage・frost・knight・void・demon のいずれか）／ <b style="color:var(--txt)">hp</b>（HP。仲間が増えるごとに hpPer ぶん増えます）／ <b style="color:var(--txt)">color・accent</b>（色・#rrggbb形式）／ <b style="color:var(--txt)">shape・face・accessory・pattern・weapon・special・aura</b>（キャラ作成と同じ選択肢）／ <b style="color:var(--txt)">size</b>（0.7〜1.4）／ <b style="color:var(--txt)">stats</b>（atk・def・spd・jmp・wgt、各1〜12）。キャラ作成で作ったキャラのJSONをそのまま貼っても読み込めます（その場合は base=dragon・HPはドラゴンの標準値で戦えます）。読み込んだボスは、このページを開いている間だけ有効です。</p>
+          <p class="small" style="margin:6px 0 0">🆕 <b style="color:var(--txt)">技の追加（moves）</b>：技の配列（最大8個）を書くと、base の技に加えてその技も使うようになります。各技は <b style="color:var(--txt)">{ }</b> で書き、共通項目は <b style="color:var(--txt)">type</b>（技の種類）／ <b style="color:var(--txt)">name</b>（使うときに表示される技名・12文字まで）／ <b style="color:var(--txt)">dmg</b>（ダメージ1〜30）／ <b style="color:var(--txt)">kb</b>（吹っ飛ばし0〜14）／ <b style="color:var(--txt)">color</b>（弾やエフェクトの色）／ <b style="color:var(--txt)">phase</b>（第何形態から使うか1〜3）／ <b style="color:var(--txt)">cd</b>（その技の再使用までの秒数）／ <b style="color:var(--txt)">weight</b>（選ばれやすさ）です。技と技の間隔はトップレベルの <b style="color:var(--txt)">moveGap</b>（秒・0.8〜12）で調整できます。ダメージはボスの強さ設定でも増減します。<br>・<b style="color:var(--txt)">shot</b>（狙撃）：相手を狙って弾を撃ちます。<b style="color:var(--txt)">count</b>＝連射数、<b style="color:var(--txt)">interval</b>＝連射の間隔、<b style="color:var(--txt)">ways</b>＝同時発射数、<b style="color:var(--txt)">spread</b>＝扇の広がり（度）、<b style="color:var(--txt)">speed</b>＝弾速、<b style="color:var(--txt)">kind</b>＝弾の種類（blast まっすぐ／homing 追尾／bomb 爆弾／wave 衝撃波）、<b style="color:var(--txt)">big</b>＝大きな弾にするか<br>・<b style="color:var(--txt)">ring</b>（全方位バースト）：自分の周囲に <b style="color:var(--txt)">count</b> 発を円形に放ちます<br>・<b style="color:var(--txt)">rain</b>（隕石の雨）：空から爆弾が <b style="color:var(--txt)">count</b> 発、<b style="color:var(--txt)">interval</b> 間隔で降ります<br>・<b style="color:var(--txt)">wave</b>（衝撃波）：地面を衝撃波が走ります。<b style="color:var(--txt)">both</b>=true で両方向<br>・<b style="color:var(--txt)">nova</b>（爆発ノヴァ）：自分の周囲 <b style="color:var(--txt)">radius</b> の範囲が爆発します<br>・<b style="color:var(--txt)">circle</b>（爆発サークル）：相手の位置に警告サークルが出て、<b style="color:var(--txt)">warn</b> 秒後に <b style="color:var(--txt)">radius</b> の範囲が爆発します<br>・<b style="color:var(--txt)">laser</b>（レーザー）：警告のあと、相手の高さに横一直線のレーザー<br>・<b style="color:var(--txt)">hole</b>（ブラックホール）：相手の位置に引き寄せる穴を <b style="color:var(--txt)">duration</b> 秒出します<br>・<b style="color:var(--txt)">pillar</b>（炎柱）：全員の足元から炎の柱が噴き上がります</p>
+          <p class="small" style="margin:6px 0 0">🆕 <b style="color:var(--txt)">エフェクト（effects）</b>：色（#rrggbb形式）で見た目の演出を指定できます。<b style="color:var(--txt)">trail</b>＝移動中に残る軌跡の色／ <b style="color:var(--txt)">aura</b>＝体のまわりに漂うオーラの色／ <b style="color:var(--txt)">hit</b>＝攻撃を受けたときの火花の色／ <b style="color:var(--txt)">ring</b>＝体のまわりのリングの色（指定すると第1形態から表示）／ <b style="color:var(--txt)">death</b>＝倒したときの爆発の色（配列で最大4色）。数値が範囲外の項目は自動で丸められ、知らない type の技は無視されます。</p>
         </div>
         <p class="small" style="margin-top:8px">※ タッグマッチは2対2のチーム戦です。あなたとパートナー（上の「タッグのパートナー」で、CPUファイターや自作キャラ＝セーブスロット／コレクション／今の自分のキャラのコピーから選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋仲間）で、選んだボス1体に挑みます。仲間はバトル設定の「ボス討伐の仲間1〜3」で、CPUファイターや自作キャラ（セーブスロット／コレクション／今の自分のキャラのコピー）から指名できます（ランダムも可。人数が2人のときは仲間1だけ、3人のときは仲間1〜2が使われます）。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。<br>※ <b style="color:var(--txt)">v22新要素</b>：「切り札アイテム」をONにすると、バトル中にまれに<b style="color:var(--txt)">決戦ボール🔮</b>が出現します。取ったファイターは必殺（Kキー）で、周囲をまとめて吹っ飛ばす超必殺<b style="color:var(--txt)">「決戦スマッシュ」</b>を1回だけ放てます（ボス討伐ではボスに大ダメージ）。「ランダムイベント」は、突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類が時々起こる仕組みで、なし／少なめ／ふつう／多めから頻度を選べます。<b style="color:var(--txt)">オンライン対戦では、切り札アイテムとランダムイベントの設定はホストのものがゲストに自動で同期されます</b>（再戦時も同じです）。</p>
         <label class="fl">ステージ</label>
@@ -893,7 +895,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v27（カスタムボスJSON読み込み）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v28（カスタムボスJSON・技＆エフェクト対応）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -902,18 +904,27 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v27 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v28 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v27）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v28）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v27</p>
+    <p class="histEra">大型アップデート期 ― v13〜v28</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v27</span> カスタムボスJSON読み込み・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v28</span> カスタムボスJSON高度化（技＆エフェクト）・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>カスタムボスJSONで、新しい技とエフェクトも追加できるようになりました</b>。JSONに <b>moves</b>（技の配列・最大8個）を書くと、base のもとになるボスの技に「追加」で、その技も使うようになります。技を使う間隔は <b>moveGap</b> で調整できます</li>
+            <li>技は9タイプ：<b>shot</b>（狙撃。連射数・同時発射数・扇の広がり・弾速・弾の種類＝まっすぐ／追尾／爆弾／衝撃波を指定可能）／ <b>ring</b>（全方位バースト）／ <b>rain</b>（隕石の雨）／ <b>wave</b>（衝撃波・両方向可）／ <b>nova</b>（周囲の爆発）／ <b>circle</b>（警告つき爆発サークル）／ <b>laser</b>（横一直線レーザー）／ <b>hole</b>（ブラックホール）／ <b>pillar</b>（全員の足元の炎柱）。各技に <b>名前（使うときに表示）・ダメージ・吹っ飛ばし・色・使う形態（phase）・再使用間隔（cd）・選ばれやすさ（weight）</b> を指定できます。ダメージはボスの強さ設定でも増減します</li>
+            <li><b>effects</b> で演出の色も指定できます：移動の軌跡（trail）・オーラ（aura）・被弾時の火花（hit）・体のまわりのリング（ring）・倒したときの爆発（death、最大4色）。サンプルJSONは技4つとエフェクト入りの「ひのたま大王」に更新しました</li>
+            <li>読み込んだ技とエフェクトは、<b>既存ボスのJSON書き出し（カスタムボス選択時）にもそのまま含まれ</b>、書き換えて読み込み直せます。<b>オンライン協力レイドでは、ホストのカスタムボスの技とエフェクトもゲストに自動で送られ</b>、レーザーや爆発サークルの色まで同じ見た目で戦えます。数値が範囲外の項目は自動で丸められ、知らない type の技は無視されます</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v27</span> カスタムボスJSON読み込み・アップデート <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>JSONで作ったボスキャラを読み込んで戦えるようになりました</b>。バトル設定に「📥 カスタムボス（JSONで作ったボスを読み込む）」を追加し、JSONを貼り付けるかファイルから読み込むと、そのボスが「ボス（協力レイドの相手）」に <b>カスタムボス</b> として追加され、いつもの「👹 ボス討伐」で戦えます。そのまま戦闘を開始するボタンも付けました</li>
             <li>JSONでは <b>名前・絵文字・HP・色・形・顔・装飾・模様・武器・必殺・オーラ・大きさ・ステータス（各1〜12）</b> を指定でき、<b>base</b> で技と動きのもとになる既存ボス（ドラゴン／ゴーレム／魔術師／フロスティア／ダークナイト／ヴォイド／アスモデウス）を選べます。見た目はJSONの見た目のまま大きく描かれ、形態変化（第2形態以降）ではリングが光ります</li>
@@ -1543,7 +1554,7 @@ function bossJsonMsg(t){ var m=$("bossJsonMsg"); if(m) m.textContent=t; }
 function tryLoadBossJson(silent){
   try{
     var spec=loadCustomBossFromText(($("bossJsonText")||{}).value||"");
-    if(!silent) bossJsonMsg("✅ 「"+spec.name+"」をカスタムボスに設定しました（技のもと："+spec.base+"／HP "+spec.hp+"）。上の「ボス（協力レイドの相手）」にも追加されています。「👹 ボス討伐」ボタンで戦えます。");
+    if(!silent) bossJsonMsg("✅ 「"+spec.name+"」をカスタムボスに設定しました（技のもと："+spec.base+"／HP "+spec.hp+(spec.moves? "／カスタム技 "+spec.moves.length+"個" : "")+(spec.effects? "／エフェクト設定あり" : "")+"）。上の「ボス（協力レイドの相手）」にも追加されています。「👹 ボス討伐」ボタンで戦えます。");
     return spec;
   }catch(e){
     if(!silent) bossJsonMsg("⚠️ "+(e&&e.message? e.message : "読み込みに失敗しました。"));
@@ -2583,7 +2594,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v27";
+var APP_VERSION="v28";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -2964,7 +2975,13 @@ function makeBoss(kind, teamSize){
     combo:0, comboT:0, powerUntil:0, atkCd:0, spcCd:0, hitstun:0, shield:false,
     hitFlash:0, state:isGround?"walk":"hover", stateT:100, tx:GW/2, ty:160, atkCycle:0, shots:0, shotT:0, swoopY:390, tgt:null, seed:Math.random()*10,
     teleT:230, slamT:280, castKind:null, meteors:0, dashT:300, sub:0,
-    phase:1, accum:0, accumT:0, staggerT:0, lv:BOSS_LEVEL, fxT:200};
+    phase:1, accum:0, accumT:0, staggerT:0, lv:BOSS_LEVEL, fxT:200,
+    /* v28: runtime copies of the JSON moves (seconds converted to
+       frames) and the JSON effect colors; null for built-in bosses. */
+    moves:(def.custom&&def.moves)? def.moves.map(function(m){ var c={}; Object.keys(m).forEach(function(k){ c[k]=m[k]; }); c.cdF=Math.round((m.cd||0)*60); c.warnF=Math.round((m.warn||0.8)*60); c.durF=Math.round((m.duration||3)*60); return c; }) : null,
+    moveGapF:Math.round((def.moveGap||3.2)*60),
+    fx:(def.custom&&def.effects)? def.effects : null,
+    cmT:170, cmBurst:null, cmCds:null, cmFxT:0};
 }
 /* ================= v27: custom boss loaded from JSON =================
    A boss written as JSON (by hand, exported from a built-in boss, or a
@@ -2981,9 +2998,76 @@ var CUSTOM_BOSS_SAMPLE={
   name:"ひのたま大王", emoji:"🔥", base:"dragon", hp:650, hpPer:150,
   color:"#e2483d", accent:"#ffd21f", shape:"slime", face:"ikari", accessory:"horn", pattern:"flame",
   weapon:"hammer", special:"bomb", aura:"fire", size:1.35,
-  stats:{atk:11, def:9, spd:6, jmp:7, wgt:12}
+  stats:{atk:11, def:9, spd:6, jmp:7, wgt:12},
+  moveGap:3.0,
+  moves:[
+    {name:"ひのたま連射", type:"shot", kind:"blast", count:3, interval:9, ways:3, spread:24, speed:6.6, dmg:8, color:"#ff7a1a"},
+    {name:"爆発サークル", type:"circle", radius:140, dmg:11, kb:7.5, color:"#ff5030"},
+    {name:"ほのおレーザー", type:"laser", dmg:5, color:"#ffb03a", phase:2, cd:9},
+    {name:"両面衝撃波", type:"wave", both:true, dmg:8, color:"#ffd21f"}
+  ],
+  effects:{trail:"#ff9d2e", aura:"#ff5030", hit:"#ffffff", ring:"#ff5030", death:["#ff2e2e","#ff7a1a","#ffd21f"]}
 };
 function clampBossNum(v,lo,hi,dft){ v=parseFloat(v); return isFinite(v)? Math.max(lo,Math.min(hi,v)) : dft; }
+function bossHexColor(v, dft){ return (typeof v==="string"&&/^#[0-9a-fA-F]{6}$/.test(v))? v : dft; }
+/* ================= v28: custom moves & effects in boss JSON =================
+   "moves" is a list of extra attacks the boss uses on top of its base
+   moveset. Each move is assembled from the same primitives the built-in
+   bosses use (projectiles, bossFx hazards, applyHit), so every numeric
+   field is clamped to a sane range here and unknown types are dropped.
+   Times stay in seconds inside the spec (cd / warn / duration /
+   moveGap); makeBoss converts them to frames on the runtime copy, so
+   an exported JSON re-imports identically. "effects" carries the
+   cosmetic colors: movement trail, ambient aura, hit sparks, the
+   phase ring and the death explosion. */
+var CUSTOM_MOVE_TYPES={shot:1, ring:1, rain:1, wave:1, nova:1, circle:1, laser:1, hole:1, pillar:1};
+var CUSTOM_MOVE_DEFAULT_DMG={shot:8, ring:7, rain:10, wave:8, nova:11, circle:10, laser:4, hole:3, pillar:9};
+function normalizeCustomMoves(arr, dftColor){
+  if(!Array.isArray(arr)) return null;
+  var out=[];
+  for(var i=0;i<arr.length&&out.length<8;i++){
+    var m=arr[i];
+    if(!m||typeof m!=="object"||Array.isArray(m)) continue;
+    var type=String(m.type||"").toLowerCase();
+    if(!CUSTOM_MOVE_TYPES[type]) continue;
+    var mv={type:type};
+    mv.name=(typeof m.name==="string"&&m.name)? m.name.slice(0,12) : "";
+    mv.dmg=Math.round(clampBossNum(m.dmg, 1, 30, CUSTOM_MOVE_DEFAULT_DMG[type]));
+    mv.kb=+clampBossNum(m.kb, 0, 14, (type==="nova"||type==="circle")? 7.5 : 5.5).toFixed(1);
+    mv.color=bossHexColor(m.color, dftColor);
+    mv.count=Math.round(clampBossNum(m.count, 1, 12, type==="ring"? 10 : (type==="rain"? 4 : 1)));
+    mv.interval=Math.round(clampBossNum(m.interval, 3, 60, 10));
+    mv.ways=Math.round(clampBossNum(m.ways, 1, 7, 1));
+    mv.spread=+clampBossNum(m.spread, 0, 120, 26).toFixed(1);
+    mv.speed=+clampBossNum(m.speed, 2, 12, 6.2).toFixed(1);
+    var kind=String(m.kind||"blast").toLowerCase();
+    mv.kind=(kind==="homing"||kind==="bomb"||kind==="wave")? kind : "blast";
+    mv.big=!!m.big;
+    mv.both=!!m.both;
+    mv.radius=Math.round(clampBossNum(m.radius, 60, 280, 130));
+    mv.warn=+clampBossNum(m.warn, 0.3, 2.5, 0.8).toFixed(2);
+    mv.duration=+clampBossNum(m.duration, 1, 6, 3).toFixed(1);
+    mv.phase=Math.round(clampBossNum(m.phase, 1, 3, 1));
+    mv.cd=+clampBossNum(m.cd, 0, 30, 0).toFixed(1);
+    mv.weight=+clampBossNum(m.weight, 0, 10, 1).toFixed(2);
+    out.push(mv);
+  }
+  return out.length? out : null;
+}
+function normalizeCustomEffects(obj){
+  if(!obj||typeof obj!=="object"||Array.isArray(obj)) return null;
+  var fx={};
+  fx.trail=bossHexColor(obj.trail, null);
+  fx.aura=bossHexColor(obj.aura, null);
+  fx.hit=bossHexColor(obj.hit, null);
+  fx.ring=bossHexColor(obj.ring, null);
+  if(Array.isArray(obj.death)){
+    var ds=[];
+    obj.death.forEach(function(c){ var v=bossHexColor(c, null); if(v&&ds.length<4) ds.push(v); });
+    if(ds.length) fx.death=ds;
+  }
+  return (fx.trail||fx.aura||fx.hit||fx.ring||fx.death)? fx : null;
+}
 /* Turn a parsed JSON value into a normalized custom-boss spec. Accepts
    the flat boss format, a {char:{...}} wrapper, and a plain
    character-creator char JSON (boss-only fields then take defaults
@@ -3003,10 +3087,17 @@ function normalizeBossSpec(obj){
   var emoji=(typeof src.emoji==="string"&&src.emoji)? src.emoji.slice(0,4) : "👹";
   var hpBase=Math.round(clampBossNum(src.hp!==undefined? src.hp : src.hpBase, 100, 6000, BOSS_DEFS[base].hpBase));
   var hpPer=Math.round(clampBossNum(src.hpPer, 0, 1000, BOSS_DEFS[base].hpPer));
-  return {name:ch.name, emoji:emoji, base:base, hp:hpBase, hpPer:hpPer, char:ch};
+  var spec={name:ch.name, emoji:emoji, base:base, hp:hpBase, hpPer:hpPer, char:ch};
+  /* v28: optional custom moves / effects ride along in the same spec,
+     so bossJsonForNet() ships them to online-raid guests untouched. */
+  var mvList=normalizeCustomMoves(src.moves, fxCol(ch));
+  if(mvList){ spec.moves=mvList; spec.moveGap=+clampBossNum(src.moveGap, 0.8, 12, 3.2).toFixed(1); }
+  var fxObj=normalizeCustomEffects(src.effects);
+  if(fxObj) spec.effects=fxObj;
+  return spec;
 }
 function applyCustomBoss(spec){
-  BOSS_DEFS.custom={char:spec.char, emoji:spec.emoji, hpBase:spec.hp, hpPer:spec.hpPer, baseKind:spec.base, custom:true};
+  BOSS_DEFS.custom={char:spec.char, emoji:spec.emoji, hpBase:spec.hp, hpPer:spec.hpPer, baseKind:spec.base, custom:true, moves:spec.moves||null, moveGap:spec.moveGap||3.2, effects:spec.effects||null};
   CUSTOM_BOSS_SPEC=spec;
   var sel=$("bossSel");
   if(sel){
@@ -3029,9 +3120,17 @@ function loadCustomBossFromText(text){
 function bossSpecFromDef(kind){
   var def=BOSS_DEFS[kind]||BOSS_DEFS.dragon;
   var c=def.char;
-  return {name:c.name, emoji:def.emoji, base:def.baseKind||kind, hp:def.hpBase, hpPer:def.hpPer,
+  var spec={name:c.name, emoji:def.emoji, base:def.baseKind||kind, hp:def.hpBase, hpPer:def.hpPer,
     color:c.color, accent:c.accent, shape:c.shape, face:c.face, accessory:c.accessory, pattern:c.pattern,
     weapon:c.weapon, special:c.special, aura:c.aura, size:c.size, stats:cloneChar(c.stats)};
+  /* v28: exporting the loaded custom boss keeps its moves / effects,
+     so an exported JSON can be edited and re-imported without losing
+     the custom attacks. */
+  if(def.custom&&CUSTOM_BOSS_SPEC){
+    if(CUSTOM_BOSS_SPEC.moves){ spec.moves=CUSTOM_BOSS_SPEC.moves; spec.moveGap=CUSTOM_BOSS_SPEC.moveGap; }
+    if(CUSTOM_BOSS_SPEC.effects) spec.effects=CUSTOM_BOSS_SPEC.effects;
+  }
+  return spec;
 }
 function bossJsonForNet(){ return (BOSS_ID==="custom"&&CUSTOM_BOSS_SPEC)? JSON.stringify(CUSTOM_BOSS_SPEC) : null; }
 function startDragonBattle(){
@@ -3347,6 +3446,7 @@ function applyDragonHit(att, baseDmg){
   d.hp-=dmg; d.pct=Math.min(999, Math.round((1-Math.max(0,d.hp)/d.maxHp)*100));
   d.hitFlash=6;
   spawnParticles(d.x+(Math.random()-0.5)*70, d.y+(Math.random()-0.5)*46, fxCol(att.char), 10);
+  if(d.fx&&d.fx.hit) spawnParticles(d.x, d.y, d.fx.hit, 7); /* v28: the custom boss's own hit-spark color */
   if(att.char.fxImg) spawnImgParticles(d.x, d.y, att.char.fxImg, 6);
   floatTexts.push({x:d.x, y:d.y-d.r-16, txt:String(Math.round(dmg)), life:34, color:"#ffd21f"});
   beep(170+Math.random()*40, 0.07, "sawtooth", 0.05);
@@ -3384,8 +3484,12 @@ function dragonMeleeHit(f, dmg, reach){
 function dragonDie(){
   if(!dragon) return;
   recordKO((typeof dragon.lastHitBy==="number"&&dragon.lastHitBy>=0)? dragon.lastHitBy : -1, partIndex(dragon), dragon.pct);
-  spawnParticles(dragon.x, dragon.y, "#ff7a1a", 42);
-  spawnParticles(dragon.x, dragon.y, "#ffd21f", 30);
+  /* v28: a custom boss may override the death-burst colors in JSON */
+  var dc=(dragon.fx&&dragon.fx.death&&dragon.fx.death.length)? dragon.fx.death : ["#ff7a1a","#ffd21f"];
+  spawnParticles(dragon.x, dragon.y, dc[0], 42);
+  spawnParticles(dragon.x, dragon.y, dc[1]||dc[0], 30);
+  if(dc[2]) spawnParticles(dragon.x, dragon.y, dc[2], 18);
+  if(dc[3]) spawnParticles(dragon.x, dragon.y, dc[3], 12);
   spawnParticles(dragon.x, dragon.y, "#ffffff", 16);
   screenShake=16; hitstop=6; beep(70,0.5,"sawtooth",0.1);
   floatTexts.push({x:GW/2, y:200, txt:(dragon&&dragon.char? dragon.char.name : "ボス")+"討伐！", life:80, color:"#ffd21f"});
@@ -3804,6 +3908,7 @@ function updateDragon(dt){
     if(Math.random()<0.35) spawnParticles(d.x+(Math.random()-0.5)*70, d.y-d.r*0.6, "#ffe259", 1);
     return;
   }
+  if(d.customBoss&&d.moves&&d.moves.length) updateCustomMoves(dt);
   if(d.kind==="void"){ updateVoid(dt); return; }
   if(d.kind==="demon"){ updateDemon(dt); return; }
   if(d.kind==="golem"){ updateGolem(dt); return; }
@@ -3858,6 +3963,103 @@ function updateDragon(dt){
     if(d.stateT<=0) toHover();
   }
   if(d.x<60)d.x=60; if(d.x>GW-60)d.x=GW-60; if(d.y<70)d.y=70; if(d.y>430)d.y=430;
+}
+/* ===== v28: the custom-move engine =====
+   Runs alongside whichever base moveset a custom boss borrows: the
+   base AI keeps moving and attacking as usual, and the JSON moves fire
+   on their own timers (moveGap between picks, per-move cd, phase
+   unlocks, weighted random choice). updateDragon is called with
+   dt*bossTempo(), so custom moves speed up with the boss difficulty
+   exactly like the built-in ones, and their damage flows through
+   applyHit / boss projectiles, which scale by bossDmgMul(). */
+function updateCustomMoves(dt){
+  var d=dragon; if(!d||!game||!d.moves||!d.moves.length) return;
+  /* ambient JSON effects: a movement trail and aura sparkles */
+  if(d.fx&&(d.fx.trail||d.fx.aura)){
+    d.cmFxT-=dt;
+    if(d.cmFxT<=0){
+      d.cmFxT=4;
+      if(d.fx.trail) particles.push({x:d.x+(Math.random()-0.5)*d.r, y:d.y+(Math.random()-0.5)*d.r, vx:(Math.random()-0.5)*0.8, vy:(Math.random()-0.5)*0.8, life:15+Math.random()*8, color:d.fx.trail, size:3+Math.random()*2.5});
+      if(d.fx.aura){ var aa=Math.random()*Math.PI*2; particles.push({x:d.x+Math.cos(aa)*d.r*1.18, y:d.y+Math.sin(aa)*d.r*1.18, vx:-Math.cos(aa)*0.5, vy:-Math.sin(aa)*0.5-0.3, life:16+Math.random()*8, color:d.fx.aura, size:2.5+Math.random()*2}); }
+    }
+  }
+  var alive=game.fighters.filter(function(f){ return !f.dead&&f.respawn<=0; });
+  if(!alive.length) return;
+  if(!d.tgt||d.tgt.dead||d.tgt.respawn>0) d.tgt=alive[Math.floor(Math.random()*alive.length)];
+  var tgt=d.tgt;
+  if(!d.cmCds||d.cmCds.length!==d.moves.length) d.cmCds=d.moves.map(function(){ return 0; });
+  for(var ci=0;ci<d.cmCds.length;ci++) if(d.cmCds[ci]>0) d.cmCds[ci]-=dt;
+  /* an in-progress burst (shot / rain volleys) runs to completion
+     before another move is picked */
+  if(d.cmBurst){
+    var b=d.cmBurst; b.t-=dt;
+    if(b.t<=0){
+      fireCustomVolley(d, b.mv, tgt, alive);
+      b.left--; b.t+=b.mv.interval;
+      if(b.left<=0) d.cmBurst=null;
+    }
+    return;
+  }
+  d.cmT-=dt;
+  if(d.cmT>0) return;
+  var pool=[], wsum=0;
+  d.moves.forEach(function(mv,ix){ if((d.phase||1)>=mv.phase&&d.cmCds[ix]<=0&&mv.weight>0){ pool.push(ix); wsum+=mv.weight; } });
+  if(!pool.length){ d.cmT=30; return; }
+  var roll=Math.random()*wsum, pick=pool[0];
+  for(var pi=0;pi<pool.length;pi++){ roll-=d.moves[pool[pi]].weight; if(roll<=0){ pick=pool[pi]; break; } }
+  var mv=d.moves[pick];
+  d.cmCds[pick]=mv.cdF;
+  d.cmT=d.moveGapF||192;
+  if(mv.name) floatTexts.push({x:d.x, y:d.y-d.r-30, txt:"⚡ "+mv.name, life:55, color:mv.color});
+  beep(500+Math.random()*300, 0.1, "sine", 0.045);
+  fireCustomMove(d, mv, tgt, alive);
+}
+function fireCustomVolley(d, mv, tgt, alive){
+  if(mv.type==="rain"){
+    var tf=alive[Math.floor(Math.random()*alive.length)];
+    projectiles.push({x:tf.x+(Math.random()-0.5)*150, y:-16, vx:(Math.random()-0.5)*1.2, vy:2.6, owner:d, color:mv.color, life:175, kind:"bomb", dmg:mv.dmg, kb:mv.kb});
+    beep(420,0.08,"sawtooth",0.04);
+    return;
+  }
+  /* shot: one volley is a fan of "ways" projectiles aimed at the target */
+  var ang=Math.atan2(tgt.y-d.y, tgt.x-d.x);
+  var total=(mv.ways-1)*mv.spread*Math.PI/180;
+  for(var wi=0;wi<mv.ways;wi++){
+    var a=ang-(mv.ways>1? total/2-total*wi/(mv.ways-1) : 0);
+    projectiles.push({x:d.x+Math.cos(a)*46, y:d.y+Math.sin(a)*46, vx:Math.cos(a)*mv.speed, vy:Math.sin(a)*mv.speed, owner:d, color:mv.color, life:115, kind:mv.kind, big:mv.big, dmg:mv.dmg, kb:mv.kb});
+  }
+  beep(560,0.09,"sawtooth",0.045);
+}
+function fireCustomMove(d, mv, tgt, alive){
+  var dir=d.facing||1;
+  if(mv.type==="shot"||mv.type==="rain"){ d.cmBurst={mv:mv, left:mv.count, t:0}; return; }
+  if(mv.type==="ring"){
+    var off=Math.random()*Math.PI*2;
+    for(var ri=0;ri<mv.count;ri++){ var ra=off+ri/mv.count*Math.PI*2; projectiles.push({x:d.x+Math.cos(ra)*44, y:d.y+Math.sin(ra)*44, vx:Math.cos(ra)*mv.speed, vy:Math.sin(ra)*mv.speed, owner:d, color:mv.color, life:95, kind:mv.kind==="wave"? "blast" : mv.kind, big:mv.big, dmg:mv.dmg, kb:mv.kb}); }
+    spawnParticles(d.x, d.y, mv.color, 14);
+    beep(660,0.1,"sine",0.05);
+    return;
+  }
+  if(mv.type==="wave"){
+    var ground=(d.kind==="golem"||d.kind==="knight"||d.kind==="demon");
+    var wy=ground? d.y+d.r-10 : d.y+8;
+    projectiles.push({x:d.x+dir*(d.r+14), y:wy, vx:dir*mv.speed, vy:0, owner:d, color:mv.color, life:50, kind:"wave", big:true, dmg:mv.dmg, kb:mv.kb});
+    if(mv.both) projectiles.push({x:d.x-dir*(d.r+14), y:wy, vx:-dir*mv.speed, vy:0, owner:d, color:mv.color, life:50, kind:"wave", big:true, dmg:mv.dmg, kb:mv.kb});
+    beep(300,0.13,"sawtooth",0.05);
+    return;
+  }
+  if(mv.type==="nova"){
+    screenShake=Math.max(screenShake,11); hitstop=Math.max(hitstop,2);
+    spawnParticles(d.x, d.y, mv.color, 26); spawnParticles(d.x, d.y, "#ffffff", 8);
+    for(var ni=0;ni<14;ni++){ var na=ni/14*Math.PI*2; particles.push({x:d.x+Math.cos(na)*d.r*0.7, y:d.y+Math.sin(na)*d.r*0.7, vx:Math.cos(na)*3.4, vy:Math.sin(na)*3.4, life:15, color:mv.color, size:3.5}); }
+    alive.forEach(function(f){ var dx=f.x-d.x, dy=f.y-d.y; if(Math.sqrt(dx*dx+dy*dy)<mv.radius+f.r) applyHit(d, f, mv.dmg, mv.kb, dx>=0?1:-1, 1, 0.55); });
+    beep(140,0.22,"sawtooth",0.08);
+    return;
+  }
+  if(mv.type==="circle"){ bossFx.push({kind:"circle", x:tgt.x, y:tgt.y, r:mv.radius, t:mv.warnF, dur:mv.warnF, dmg:mv.dmg, kb:mv.kb, color:mv.color}); beep(1150,0.12,"sine",0.045); return; }
+  if(mv.type==="laser"){ bossFx.push({kind:"laserwarn", x:d.x, y:tgt.y, t:46, dur:46, dmg:mv.dmg, color:mv.color}); beep(1200,0.15,"sine",0.05); return; }
+  if(mv.type==="hole"){ bossFx.push({kind:"hole", x:tgt.x, y:Math.max(120,tgt.y-30), t:mv.durF, dur:mv.durF, dmg:mv.dmg, color:mv.color}); beep(200,0.3,"sine",0.06); return; }
+  if(mv.type==="pillar"){ alive.forEach(function(f){ bossFx.push({kind:"pillar", x:f.x, t:44, dur:62, dmg:mv.dmg}); }); beep(150,0.2,"sawtooth",0.06); return; }
 }
 /* Ground physics shared by ground-type bosses: gravity + one-way platform landing. */
 function bossGroundStep(d, dt){
@@ -4146,11 +4348,11 @@ function processBossFx(dt){
   F.forEach(function(f){ if(f._laserCd>0)f._laserCd-=dt; if(f._holeCd>0)f._holeCd-=dt; if(f._pillarCd>0)f._pillarCd-=dt; });
   for(var i=bossFx.length-1;i>=0;i--){ var fx=bossFx[i]; fx.t-=dt;
     if(fx.kind==="laserwarn"){
-      if(fx.t<=0){ bossFx[i]={kind:"laser", x:fx.x, y:fx.y, t:36, dur:36}; screenShake=Math.max(screenShake,10); beep(90,0.3,"sawtooth",0.09); }
+      if(fx.t<=0){ bossFx[i]={kind:"laser", x:fx.x, y:fx.y, t:36, dur:36, dmg:fx.dmg, color:fx.color}; screenShake=Math.max(screenShake,10); beep(90,0.3,"sawtooth",0.09); }
       continue;
     }
     if(fx.kind==="laser"){
-      F.forEach(function(f){ if(f.dead||f.respawn>0) return; if(Math.abs(f.y-fx.y)<46&&(f._laserCd||0)<=0){ f._laserCd=16; applyHit(dragon, f, 4, 3.4, f.x>=fx.x?1:-1, 1, 0.3); } });
+      F.forEach(function(f){ if(f.dead||f.respawn>0) return; if(Math.abs(f.y-fx.y)<46&&(f._laserCd||0)<=0){ f._laserCd=16; applyHit(dragon, f, fx.dmg||4, 3.4, f.x>=fx.x?1:-1, 1, 0.3); } });
       if(fx.t<=0) bossFx.splice(i,1);
       continue;
     }
@@ -4159,7 +4361,7 @@ function processBossFx(dt){
         if(f.dead||f.respawn>0) return;
         var dx=fx.x-f.x, dy=fx.y-f.y, dist=Math.sqrt(dx*dx+dy*dy)||1;
         if(dist<250&&dist>10){ f.vx+=dx/dist*0.55*dt; f.vy+=dy/dist*0.38*dt; }
-        if(dist<64&&(f._holeCd||0)<=0){ f._holeCd=22; applyHit(dragon, f, 3, 1.6, dx>=0?-1:1, 0.6, 0.3); }
+        if(dist<64&&(f._holeCd||0)<=0){ f._holeCd=22; applyHit(dragon, f, fx.dmg||3, 1.6, dx>=0?-1:1, 0.6, 0.3); }
       });
       if(Math.random()<0.5) particles.push({x:fx.x+(Math.random()-0.5)*110, y:fx.y+(Math.random()-0.5)*110, vx:(Math.random()-0.5)*2, vy:(Math.random()-0.5)*2, life:14, color:"#b967ff", size:3});
       if(fx.t<=0) bossFx.splice(i,1);
@@ -4167,10 +4369,21 @@ function processBossFx(dt){
     }
     if(fx.kind==="pillar"){
       if(fx.t<=18){
-        F.forEach(function(f){ if(f.dead||f.respawn>0) return; if(Math.abs(f.x-fx.x)<46&&f.y>225&&(f._pillarCd||0)<=0){ f._pillarCd=22; applyHit(dragon, f, 9, 8.2, f.x>=fx.x?1:-1, 0.7, 1.0); } });
+        F.forEach(function(f){ if(f.dead||f.respawn>0) return; if(Math.abs(f.x-fx.x)<46&&f.y>225&&(f._pillarCd||0)<=0){ f._pillarCd=22; applyHit(dragon, f, fx.dmg||9, 8.2, f.x>=fx.x?1:-1, 0.7, 1.0); } });
         if(Math.random()<0.7) particles.push({x:fx.x+(Math.random()-0.5)*56, y:520-Math.random()*120, vx:(Math.random()-0.5)*1.5, vy:-3-Math.random()*3, life:16, color:Math.random()<0.5?"#ff5030":"#ffb03a", size:3+Math.random()*3});
       }
       if(fx.t<=0) bossFx.splice(i,1);
+      continue;
+    }
+    if(fx.kind==="circle"){
+      /* v28: a telegraphed explosion circle (custom-boss JSON move):
+         the ring warns for fx.dur frames, then it detonates once. */
+      if(fx.t<=0){
+        F.forEach(function(f){ if(f.dead||f.respawn>0) return; var dx=f.x-fx.x, dy=f.y-fx.y; if(Math.sqrt(dx*dx+dy*dy)<(fx.r||120)+f.r*0.4) applyHit(dragon, f, fx.dmg||10, fx.kb||7.5, dx>=0?1:-1, 1, 0.6); });
+        spawnParticles(fx.x, fx.y, fx.color||"#ff5030", 24); spawnParticles(fx.x, fx.y, "#ffffff", 8);
+        screenShake=Math.max(screenShake,10); beep(120,0.25,"sawtooth",0.08);
+        bossFx.splice(i,1);
+      }
       continue;
     }
     if(fx.t<=0) bossFx.splice(i,1);
@@ -4185,16 +4398,19 @@ function drawBossFx(ctx, now){
       ctx.strokeStyle="#ff8090"; ctx.lineWidth=2; ctx.setLineDash([12,8]);
       ctx.beginPath(); ctx.moveTo(camX-40, fx.y); ctx.lineTo(camX+GW+40, fx.y); ctx.stroke(); ctx.restore();
     } else if(fx.kind==="laser"){
-      ctx.save(); ctx.shadowColor="#b967ff"; ctx.shadowBlur=26;
-      var lg=ctx.createLinearGradient(0,fx.y-28,0,fx.y+28);
-      lg.addColorStop(0,"rgba(120,40,220,0)"); lg.addColorStop(0.5,"rgba(200,140,255,.95)"); lg.addColorStop(1,"rgba(120,40,220,0)");
-      ctx.fillStyle=lg; ctx.fillRect(camX-40, fx.y-28, GW+80, 56);
+      ctx.save(); ctx.shadowColor=fx.color||"#b967ff"; ctx.shadowBlur=26;
+      if(fx.color){ ctx.globalAlpha=0.6; ctx.fillStyle=fx.color; ctx.fillRect(camX-40, fx.y-28, GW+80, 56); ctx.globalAlpha=1; }
+      else {
+        var lg=ctx.createLinearGradient(0,fx.y-28,0,fx.y+28);
+        lg.addColorStop(0,"rgba(120,40,220,0)"); lg.addColorStop(0.5,"rgba(200,140,255,.95)"); lg.addColorStop(1,"rgba(120,40,220,0)");
+        ctx.fillStyle=lg; ctx.fillRect(camX-40, fx.y-28, GW+80, 56);
+      }
       ctx.fillStyle="rgba(255,255,255,.92)"; ctx.fillRect(camX-40, fx.y-7, GW+80, 14);
       ctx.restore();
     } else if(fx.kind==="hole"){
       ctx.save(); ctx.translate(fx.x, fx.y);
       ctx.fillStyle="#0a0616"; ctx.beginPath(); ctx.arc(0,0,44,0,Math.PI*2); ctx.fill();
-      ctx.strokeStyle="#b967ff"; ctx.lineWidth=4; ctx.shadowColor="#b967ff"; ctx.shadowBlur=16;
+      ctx.strokeStyle=fx.color||"#b967ff"; ctx.lineWidth=4; ctx.shadowColor=fx.color||"#b967ff"; ctx.shadowBlur=16;
       for(var hi=0;hi<3;hi++){ ctx.beginPath(); ctx.arc(0,0,50+hi*9, now/240+hi*2.1, now/240+hi*2.1+Math.PI*1.2); ctx.stroke(); }
       ctx.restore();
     } else if(fx.kind==="pillar"){
@@ -4209,6 +4425,14 @@ function drawBossFx(ctx, now){
         ctx.fillRect(fx.x-32, 240, 64, 300);
         ctx.fillStyle="#ffe9a8"; ctx.fillRect(fx.x-14, 240, 28, 300);
       }
+      ctx.restore();
+    } else if(fx.kind==="circle"){
+      ctx.save();
+      ctx.globalAlpha=0.5+Math.sin(now/70)*0.2; ctx.strokeStyle=fx.color||"#ff5030"; ctx.lineWidth=3; ctx.setLineDash([10,7]);
+      ctx.beginPath(); ctx.arc(fx.x, fx.y, fx.r||120, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha=0.13; ctx.fillStyle=fx.color||"#ff5030";
+      ctx.beginPath(); ctx.arc(fx.x, fx.y, fx.r||120, 0, Math.PI*2); ctx.fill();
+      ctx.globalAlpha=0.92; ctx.fillStyle="#ffffff"; ctx.font="900 20px sans-serif"; ctx.textAlign="center"; ctx.fillText("！", fx.x, fx.y+7);
       ctx.restore();
     }
   });
@@ -4431,7 +4655,11 @@ function drawDragonShape(ctx, d, now){
     /* v27: a custom boss wears its JSON look — the fighter renderer at
        boss scale — with a phase ring once it enrages into phase 2+. */
     drawFighterShape(ctx, d.char, d.x, d.y, d.r, d.facing, now);
-    if((d.phase||1)>=2){ ctx.save(); ctx.globalAlpha=0.32+0.14*Math.sin(now/160); ctx.strokeStyle=d.char.accent||"#ffd21f"; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(d.x,d.y,d.r*1.22,0,Math.PI*2); ctx.stroke(); ctx.restore(); }
+    /* v28: the ring color can come from the JSON effects (effects.ring);
+       with a JSON ring color the ring shows in every phase, otherwise
+       it appears from phase 2 as before. */
+    var ringCol=(d.fx&&d.fx.ring)||null;
+    if(ringCol||(d.phase||1)>=2){ ctx.save(); ctx.globalAlpha=(ringCol&&(d.phase||1)<2)? 0.2 : 0.32+0.14*Math.sin(now/160); ctx.strokeStyle=ringCol||d.char.accent||"#ffd21f"; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(d.x,d.y,d.r*1.22,0,Math.PI*2); ctx.stroke(); ctx.restore(); }
     if(d.staggerT>0){ ctx.save(); ctx.font="900 26px sans-serif"; ctx.textAlign="center"; ctx.fillText("💫", d.x, d.y-d.r-14); ctx.restore(); }
   }
   else if(d.kind==="void") drawVoidShape(ctx,d,now);
@@ -5220,8 +5448,8 @@ function frame(now){
           if((MODE==="horde"||MODE==="athletic") && pr.owner && !pr.owner.isMob) continue; /* no friendly fire in the horde / athletic modes */
           if(game.isTag && pr.owner && typeof pr.owner.team==="number" && target.team===pr.owner.team) continue; /* no friendly fire */
           if(Math.abs(pr.x-target.x)<target.r+(pr.big?22:10) && Math.abs(pr.y-target.y)<target.r+(pr.big?22:10)){
-            if(pr.kind==="bomb"){ spawnParticles(pr.x,pr.y,"#ff7a1a",24); screenShake=12; F.forEach(function(o){ if(o!==pr.owner&&!o.dead&&o.respawn<=0&&!(game.isTag&&pr.owner&&typeof pr.owner.team==="number"&&o.team===pr.owner.team)&&Math.abs(o.x-pr.x)<95&&Math.abs(o.y-pr.y)<95) applyHit(pr.owner, o, 10, 7.5, o.x>=pr.x?1:-1); }); }
-            else applyHit(pr.owner, target, pr.big?7:8, pr.big?6.5:5.2, pr.vx>=0?1:-1);
+            if(pr.kind==="bomb"){ spawnParticles(pr.x,pr.y,"#ff7a1a",24); screenShake=12; F.forEach(function(o){ if(o!==pr.owner&&!o.dead&&o.respawn<=0&&!(game.isTag&&pr.owner&&typeof pr.owner.team==="number"&&o.team===pr.owner.team)&&Math.abs(o.x-pr.x)<95&&Math.abs(o.y-pr.y)<95) applyHit(pr.owner, o, (typeof pr.dmg==="number"? pr.dmg : 10), (typeof pr.kb==="number"? pr.kb : 7.5), o.x>=pr.x?1:-1); }); }
+            else applyHit(pr.owner, target, (typeof pr.dmg==="number"? pr.dmg : (pr.big?7:8)), (typeof pr.kb==="number"? pr.kb : (pr.big?6.5:5.2)), pr.vx>=0?1:-1);
             pr.hitSet.push(target); hitDone=true; break;
           }
         }
@@ -6217,7 +6445,7 @@ function sendState(){
   var bossPack=null, bfPack=null;
   if(MODE==="dragon"&&dragon){
     bossPack={x:Math.round(dragon.x),y:Math.round(dragon.y),hp:Math.round(dragon.hp),pct:dragon.pct,phase:dragon.phase||1,staggerT:Math.round(dragon.staggerT||0),facing:dragon.facing,state:dragon.state,dead:dragon.dead?1:0,hitFlash:dragon.hitFlash||0};
-    bfPack=bossFx.map(function(fx){ return {kind:fx.kind,x:Math.round(fx.x),y:Math.round(fx.y||0),t:Math.round(fx.t),dur:fx.dur||60}; });
+    bfPack=bossFx.map(function(fx){ return {kind:fx.kind,x:Math.round(fx.x),y:Math.round(fx.y||0),t:Math.round(fx.t),dur:fx.dur||60,r:Math.round(fx.r||0),color:fx.color||"",dmg:fx.dmg||0,kb:fx.kb||0}; });
   }
   try{ conn.send({t:"state", p1:pack(game.p1), p2:pack(game.p2), boss:bossPack, bf:bfPack, pr:projectiles.map(function(p){return {x:Math.round(p.x),y:Math.round(p.y),color:p.color,big:p.big?1:0,kind:p.kind||"blast",own:(dragon&&p.owner===dragon)?2:(p.owner===game.p2?1:0)};}), it:items.map(function(p){return {x:Math.round(p.x),y:Math.round(p.y),kind:p.kind,emoji:p.emoji};}), mt:Math.round(matchTime), cx:Math.round(camX)}); }catch(e){}
 }
@@ -6237,7 +6465,7 @@ function applyState(d){
     dragon.phase=d.boss.phase; dragon.staggerT=d.boss.staggerT; dragon.facing=d.boss.facing;
     dragon.state=d.boss.state; dragon.dead=!!d.boss.dead; dragon.hitFlash=d.boss.hitFlash||0;
   }
-  if(d.bf){ bossFx=d.bf.map(function(fx){ return {kind:fx.kind,x:fx.x,y:fx.y,t:fx.t,dur:fx.dur}; }); }
+  if(d.bf){ bossFx=d.bf.map(function(fx){ return {kind:fx.kind,x:fx.x,y:fx.y,t:fx.t,dur:fx.dur,r:fx.r||0,color:fx.color||"",dmg:fx.dmg||0,kb:fx.kb||0}; }); }
   projectiles=(d.pr||[]).map(function(p){ return {x:p.x,y:p.y,vx:0,vy:0,color:p.color,big:!!p.big,kind:p.kind||"blast",owner:null,own:(p.own===2?2:(p.own===1?0:1)),life:2}; });
   if(d.it){ items=d.it.map(function(p){ return {x:p.x,y:p.y,kind:p.kind,emoji:p.emoji,vy:0,life:600}; }); }
   if(typeof d.cx==="number"){ camX=d.cx; if(STAGE_ID==="scroll") ensureScrollPlatforms(); }
