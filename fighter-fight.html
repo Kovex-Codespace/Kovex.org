@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v25.3-ranked-matchmaking-fix 2026-12-09 -->
+<!-- build: v25.4-turn-relay-zombie-skip-host-log 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -353,6 +353,11 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 .netErrCode{font-family:"Orbitron",monospace;font-weight:900;font-size:13px;background:#2a0d12;border:1px solid rgba(255,120,130,.7);color:#ffb3ba;border-radius:7px;padding:3px 9px;letter-spacing:.06em}
 .netErr p{margin:7px 0 0;font-size:12.8px;line-height:1.7;color:var(--txt)}
 .netErr .netErrHint{color:var(--sub)}
+.netLog{margin-top:10px;background:rgba(10,24,40,.55);border:1px solid rgba(90,160,255,.45);border-radius:12px;padding:10px 14px;text-align:left}
+.netLog h4{margin:0 0 6px;font-size:13px;color:#bcd8ff}
+.netLog ul{margin:0;padding-left:2px;list-style:none}
+.netLog li{font-size:12.3px;line-height:1.75;color:var(--txt);border-top:1px dashed rgba(140,180,255,.18);padding:2px 0;font-family:ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.netLog li:first-child{border-top:none}
 .matchErr{margin-top:10px;background:rgba(46,12,16,.7);border:1px solid rgba(255,90,100,.6);border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.65;text-align:left}
 .keepNote{margin-top:10px;background:rgba(18,34,24,.55);border:1px solid rgba(80,200,140,.4);border-radius:10px;padding:8px 11px;text-align:left}
 /* ===== Ghost system (v23) ===== */
@@ -412,8 +417,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v25.3（ランクマッチ マッチング修正）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v25.3 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v25.4（TURN中継＆ゾンビ待機者スキップ）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v25.4 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -427,7 +432,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <div class="card">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <p class="small" style="margin-top:6px">🆕 v25.3：ランクマッチで「見つかった」あと接続が確定せず、別のロビーで待機し合ってしまう不具合を修正しました。見つけた相手への接続に失敗したときは<b>同じ相手へ自動で再接続</b>し、それでもつながらない場合は<b>理由とエラーコード（DFF-○○○）</b>を表示して止まります（無言で別のロビーへ移ることはありません）。</p>
+        <p class="small" style="margin-top:6px">🆕 v25.4：P2P接続がタイムアウトする問題（DFF-105）への対策です。確認したところ、中継（リレー／TURN）サーバーの設定が実際には入っていなかったため、<b>TURNサーバーを正式に追加</b>し、直接つながらない場合は<b>中継経由を優先して自動で再接続</b>します。あわせて、切断済みの「ゾンビ待機者」を生存確認で検出してスキップする仕組みと、ホスト側に接続要求が届いたか分かる<b>接続ログ</b>を追加しました。</p>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
@@ -451,6 +456,10 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <p id="netErrDetail"></p>
           <p class="netErrHint" id="netErrHint"></p>
           <div class="copyRow"><button class="btn ghost copyBtn" id="btnCopyNetErr" type="button">📋 エラー情報をコピー</button><span class="copyMsg" id="netErrCopyMsg" role="status"></span><button class="btn ghost copyBtn" id="btnDismissNetErr" type="button">閉じる</button></div>
+        </div>
+        <div class="netLog hidden" id="netLogBox">
+          <h4>📡 接続ログ（切り分け用：ホスト側への接続要求の到着などが記録されます）</h4>
+          <ul id="netLogList"><li>まだ記録はありません。ルームやロビーで待機すると、相手からの接続要求がここに残ります。</li></ul>
         </div>
         <h3>⚙️ バトル設定（CPU戦・ホスト時に反映）</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
@@ -852,7 +861,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v25.3（ランクマッチ マッチング修正）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v25.4（TURN中継＆ゾンビ待機者スキップ）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -861,18 +870,27 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v25.3 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v25.4 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v25.3）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v25.4）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v25.3</p>
+    <p class="histEra">大型アップデート期 ― v13〜v25.4</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v25.3</span> ランクマッチ マッチング修正・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v25.4</span> TURN中継＆ゾンビ待機者スキップ・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>中継（リレー／TURN）サーバーを実際に設定しました</b>。調査の結果、v25.2で「中継経路を追加」とお知らせしていたものの、通信設定（iceServers）にはSTUNサーバーしか入っておらず、TURNが未設定だったことが判明しました。今回、公開TURNサーバー（Open Relay Project）を正式に追加し、制限の強い回線や相性の悪いNAT同士でも中継経由で接続できるようにしました</li>
+            <li><b>再接続時は中継（リレー）優先に切り替わります</b>。見つけた相手への1回目の接続は従来どおり直接接続を試み、失敗した場合の再接続では中継経由だけを使う設定（iceTransportPolicy: relay）で同じ相手へつなぎ直します。どちらの経路でつながったかは接続ログで確認できます</li>
+            <li><b>切断済みの「ゾンビ待機者」を検出してスキップ</b>します。待機側へ接続しても一定時間（8秒）応答が開かない場合は、その待機者を切断済みの残骸と判断して新しいエラーコード <b>DFF-113</b> を表示し、次のロビーへ進みます。あわせて、ホスト側は接続が開いた相手へ生存確認（ハートビート）を送り、応答がない接続を自動で片づけるようになりました</li>
+            <li><b>ホスト側の「接続ログ」を追加</b>しました。待機の開始、相手からの接続要求の到着、接続の確立（直接／中継の別）、キャラ情報の受信、応答なしの終了までが時刻つきで対戦タブに記録されるので、「相手からの接続要求がそもそも届いているか」を切り分けられます</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v25.3</span> ランクマッチ マッチング修正・アップデート <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>ランクマッチで「相手が見つかった」と表示されたのに試合が始まらない不具合を修正</b>しました。接続が確定しないまま次々と別のロビーへ移されてしまい、相手はロビー1で待機・自分はロビー2やロビー3で待機というすれ違いが起きていました</li>
             <li><b>見つけた相手への接続に失敗したときは、同じ相手へ自動で再接続（最大3回）</b>するようになりました。待機側（ホスト）と探索側（ゲスト）が入れ替わって別々のロビーで待ち合うことはありません。あわせて、ホスト側に残った中途半端な接続を自動で片づけるようにし、再接続を受け入れやすくしました</li>
@@ -2436,7 +2454,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v25.3";
+var APP_VERSION="v25.4";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -5064,7 +5082,35 @@ $("gameCanvas").addEventListener("touchstart",function(e){ e.preventDefault(); }
 
 /* ================= Networking (PeerJS) ================= */
 var PREFIX="dff-fighter-v4-";
-var PEER_OPTS={debug:0, config:{iceServers:[{urls:"stun:stun.l.google.com:19302"},{urls:"stun:stun1.l.google.com:19302"},{urls:"stun:stun.cloudflare.com:3478"},{urls:"stun:stun2.l.google.com:19302"}]}};
+/* ================= v25.4: ICE servers — STUN + TURN relay =================
+   Investigation result: up to v25.3 this config contained STUN servers
+   ONLY. The "relay route" announced in v25.2 was never actually present
+   in the PeerJS options, so peers behind strict NATs / filtered
+   networks had no fallback and the P2P handshake timed out (DFF-105)
+   even though both sides found each other in the lobby.
+   Now the public Open Relay TURN servers (openrelay.metered.ca, the
+   free community TURN run by Metered for the Open Relay Project) are
+   included, so a relayed candidate is always available. PEER_OPTS
+   tries every transport (direct first, relay as fallback);
+   PEER_OPTS_RELAY forces relay-only (iceTransportPolicy:"relay") and
+   is used for RETRY attempts against a found host, where a direct path
+   has already failed once. */
+var ICE_SERVERS=[
+  {urls:"stun:stun.l.google.com:19302"},
+  {urls:"stun:stun1.l.google.com:19302"},
+  {urls:"stun:stun.cloudflare.com:3478"},
+  {urls:"stun:stun2.l.google.com:19302"},
+  {urls:"turn:openrelay.metered.ca:80", username:"openrelayproject", credential:"openrelayproject"},
+  {urls:"turn:openrelay.metered.ca:443", username:"openrelayproject", credential:"openrelayproject"},
+  {urls:"turn:openrelay.metered.ca:443?transport=tcp", username:"openrelayproject", credential:"openrelayproject"},
+  {urls:"turns:openrelay.metered.ca:443?transport=tcp", username:"openrelayproject", credential:"openrelayproject"}
+];
+var PEER_OPTS={debug:0, config:{iceServers:ICE_SERVERS}};
+var PEER_OPTS_RELAY={debug:0, config:{iceServers:ICE_SERVERS, iceTransportPolicy:"relay"}};
+/* Attempt 1 against a found host uses the normal config; retries use
+   the relay-only config so a blocked direct path cannot fail twice the
+   same way. */
+function peerOptsFor(tries){ return (tries&&tries>1)? PEER_OPTS_RELAY : PEER_OPTS; }
 var peer=null, conn=null, isHost=false, netBusy=false, stateSendT=0, inputSendT=0, guestChar=null, matchTimerId=null;
 var lobbyActive=false, lobbyIdx=0, joinTimerId=null, pendingJoinFail=null;
 /* NET_KIND: what the local player is trying to play — "versus" | "ranked" |
@@ -5080,10 +5126,17 @@ function armJoinWatch(fn, ms){ clearJoinWatch(); pendingJoinFail=fn; joinTimerId
 function failPendingJoin(){ if(joinTimerId){ clearTimeout(joinTimerId); joinTimerId=null; } var f=pendingJoinFail; pendingJoinFail=null; if(f) f(); }
 var hostGotChar=false;
 function hostAccept(c){
+  /* v25.4: EVERY incoming connection request is recorded in the
+     connection log (and shown in the waiting dialog), so the host can
+     tell whether a request arrived at all — the first thing to check
+     when a match times out. */
+  netLog("📥 相手から接続要求が届きました（接続を確立しています…）");
+  if($("matchModal").classList.contains("show")) $("matchMsg").textContent="相手から接続要求が届きました！接続を確立しています…";
+  setNetStatus("相手から接続要求が届きました。接続を確立しています…","y");
   // A match is already running: refuse extra connections so a third player cannot hijack the match.
-  if(game && !game.over){ try{ c.close(); }catch(e){} return; }
+  if(game && !game.over){ netLog("↩️ 対戦中のため、この接続要求は受け付けませんでした"); try{ c.close(); }catch(e){} return; }
   // This guest already delivered its character and the start is on its way: refuse duplicates.
-  if(conn && conn.open && hostGotChar){ try{ c.close(); }catch(e){} return; }
+  if(conn && conn.open && hostGotChar){ netLog("↩️ 対戦開始処理中のため、重複した接続要求は受け付けませんでした"); try{ c.close(); }catch(e){} return; }
   /* v25.3: a previous guest connection that never delivered its character
      is stale — that guest's side failed mid-handshake and it is now
      retrying the SAME host, or it vanished. It must not block the retry:
@@ -5120,7 +5173,7 @@ function startOnline(fn){
 
 function cleanupPeer(){
   peerDestroying=true;
-  lobbyActive=false; clearJoinWatch();
+  lobbyActive=false; clearJoinWatch(); clearConnOpenWatch();
   joinTarget=null; joinBusy=false; joinAttemptSeq++;
   clearHostCharWatch(); hostGotChar=false;
   waitingRoom=null;
@@ -5159,8 +5212,9 @@ var NET_ERR={
   invalid:{code:"DFF-108", title:"接続IDが不正です", hint:"ページを再読み込みして、もう一度お試しください。"},
   ssl:    {code:"DFF-109", title:"安全な接続（HTTPS）が必要です", hint:"https:// で始まるURLでページを開いてください。"},
   offline:{code:"DFF-110", title:"オフラインです（ネットワーク未接続）", hint:"端末のネットワーク接続を確認してください。接続が戻ると自動で再接続を試みます。"},
-  ice:    {code:"DFF-111", title:"相手との直接接続を確立できませんでした", hint:"厳しいネットワーク制限（学校・会社などの回線や、アプリ内ブラウザ）で遮断されている可能性があります。別の回線や標準ブラウザでお試しください。"},
+  ice:    {code:"DFF-111", title:"相手との直接接続を確立できませんでした", hint:"厳しいネットワーク制限（学校・会社などの回線や、アプリ内ブラウザ）で遮断されている可能性があります。再接続時は中継（リレー／TURN）経由が自動で優先されます。それでもつながらない場合は、別の回線や標準ブラウザでお試しください。"},
   busy:   {code:"DFF-112", title:"相手が対戦中か、接続を受け付けませんでした", hint:"そのロビーの相手は別の試合に入っている可能性があります。もう一度マッチングするか、少し待ってからお試しください。"},
+  zombie: {code:"DFF-113", title:"待機中の相手が応答しませんでした（切断済みの残骸の可能性）", hint:"ロビーに残っていた待機者は、すでに切断されている「残骸」だった可能性があります。その相手は自動でスキップされます。もう一度マッチングすると別の相手を探します。ホスト側で待つ場合は、タブを開いたままにしてください。"},
   unknown:{code:"DFF-199", title:"予期しない接続エラーが発生しました", hint:"ページを再読み込みしてもう一度お試しください。直らない場合は、このエラーコードを添えてお知らせください。"}
 };
 var lastNetError=null;
@@ -5202,6 +5256,65 @@ function clearNetError(){
   lastNetError=null;
   var b=$("netErrorBox"); if(b) b.classList.add("hidden");
   var me=$("matchError"); if(me) me.classList.add("hidden");
+}
+/* ================= v25.4: connection event log (host diagnostics) =====
+   Added so the HOST side can prove whether a guest's connection request
+   ever arrived: waiting start, incoming request, channel open, which
+   ICE path won (direct vs TURN relay), character receipt, and dead
+   connections are all recorded with timestamps in #netLogBox on the
+   fight tab (latest 8 shown, last 30 kept). */
+var netLogEntries=[];
+function netLog(msg){
+  var t=new Date();
+  var hh=("0"+t.getHours()).slice(-2)+":"+("0"+t.getMinutes()).slice(-2)+":"+("0"+t.getSeconds()).slice(-2);
+  netLogEntries.push(hh+" "+msg);
+  if(netLogEntries.length>30) netLogEntries.shift();
+  var box=$("netLogBox"), ul=$("netLogList");
+  if(box) box.classList.remove("hidden");
+  if(ul){
+    ul.innerHTML="";
+    netLogEntries.slice(-8).forEach(function(e){
+      var li=document.createElement("li"); li.textContent=e; ul.appendChild(li);
+    });
+  }
+}
+/* Report which ICE path actually carried the connection, read from the
+   winning candidate pair: local candidate type "relay" means the TURN
+   relay route is what saved the connection. */
+function logIcePath(pc){
+  try{
+    if(!pc||!pc.getStats) return;
+    pc.getStats().then(function(stats){
+      var locals={};
+      stats.forEach(function(r){ if(r.type==="local-candidate") locals[r.id]=r; });
+      var relay=false, found=false;
+      stats.forEach(function(r){
+        if(r.type==="candidate-pair" && r.localCandidateId && (r.state==="succeeded"||r.nominated===true)){
+          var lc=locals[r.localCandidateId];
+          if(lc){ found=true; if(lc.candidateType==="relay") relay=true; }
+        }
+      });
+      if(found) netLog(relay? "🧭 接続経路：中継（リレー／TURN）経由で確立しました" : "🧭 接続経路：直接接続（P2P）で確立しました");
+    }).catch(function(){});
+  }catch(e){}
+}
+/* ================= v25.4: zombie-host detection (guest side) ==========
+   A lobby slot can stay registered on the broker after its host has
+   actually died (tab crashed, network gone). Connecting to such a
+   "zombie" waiter never opens the data channel — previously that
+   burned the full 12s join watch times 3 retries before anything was
+   reported. Now, if the channel does not open within
+   CONN_OPEN_TIMEOUT_MS, the attempt is classified "zombie" (DFF-113)
+   and that waiter is SKIPPED for the next slot instead of retried. */
+var CONN_OPEN_TIMEOUT_MS=8000;
+var connOpenWatch=null;
+function clearConnOpenWatch(){ if(connOpenWatch){ clearTimeout(connOpenWatch); connOpenWatch=null; } }
+function armConnOpenWatch(c, fn){
+  clearConnOpenWatch();
+  connOpenWatch=setTimeout(function(){
+    connOpenWatch=null;
+    if(conn===c && !c.open) fn();
+  }, CONN_OPEN_TIMEOUT_MS);
 }
 /* ================= v25.2: keep the room alive in the background =================
    A waiting room lives on a PeerJS WebSocket, not on the render loop, so
@@ -5282,13 +5395,32 @@ function restoreWaitingRoom(){
    connection used to sit in `conn` indefinitely and block that guest's
    retries — one half of the "found each other but the match never
    started" bug. Close it after a grace period so the retry can get in. */
-var hostCharTimer=null;
-function clearHostCharWatch(){ if(hostCharTimer){ clearTimeout(hostCharTimer); hostCharTimer=null; } }
+var hostCharTimer=null, hostPingTimer=null, guestLastPong=0;
+function clearHostCharWatch(){
+  if(hostCharTimer){ clearTimeout(hostCharTimer); hostCharTimer=null; }
+  if(hostPingTimer){ clearInterval(hostPingTimer); hostPingTimer=null; }
+}
 function armHostCharWatch(c){
   clearHostCharWatch();
+  /* v25.4: heartbeat — while waiting for the guest's character, the
+     host pings every 3s and the guest answers with a pong. This proves
+     the guest is still alive on the other end of the opened channel;
+     the watchdog below can then say precisely WHICH stage died (no
+     pong at all = the guest vanished; pong alive but no character =
+     the guest's page stalled after connecting). */
+  guestLastPong=0;
+  try{ c.send({t:"ping"}); }catch(e){}
+  hostPingTimer=setInterval(function(){
+    if(conn!==c){ clearHostCharWatch(); return; }
+    try{ c.send({t:"ping"}); }catch(e){}
+  },3000);
   hostCharTimer=setTimeout(function(){
     hostCharTimer=null;
+    if(hostPingTimer){ clearInterval(hostPingTimer); hostPingTimer=null; }
     if(conn===c && !game){
+      netLog(guestLastPong
+        ? "⚠️ 相手は生存確認に応答していましたが、キャラ情報が届かなかったため接続を終了しました。待機を続けます"
+        : "💀 相手から生存確認（ハートビート）への応答がなく、接続を終了しました。待機を続けます");
       try{ c.close(); }catch(e){}
       if(conn===c) conn=null;
       if(waitingRoom||lobbyActive) setNetStatus("相手の接続が途切れました。待機を続けます…","y");
@@ -5298,13 +5430,18 @@ function armHostCharWatch(c){
 function setupConn(c){
   conn=c;
   c.on("open",function(){
+    clearConnOpenWatch();
     // guest sends its character; host sends on receiving guest char
-    if(!isHost){ c.send({t:"char", char:cloneChar(myChar)}); setNetStatus("接続しました！相手の準備を待っています…","y"); $("matchMsg").textContent="接続しました！対戦開始まであと少し…"; }
-    else armHostCharWatch(c);
+    if(!isHost){ c.send({t:"char", char:cloneChar(myChar)}); setNetStatus("接続しました！相手の準備を待っています…","y"); $("matchMsg").textContent="接続しました！対戦開始まであと少し…"; netLog("✅ 相手との接続が開きました。自分のキャラ情報を送りました"); }
+    else {
+      netLog("✅ 相手との接続が開きました。生存確認（ハートビート）を送り、キャラ情報を待っています…");
+      if($("matchModal").classList.contains("show")) $("matchMsg").textContent="相手と接続しました！相手のキャラ情報を待っています…";
+      armHostCharWatch(c);
+    }
   });
   c.on("data",function(d){ onNetData(d); });
   c.on("close",function(){
-    if(conn===c) clearHostCharWatch();
+    if(conn===c){ clearHostCharWatch(); clearConnOpenWatch(); if(isHost && !game) netLog("🔌 相手との接続が閉じられました"); }
     if(game && !game.over && MODE==="dragon" && game.raidRole){
       game.over=true; netBusy=false;
       setGameStatus("相手との接続が切れました","r");
@@ -5339,18 +5476,28 @@ function setupConn(c){
           if(lobbyActive && joinTarget && !isHost && !game && conn===c){ handleJoinFailure("ice"); }
           else showNetError(NET_ERR.ice,"相手との直接接続（WebRTC）を確立できませんでした。");
         }
-        else if((st==="connected"||st==="completed") && lastNetError && lastNetError.code==="DFF-111"){ clearNetError(); setNetStatus("接続が復帰しました","g"); }
+        else if(st==="connected"||st==="completed"){
+          if(lastNetError && lastNetError.code==="DFF-111"){ clearNetError(); setNetStatus("接続が復帰しました","g"); }
+          /* v25.4: record which ICE path (direct / TURN relay) won. */
+          if(!c._icePathLogged){ c._icePathLogged=true; logIcePath(pc); }
+        }
       });
     }
   }catch(e){}
 }
 function onNetData(d){
   if(!d||!d.t) return;
+  /* v25.4 heartbeat: the host pings while it waits for the guest's
+     character; the guest answers immediately so the host can prove the
+     guest is alive (see armHostCharWatch). */
+  if(d.t==="ping"){ if(!isHost && conn && conn.open){ try{ conn.send({t:"pong"}); }catch(e){} } return; }
+  if(d.t==="pong"){ if(isHost) guestLastPong=Date.now(); return; }
   if(d.t==="char" && isHost){
     if(game && !game.over) return;
     lobbyActive=false; clearJoinWatch(); waitingRoom=null;
     clearHostCharWatch(); hostGotChar=true;
     guestChar=ensureChar(d.char);
+    netLog("📥 相手のキャラ情報が届きました。対戦を開始します");
     closeMatchModal();
     if(NET_KIND==="raid"){
       conn.send({t:"start", mode:"raid", hostChar:cloneChar(myChar), settings:{stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME, items:ITEMS_ON, boss:BOSS_ID, bossLevel:BOSS_LEVEL, finalItem:FINAL_ITEM_ON, randEvent:RAND_EVENT}});
@@ -5524,6 +5671,7 @@ function scanLobbySlot(){
     requestWakeLock();
     $("matchMsg").textContent="待機中… 対戦相手が来るのを待っています（ロビー "+(slot+1)+"）。他のタブを開いても待機は続きます。";
     setNetStatus("ランダムマッチ待機中…","y");
+    netLog("🟢 ロビー "+(slot+1)+" で待機を開始しました。相手からの接続要求を待っています");
     testPeer.on("connection",function(c){ hostAccept(c); });
     testPeer.on("error",function(){});
   });
@@ -5577,7 +5725,10 @@ function attemptJoinLobby(){
   isHost=false;
   var slot=joinTarget.slot, tries=joinTarget.tries;
   var myPeer;
-  try{ myPeer=new Peer(PEER_OPTS); }catch(e){ handleJoinFailure("timeout"); return; }
+  /* v25.4: retries against the found host use the relay-only config —
+     the direct path already failed once, so the retry must not depend
+     on it again. */
+  try{ myPeer=new Peer(peerOptsFor(tries)); }catch(e){ handleJoinFailure("timeout"); return; }
   peer=myPeer; attachPeerGuard(myPeer);
   var seq=++joinAttemptSeq;
   armJoinWatch(function(){ if(seq===joinAttemptSeq) handleJoinFailure("timeout"); }, JOIN_TIMEOUT_MS);
@@ -5587,8 +5738,14 @@ function attemptJoinLobby(){
     if(opened) return; opened=true;
     var c=myPeer.connect(lobbyPeerId(slot),{reliable:true});
     setupConn(c);
+    /* v25.4: if the channel never opens, the "host" on this slot is a
+       zombie registration — skip it instead of burning retries. */
+    armConnOpenWatch(c, function(){ if(seq===joinAttemptSeq) handleJoinFailure("zombie"); });
+    netLog(tries>1
+      ? "🔁 同じ相手へ再接続を試みています（"+tries+"回目・中継リレー優先）"
+      : "🔍 ロビー "+(slot+1)+" の待機者への接続を開始しました");
     $("matchMsg").textContent= tries>1
-      ? "同じ相手へ再接続しています…（ロビー "+(slot+1)+"・"+tries+"回目）"
+      ? "同じ相手へ再接続しています…（ロビー "+(slot+1)+"・"+tries+"回目／中継（リレー）経由を優先）"
       : "相手が見つかりました！接続しています…（ロビー "+(slot+1)+"）";
     setNetStatus("相手が見つかりました！接続しています…","y");
   });
@@ -5605,15 +5762,18 @@ function handleJoinFailure(kind){
   if(!joinTarget||joinBusy||!lobbyActive) return;
   joinBusy=true;
   joinAttemptSeq++; // invalidate the failed attempt's callbacks
-  clearJoinWatch();
+  clearJoinWatch(); clearConnOpenWatch();
   var slot=joinTarget.slot, tries=joinTarget.tries;
   try{ if(conn) conn.close(); }catch(e){} conn=null;
   if(peer){ try{ peer.destroy(); }catch(e){} peer=null; }
-  if(kind==="gone"||kind==="busy"){
-    var info=(kind==="gone")? NET_ERR.notfound : NET_ERR.busy;
+  if(kind==="gone"||kind==="busy"||kind==="zombie"){
+    var info=(kind==="gone")? NET_ERR.notfound : (kind==="zombie")? NET_ERR.zombie : NET_ERR.busy;
     joinTarget=null;
+    if(kind==="zombie") netLog("💀 ロビー "+(slot+1)+" の待機者は応答がなく、切断済みの残骸と判断してスキップしました（"+info.code+"）");
     $("matchMsg").textContent= (kind==="gone")
       ? "ロビー "+(slot+1)+" の相手はいなくなっていました（"+info.code+"："+info.title+"）。次のロビーを探します…"
+      : (kind==="zombie")
+      ? "ロビー "+(slot+1)+" の相手は応答がありませんでした（"+info.code+"：切断済みの残骸の可能性）。その相手をスキップして次のロビーを探します…"
       : "ロビー "+(slot+1)+" の相手は対戦中でした（"+info.code+"："+info.title+"）。次のロビーを探します…";
     setNetStatus(info.code+"："+info.title+" — 次のロビーを探します","y");
     joinBusy=false;
@@ -5658,6 +5818,7 @@ function createRoomTry(n, fixedCode){
        be rebuilt under the SAME code after the player returns. */
     waitingRoom={kind:"room", code:code, roomKind:NET_KIND};
     requestWakeLock();
+    netLog("🟢 ルーム "+code+" で待機を開始しました。相手からの接続要求を待っています");
     if(!myPeer._connHooked){ myPeer._connHooked=true; myPeer.on("connection",function(c){ hostAccept(c); }); }
   });
   myPeer.on("error",function(err){
@@ -5700,6 +5861,11 @@ function joinRoom(){
     if(roomOpened) return; roomOpened=true;
     var c=myPeer.connect(PREFIX+"room-"+code,{reliable:true});
     setupConn(c);
+    /* v25.4: a room code whose host already left can linger on the
+       broker — if the channel never opens, report it as DFF-113
+       instead of a plain timeout. */
+    armConnOpenWatch(c, function(){ joinFailInfo=NET_ERR.zombie; failPendingJoin(); });
+    netLog("🔍 ルーム "+code+" への接続を開始しました");
   });
   myPeer.on("error",function(err){
     if(game) return;
