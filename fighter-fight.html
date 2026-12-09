@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v26-solo-horde-athletic-eight 2026-12-09 -->
+<!-- build: v26.1-solo-placement-athletic-hazards 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -429,8 +429,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v26（ソロ拡充＆禁断の8人モード）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v26 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v26.1（ソロ配置＆火山アスレチック強化）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v26.1 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -444,7 +444,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <div class="card">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <p class="small" style="margin-top:6px">🆕 v26：<b>ひとりであそぶモードを拡充</b>しました。対戦タブに「🎮 ひとりであそぶ（ソロモード）」カードを新設し、①あなた＋CPU仲間3人で湧いてくる雑魚敵を蹴散らす <b>「👾 雑魚敵を蹴散らせ！」（Lv1〜5）</b>、②火山コースを協力スクロールで進み <b>残機1で30秒耐え抜く「🌋 火山アスレチック」</b> を追加。さらに、通常は最大4人までの対戦に <b>あなた＋CPU7体の「💥 禁断の8人モード」</b>（8人乱闘）も追加しました。詳しくは下のソロモードカードへ。</p>
+        <p class="small" style="margin-top:6px">🆕 v26.1：<b>ソロモードをこの「対戦モード」のボタン列（いつもの場所）にまとめました</b>。雑魚討伐・火山アスレチック・禁断の8人モードは上のボタンから選べます。さらに <b>火山アスレチックに、コース上の敵と落下する隕石を追加</b>し、より歯ごたえのある30秒になりました。各モードの説明はボタン列の下をご覧ください。</p>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
@@ -456,7 +456,11 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <button class="btn" id="btnDragonRoom" style="background:linear-gradient(135deg,#b04dff,#5b2a86);color:#f3e8ff;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">🏠 ボス討伐ルームを作る（コードで協力）</button>
           <button class="btn" id="btnTourney" style="background:linear-gradient(135deg,#ffe259,#c47b12);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.75),inset 0 1px 0 rgba(255,255,255,.5)">🏆 トーナメント戦（勝ち抜き）</button>
           <button class="btn" id="btnCreateRoom">🏠 ルームを作る（コードで招待）</button>
+          <button class="btn" id="btnHorde" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👾 雑魚討伐スタート（ソロ）</button>
+          <button class="btn" id="btnAthletic" style="background:linear-gradient(135deg,#ff7a1a,#c21847);color:#ffe9d9;border-color:#ffb08a;box-shadow:0 10px 26px -8px rgba(255,90,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">🌋 火山アスレチック（30秒・残機1）</button>
+          <button class="btn" id="btnEight" style="background:linear-gradient(135deg,#571c87,#c21847);color:#ffe9f3;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,40,120,.75),inset 0 1px 0 rgba(255,255,255,.35)">💥 禁断の8人モード（8人乱闘）</button>
         </div>
+        <p class="small" style="margin-top:10px">🎮 <b style="color:var(--txt)">ひとりであそぶ（ソロモード）</b>：上のボタン列の「👾 雑魚討伐」「🌋 火山アスレチック」「💥 禁断の8人モード」がソロ専用モードです。仲間はバトル設定の「ボス討伐の仲間1〜3」で指名できます（ボス討伐・雑魚討伐・アスレチック共通）。<br>・<b style="color:var(--txt)">雑魚討伐</b>：あなた＋CPU仲間3人のチームで、次々に湧いてくる小さな雑魚敵を吹っ飛ばして蹴散らすウェーブ討伐です。雑魚は軽くてよく飛ぶので、スマッシュで場外へ送るのが近道。たまに％がたまりすぎて破裂することもあります。目標数を倒し切ればクリア、全員のストックが尽きると敗北です。レベルは下のバトル設定「雑魚討伐のレベル」で変更できます。<br>・<b style="color:var(--txt)">火山アスレチック</b>：火山コースを強制スクロールで進みながら、<b style="color:var(--txt)">残機（ストック）1で30秒耐え抜けばクリア</b>の協力アスレチックです。コース上には<b style="color:var(--txt)">敵</b>が立ちはだかり、空からは<b style="color:var(--txt)">隕石</b>も降ってきます（赤い円は落下地点の警告）。敵は蹴散らしても、かわして進んでもOK。左の壁に追いつかれたり足場から落ちたりしたら脱落で、仲間が落ちても、あなたが30秒耐え切ればクリア。あなたが落ちたら、その場で挑戦失敗です。<br>・<b style="color:var(--txt)">禁断の8人モード</b>：通常は最大4人までのところ、<b style="color:var(--txt)">あなた＋CPU7体の合計8人</b>で入り乱れる大乱闘です。ストック・制限時間・アイテム・ステージ・CPUの強さはバトル設定がそのまま使われます。</p>
         <label class="fl" for="joinCode">ルームコードで参加（4ケタ）</label>
         <div style="display:flex;gap:8px">
           <input type="text" id="joinCode" inputmode="numeric" maxlength="4" placeholder="例： 4821" style="flex:1">
@@ -490,6 +494,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="raidMateSel1" style="margin-top:0">ボス討伐の仲間1（ボス討伐専用）✨新（v24）</label><select id="raidMateSel1"><option value="random" selected>🎲 ランダム（おまかせ）</option></select></div>
           <div><label class="fl" for="raidMateSel2" style="margin-top:0">ボス討伐の仲間2（ボス討伐専用）✨新（v24）</label><select id="raidMateSel2"><option value="random" selected>🎲 ランダム（おまかせ）</option></select></div>
           <div><label class="fl" for="raidMateSel3" style="margin-top:0">ボス討伐の仲間3（ボス討伐専用）✨新（v24）</label><select id="raidMateSel3"><option value="random" selected>🎲 ランダム（おまかせ）</option></select></div>
+          <div><label class="fl" for="hordeLvSel" style="margin-top:0">雑魚討伐のレベル（ソロ専用）</label><select id="hordeLvSel"><option value="1" selected>Lv1 ― 8体（やさしい雑魚）</option><option value="2">Lv2 ― 12体</option><option value="3">Lv3 ― 16体</option><option value="4">Lv4 ― 20体（手強い）</option><option value="5">Lv5 ― 26体（最強の群れ）</option></select></div>
         </div>
         <p class="small" style="margin-top:8px">※ タッグマッチは2対2のチーム戦です。あなたとパートナー（上の「タッグのパートナー」で、CPUファイターや自作キャラ＝セーブスロット／コレクション／今の自分のキャラのコピーから選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋仲間）で、選んだボス1体に挑みます。仲間はバトル設定の「ボス討伐の仲間1〜3」で、CPUファイターや自作キャラ（セーブスロット／コレクション／今の自分のキャラのコピー）から指名できます（ランダムも可。人数が2人のときは仲間1だけ、3人のときは仲間1〜2が使われます）。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。<br>※ <b style="color:var(--txt)">v22新要素</b>：「切り札アイテム」をONにすると、バトル中にまれに<b style="color:var(--txt)">決戦ボール🔮</b>が出現します。取ったファイターは必殺（Kキー）で、周囲をまとめて吹っ飛ばす超必殺<b style="color:var(--txt)">「決戦スマッシュ」</b>を1回だけ放てます（ボス討伐ではボスに大ダメージ）。「ランダムイベント」は、突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類が時々起こる仕組みで、なし／少なめ／ふつう／多めから頻度を選べます。<b style="color:var(--txt)">オンライン対戦では、切り札アイテムとランダムイベントの設定はホストのものがゲストに自動で同期されます</b>（再戦時も同じです）。</p>
         <label class="fl">ステージ</label>
@@ -510,23 +515,6 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <p class="small" id="myStatSummary" style="text-align:center;margin:0"></p>
         <button class="btn" id="btnGoCreate" style="margin-top:12px">🛠️ このキャラを編集する</button>
       </div>
-    </div>
-
-    <div class="card" style="margin-top:14px" id="soloCard">
-      <h2>🎮 ひとりであそぶ（ソロモード）✨拡充（v26）</h2>
-      <p class="small">CPUの仲間と協力したり、大人数で乱闘したりする、ひとり専用モードのまとめです。ボス討伐（上の「👹 ボス討伐」ボタン／あなた＋CPU仲間 最大4人チーム）もここに含まれます。仲間はバトル設定の「ボス討伐の仲間1〜3」で指名できます（雑魚討伐・アスレチックでも同じ仲間が参戦します）。</p>
-      <h3 style="margin-top:12px">👾 雑魚敵を蹴散らせ！（ウェーブ討伐）</h3>
-      <p class="small" style="margin:0">あなた＋CPU仲間3人のチームで、次々に湧いてくる小さな雑魚敵を吹っ飛ばして蹴散らすモードです。雑魚は軽くてよく飛ぶので、スマッシュで場外へ送るのが近道。たまに％がたまりすぎて破裂することもあります。目標数を倒し切ればクリア、全員のストックが尽きると敗北です。レベルで雑魚の数・同時出現数・強さが変わります。</p>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px">
-        <div><label class="fl" for="hordeLvSel" style="margin-top:0">雑魚討伐のレベル</label><select id="hordeLvSel"><option value="1" selected>Lv1 ― 8体（やさしい雑魚）</option><option value="2">Lv2 ― 12体</option><option value="3">Lv3 ― 16体</option><option value="4">Lv4 ― 20体（手強い）</option><option value="5">Lv5 ― 26体（最強の群れ）</option></select></div>
-        <div style="display:flex;align-items:flex-end"><button class="btn" id="btnHorde" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👾 雑魚討伐スタート</button></div>
-      </div>
-      <h3 style="margin-top:14px">🌋 火山アスレチック（協力スクロール耐久）</h3>
-      <p class="small" style="margin:0">火山コースを強制スクロールで進みながら、<b style="color:var(--txt)">30秒間生き残ればクリア</b>の協力アスレチックです。あなた＋CPU仲間3人で挑みますが、<b style="color:var(--txt)">残機（ストック）は全員1つだけ</b>。左の壁に追いつかれたり、足場から落ちたりしたら、その時点で脱落です。仲間が落ちても、あなたが30秒耐え切ればクリア。あなたが落ちたら、その場で挑戦失敗です。画面上のタイマーが残り時間です。</p>
-      <button class="btn" id="btnAthletic" style="margin-top:8px;background:linear-gradient(135deg,#ff7a1a,#c21847);color:#ffe9d9;border-color:#ffb08a;box-shadow:0 10px 26px -8px rgba(255,90,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">🌋 火山アスレチックに挑戦（30秒・残機1）</button>
-      <h3 style="margin-top:14px">💥 禁断の8人モード（8人乱闘）</h3>
-      <p class="small" style="margin:0">通常は最大4人までのところ、<b style="color:var(--txt)">あなた＋CPU7体の合計8人</b>で入り乱れる大乱闘モードです。ステージは大混戦、誰が最後まで残るかは運と実力しだい。ストック・制限時間・アイテム・ステージ・CPUの強さはバトル設定がそのまま使われます。</p>
-      <button class="btn" id="btnEight" style="margin-top:8px;background:linear-gradient(135deg,#571c87,#c21847);color:#ffe9f3;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,40,120,.75),inset 0 1px 0 rgba(255,255,255,.35)">💥 禁断の8人モード（8人乱闘）</button>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -890,7 +878,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v26（ソロ拡充＆禁断の8人モード）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v26.1（ソロ配置＆火山アスレチック強化）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -904,13 +892,20 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v26）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v26.1）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v26</p>
+    <p class="histEra">大型アップデート期 ― v13〜v26.1</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v26</span> ソロ拡充＆禁断の8人モード・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v26.1</span> ソロ配置＆火山アスレチック強化・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>ソロモードの置き場所を「いつもの場所」に移しました</b>。雑魚討伐・火山アスレチック・禁断の8人モードは、対戦タブ下部の専用カードではなく、<b>「対戦モード」のボタン列</b>から選べるようになりました。雑魚討伐のレベル選択もバトル設定の中に移っています</li>
+            <li><b>火山アスレチックに敵と隕石を追加しました</b>。コースの先の足場に雑魚敵が立ちはだかり（蹴散らしても、かわして進んでもOK）、空からは赤い円の警告のあとに隕石が落下します。後半は隕石の間隔が短くなります。敵を蹴散らした数はリザルトに表示されます</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v26</span> ソロ拡充＆禁断の8人モード・アップデート <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>ひとりであそぶモード（ソロモード）を拡充</b>しました。対戦タブに専用カード「🎮 ひとりであそぶ（ソロモード）」を新設し、既存のボス討伐（あなた＋CPU仲間 最大4人チーム）に加えて、新モード2つを追加しました</li>
             <li><b>新モード「👾 雑魚敵を蹴散らせ！」</b>。あなた＋CPU仲間3人のチームで、次々に湧いてくる小さな雑魚敵を吹っ飛ばして場外へ送るウェーブ討伐です。雑魚は軽くてよく飛び、％がたまりすぎると破裂します。<b>Lv1〜5</b>で倒す数（8〜26体）・同時に湧く数・雑魚の強さが変わります。目標数を倒し切ればクリア、全員のストックが尽きると敗北です。画面上のバーで撃破数が分かります</li>
@@ -1260,6 +1255,7 @@ var MOB_TEMPLATES=[
   {name:"ホネっこ", shape:"ghost", color:"#dfe4ea", accent:"#2f3542", face:"surprise", accessory:"none", pattern:"none", weapon:"sword", special:"blast", aura:"none"}
 ];
 var ATHLETIC_SAVE=null;
+var athleticState=null; /* v26.1: volcano athletic hazard runtime (course enemies / meteors / kill count) */
 var bossFx=[]; /* boss hazards: laser beams, black holes, flame pillars */
 var BOSS_LEVEL="normal";
 /* Boss-only difficulty (separate from CPU_LEVEL): scales boss HP, damage,
@@ -3044,8 +3040,9 @@ function mobStep(mb, inp, foes, dt){
   }
 }
 function updateMobs(dt){
-  if(MODE!=="horde"||!game||!hordeState) return;
-  var prof=AI_LV[hordeState.ai]||AI_LV.normal;
+  if(!game||(MODE!=="horde"&&MODE!=="athletic")) return;
+  if(MODE==="horde"&&!hordeState) return;
+  var prof= MODE==="horde"? (AI_LV[hordeState.ai]||AI_LV.normal) : (AI_LV.normal||{});
   var foes=game.fighters.filter(function(f){ return !f.dead; });
   for(var i=mobs.length-1;i>=0;i--){
     var mb=mobs[i]; if(mb.dead) continue;
@@ -3056,10 +3053,12 @@ function updateMobs(dt){
     if(mb.pct>=150){ /* over-accumulated mobs burst even at centre stage, so the wave always makes progress */
       spawnParticles(mb.x,mb.y,"#ffd21f",22);
       floatTexts.push({x:mb.x,y:mb.y-50,txt:"破裂！",life:45,color:"#ffd21f"});
-      killMob(mb); continue;
+      if(MODE==="athletic") defeatCourseMob(mb); else killMob(mb);
+      continue;
     }
     var blastL=isScroll()? camX-70 : -130, blastR=isScroll()? camX+GW+130 : GW+130;
-    if(mb.x<blastL||mb.x>blastR||mb.y<-190||mb.y>GH+130) killMob(mb);
+    var blastB= MODE==="athletic"? 548 : GH+130; /* v26.1: on the volcano course a mob is out once it sinks into the lava (surface y=532) */
+    if(mb.x<blastL||mb.x>blastR||mb.y<-190||mb.y>blastB){ if(MODE==="athletic") defeatCourseMob(mb); else killMob(mb); }
   }
 }
 function finishHorde(win){
@@ -3083,15 +3082,16 @@ function startAthletic(){
   cleanupPeer(); netBusy=false; closeMatchModal();
   ATHLETIC_SAVE={stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME};
   STAGE_ID="scroll"; MATCH_STOCKS=1; MATCH_TIME=30;
+  athleticState={mobT:170, meteorT:330, kills:0, warnedMob:false, warnedMeteor:false};
   var mates=soloMates();
-  var label="🌋 火山アスレチック — 残機1で30秒耐え抜こう！（仲間："+mates.map(function(c){ return c.name; }).join("・")+"）";
+  var label="🌋 火山アスレチック — 敵と隕石をかわして、残機1で30秒耐え抜こう！（仲間："+mates.map(function(c){ return c.name; }).join("・")+"）";
   setNetStatus(label,"g");
   startGame(mates, "athletic", label);
 }
 function restoreAthleticSettings(){
   if(!ATHLETIC_SAVE) return;
   STAGE_ID=ATHLETIC_SAVE.stage; MATCH_STOCKS=ATHLETIC_SAVE.stocks; MATCH_TIME=ATHLETIC_SAVE.time;
-  ATHLETIC_SAVE=null; syncCreatorControls();
+  ATHLETIC_SAVE=null; athleticState=null; syncCreatorControls();
 }
 /* Runner brain for the athletic teammates: keep up with the camera, jump
    gaps and step-ups, and spend the second jump / recovery special when
@@ -3113,24 +3113,83 @@ function runnerControl(f){
     if(f.vy>2.4 && f.y>400 && !overPlat){ if(f.jumps>0) inp.jump=true; else if(f.spcCd<=0){ inp.jump=true; inp.spc=true; } }
     if(f.x<camX+150){ inp.right=true; if(f.dashCd<=0&&f.jumps<=0) inp.dash=true; }
   }
+  /* v26.1: swat a course enemy that blocks the way */
+  for(var ci2=0;ci2<mobs.length;ci2++){ var cmb=mobs[ci2]; if(cmb.dead) continue; if(Math.abs(cmb.x-f.x)<f.r+cmb.r+30&&Math.abs(cmb.y-f.y)<74){ if(Math.random()<0.3) inp.smash=true; else inp.atk=true; break; } }
   return inp;
 }
 function finishAthletic(win){
   if(!game||game.over) return; game.over=true;
   var survived=Math.min(30, Math.max(0, Math.round(matchDurationSec())));
   var matesLeft=game.fighters.filter(function(f){ return !f.dead; }).length;
+  var aKills=athleticState? athleticState.kills:0;
   recordSession(win,false);
-  addMissionProg("matches",1); if(win){ addMissionProg("wins",1); addMissionProg("athletic",1); }
-  recordMatchHistory({mode:"火山アスレチック", win:win, result: win? "クリア" : "失敗", detail:"耐久 "+survived+"秒 ／ 生存 "+matesLeft+"人", rank:null, timeSec: matchDurationSec()});
+  addMissionProg("matches",1); addMissionProg("kos", aKills); if(win){ addMissionProg("wins",1); addMissionProg("athletic",1); }
+  recordMatchHistory({mode:"火山アスレチック", win:win, result: win? "クリア" : "失敗", detail:"耐久 "+survived+"秒 ／ 生存 "+matesLeft+"人 ／ 敵撃破 "+aKills+"体", rank:null, timeSec: matchDurationSec()});
   buildGhostDraft(win);
   restoreAthleticSettings();
   $("resultTitle").textContent= win? "🎉 30秒耐え抜いた！ アスレチッククリア！" : "💥 力尽きた… "+survived+"秒で脱落";
-  $("resultMsg").innerHTML= (win? "火山アスレチックを駆け抜けました！最後まで残ったメンバーは "+matesLeft+" / 4人です。" : "あと "+(30-survived)+" 秒のところで脱落しました。足場の切れ目では早めのジャンプ、危ないときは2段ジャンプと復帰必殺（▲+K）を残しておくのがコツです。")+"<br>"+
+  $("resultMsg").innerHTML= (win? "火山アスレチックを駆け抜けました！最後まで残ったメンバーは "+matesLeft+" / 4人です。コースの敵は "+aKills+" 体蹴散らしました。" : "あと "+(30-survived)+" 秒のところで脱落しました。コースの敵は "+aKills+" 体蹴散らしました。足場の切れ目では早めのジャンプ、危ないときは2段ジャンプと復帰必殺（▲+K）を残しておくのがコツです。隕石は赤い円の警告が出たらすぐ離れましょう。")+"<br>"+
     game.fighters.map(function(f){ return escapeHtml(f.char.name)+"："+(f.dead? "脱落" : "生存"); }).join("<br>");
   captureOpponents();
   fillResultCapture();
   $("resultModal").classList.add("show");
   beep(win?880:200, 0.3, "square", 0.07);
+}
+/* ---------- v26.1: athletic hazards — course enemies & falling meteors ----------
+   The volcano course now fights back: zako enemies (the horde mode's mob
+   system) wait on the platforms ahead of the camera, and meteors rain
+   down with the usual red warning ring (the 流星群 system). Enemies can
+   be fought off or simply outrun; defeated ones are counted for the
+   result screen. */
+function spawnCourseMob(){
+  if(!game||game.over) return;
+  var t=MOB_TEMPLATES[Math.floor(Math.random()*MOB_TEMPLATES.length)];
+  var c=cloneChar(t);
+  c.size=0.8+Math.random()*0.1;
+  c.stats={atk:5, def:2, spd:6, jmp:6, wgt:2};
+  c.decos=[]; c.fxImg=null; c.fxColor=c.accent;
+  ensureChar(c);
+  var plat=null;
+  for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i]; if(p.main&&p.x+p.w>camX+GW+200){ plat=p; break; } }
+  if(!plat) return;
+  var r=30*c.size;
+  var x=Math.min(plat.x+plat.w-r-12, Math.max(camX+GW+40, plat.x+50+Math.random()*Math.max(40,plat.w-130)));
+  var mb={isMob:true, char:c, x:x, y:plat.y-r-2, vx:0, vy:0, r:r, facing:-1,
+    pct:0, dead:false, respawn:0, onGround:true, jumps:2, atkCd:35+Math.random()*25, spcCd:90+Math.random()*40, hitstun:0, shield:false, shieldLag:0, invuln:20,
+    combo:0, comboT:0, powerUntil:0, aiT:0, aiDir:0, aiShieldT:0, aiGuardLock:0, aiShieldCd:0, dashCd:0, dashTime:0, slowT:0, superReady:false,
+    lastHitBy:-1, lastHitStage:0, walkPhase:0, _pv:{}, _jumpPrev:false};
+  mobs.push(mb);
+  spawnParticles(mb.x, mb.y, "#ff8a5c", 8);
+  if(athleticState&&!athleticState.warnedMob){ athleticState.warnedMob=true; floatTexts.push({x:camX+GW/2,y:132,txt:"👾 コースに敵が出現！ 蹴散らすか、かわして進もう！",life:85,color:"#ffb03a"}); }
+}
+function defeatCourseMob(mb){
+  if(mb.dead) return;
+  mb.dead=true;
+  if(athleticState) athleticState.kills++;
+  spawnParticles(mb.x, mb.y, mb.char.accent, 16);
+  floatTexts.push({x:mb.x,y:mb.y-50,txt:"撃破！",life:40,color:"#7dffb0"});
+  beep(520,0.08,"square",0.04);
+}
+function updateAthleticHazards(dt){
+  if(!athleticState||!game||game.over) return;
+  /* meteors: the same falling-meteor system as the 流星群 random event;
+     the second half of the run gets a faster, sometimes doubled rain */
+  athleticState.meteorT-=dt;
+  if(athleticState.meteorT<=0){
+    athleticState.meteorT=(stageTime>900? 165:225)+Math.random()*90;
+    var n=(stageTime>900&&Math.random()<0.5)? 2:1;
+    for(var i=0;i<n;i++) meteors.push({x:camX+150+Math.random()*(GW-240), y:-30-Math.random()*36, warn:52+i*16, vy:0});
+    if(!athleticState.warnedMeteor){ athleticState.warnedMeteor=true; floatTexts.push({x:camX+GW/2,y:104,txt:"☄️ 隕石が降ってくる！ 赤い円から離れて！",life:85,color:"#ff8a5c"}); }
+  }
+  updateMeteors(dt);
+  /* course enemies waiting ahead of the camera */
+  athleticState.mobT-=dt;
+  if(athleticState.mobT<=0){
+    athleticState.mobT=290+Math.random()*130;
+    var alive=0; for(var k=0;k<mobs.length;k++) if(!mobs[k].dead) alive++;
+    if(alive<3) spawnCourseMob();
+  }
+  updateMobs(dt);
 }
 /* ---------- Forbidden 8-player brawl ---------- */
 function startEightBattle(){
@@ -4906,7 +4965,7 @@ function frame(now){
         F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-it.x)<f.r+18&&Math.abs(f.y-it.y)<f.r+18) picked=f; });
         if(picked){ if(it.kind==="heart"){ picked.pct=Math.max(0,picked.pct-35); floatTexts.push({x:picked.x,y:picked.y-55,txt:"大回復 -35%",life:55,color:"#ff6b9d"}); }
           else if(it.kind==="apple"){ picked.pct=Math.max(0,picked.pct-22); floatTexts.push({x:picked.x,y:picked.y-55,txt:"回復 -22%",life:50,color:"#2ed573"}); }
-          else if(it.kind==="bomb"){ spawnParticles(it.x,it.y,"#ff7a1a",22); screenShake=12; F.forEach(function(f){ if(f!==picked&&!f.dead&&f.respawn<=0&&MODE!=="horde"&&!(game.isTag&&f.team===picked.team)&&Math.abs(f.x-it.x)<130&&Math.abs(f.y-it.y)<130) applyHit(picked, f, 6, 8, f.x>=it.x?1:-1); }); if(MODE==="horde"){ mobs.forEach(function(mb){ if(!mb.dead&&Math.abs(mb.x-it.x)<130&&Math.abs(mb.y-it.y)<130) applyHit(picked, mb, 6, 8, mb.x>=it.x?1:-1); }); } }
+          else if(it.kind==="bomb"){ spawnParticles(it.x,it.y,"#ff7a1a",22); screenShake=12; F.forEach(function(f){ if(f!==picked&&!f.dead&&f.respawn<=0&&MODE!=="horde"&&MODE!=="athletic"&&!(game.isTag&&f.team===picked.team)&&Math.abs(f.x-it.x)<130&&Math.abs(f.y-it.y)<130) applyHit(picked, f, 6, 8, f.x>=it.x?1:-1); }); if(MODE==="horde"||MODE==="athletic"){ mobs.forEach(function(mb){ if(!mb.dead&&Math.abs(mb.x-it.x)<130&&Math.abs(mb.y-it.y)<130) applyHit(picked, mb, 6, 8, mb.x>=it.x?1:-1); }); } }
           else if(it.kind==="star"){ picked.powerUntil=Date.now()+7000; floatTexts.push({x:picked.x,y:picked.y-55,txt:"パワーUP!",life:50,color:"#ffd21f"}); }
           else if(it.kind==="shoes"){ picked.dashCd=0; picked.vx=picked.facing*10; floatTexts.push({x:picked.x,y:picked.y-55,txt:"スピード!",life:40,color:"#7ee8fa"}); }
           else if(it.kind==="orb"){ picked.superReady=true; floatTexts.push({x:picked.x,y:picked.y-60,txt:"🔮 切り札ゲット！ 必殺(K)で「決戦スマッシュ」",life:70,color:"#ff8ae2"}); spawnParticles(picked.x,picked.y,"#ff8ae2",16); beep(1320,0.12,"square",0.06); setTimeout(function(){ beep(1760,0.14,"square",0.05); },100); }
@@ -4922,19 +4981,7 @@ function frame(now){
       if(game.evGravT>0) game.evGravT-=dt;
       if(typeof game.evNext!=="number") game.evNext=randEventInterval();
       if(stageTime>=game.evNext){ game.evNext=stageTime+randEventInterval(); triggerRandomEvent(); }
-      for(var mi=meteors.length-1;mi>=0;mi--){ var mt=meteors[mi];
-        if(mt.warn>0){ mt.warn-=dt; }
-        else {
-          mt.vy=Math.min(15,(mt.vy||0)+0.55*dt); mt.y+=mt.vy*dt;
-          if(mt.y>=428){
-            spawnParticles(mt.x,430,"#ff7a1a",20); spawnParticles(mt.x,430,"#ffd21f",10); screenShake=Math.max(screenShake,9);
-            F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-mt.x)<92&&Math.abs(f.y-430)<140) applyHit(METEOR_SRC, f, 7, 7.5, f.x>=mt.x?1:-1); });
-            if(MODE==="dragon"&&dragon&&!dragon.dead&&Math.abs(dragon.x-mt.x)<115) applyDragonHit(METEOR_SRC, 12);
-            beep(110,0.16,"sawtooth",0.07);
-            meteors.splice(mi,1);
-          }
-        }
-      }
+      updateMeteors(dt);
     }
     if(MODE==="cpu"||MODE==="tourney"){
       for(var ci=1;ci<F.length;ci++){ var cf=F[ci]; var cfoes=F.filter(function(o){ return o!==cf; }); stepFighter(cf, aiControl(cf, cfoes), cfoes, dt); }
@@ -4987,8 +5034,11 @@ function frame(now){
       updateMobs(dt);
     }
     else if(MODE==="athletic"){
-      /* v26: no enemies — the CPU teammates just run the course. */
-      for(var ai2=1;ai2<F.length;ai2++){ var af=F[ai2]; stepFighter(af, runnerControl(af), [], dt); }
+      /* v26.1: teammates run the course and swat the course enemies on
+         the way; the enemies and the meteor rain tick as hazards. */
+      var afoes=mobs.filter(function(m){ return !m.dead; });
+      for(var ai2=1;ai2<F.length;ai2++){ var af=F[ai2]; stepFighter(af, runnerControl(af), afoes, dt); }
+      updateAthleticHazards(dt);
     }
     else if(MODE==="host"){ stepFighter(game.p2, remoteKeys, [game.p1], dt); }
     if(MODE!=="guest" && !(MODE==="dragon"&&game.raidRole==="guest")){
@@ -4996,10 +5046,10 @@ function frame(now){
         var ctrlF2=game.fighters[game.controlIdx||0];
         stepFighter(ctrlF2, keys, F.filter(function(o){ return o.team!==ctrlF2.team; }), dt);
       }
-      else stepFighter(game.p1, keys, MODE==="dragon"||MODE==="athletic"? [] : MODE==="horde"? mobs.filter(function(m){ return !m.dead; }) : F.slice(1), dt);
+      else stepFighter(game.p1, keys, MODE==="dragon"? [] : (MODE==="horde"||MODE==="athletic")? mobs.filter(function(m){ return !m.dead; }) : F.slice(1), dt);
       // projectiles (hit any fighter except the owner; wave passes through but hits each fighter once)
       for(var i=projectiles.length-1;i>=0;i--){ var pr=projectiles[i];
-        if(pr.kind==="homing"){ var tg=null, bd=1e12; F.forEach(function(o){ if(o===pr.owner||o.dead||o.respawn>0) return; if(game.isTag && pr.owner && typeof pr.owner.team==="number" && o.team===pr.owner.team) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); if(MODE==="horde" && pr.owner && !pr.owner.isMob){ /* v26: team homing rounds chase mobs, not teammates */ tg=null; bd=1e12; mobs.forEach(function(o){ if(o.dead) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); } if(tg){ var hy=tg.y-pr.y; pr.vy=(pr.vy||0)+Math.sign(hy)*0.18*dt; if(pr.vy>3)pr.vy=3; if(pr.vy<-3)pr.vy=-3; } }
+        if(pr.kind==="homing"){ var tg=null, bd=1e12; F.forEach(function(o){ if(o===pr.owner||o.dead||o.respawn>0) return; if(game.isTag && pr.owner && typeof pr.owner.team==="number" && o.team===pr.owner.team) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); if((MODE==="horde"||MODE==="athletic") && pr.owner && !pr.owner.isMob){ /* v26: team homing rounds chase mobs, not teammates */ tg=null; bd=1e12; mobs.forEach(function(o){ if(o.dead) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); } if(tg){ var hy=tg.y-pr.y; pr.vy=(pr.vy||0)+Math.sign(hy)*0.18*dt; if(pr.vy>3)pr.vy=3; if(pr.vy<-3)pr.vy=-3; } }
         if(pr.kind==="bomb"){ pr.vy=(pr.vy||0)+0.35*dt; }
         pr.x+=pr.vx*dt; pr.y+=(pr.vy||0)*dt; pr.life-=dt;
         if(!pr.hitSet) pr.hitSet=[];
@@ -5015,7 +5065,7 @@ function frame(now){
         // v26 horde: team projectiles hit mobs (handled here, like the
         // dragon check above); mob projectiles fall through to the
         // fighter loop below and hit the team.
-        if(MODE==="horde" && pr.owner && !pr.owner.isMob && !pr._mobHit){
+        if((MODE==="horde"||MODE==="athletic") && pr.owner && !pr.owner.isMob && !pr._mobHit){
           var mobHit=null;
           for(var mi2=0;mi2<mobs.length;mi2++){ var mb=mobs[mi2]; if(mb.dead) continue; if(Math.abs(pr.x-mb.x)<mb.r+12 && Math.abs(pr.y-mb.y)<mb.r+12){ mobHit=mb; break; } }
           if(mobHit){
@@ -5029,7 +5079,7 @@ function frame(now){
         for(var fi=0;fi<F.length;fi++){ var target=F[fi];
           if(target===pr.owner||target.dead||target.respawn>0||pr.hitSet.indexOf(target)>=0) continue;
           if(MODE==="dragon" && pr.owner!==dragon) continue;
-          if(MODE==="horde" && pr.owner && !pr.owner.isMob) continue; /* no friendly fire in the horde mode */
+          if((MODE==="horde"||MODE==="athletic") && pr.owner && !pr.owner.isMob) continue; /* no friendly fire in the horde / athletic modes */
           if(game.isTag && pr.owner && typeof pr.owner.team==="number" && target.team===pr.owner.team) continue; /* no friendly fire */
           if(Math.abs(pr.x-target.x)<target.r+(pr.big?22:10) && Math.abs(pr.y-target.y)<target.r+(pr.big?22:10)){
             if(pr.kind==="bomb"){ spawnParticles(pr.x,pr.y,"#ff7a1a",24); screenShake=12; F.forEach(function(o){ if(o!==pr.owner&&!o.dead&&o.respawn<=0&&!(game.isTag&&pr.owner&&typeof pr.owner.team==="number"&&o.team===pr.owner.team)&&Math.abs(o.x-pr.x)<95&&Math.abs(o.y-pr.y)<95) applyHit(pr.owner, o, 10, 7.5, o.x>=pr.x?1:-1); }); }
@@ -5057,6 +5107,26 @@ function frame(now){
    (low gravity), 流星群 (meteors), アイテムラッシュ (item rush) and
    フィーバー (everyone powers up). Frequency comes from the RAND_EVENT
    battle setting; online, the host's setting is synced to the guest. */
+/* Falling meteors, shared by the 流星群 random event and the volcano
+   athletic course (v26.1): a red warning ring shows the impact point
+   first, then the meteor falls and blasts nearby fighters. */
+function updateMeteors(dt){
+  if(!game) return;
+  var F=game.fighters;
+  for(var mi=meteors.length-1;mi>=0;mi--){ var mt=meteors[mi];
+    if(mt.warn>0){ mt.warn-=dt; }
+    else {
+      mt.vy=Math.min(15,(mt.vy||0)+0.55*dt); mt.y+=mt.vy*dt;
+      if(mt.y>=428){
+        spawnParticles(mt.x,430,"#ff7a1a",20); spawnParticles(mt.x,430,"#ffd21f",10); screenShake=Math.max(screenShake,9);
+        F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-mt.x)<92&&Math.abs(f.y-430)<140) applyHit(METEOR_SRC, f, 7, 7.5, f.x>=mt.x?1:-1); });
+        if(MODE==="dragon"&&dragon&&!dragon.dead&&Math.abs(dragon.x-mt.x)<115) applyDragonHit(METEOR_SRC, 12);
+        beep(110,0.16,"sawtooth",0.07);
+        meteors.splice(mi,1);
+      }
+    }
+  }
+}
 function randEventInterval(){
   var base = RAND_EVENT==="low"? 1560 : RAND_EVENT==="high"? 640 : 1020;
   return base*(0.75+Math.random()*0.5);
@@ -5320,7 +5390,7 @@ function drawGame(now){
     }
   });
   // v26 horde mobs (pseudo-fighters drawn like small fighters)
-  if(MODE==="horde"){
+  if(MODE==="horde"||MODE==="athletic"){
     mobs.forEach(function(mb){
       if(mb.dead) return;
       if(mb.invuln>0 && Math.floor(now/90)%2===0){ ctx.save(); ctx.globalAlpha=0.45; drawFighterShape(ctx,mb.char,mb.x,mb.y,mb.r,mb.facing,now); ctx.restore(); }
