@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v23-ghost-post-battle 2026-12-09 -->
+<!-- build: v24-cpu-nav-mate-pick 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -332,8 +332,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v23（ゴースト投稿＆ゴーストバトル）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v23 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v24（CPU足場ナビ＆仲間指名）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v24 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -379,8 +379,11 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="finalItemSel" style="margin-top:0">切り札アイテム ✨新（v22）</label><select id="finalItemSel"><option value="on" selected>あり（決戦ボール🔮が登場）</option><option value="off">なし</option></select></div>
           <div><label class="fl" for="randEventSel" style="margin-top:0">ランダムイベント ✨新（v22）</label><select id="randEventSel"><option value="off">なし</option><option value="low">少なめ</option><option value="normal" selected>ふつう</option><option value="high">多め（大荒れバトル）</option></select></div>
           <div><label class="fl" for="tagPartnerSel" style="margin-top:0">タッグのパートナー（タッグ戦専用）✨新</label><select id="tagPartnerSel"><option value="random" selected>🎲 ランダム（おまかせ）</option></select></div>
+          <div><label class="fl" for="raidMateSel1" style="margin-top:0">ボス討伐の仲間1（ボス討伐専用）✨新（v24）</label><select id="raidMateSel1"><option value="random" selected>🎲 ランダム（おまかせ）</option></select></div>
+          <div><label class="fl" for="raidMateSel2" style="margin-top:0">ボス討伐の仲間2（ボス討伐専用）✨新（v24）</label><select id="raidMateSel2"><option value="random" selected>🎲 ランダム（おまかせ）</option></select></div>
+          <div><label class="fl" for="raidMateSel3" style="margin-top:0">ボス討伐の仲間3（ボス討伐専用）✨新（v24）</label><select id="raidMateSel3"><option value="random" selected>🎲 ランダム（おまかせ）</option></select></div>
         </div>
-        <p class="small" style="margin-top:8px">※ タッグマッチは2対2のチーム戦です。あなたとCPUパートナー（上の「タッグのパートナー」で選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋CPU仲間）で、選んだボス1体に挑みます。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。<br>※ <b style="color:var(--txt)">v22新要素</b>：「切り札アイテム」をONにすると、バトル中にまれに<b style="color:var(--txt)">決戦ボール🔮</b>が出現します。取ったファイターは必殺（Kキー）で、周囲をまとめて吹っ飛ばす超必殺<b style="color:var(--txt)">「決戦スマッシュ」</b>を1回だけ放てます（ボス討伐ではボスに大ダメージ）。「ランダムイベント」は、突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類が時々起こる仕組みで、なし／少なめ／ふつう／多めから頻度を選べます。<b style="color:var(--txt)">オンライン対戦では、切り札アイテムとランダムイベントの設定はホストのものがゲストに自動で同期されます</b>（再戦時も同じです）。</p>
+        <p class="small" style="margin-top:8px">※ タッグマッチは2対2のチーム戦です。あなたとパートナー（上の「タッグのパートナー」で、CPUファイターや自作キャラ＝セーブスロット／コレクション／今の自分のキャラのコピーから選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋仲間）で、選んだボス1体に挑みます。仲間はバトル設定の「ボス討伐の仲間1〜3」で、CPUファイターや自作キャラ（セーブスロット／コレクション／今の自分のキャラのコピー）から指名できます（ランダムも可。人数が2人のときは仲間1だけ、3人のときは仲間1〜2が使われます）。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。<br>※ <b style="color:var(--txt)">v22新要素</b>：「切り札アイテム」をONにすると、バトル中にまれに<b style="color:var(--txt)">決戦ボール🔮</b>が出現します。取ったファイターは必殺（Kキー）で、周囲をまとめて吹っ飛ばす超必殺<b style="color:var(--txt)">「決戦スマッシュ」</b>を1回だけ放てます（ボス討伐ではボスに大ダメージ）。「ランダムイベント」は、突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類が時々起こる仕組みで、なし／少なめ／ふつう／多めから頻度を選べます。<b style="color:var(--txt)">オンライン対戦では、切り札アイテムとランダムイベントの設定はホストのものがゲストに自動で同期されます</b>（再戦時も同じです）。</p>
         <label class="fl">ステージ</label>
         <div class="chiprow" id="stageRow">
           <button data-stage="sky" class="on">☁️ 天空アリーナ</button>
@@ -728,7 +731,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v23（ゴースト投稿＆ゴーストバトル）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v24（CPU足場ナビ＆仲間指名）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -737,18 +740,27 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v23 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v24 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v23）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v24）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v23</p>
+    <p class="histEra">大型アップデート期 ― v13〜v24</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v23</span> ゴースト投稿＆ゴーストバトル・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v24</span> CPU足場ナビ＆仲間指名・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>CPUが横に動かず止まってしまう不具合を修正</b>しました。相手が上の足場にいると、CPUはその真下で1段ジャンプを繰り返すだけで登れず、試合が止まって見えることがありました。今回からCPUは<b>相手の足場へ続く足場を一段ずつ登る</b>ようになり、真下へ移動して<b>2段ジャンプまで使って登ります</b>。相手が下の足場で戦っているときは<b>足場をすり抜けて降りる</b>ようにもなりました</li>
+            <li>さらに、攻撃範囲外で約1.3秒以上その場に止まってしまった場合は、<b>自動で立て直して動き出す足止め対策</b>も入りました（ボス討伐の仲間CPU・CPU戦・タッグ・トーナメント・ゴースト戦すべてに効きます）</li>
+            <li>バトル設定に<b>「ボス討伐の仲間1〜3」</b>を追加しました。ボス討伐の仲間を、<b>既存のCPUファイター12体</b>や<b>自作キャラ（セーブスロット／戦った相手コレクション／今の自分のキャラのコピー）</b>から指名できます。指名しなかった枠はランダムで埋まります</li>
+            <li><b>「タッグのパートナー」</b>でも、CPUファイターに加えて<b>自作キャラを指名</b>できるようになりました</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v23</span> ゴースト投稿＆ゴーストバトル・アップデート <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>自分のゴーストを投稿できる「👻 ゴースト工房」</b>を追加しました。自作キャラで試合をすると、攻撃・必殺・スマッシュ・ガード・ダッシュ・ジャンプ・復帰などの操作を記録し、<b>AIが動きを分析</b>してあなたの戦い方のクセを再現するゴーストを作れます</li>
             <li>ゴーストの<b>戦型</b>（猛攻アタッカー／必殺スナイパー／堅守カウンター／空中アクロバット／復帰マスター／バランスファイター）と<b>強さ（★〜★★★★★）</b>は、試合内容の数字から自動で判定されます。分析レポートでは、攻撃頻度・間合い・ガード率・復帰成功率まで確認できます</li>
@@ -1203,7 +1215,55 @@ $("tourneySel").addEventListener("change",function(){ TOURNEY_SIZE=parseInt(this
 $("sfxSel").addEventListener("change",function(){ SFX_ON=this.value!=="off"; });
 $("finalItemSel").addEventListener("change",function(){ FINAL_ITEM_ON=this.value!=="off"; });
 $("randEventSel").addEventListener("change",function(){ RAND_EVENT=this.value; });
-(function(){ var tps=$("tagPartnerSel"); if(!tps) return; CPU_CHARS.forEach(function(c){ var o=document.createElement("option"); o.value=c.name; o.textContent=c.name; tps.appendChild(o); }); tps.addEventListener("change",function(){ TAG_PARTNER=this.value; }); })();
+/* ================= v24: teammate designation =================
+   Teammates (tag partner + boss-raid mates) can be designated from the
+   CPU roster, the player's own creations (creator save slots, the
+   collected-characters library, or a copy of the current fighter), or
+   left random. A choice is stored as one string:
+     "random" | "cpu:<name>" | "slot:<0-2>" | "col:<index>" | "mine"
+   (v23 and earlier stored the bare CPU name in TAG_PARTNER; resolveMateChar
+   still accepts that.) */
+var RAID_MATES=["random","random","random"];
+function mateChoices(){
+  var groups=[{label:"おまかせ", opts:[["random","🎲 ランダム（おまかせ）"]]}];
+  var cpu=[]; CPU_CHARS.forEach(function(c){ cpu.push(["cpu:"+c.name, c.name]); });
+  groups.push({label:"CPUファイター", opts:cpu});
+  var mine=[["mine","👤 今の自分のキャラ（コピー）"]];
+  for(var i=0;i<3;i++){ if(savedSlots[i]) mine.push(["slot:"+i, "💾 スロット"+(i+1)+"「"+savedSlots[i].name+"」"]); }
+  var cols=(typeof collectedChars!=="undefined"&&collectedChars)? collectedChars : [];
+  cols.forEach(function(e,i){ mine.push(["col:"+i, "📚 "+e.char.name+"（コレクション）"]); });
+  groups.push({label:"自作キャラ・コレクション", opts:mine});
+  return groups;
+}
+function fillMateSelect(sel, val){
+  if(!sel) return;
+  sel.innerHTML="";
+  mateChoices().forEach(function(g){
+    var og=document.createElement("optgroup"); og.label=g.label;
+    g.opts.forEach(function(pair){ var o=document.createElement("option"); o.value=pair[0]; o.textContent=pair[1]; og.appendChild(o); });
+    sel.appendChild(og);
+  });
+  sel.value=val;
+  if(sel.value!==val) sel.value="random"; /* the designated char is gone (slot overwritten / collection changed) */
+}
+function refreshMateSelects(){
+  fillMateSelect($("tagPartnerSel"), TAG_PARTNER);
+  for(var k=1;k<=3;k++) fillMateSelect($("raidMateSel"+k), RAID_MATES[k-1]);
+}
+function resolveMateChar(val){
+  if(!val||val==="random") return null;
+  if(val==="mine") return cloneChar(myChar);
+  var p=val.split(":"), kind=p[0];
+  if(kind==="cpu"){ var nm=p.slice(1).join(":"); for(var i=0;i<CPU_CHARS.length;i++) if(CPU_CHARS[i].name===nm) return cloneChar(CPU_CHARS[i]); return null; }
+  if(kind==="slot"){ var s=savedSlots[parseInt(p[1],10)]; return s? cloneChar(s) : null; }
+  if(kind==="col"){ var cols=(typeof collectedChars!=="undefined")? collectedChars : []; var e=cols[parseInt(p[1],10)]; return e? cloneChar(e.char) : null; }
+  for(var j=0;j<CPU_CHARS.length;j++) if(CPU_CHARS[j].name===val) return cloneChar(CPU_CHARS[j]); /* legacy bare name */
+  return null;
+}
+(function(){ var tps=$("tagPartnerSel"); if(tps) tps.addEventListener("change",function(){ TAG_PARTNER=this.value; });
+  for(var k=1;k<=3;k++){ (function(kk){ var s=$("raidMateSel"+kk); if(s) s.addEventListener("change",function(){ RAID_MATES[kk-1]=this.value; }); })(k); }
+  refreshMateSelects();
+})();
 function openHistory(){ var m=$("historyModal"); if(m) m.classList.add("show"); }
 function closeHistory(){ var m=$("historyModal"); if(m) m.classList.remove("show"); }
 $("btnGoHistory").addEventListener("click",openHistory);
@@ -1268,7 +1328,7 @@ $("btnRandomChar").addEventListener("click",function(){
   while(left>0){ var k=keys2[Math.floor(Math.random()*keys2.length)]; if(st[k]<STAT_MAX){ st[k]++; left--; } }
   myChar.stats=st; buildStats(); syncStatUI(); refreshCreator(); syncCreatorControls();
 });
-document.querySelectorAll("[data-slot-save]").forEach(function(b){ b.addEventListener("click",function(){ var i=+b.getAttribute("data-slot-save"); savedSlots[i]=cloneChar(myChar); $("slotMsg").textContent="スロット"+(i+1)+"に「"+myChar.name+"」を保存しました。"; }); });
+document.querySelectorAll("[data-slot-save]").forEach(function(b){ b.addEventListener("click",function(){ var i=+b.getAttribute("data-slot-save"); savedSlots[i]=cloneChar(myChar); $("slotMsg").textContent="スロット"+(i+1)+"に「"+myChar.name+"」を保存しました。"; refreshMateSelects(); }); });
 document.querySelectorAll("[data-slot-load]").forEach(function(b){ b.addEventListener("click",function(){ var i=+b.getAttribute("data-slot-load"); if(!savedSlots[i]){ $("slotMsg").textContent="スロット"+(i+1)+"は空です。先に保存してください。"; return; } myChar=ensureChar(cloneChar(savedSlots[i])); buildStats(); refreshCreator(); syncStatUI(); syncCreatorControls(); $("slotMsg").textContent="スロット"+(i+1)+"の「"+myChar.name+"」を呼び出しました。"; }); });
 $("btnExportCode").addEventListener("click",function(){ try{ $("buildCode").value=btoa(unescape(encodeURIComponent(JSON.stringify(myChar)))); $("codeMsg").textContent="コードを作りました。コピーして友達に渡せます。"; }catch(e){ $("codeMsg").textContent="コード作成に失敗しました。"; } });
 $("btnCopyCode").addEventListener("click",function(){ var ta=$("buildCode"); ta.select(); try{ navigator.clipboard.writeText(ta.value); $("codeMsg").textContent="コピーしました。"; }catch(e){ document.execCommand("copy"); $("codeMsg").textContent="コピーしました。"; } });
@@ -2143,7 +2203,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v23";
+var APP_VERSION="v24";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -2384,9 +2444,12 @@ function startTagBattle(){
   cleanupPeer(); netBusy=false; closeMatchModal();
   var pool=CPU_CHARS.slice();
   for(var i=pool.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
-  var partner=null;
-  if(TAG_PARTNER!=="random"){
-    for(var pi=0;pi<pool.length;pi++){ if(pool[pi].name===TAG_PARTNER){ partner=pool[pi]; pool.splice(pi,1); break; } }
+  /* v24: the partner may be a designated CPU fighter or one of the
+     player's own creations (save slot / collection / own-char copy). */
+  var partner=resolveMateChar(TAG_PARTNER);
+  if(partner){
+    var fromCpu = TAG_PARTNER.indexOf("cpu:")===0 || TAG_PARTNER.indexOf(":")<0;
+    if(fromCpu){ for(var pi=pool.length-1;pi>=0;pi--){ if(pool[pi].name===partner.name) pool.splice(pi,1); } }
   }
   if(!partner) partner=pool.shift();
   var enemies=pool.slice(0,2);
@@ -2508,13 +2571,29 @@ function makeBoss(kind, teamSize){
 }
 function startDragonBattle(){
   cleanupPeer(); netBusy=false; closeMatchModal();
+  var n=Math.max(2, Math.min(4, PLAYER_COUNT));
   var pool=CPU_CHARS.slice();
   for(var i=pool.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
-  var n=Math.max(2, Math.min(4, PLAYER_COUNT));
+  /* v24: teammates designated in バトル設定 (「ボス討伐の仲間1〜3」) come
+     first — CPU fighters or the player's own creations — and only the
+     remaining slots are filled randomly, never duplicating a designated
+     CPU fighter. */
+  var mates=[], usedCpu={};
+  for(var mi=0;mi<n-1;mi++){
+    var mc=resolveMateChar(RAID_MATES[mi]);
+    if(mc){ mates.push(mc); if(RAID_MATES[mi].indexOf("cpu:")===0) usedCpu[mc.name]=true; }
+    else mates.push(null);
+  }
+  for(var fi=0;fi<mates.length;fi++){
+    if(mates[fi]) continue;
+    while(pool.length&&usedCpu[pool[0].name]) pool.shift();
+    mates[fi]=pool.length? pool.shift() : CPU_CHARS[fi%CPU_CHARS.length];
+    usedCpu[mates[fi].name]=true;
+  }
   dragon=makeBoss(BOSS_ID, n);
   bossFx=[];
-  setNetStatus("ボス討伐（協力レイド）— チーム"+n+"人 vs "+dragon.char.name+"（強さ："+bossLv().label+"）","g");
-  startGame(pool.slice(0,n-1), "dragon", dragon.emoji+" "+dragon.char.name+"討伐 — みんなで協力して倒そう！");
+  setNetStatus("ボス討伐（協力レイド）— チーム"+n+"人（仲間："+mates.map(function(c){ return c.name; }).join("・")+"） vs "+dragon.char.name+"（強さ："+bossLv().label+"）","g");
+  startGame(mates, "dragon", dragon.emoji+" "+dragon.char.name+"討伐 — みんなで協力して倒そう！");
 }
 function applyDragonHit(att, baseDmg){
   var d=dragon; if(!d||d.dead) return;
@@ -4029,6 +4108,70 @@ function aiControl(f, foes, prof){
     if(f.aiShieldT<=0){ f.aiGuardLock=P.postGuard; f.aiShieldCd=Math.max(f.aiShieldCd||0,P.reShield); }
     return inp;
   }
+  /* ---- v24 platform navigation + anti-stall watchdog ----
+     The old brain had no way to climb: with the foe on a higher platform
+     it single-hopped in place underneath them (that branch never spends
+     the double jump and never walks to a mid platform), so a CPU could
+     stay stuck under a boss on the top platform for the whole match —
+     the reported "CPU stops and never moves sideways" bug. Now:
+       1. climb: pick the next platform step toward the foe's platform,
+          walk underneath it, and chain both jumps to get up;
+       2. descend: drop through thin platforms when the foe fights below;
+       3. watchdog: any other on-ground stand-still out of melee range
+          lasting ~1.3 s is force-broken with a push (and jumps, when the
+          foe is above). */
+  var navRange=54+f.r*0.35;
+  var navPlat=function(o){ var bp=null,bd=1e12; for(var qi=0;qi<PLATFORMS.length;qi++){ var qp=PLATFORMS[qi]; if(o.x>qp.x-o.r*0.6&&o.x<qp.x+qp.w+o.r*0.6){ var qd=Math.abs((o.y+o.r)-qp.y); if(qd<bd){ bd=qd; bp=qp; } } } return bd<84? bp : null; };
+  var foePlat=navPlat(foe), myPlat=f.onGround? navPlat(f) : null;
+  var inMelee=Math.abs(dx)<=navRange+18 && Math.abs(dy)<=76;
+  if(f.onGround && !inMelee){
+    if(typeof f._aiSx!=="number"){ f._aiSx=f.x; f._aiSt=0; }
+    if(Math.abs(f.x-f._aiSx)<4) f._aiSt=(f._aiSt||0)+FRAME_DT; else { f._aiSx=f.x; f._aiSt=0; }
+    if(f._aiSt>80){ f._aiSt=0; f._aiPushT=26; f._aiPushDir=dx!==0? (dx<0?-1:1) : (f.facing||1); f._aiPushJump=dy<-56; }
+  } else if(f.onGround){ f._aiSx=f.x; f._aiSt=0; }
+  if(f._aiPushT>0){
+    f._aiPushT-=FRAME_DT;
+    if(f._aiPushDir<0) inp.left=true; else inp.right=true;
+    if(f._aiPushJump){ if(f.onGround) inp.jump=true; else if(f.vy>2.2 && f.jumps>0 && dy<-40) inp.jump=true; }
+    if(f.aiGuardLock>0){ inp.atk=false; inp.smash=false; inp.spc=false; }
+    return inp;
+  }
+  if(foePlat && myPlat && foePlat!==myPlat){
+    if(dy<-64 && foePlat.y<myPlat.y-24){
+      /* next step up: the lowest platform above mine, but not above the
+         foe's platform; ties (the two mid platforms) go to the one nearer
+         the foe, so the CPU climbs the side the foe is actually on */
+      var step=null;
+      for(var si2=0;si2<PLATFORMS.length;si2++){ var sp2=PLATFORMS[si2]; if(sp2.y<myPlat.y-24 && sp2.y>=foePlat.y-6){ if(!step||sp2.y>step.y+2||(sp2.y>=step.y-2 && Math.abs((sp2.x+sp2.w/2)-foe.x)<Math.abs((step.x+step.w/2)-foe.x))) step=sp2; } }
+      if(step){
+        var inSpan=f.x>step.x-4 && f.x<step.x+step.w+4;
+        if(f.onGround){
+          if(!inSpan){ var txc=Math.max(step.x+20,Math.min(step.x+step.w-20,f.x)); if(txc<f.x-4) inp.left=true; else if(txc>f.x+4) inp.right=true; else inp.jump=true; }
+          else inp.jump=true;
+        } else {
+          if(f.x<step.x+4) inp.right=true; else if(f.x>step.x+step.w-4) inp.left=true;
+          if(f.vy>2.2 && (f.y+f.r)>step.y+14 && f.jumps>0) inp.jump=true;
+        }
+        if(f.aiGuardLock>0){ inp.atk=false; inp.smash=false; inp.spc=false; }
+        return inp;
+      }
+    }
+    if(dy>86 && foePlat.y>myPlat.y+24 && !myPlat.main){
+      /* the foe fights below: drop through this platform toward them */
+      inp.down=true; inp.jump=true;
+      if(dx<-16) inp.left=true; else if(dx>16) inp.right=true;
+      return inp;
+    }
+  }
+  if(!f.onGround && foePlat && dy<-64 && (f.y+f.r)>foePlat.y+14){
+    /* airborne below the foe's platform (e.g. just walked off a mid
+       platform toward it): drift into its span and spend the second
+       jump instead of falling straight back down */
+    if(f.x<foePlat.x+4) inp.right=true; else if(f.x>foePlat.x+foePlat.w-4) inp.left=true;
+    if(f.vy>2.4 && f.jumps>0) inp.jump=true;
+    if(f.aiGuardLock>0){ inp.atk=false; inp.smash=false; inp.spc=false; }
+    return inp;
+  }
   var range=54+f.r*0.35;
   if(Math.abs(dx)>range){
     if(dx<0) inp.left=true; else inp.right=true;
@@ -4988,6 +5131,7 @@ function renderCollected(){
   if(!collectedChars.length){
     box.style.display="block";
     box.innerHTML='<p class="small">まだ保存された相手キャラはいません。CPU戦・オンライン対戦・ボス討伐を終えると、戦った相手がここに自動で追加されます。</p>';
+    refreshMateSelects();
     return;
   }
   box.style.display="";
@@ -5014,6 +5158,7 @@ function renderCollected(){
     var ctx=cv.getContext("2d"); ctx.fillStyle="#3a4a66"; ctx.fillRect(20,92,120,6);
     drawFighterShape(ctx,c,80,58,32*c.size,1,600);
   });
+  refreshMateSelects();
 }
 function useCollectedChar(c, goCreate){
   myChar=ensureChar(cloneChar(c));
