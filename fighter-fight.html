@@ -2,12 +2,16 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0d1117">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v25-touch-config 2026-12-09 -->
+<!-- build: v25.1-ios-zoom-pwa-skin 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,11 +29,13 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html{background:#0d1117;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{touch-action:manipulation}
 body{background-image:radial-gradient(1100px 520px at 85% -80px,rgba(255,122,26,.17),transparent 60%),radial-gradient(900px 620px at -12% 28%,rgba(59,158,255,.14),transparent 60%),radial-gradient(760px 520px at 112% 78%,rgba(255,107,157,.11),transparent 62%),radial-gradient(rgba(255,255,255,.05) 1px,transparent 1.4px);background-size:auto,auto,auto,26px 26px;background-attachment:fixed}
 button,[role="button"],select,input:not([type="checkbox"]){min-height:40px}
 button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;font-weight:800}
 input,select{font-family:inherit}
-.wrap{max-width:1080px;margin:0 auto;padding:14px 14px 40px}
+.wrap{max-width:1080px;margin:0 auto;padding:max(env(safe-area-inset-top,0px),14px) 14px 40px}
 .hero{padding:26px 6px 12px;text-align:center}
 .hero h1{margin:0;font-size:clamp(32px,6.4vw,56px);letter-spacing:.03em;line-height:1.12;font-weight:900;background:linear-gradient(94deg,#ffffff 5%,#ffe9a8 32%,var(--acc2) 52%,var(--acc) 74%,var(--pink) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px rgba(255,140,26,.35)) drop-shadow(0 2px 0 rgba(0,0,0,.45))}
 .hero h1 .a,.hero h1 .b{color:transparent}
@@ -53,7 +59,7 @@ h2{font-size:19px;margin:0 0 6px} h3{font-size:15px;margin:14px 0 8px}
 .btn:disabled{opacity:.45;cursor:not-allowed}
 .btnrow{display:grid;gap:10px}
 input[type=text]{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px 12px;font-size:16px}
-select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:8px 10px;font-size:15px}
+select{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:8px 10px;font-size:16px}
 label.fl{display:block;font-size:13px;font-weight:800;color:var(--sub);margin:12px 0 6px}
 .swatches{display:flex;gap:8px;flex-wrap:wrap}
 .sw{width:40px;height:40px;border-radius:10px;border:3px solid transparent;cursor:pointer;padding:0;min-height:40px}
@@ -79,14 +85,21 @@ input[type=range]{flex:1;accent-color:var(--acc);height:36px}
 #previewCanvas{width:100%;height:auto;display:block;background:radial-gradient(ellipse at 50% 78%,#2a3850 0%,#131a28 62%);border-radius:12px;border:1px solid rgba(255,207,77,.4);box-shadow:0 0 24px -8px rgba(255,170,40,.45),inset 0 0 40px rgba(0,0,0,.35)}
 #previewCanvas2{box-shadow:0 0 24px -8px rgba(255,170,40,.4)}
 /* ===== Battle screen: full-viewport stage, the whole arena always fits ===== */
-#gameWrap{display:none;position:fixed;inset:0;z-index:40;flex-direction:column;gap:8px;padding:10px 12px;padding-bottom:max(env(safe-area-inset-bottom,0px),12px);background:radial-gradient(1200px 700px at 50% -12%,#22355c 0%,#0a0f1c 55%,#04060c 100%)}
+/* v25.1: the wrap is glued to the *visual* viewport via the --vtop/--vvh
+   custom properties (kept in sync by the small script right after <body>),
+   so an iOS standalone/PWA viewport drift can no longer leave a black
+   band at the top or shift every tap target below what is painted. */
+#gameWrap{display:none;position:fixed;left:0;right:0;top:var(--vtop,0px);height:var(--vvh,100dvh);z-index:40;flex-direction:column;gap:8px;padding:max(env(safe-area-inset-top,0px),10px) 12px;padding-bottom:max(env(safe-area-inset-bottom,0px),12px);background:radial-gradient(1200px 700px at 50% -12%,#22355c 0%,#0a0f1c 55%,#04060c 100%)}
 body.inGame{overflow:hidden}
 .gameTop{display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none;background:linear-gradient(180deg,rgba(31,42,66,.92),rgba(15,21,35,.92));border:1px solid rgba(255,207,77,.4);border-radius:14px;padding:7px 12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.1);font-weight:800;font-size:14px}
 .gameTop .tbtns{display:flex;gap:8px;align-items:center;flex:none}
 #timerLabel{font-family:"Orbitron","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900;font-size:19px;background:linear-gradient(135deg,#ffe259,#ff7a1a);color:#26130a;padding:5px 18px;border-radius:999px;box-shadow:0 0 20px -2px rgba(255,160,40,.8),inset 0 1px 0 rgba(255,255,255,.6);letter-spacing:.08em;min-width:96px;text-align:center}
 #gameCanvasWrap{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;background:#04070d;border:1px solid rgba(120,165,255,.4);border-radius:16px;box-shadow:0 0 46px -10px rgba(59,158,255,.5),0 18px 40px -18px rgba(0,0,0,.9),inset 0 0 70px rgba(0,0,0,.5);overflow:hidden}
 #gameCanvas{width:100%;height:100%;object-fit:contain;display:block;touch-action:none}
-.hud{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:8px;z-index:3;pointer-events:none}
+/* v25.1: the HUD is its own row under the stage (it used to be absolutely
+   positioned over the bottom of the arena, hiding fighters standing on
+   the main platform and colliding with the touch buttons). */
+.hud{display:flex;gap:8px;flex:none;pointer-events:none}
 .fighterHud{flex:1 1 0;min-width:0;border-radius:14px;padding:7px 12px 8px;border:2px solid var(--line);background:linear-gradient(180deg,rgba(18,25,42,.82),rgba(8,12,22,.86));backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);box-shadow:0 10px 26px -10px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.12)}
 .fighterHud .prow{display:flex;align-items:center;gap:7px}
 .fighterHud .pchip{font-size:10px;font-weight:900;padding:2px 7px;border-radius:6px;flex:none;color:#10131a}
@@ -110,9 +123,9 @@ body.inGame{overflow:hidden}
 .keys div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:12.5px;color:var(--sub)}
 .keys b{color:var(--txt)}
 kbd{background:#0a0e14;border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:1px 7px;font-family:inherit;font-weight:800;color:var(--acc2)}
-.modal{position:fixed;inset:0;background:rgba(4,6,10,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal{position:fixed;left:0;right:0;top:var(--vtop,0px);height:var(--vvh,100dvh);background:rgba(4,6,10,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
 .modal.show{display:flex}
-.modal .box{background:linear-gradient(165deg,#2b3852,#171f30 60%,#131a29);border:1px solid rgba(255,207,77,.55);border-radius:18px;padding:26px 22px;max-width:460px;width:100%;text-align:center;box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 44px -10px rgba(255,170,40,.45),inset 0 1px 0 rgba(255,255,255,.12);max-height:calc(100dvh - 28px);overflow-y:auto}
+.modal .box{background:linear-gradient(165deg,#2b3852,#171f30 60%,#131a29);border:1px solid rgba(255,207,77,.55);border-radius:18px;padding:26px 22px;max-width:460px;width:100%;text-align:center;box-shadow:0 30px 70px -20px rgba(0,0,0,.9),0 0 44px -10px rgba(255,170,40,.45),inset 0 1px 0 rgba(255,255,255,.12);max-height:calc(var(--vvh,100dvh) - 28px);overflow-y:auto}
 /* ===== Detailed result (damage matrix / KO log) ===== */
 .rstats{text-align:left;margin-top:14px;background:rgba(10,14,22,.55);border:1px solid rgba(110,135,180,.4);border-radius:12px;padding:12px 14px}
 .rstats h3{margin:0 0 8px;font-size:14px;color:var(--gold)}
@@ -233,7 +246,7 @@ input[type=range].big{width:100%}
 .chiprow button{background:var(--bg2);border:2px solid var(--line);color:var(--txt);padding:9px 12px;font-size:13px}
 .chiprow button.on{border-color:var(--acc2);background:#2b2410}
 .slotrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
-textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px;font-family:inherit;font-size:13px}
+textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px;font-family:inherit;font-size:16px}
 .comboBadge{position:absolute;top:70px;font-weight:900;font-size:22px;color:#ffd21f;text-shadow:0 2px 0 #000;pointer-events:none}
 .pauseHint{font-size:12px;color:var(--sub);margin:0;flex:none;text-align:center}
 @media(max-height:720px){.pauseHint{display:none}}
@@ -246,7 +259,7 @@ textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-ra
 #stickZone{position:absolute;left:0;top:0;bottom:0;width:47%;pointer-events:auto;touch-action:none}
 #stick{position:absolute;width:118px;height:118px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:radial-gradient(circle,rgba(255,255,255,.06),rgba(10,16,28,.35));display:none;transform:translate(-50%,-50%);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 0 24px rgba(255,255,255,.06)}
 #stickKnob{position:absolute;left:50%;top:50%;width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,rgba(70,88,122,.95),rgba(35,46,66,.95));border:2px solid rgba(255,207,77,.65);transform:translate(-50%,-50%);box-shadow:0 4px 12px rgba(0,0,0,.5)}
-#touchBtns{position:absolute;right:8px;bottom:92px;width:238px;height:226px;pointer-events:none}
+#touchBtns{position:absolute;right:8px;bottom:10px;width:238px;height:226px;pointer-events:none}
 .tbtn{position:absolute;width:62px;height:62px;min-height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:linear-gradient(180deg,rgba(52,68,98,.88),rgba(24,33,52,.92));color:#fff;font-size:21px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);padding:0}
 .tbtn span{font-size:9.5px;font-weight:900}
 .tbtn.on{background:linear-gradient(180deg,#ffa02e,#ff5f1a);border-color:#ffcf7a;color:#fff8ee}
@@ -281,7 +294,7 @@ textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-ra
 .layoutPresets button.on{border-color:var(--acc2);background:#2b2410;color:var(--gold)}
 #rotateHint{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(8,12,22,.8);border:1px solid rgba(255,207,77,.55);color:#ffe9a8;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;display:none;pointer-events:none;white-space:nowrap}
 @media(pointer:coarse) and (orientation:portrait){#rotateHint{display:block}}
-@media(pointer:coarse) and (max-height:520px){#touchBtns{bottom:76px;transform:scale(.86);transform-origin:bottom right}.gameTop{padding:4px 8px}}
+@media(pointer:coarse) and (max-height:520px){#touchBtns{bottom:8px;transform:scale(.86);transform-origin:bottom right}.gameTop{padding:4px 8px}}
 .roster .rc{background:linear-gradient(165deg,rgba(43,56,82,.85),rgba(22,29,44,.95));border:1px solid rgba(110,135,180,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
 .stat{background:linear-gradient(180deg,rgba(31,41,60,.9),rgba(20,27,41,.95))}
 input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,170,40,.65);outline-offset:1px}
@@ -346,13 +359,53 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 </style>
 </head>
 <body>
+<script>
+/* ===== v25.1: visual-viewport sync + iPhone zoom guards =====
+   In a home-screen (standalone / PWA) launch on iPhone, the layout
+   viewport can drift away from the visual viewport: a black band shows
+   at the top and every fixed element (battle screen, dialogs) is painted
+   lower than its tap targets. Keep the CSS vars --vvh / --vtop glued to
+   the visual viewport so #gameWrap and .modal always cover exactly the
+   visible area, and re-sync on every chrome / orientation change. */
+(function(){
+  function syncViewport(){
+    var vv=window.visualViewport;
+    var h=vv? vv.height : window.innerHeight;
+    var t=vv? vv.offsetTop : 0;
+    var st=document.documentElement.style;
+    st.setProperty("--vvh", Math.round(h)+"px");
+    st.setProperty("--vtop", Math.round(t)+"px");
+  }
+  window.__syncViewport=syncViewport;
+  syncViewport();
+  window.addEventListener("resize", syncViewport);
+  window.addEventListener("orientationchange", function(){ syncViewport(); setTimeout(syncViewport,80); setTimeout(syncViewport,350); });
+  window.addEventListener("pageshow", syncViewport);
+  if(window.visualViewport){ window.visualViewport.addEventListener("resize", syncViewport); window.visualViewport.addEventListener("scroll", syncViewport); }
+  document.addEventListener("visibilitychange", function(){ if(!document.hidden) syncViewport(); });
+  /* Pinch / gesture zoom off (game pages are tapped rapidly; an accidental
+     zoom mid-battle breaks the controls). Double-tap zoom is disabled via
+     touch-action:manipulation in CSS plus the guard below, scoped to the
+     battle screen whose buttons all run on pointerdown. */
+  document.addEventListener("gesturestart", function(e){ e.preventDefault(); });
+  document.addEventListener("gesturechange", function(e){ e.preventDefault(); });
+  var lastTouchEnd=0;
+  document.addEventListener("touchend", function(e){
+    var now=Date.now();
+    var t=e.target;
+    var inGame=t&&t.closest? !!t.closest("#gameWrap") : false;
+    if(inGame && now-lastTouchEnd<320) e.preventDefault();
+    lastTouchEnd=now;
+  }, {passive:false});
+})();
+</script>
 <div class="wrap">
   <div class="hero">
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v25（スマホ操作カスタム）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v25 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v25.1（iPhone表示修正＆スキン保存）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v25.1 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -676,12 +729,17 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <button class="btn" id="btnRandomChar" type="button">🎲 ランダムで作る</button>
           <button class="btn" id="btnRandomName" type="button">🎲 名前をランダム</button>
         </div>
-        <h3>💾 セーブスロット（このページを開いている間）</h3>
+        <h3>💾 セーブスロット（ブラウザに保存）</h3>
         <div class="slotrow">
           <button class="btn" data-slot-save="0">1に保存</button><button class="btn" data-slot-save="1">2に保存</button><button class="btn" data-slot-save="2">3に保存</button>
           <button class="btn" data-slot-load="0">1を呼ぶ</button><button class="btn" data-slot-load="1">2を呼ぶ</button><button class="btn" data-slot-load="2">3を呼ぶ</button>
         </div>
         <p class="small" id="slotMsg" style="margin-top:6px"></p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px">
+          <button class="btn" id="btnSkinReset" type="button" style="width:auto">🗑 スキンデータをリセット</button>
+          <span class="small" id="skinSaveMsg"></span>
+        </div>
+        <p class="small" style="margin-top:6px">あなたのキャラ（見た目・ステータス・デコ・必殺エフェクト）とセーブスロットは、このブラウザに自動で保存され、次に開いたときもそのまま使えます。リセットすると保存データが消えて、初期の「マイファイター」に戻ります。</p>
         <h3>🔗 ビルドコードで共有</h3>
         <p class="small">コードをコピーすれば、友達に同じキャラを渡せます。貼り付けて「読み込む」でもOKです。</p>
         <textarea id="buildCode" rows="2" placeholder="ビルドコードがここに表示されます"></textarea>
@@ -774,11 +832,12 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <button class="btn ghost" id="btnQuit" style="width:auto;padding:8px 14px;min-height:40px">✕ やめる</button>
       </span>
     </div>
-    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div class="hud" id="hudRow"></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbJump" data-k="jump" aria-label="ジャンプ">⬆<span>ジャンプ</span></button><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn" id="tbTag" data-k="tag">🔁<span>交代</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
+    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbJump" data-k="jump" aria-label="ジャンプ">⬆<span>ジャンプ</span></button><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn" id="tbTag" data-k="tag">🔁<span>交代</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
+    <div class="hud" id="hudRow"></div>
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v25（スマホ操作カスタム）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v25.1（iPhone表示修正＆スキン保存）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -787,18 +846,27 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v25 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v25.1 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v25）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v25.1）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v25</p>
+    <p class="histEra">大型アップデート期 ― v13〜v25.1</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v25</span> スマホ操作カスタム・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v25.1</span> iPhone表示修正＆スキン保存・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>iPhoneで画面がズームしてしまう問題を修正</b>しました。ピンチやダブルタップでの意図しない拡大を防ぎ、入力欄の文字サイズも調整したので、対戦中や設定中に画面が勝手に大きくなることがなくなります</li>
+            <li><b>対戦画面でUIが重なる問題を修正</b>しました。画面下のファイター情報（名前・％・ストック）をステージの下の独立した帯に移し、ステージ上のファイターや足場が隠れなくなりました。あわせて、ファイター同士が近づいたときに頭上の名前・％が重なって読めなくなる問題も、ラベルを上下にずらして表示するよう直しました</li>
+            <li><b>PWA（ホーム画面から起動）で上に黒い余白が出て、ボタンの押し判定が見た目より下にずれる問題を修正</b>しました。表示領域を実際に見えている範囲に合わせ直すようにし、対戦画面とダイアログが常に正しい位置に表示・反応します</li>
+            <li><b>スキン（キャラデータ）のブラウザ保存に対応</b>しました。作ったキャラ（見た目・ステータス・デコ・必殺エフェクト）とセーブスロットがこのブラウザに自動で保存され、ページを閉じても次回そのまま使えます。キャラ作成タブの「🗑 スキンデータをリセット」で保存データを消して初期状態に戻すこともできます</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v25</span> スマホ操作カスタム・アップデート <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>「📱 スマホ操作設定」カードを追加</b>し、スマホ・タブレットのタッチ操作を細かく変えられるようにしました</li>
             <li><b>ジョイスティック（スティック）の「上＝ジャンプ」をON／OFF</b>できるようにしました。OFFにするとスティックを上に倒してもジャンプせず、ジャンプは緑の「ジャンプ」ボタンだけになるので、復帰中や上スマッシュ狙いのときの誤ジャンプがなくなります</li>
@@ -1145,6 +1213,61 @@ var CPU_CHARS = [
 function statSum(s){ return s.atk+s.def+s.spd+s.jmp+s.wgt; }
 function cloneChar(c){ return JSON.parse(JSON.stringify(c)); }
 
+/* ================= Skin persistence (v25.1) =================
+   The player's character (the "skin": name, look, stats, decos, FX) and
+   the three save slots are stored in this browser's storage so they
+   survive closing the page — everything else on this page (match
+   history, ghosts, the opponent collection…) still lives only for the
+   session. Auto-save hooks into drawPreviews(), which the creator calls
+   on every change (and the preview loop calls every frame): the payload
+   is stringified and only written when it actually changed. The reset
+   button in the creator (btnSkinReset) wipes the stored data and
+   restores the factory-default fighter. */
+var SKIN_KEY="dffSkinV1";
+var DEFAULT_CHAR=cloneChar(myChar);
+var lastSkinJson="";
+function skinSerialize(){
+  try{ return JSON.stringify({char:myChar, slots:savedSlots}); }catch(e){ return ""; }
+}
+function saveSkinNow(){
+  var s=skinSerialize(); if(!s||s===lastSkinJson) return;
+  try{ localStorage.setItem(SKIN_KEY, s); lastSkinJson=s; return; }catch(e){}
+  /* Storage full (large deco / FX images): retry with the image data
+     dropped so the rest of the skin still persists. */
+  try{
+    function slimChar(c){ if(!c) return null; var x=cloneChar(c); x.fxImg=null; x.decos=(x.decos||[]).filter(function(d){ return d.type!=="img"; }); return x; }
+    var s2=JSON.stringify({char:slimChar(myChar), slots:savedSlots.map(slimChar)});
+    localStorage.setItem(SKIN_KEY, s2);
+    lastSkinJson=s; /* remember the full state so we don't retry every tick */
+  }catch(e2){}
+}
+var skinSaveTimer=null;
+function scheduleSkinSave(){
+  if(skinSaveTimer) return;
+  skinSaveTimer=setTimeout(function(){ skinSaveTimer=null; saveSkinNow(); }, 350);
+}
+function loadSkin(){
+  var raw=null;
+  try{ raw=localStorage.getItem(SKIN_KEY); }catch(e){}
+  if(!raw) return;
+  try{
+    var obj=JSON.parse(raw);
+    if(obj&&obj.char){
+      var c=ensureChar(obj.char);
+      /* PRESETS is declared further down the file; only rebalance when
+         it is already available (a hand-edited payload keeps the stats
+         ensureChar clamped). */
+      if(statSum(c.stats)!==TOTAL_POINTS && typeof PRESETS!=="undefined" && PRESETS && PRESETS.balance) c.stats=cloneChar(PRESETS.balance);
+      myChar=c;
+    }
+    if(obj&&Array.isArray(obj.slots)){
+      for(var i=0;i<3;i++){ savedSlots[i]=obj.slots[i]? ensureChar(obj.slots[i]) : null; }
+    }
+    lastSkinJson=skinSerialize();
+  }catch(e){}
+}
+loadSkin();
+
 /* ================= Creator UI ================= */
 var $ = function(id){ return document.getElementById(id); };
 function buildSwatches(rowId, prop){
@@ -1387,6 +1510,26 @@ $("btnRandomChar").addEventListener("click",function(){
 });
 document.querySelectorAll("[data-slot-save]").forEach(function(b){ b.addEventListener("click",function(){ var i=+b.getAttribute("data-slot-save"); savedSlots[i]=cloneChar(myChar); $("slotMsg").textContent="スロット"+(i+1)+"に「"+myChar.name+"」を保存しました。"; refreshMateSelects(); }); });
 document.querySelectorAll("[data-slot-load]").forEach(function(b){ b.addEventListener("click",function(){ var i=+b.getAttribute("data-slot-load"); if(!savedSlots[i]){ $("slotMsg").textContent="スロット"+(i+1)+"は空です。先に保存してください。"; return; } myChar=ensureChar(cloneChar(savedSlots[i])); buildStats(); refreshCreator(); syncStatUI(); syncCreatorControls(); $("slotMsg").textContent="スロット"+(i+1)+"の「"+myChar.name+"」を呼び出しました。"; }); });
+/* v25.1: reset the browser-stored skin data (two-tap confirm, no dialogs) */
+var skinResetArmed=false, skinResetTimer=null;
+$("btnSkinReset").addEventListener("click",function(){
+  var msg=$("skinSaveMsg"), btn=this;
+  if(!skinResetArmed){
+    skinResetArmed=true;
+    btn.textContent="⚠️ 本当にリセットしますか？（もう一度押すと実行）";
+    if(msg) msg.textContent="キャラとセーブスロットが初期状態に戻ります。";
+    skinResetTimer=setTimeout(function(){ skinResetArmed=false; btn.textContent="🗑 スキンデータをリセット"; }, 4000);
+    return;
+  }
+  clearTimeout(skinResetTimer); skinResetArmed=false; btn.textContent="🗑 スキンデータをリセット";
+  try{ localStorage.removeItem(SKIN_KEY); }catch(e){}
+  myChar=cloneChar(DEFAULT_CHAR); savedSlots=[null,null,null];
+  lastSkinJson=skinSerialize(); /* storage stays empty until the next change */
+  selDeco=-1;
+  buildStats(); refreshCreator(); syncStatUI(); syncCreatorControls(); syncDecoPanel(); refreshMateSelects();
+  if(msg) msg.textContent="スキンデータをリセットしました。初期の「マイファイター」に戻りました。";
+  var sm=$("slotMsg"); if(sm) sm.textContent="";
+});
 $("btnExportCode").addEventListener("click",function(){ try{ $("buildCode").value=btoa(unescape(encodeURIComponent(JSON.stringify(myChar)))); $("codeMsg").textContent="コードを作りました。コピーして友達に渡せます。"; }catch(e){ $("codeMsg").textContent="コード作成に失敗しました。"; } });
 $("btnCopyCode").addEventListener("click",function(){ var ta=$("buildCode"); ta.select(); try{ navigator.clipboard.writeText(ta.value); $("codeMsg").textContent="コピーしました。"; }catch(e){ document.execCommand("copy"); $("codeMsg").textContent="コピーしました。"; } });
 $("btnImportCode").addEventListener("click",function(){ try{ var obj=JSON.parse(decodeURIComponent(escape(atob(($("buildCode").value||"").trim())))); if(!obj.stats||!obj.name) throw 0; myChar=ensureChar(obj); var sum=statSum(myChar.stats); if(sum!==TOTAL_POINTS){ myChar.stats=cloneChar(PRESETS.balance); } buildStats(); refreshCreator(); syncStatUI(); syncCreatorControls(); $("codeMsg").textContent="「"+myChar.name+"」を読み込みました！"; }catch(e){ $("codeMsg").textContent="コードが正しくありません。全文を貼り付けてください。"; } });
@@ -1683,7 +1826,7 @@ function drawPreview(cv){
   ctx.fillStyle="#fff"; ctx.font="800 17px sans-serif"; ctx.textAlign="center";
   ctx.fillText(myChar.name||"マイファイター",W/2,34);
 }
-function drawPreviews(){ drawPreview($("previewCanvas")); drawPreview($("previewCanvas2")); drawEditor(); }
+function drawPreviews(){ drawPreview($("previewCanvas")); drawPreview($("previewCanvas2")); drawEditor(); scheduleSkinSave(); }
 (function loopPreview(){ drawPreviews(); requestAnimationFrame(loopPreview); })();
 
 /* roster */
@@ -2260,7 +2403,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v25";
+var APP_VERSION="v25.1";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -2477,6 +2620,7 @@ function startGame(oppChars, mode, label){
   projectiles=[]; particles=[]; floatTexts=[]; items=[]; itemTimer=500; bossFx=[]; screenShake=0; hitstop=0; gamePaused=false; stageTime=0;
   meteors=[]; game.evNext=randEventInterval(); game.evWindT=0; game.evWindDir=1; game.evGravT=0;
   matchTime = MATCH_TIME===0 ? 9999 : MATCH_TIME; lastTickSec=-1;
+  if(window.__syncViewport) window.__syncViewport(); try{ window.scrollTo(0,0); }catch(e){}
   $("gameWrap").style.display="flex"; document.body.classList.add("inGame"); $("secFight").classList.add("hidden"); $("secCreate").classList.add("hidden");
   buildHud();
   setGameStatus(label||"バトル中！", "g");
@@ -4709,6 +4853,7 @@ function drawGame(now){
     ctx.fillStyle="#fff"; ctx.beginPath(); ctx.arc(pr.x,pr.y,3.5,0,Math.PI*2); ctx.fill(); ctx.restore();
   });
   // fighters
+  var drawnLabels=[];
   game.fighters.forEach(function(f,idx){
     if(f.dead) return;
     if(game.isTag){ ctx.save(); ctx.strokeStyle=f.team===0? "rgba(255,176,58,.9)" : "rgba(87,182,255,.9)"; ctx.lineWidth=3; ctx.beginPath(); ctx.ellipse(f.x, f.y+f.r+5, f.r*0.95, 7, 0, 0, Math.PI*2); ctx.stroke(); ctx.restore(); }
@@ -4727,11 +4872,22 @@ function drawGame(now){
     if(f.superReady){ ctx.save(); ctx.strokeStyle="rgba(255,138,226,.95)"; ctx.lineWidth=3; ctx.shadowColor="#ff8ae2"; ctx.shadowBlur=14; ctx.beginPath(); ctx.arc(f.x,f.y,f.r+15+Math.sin(now/120)*2.5,0,Math.PI*2); ctx.stroke(); ctx.restore(); }
     // frozen slow (Frost Queen's breath)
     if(f.slowT>0){ ctx.save(); ctx.strokeStyle="rgba(160,230,255,.85)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(f.x,f.y,f.r+6,0,Math.PI*2); ctx.stroke(); ctx.font="12px sans-serif"; ctx.textAlign="center"; ctx.fillText("❄", f.x+f.r*0.72, f.y-f.r*0.55); ctx.restore(); }
-    // name + pct above head
+    // name + pct above head (v25.1: when fighters stand close together the
+    // labels used to merge into one unreadable row — stack each colliding
+    // label one line higher instead)
+    var lbase=f.y-f.r;
+    for(var lp=0; lp<2; lp++){
+      for(var li2=0; li2<drawnLabels.length; li2++){
+        var L2=drawnLabels[li2];
+        if(Math.abs(L2.x-f.x)<118 && Math.abs(L2.base-lbase)<37) lbase=L2.base-37;
+      }
+    }
+    if(lbase<48) lbase=48;
+    drawnLabels.push({x:f.x, base:lbase});
     ctx.fillStyle="#fff"; ctx.font="800 13px sans-serif"; ctx.textAlign="center";
-    ctx.fillText(f.char.name, f.x, f.y-f.r-24);
+    ctx.fillText(f.char.name, f.x, lbase-24);
     ctx.font="900 13px sans-serif"; ctx.fillStyle=PCOL[idx%PCOL.length];
-    ctx.fillText((game.isTag? (f.team===0? "A" : "B")+" ・ " : "")+"P"+(idx+1)+" ・ "+Math.floor(f.pct)+"%", f.x, f.y-f.r-8);
+    ctx.fillText((game.isTag? (f.team===0? "A" : "B")+" ・ " : "")+"P"+(idx+1)+" ・ "+Math.floor(f.pct)+"%", f.x, lbase-8);
     // smash swing (bigger arc; up = overhead arc, down = ground shock arc)
     if(f.smashT>0){
       ctx.save(); ctx.strokeStyle=fxCol(f.char); ctx.lineWidth=8; ctx.lineCap="round"; ctx.shadowColor=fxCol(f.char); ctx.shadowBlur=10;
