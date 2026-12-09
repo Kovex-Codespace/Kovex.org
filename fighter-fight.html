@@ -7,7 +7,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v24-cpu-nav-mate-pick 2026-12-09 -->
+<!-- build: v25-touch-config 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,6 +260,25 @@ textarea{width:100%;background:var(--bg2);border:1px solid var(--line);border-ra
 #tbTag{right:164px;bottom:128px}
 #tbJump{right:86px;bottom:158px;width:68px;height:68px;min-height:68px;font-size:25px;background:linear-gradient(180deg,rgba(46,213,115,.94),rgba(13,148,110,.95));border-color:#8affc0;box-shadow:0 6px 16px rgba(0,0,0,.5),0 0 16px -4px rgba(46,213,115,.75),inset 0 1px 0 rgba(255,255,255,.25)}
 #tbJump.on{background:linear-gradient(180deg,#ffe259,#2ed573);color:#122b10;border-color:#ffe9a8}
+/* ===== Smartphone control settings (v25): stick ON/OFF + button layout editor ===== */
+.touchCfgGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:560px){.touchCfgGrid{grid-template-columns:1fr}}
+#btnLayoutStage{position:relative;height:286px;margin-top:10px;background:radial-gradient(700px 300px at 50% -60px,#22355c,#070b14 70%);border:1px solid rgba(120,165,255,.45);border-radius:14px;overflow:hidden;touch-action:none}
+#btnLayoutStage .stageLbl{position:absolute;left:10px;top:8px;font-size:11px;font-weight:900;color:var(--sub);letter-spacing:.05em;pointer-events:none}
+#layoutStickMock{position:absolute;left:16px;bottom:32px;width:104px;height:104px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle,rgba(255,255,255,.06),rgba(10,16,28,.35));pointer-events:none}
+#layoutStickMock i{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,rgba(70,88,122,.95),rgba(35,46,66,.95));border:2px solid rgba(255,207,77,.6);transform:translate(-50%,-50%)}
+#layoutStickMock span{position:absolute;left:50%;bottom:-19px;transform:translateX(-50%);font-size:10.5px;font-weight:900;color:var(--sub);white-space:nowrap}
+#layoutCluster{position:absolute;right:10px;bottom:26px;width:238px;height:226px;border:1.5px dashed rgba(255,207,77,.5);border-radius:16px;background:rgba(255,210,31,.04)}
+#layoutCluster .clLbl{position:absolute;left:8px;top:-19px;font-size:10.5px;font-weight:900;color:var(--gold);white-space:nowrap}
+.lbtn{position:absolute;width:62px;height:62px;min-height:62px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:linear-gradient(180deg,rgba(52,68,98,.92),rgba(24,33,52,.95));color:#fff;font-size:21px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;box-shadow:0 6px 16px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);padding:0;cursor:grab;z-index:2}
+.lbtn span{font-size:9.5px;font-weight:900}
+.lbtn:active{cursor:grabbing}
+.lbtn.drag{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,207,77,.35),0 10px 22px rgba(0,0,0,.6);z-index:5}
+.lbtn.big{width:78px;height:78px;min-height:78px;font-size:28px;background:linear-gradient(180deg,rgba(255,122,26,.94),rgba(214,72,10,.96));border-color:#ffcf7a}
+.lbtn.jumpBtn{width:68px;height:68px;min-height:68px;font-size:25px;background:linear-gradient(180deg,rgba(46,213,115,.95),rgba(13,148,110,.96));border-color:#8affc0}
+.layoutPresets{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.layoutPresets button{background:var(--bg2);border:2px solid var(--line);color:var(--txt);padding:9px 12px;font-size:13px}
+.layoutPresets button.on{border-color:var(--acc2);background:#2b2410;color:var(--gold)}
 #rotateHint{position:absolute;top:8px;left:50%;transform:translateX(-50%);background:rgba(8,12,22,.8);border:1px solid rgba(255,207,77,.55);color:#ffe9a8;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;display:none;pointer-events:none;white-space:nowrap}
 @media(pointer:coarse) and (orientation:portrait){#rotateHint{display:block}}
 @media(pointer:coarse) and (max-height:520px){#touchBtns{bottom:76px;transform:scale(.86);transform-origin:bottom right}.gameTop{padding:4px 8px}}
@@ -332,8 +351,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v24（CPU足場ナビ＆仲間指名）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v24 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v25（スマホ操作カスタム）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v25 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -477,7 +496,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <div><b>上スマッシュ ✨新</b><br><kbd>▲</kbd>+<kbd>J</kbd> 同時押し — 真上へ大きく吹っ飛ばす</div>
         <div><b>下スマッシュ ✨新</b><br><kbd>▼</kbd>+<kbd>J</kbd> — 両側を同時に攻撃する</div>
         <div><b>一時停止</b><br><kbd>P</kbd> / <kbd>Esc</kbd></div>
-        <div><b>スマホ操作 ✨新</b><br>画面左半分をドラッグすると<b>スティック</b>が出ます（左右＝移動、上＝ジャンプ、下＝急降下）。右側の大きな丸ボタンで攻撃・必殺・スマッシュ・ガード・ダッシュ・交代に加え、<b>緑の「ジャンプ」ボタン</b>でもジャンプできます（2段ジャンプ・復帰必殺の入力にも使えます）。スティックを倒しながらスマッシュボタンで方向スマッシュも出せます</div>
+        <div><b>スマホ操作 ✨新</b><br>画面左半分をドラッグすると<b>スティック</b>が出ます（左右＝移動、上＝ジャンプ、下＝急降下）。右側の大きな丸ボタンで攻撃・必殺・スマッシュ・ガード・ダッシュ・交代に加え、<b>緑の「ジャンプ」ボタン</b>でもジャンプできます（2段ジャンプ・復帰必殺の入力にも使えます）。スティックを倒しながらスマッシュボタンで方向スマッシュも出せます。<b>スティックの「上＝ジャンプ」「下＝急降下・すり抜け」は、下の「📱 スマホ操作設定」カードでそれぞれON／OFFを切り替えられます</b>（誤操作が気になる方はOFFがおすすめ）。<b>ボタンの並びも同じカードでドラッグして自由に変えられます</b></div>
       </div>
       <p class="small" style="margin-top:10px">ルール：攻撃で相手の％をためるほど吹っ飛びが強くなります。ステージの外（上下左右）に落とすと相手のストックが1つ減ります。選んだストック数を先に奪った方の勝ちです（標準は3ストック）。制限時間も設定で選べます（標準3分／無制限も可）で、時間切れの場合は残りストック→％の順で判定します。スマホ・タブレットでは画面ボタンでも操作できます。コヨーテタイム＆ジャンプ先行入力で、足場の端や着地直前でもジャンプが通りやすくしています。なお、上のキー表示は初期配置です。キーは下の「⌨️ キー配置」カードですべて変更できます。</p>
     </div>
@@ -488,6 +507,34 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <div id="keyCfgRows" style="margin-top:6px"></div>
       <p class="small" id="keyCfgMsg" style="margin-top:8px"></p>
       <button class="btn" id="btnKeyReset" type="button" style="width:auto;padding-left:18px;padding-right:18px">↩️ 初期配置に戻す</button>
+    </div>
+
+    <div class="card" style="margin-top:14px" id="touchCfgCard">
+      <h2>📱 スマホ操作設定 ✨新（v25）</h2>
+      <p class="small">スマホ・タブレットのタッチ操作を自分好みに変えられます。設定はこのページを開いている間だけ有効で、選んだ瞬間から次の操作に反映されます（対戦中でも、ポーズして戻れば変えられます）。</p>
+      <h3 style="margin-top:10px">🕹️ ジョイスティック（スティック）の設定</h3>
+      <div class="touchCfgGrid">
+        <div><label class="fl" for="stickJumpSel" style="margin-top:0">スティック上＝ジャンプ</label><select id="stickJumpSel"><option value="on" selected>ON（上に倒すとジャンプ）</option><option value="off">OFF（ジャンプしない）</option></select><p class="small" style="margin-top:4px">OFFにすると、スティックを上に倒してもジャンプしません。ジャンプは緑の「ジャンプ」ボタンだけで行うので、復帰中や上スマッシュ狙いのときに誤って跳んでしまう事故がなくなります。</p></div>
+        <div><label class="fl" for="stickDownSel" style="margin-top:0">スティック下＝急降下・足場すり抜け</label><select id="stickDownSel"><option value="on" selected>ON（下に倒すと急降下・すり抜け）</option><option value="off">OFF（下操作しない）</option></select><p class="small" style="margin-top:4px">OFFにすると、スティックを下に倒しても急降下も足場すり抜けもしません。下スマッシュ（スティック下＋スマッシュ）も出なくなるので、うっかり足場をすり抜けて落ちる事故を防げます。</p></div>
+        <div><label class="fl" for="stickSensSel" style="margin-top:0">スティックの感度</label><select id="stickSensSel"><option value="low">低め（しっかり倒さないと反応しない）</option><option value="normal" selected>ふつう</option><option value="high">高め（軽く倒すだけで反応）</option></select></div>
+        <div><label class="fl" for="btnSizeSel" style="margin-top:0">ボタンの大きさ</label><select id="btnSizeSel"><option value="0.85">小さめ</option><option value="1" selected>ふつう</option><option value="1.15">大きめ</option><option value="1.3">特大（押しやすい）</option></select></div>
+        <div><label class="fl" for="btnOpacitySel" style="margin-top:0">ボタンの透明度</label><select id="btnOpacitySel"><option value="1" selected>くっきり（透明度なし）</option><option value="0.85">少し透ける</option><option value="0.7">かなり透ける（画面が見やすい）</option></select></div>
+      </div>
+      <p class="small" id="stickStateLabel" style="margin-top:8px;font-weight:800;color:var(--gold)"></p>
+      <h3>🎛️ ボタン配置を変える（ドラッグで移動）</h3>
+      <p class="small" style="margin-top:0">下のプレビューで、丸ボタンを<b style="color:var(--txt)">ドラッグ（指やマウスで引っぱる）</b>と好きな場所へ動かせます。動かした配置は、そのまま対戦画面のボタンに反映されます。ボタンを重ねすぎると押しにくくなるので、少し間を空けるのがおすすめです。</p>
+      <div id="btnLayoutStage" aria-label="ボタン配置エディタ">
+        <span class="stageLbl">対戦画面プレビュー（右下の枠内がボタン置き場です）</span>
+        <div id="layoutStickMock"><i></i><span>スティック</span></div>
+        <div id="layoutCluster"><span class="clLbl">ボタン置き場（この枠の中で動かせます）</span></div>
+      </div>
+      <div class="layoutPresets" role="group" aria-label="ボタン配置プリセット">
+        <button type="button" data-layout-preset="standard" class="on">↩️ 標準配置</button>
+        <button type="button" data-layout-preset="compact">🤏 コンパクト（中央に寄せる）</button>
+        <button type="button" data-layout-preset="wide">↔️ ワイド（広く散らす）</button>
+        <button type="button" data-layout-preset="jumpnear">⬆️ ジャンプを攻撃のそばへ</button>
+      </div>
+      <p class="small" id="touchCfgMsg" style="margin-top:8px"></p>
     </div>
 
     <div class="card" style="margin-top:14px">
@@ -728,10 +775,10 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       </span>
     </div>
     <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div class="hud" id="hudRow"></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbJump" data-k="jump" aria-label="ジャンプ">⬆<span>ジャンプ</span></button><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn" id="tbTag" data-k="tag">🔁<span>交代</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
-    <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ）</p>
+    <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v24（CPU足場ナビ＆仲間指名）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v25（スマホ操作カスタム）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ設定はこのタブを開いている間だけ有効です。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -740,18 +787,28 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v24 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v25 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v24）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v25）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v24</p>
+    <p class="histEra">大型アップデート期 ― v13〜v25</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v24</span> CPU足場ナビ＆仲間指名・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v25</span> スマホ操作カスタム・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>「📱 スマホ操作設定」カードを追加</b>し、スマホ・タブレットのタッチ操作を細かく変えられるようにしました</li>
+            <li><b>ジョイスティック（スティック）の「上＝ジャンプ」をON／OFF</b>できるようにしました。OFFにするとスティックを上に倒してもジャンプせず、ジャンプは緑の「ジャンプ」ボタンだけになるので、復帰中や上スマッシュ狙いのときの誤ジャンプがなくなります</li>
+            <li><b>ジョイスティックの「下＝急降下・足場すり抜け」をON／OFF</b>できるようにしました。OFFにするとスティックの下方向は一切反応せず、下スマッシュもスティックでは出なくなるので、うっかり足場をすり抜けて落ちる事故を防げます</li>
+            <li><b>ボタン配置を変える機能</b>を追加しました。設定カード内のプレビューで丸ボタン（ジャンプ・ガード・必殺・ダッシュ・交代・攻撃・スマッシュ）を<b>ドラッグして好きな場所へ動かせ</b>、そのまま対戦画面に反映されます。配置プリセット（標準／コンパクト／ワイド／ジャンプを攻撃のそばへ）も選べます</li>
+            <li>あわせて<b>スティックの感度</b>（低め／ふつう／高め）と、<b>ボタンの大きさ・透明度</b>も選べるようにしました</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v24</span> CPU足場ナビ＆仲間指名・アップデート <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>CPUが横に動かず止まってしまう不具合を修正</b>しました。相手が上の足場にいると、CPUはその真下で1段ジャンプを繰り返すだけで登れず、試合が止まって見えることがありました。今回からCPUは<b>相手の足場へ続く足場を一段ずつ登る</b>ようになり、真下へ移動して<b>2段ジャンプまで使って登ります</b>。相手が下の足場で戦っているときは<b>足場をすり抜けて降りる</b>ようにもなりました</li>
             <li>さらに、攻撃範囲外で約1.3秒以上その場に止まってしまった場合は、<b>自動で立て直して動き出す足止め対策</b>も入りました（ボス討伐の仲間CPU・CPU戦・タッグ・トーナメント・ゴースト戦すべてに効きます）</li>
@@ -2203,7 +2260,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v24";
+var APP_VERSION="v25";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -2822,6 +2879,124 @@ $("btnKeyReset").addEventListener("click",function(){
   var msg=$("keyCfgMsg"); if(msg) msg.textContent="初期配置に戻しました。";
 });
 renderKeyConfig();
+/* ================= Smartphone control settings (v25) =================
+   TOUCH_CFG drives the touch input handler at the bottom of this file:
+   - stickJump: tilting the virtual stick up jumps (OFF = button only)
+   - stickDown: tilting the stick down fast-falls / drops through platforms
+     (OFF = the stick's down direction does nothing at all)
+   - sens: stick dead-zone multiplier ("low" needs a bigger tilt)
+   - scale / opacity: size and see-through of the round battle buttons
+   BTN_LAYOUT holds each round button's left/top inside the 238x226 button
+   cluster (#touchBtns). The layout editor in the 「スマホ操作設定」 card
+   drags preview copies of the buttons and writes the same coordinates, so
+   what you arrange in the preview is exactly what you get in battle.
+   Everything lives in this tab's memory only, like the key config. */
+var TOUCH_CFG={stickJump:true, stickDown:true, sens:"normal", scale:1, opacity:1};
+var CLUSTER_W=238, CLUSTER_H=226;
+var BTN_DEFS=[
+  {id:"tbJump", icon:"⬆", label:"ジャンプ", size:68, cls:"jumpBtn"},
+  {id:"tbShield", icon:"🛡", label:"ガード", size:62, cls:""},
+  {id:"tbSpc", icon:"✨", label:"必殺", size:62, cls:""},
+  {id:"tbDash", icon:"💨", label:"ダッシュ", size:62, cls:""},
+  {id:"tbTag", icon:"🔁", label:"交代", size:62, cls:""},
+  {id:"tbAtk", icon:"👊", label:"攻撃", size:78, cls:"big"},
+  {id:"tbSmash", icon:"💥", label:"スマッシュ", size:62, cls:""}
+];
+var BTN_LAYOUT_DEFAULT={tbAtk:{x:160,y:108}, tbSpc:{x:90,y:72}, tbSmash:{x:88,y:162}, tbShield:{x:174,y:30}, tbDash:{x:16,y:114}, tbTag:{x:12,y:36}, tbJump:{x:84,y:0}};
+var BTN_LAYOUT_PRESETS={
+  standard:BTN_LAYOUT_DEFAULT,
+  compact:{tbAtk:{x:158,y:110}, tbSpc:{x:102,y:82}, tbSmash:{x:102,y:152}, tbShield:{x:166,y:44}, tbDash:{x:44,y:112}, tbTag:{x:44,y:44}, tbJump:{x:100,y:14}},
+  wide:{tbAtk:{x:160,y:118}, tbSpc:{x:76,y:64}, tbSmash:{x:66,y:164}, tbShield:{x:176,y:16}, tbDash:{x:0,y:122}, tbTag:{x:2,y:26}, tbJump:{x:72,y:0}},
+  jumpnear:{tbAtk:{x:160,y:108}, tbSpc:{x:84,y:0}, tbSmash:{x:88,y:162}, tbShield:{x:174,y:30}, tbDash:{x:16,y:114}, tbTag:{x:12,y:36}, tbJump:{x:88,y:96}}
+};
+var BTN_LAYOUT=JSON.parse(JSON.stringify(BTN_LAYOUT_DEFAULT));
+var layoutPresetName="standard";
+function btnDef(id){ for(var i=0;i<BTN_DEFS.length;i++) if(BTN_DEFS[i].id===id) return BTN_DEFS[i]; return null; }
+function clampLayoutPos(id,x,y){
+  var d=btnDef(id); var s=d? d.size : 62;
+  return {x:Math.max(0,Math.min(CLUSTER_W-s,Math.round(x))), y:Math.max(0,Math.min(CLUSTER_H-s,Math.round(y)))};
+}
+function syncLayoutEditor(){
+  BTN_DEFS.forEach(function(d){
+    var el=document.querySelector('.lbtn[data-lbtn="'+d.id+'"]'); if(!el) return;
+    var p=BTN_LAYOUT[d.id]; if(!p) return;
+    el.style.left=p.x+"px"; el.style.top=p.y+"px";
+  });
+  document.querySelectorAll("[data-layout-preset]").forEach(function(b){
+    b.classList.toggle("on", b.getAttribute("data-layout-preset")===layoutPresetName);
+  });
+}
+function applyTouchLayout(){
+  BTN_DEFS.forEach(function(d){
+    var el=$(d.id); if(!el) return;
+    var p=BTN_LAYOUT[d.id]; if(!p) return;
+    el.style.left=p.x+"px"; el.style.top=p.y+"px"; el.style.right="auto"; el.style.bottom="auto";
+  });
+  var wrap=$("touchBtns");
+  if(wrap){
+    wrap.style.transform=TOUCH_CFG.scale!==1? "scale("+TOUCH_CFG.scale+")" : "";
+    wrap.style.transformOrigin="bottom right";
+    wrap.style.opacity=String(TOUCH_CFG.opacity);
+  }
+  syncLayoutEditor();
+}
+function touchCfgMsg(txt){ var m=$("touchCfgMsg"); if(m) m.textContent=txt; }
+function renderStickState(){
+  var el=$("stickStateLabel"); if(!el) return;
+  el.textContent="現在のスティック：上＝ジャンプ "+(TOUCH_CFG.stickJump?"ON":"OFF")+" ／ 下＝急降下・すり抜け "+(TOUCH_CFG.stickDown?"ON":"OFF")+(TOUCH_CFG.stickJump?"":"（ジャンプは緑の「ジャンプ」ボタンで）")+(TOUCH_CFG.stickDown?"":"（下スマッシュ・すり抜けはスティックでは出ません）");
+}
+function buildLayoutEditor(){
+  var cluster=$("layoutCluster"); if(!cluster) return;
+  BTN_DEFS.forEach(function(d){
+    var b=document.createElement("button");
+    b.type="button"; b.className="lbtn "+d.cls; b.setAttribute("data-lbtn",d.id);
+    b.setAttribute("aria-label",d.label+"ボタンの配置を変える");
+    b.innerHTML=d.icon+"<span>"+d.label+"</span>";
+    cluster.appendChild(b);
+    var drag=null;
+    b.addEventListener("pointerdown",function(e){
+      e.preventDefault();
+      try{ b.setPointerCapture(e.pointerId); }catch(err){}
+      var r=cluster.getBoundingClientRect();
+      var p=BTN_LAYOUT[d.id];
+      drag={dx:e.clientX-r.left-p.x, dy:e.clientY-r.top-p.y};
+      b.classList.add("drag");
+    });
+    b.addEventListener("pointermove",function(e){
+      if(!drag) return;
+      var r=cluster.getBoundingClientRect();
+      var p=clampLayoutPos(d.id, e.clientX-r.left-drag.dx, e.clientY-r.top-drag.dy);
+      BTN_LAYOUT[d.id]=p; layoutPresetName="custom";
+      applyTouchLayout();
+      touchCfgMsg("「"+d.label+"」ボタンを動かしました。この配置が対戦画面にそのまま反映されます。");
+    });
+    function endDrag(){ if(drag){ drag=null; b.classList.remove("drag"); } }
+    b.addEventListener("pointerup",endDrag);
+    b.addEventListener("pointercancel",endDrag);
+    b.addEventListener("lostpointercapture",endDrag);
+  });
+}
+function initTouchCfg(){
+  var sj=$("stickJumpSel"), sd=$("stickDownSel"), ss=$("stickSensSel"), bs=$("btnSizeSel"), bo=$("btnOpacitySel");
+  if(sj) sj.addEventListener("change",function(){ TOUCH_CFG.stickJump=sj.value==="on"; renderStickState(); touchCfgMsg(TOUCH_CFG.stickJump? "スティック上＝ジャンプをONにしました。" : "スティック上＝ジャンプをOFFにしました。ジャンプは緑の「ジャンプ」ボタンだけになります。"); });
+  if(sd) sd.addEventListener("change",function(){ TOUCH_CFG.stickDown=sd.value==="on"; renderStickState(); touchCfgMsg(TOUCH_CFG.stickDown? "スティック下＝急降下・すり抜けをONにしました。" : "スティック下＝下操作をOFFにしました。急降下・足場すり抜け・下スマッシュはスティックでは出ません。"); });
+  if(ss) ss.addEventListener("change",function(){ TOUCH_CFG.sens=ss.value; touchCfgMsg("スティックの感度を変えました。"); });
+  if(bs) bs.addEventListener("change",function(){ TOUCH_CFG.scale=parseFloat(bs.value)||1; applyTouchLayout(); touchCfgMsg("ボタンの大きさを変えました。"); });
+  if(bo) bo.addEventListener("change",function(){ TOUCH_CFG.opacity=parseFloat(bo.value)||1; applyTouchLayout(); touchCfgMsg("ボタンの透明度を変えました。"); });
+  document.querySelectorAll("[data-layout-preset]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var name=b.getAttribute("data-layout-preset");
+      var preset=BTN_LAYOUT_PRESETS[name]; if(!preset) return;
+      BTN_LAYOUT=JSON.parse(JSON.stringify(preset)); layoutPresetName=name;
+      applyTouchLayout();
+      touchCfgMsg(name==="standard"? "ボタン配置を標準に戻しました。" : "ボタン配置プリセットを適用しました。ここからドラッグで微調整もできます。");
+    });
+  });
+  buildLayoutEditor();
+  applyTouchLayout();
+  renderStickState();
+}
+initTouchCfg();
 /* ================= Tactical archive: match history & boss records (v21) =================
    matchHistory keeps every finished match of this page session (newest
    first). bossRecords keeps, per boss kind, the attempts / clears / best
@@ -4632,7 +4807,10 @@ document.addEventListener("keyup",function(e){ var k=CODE2ACT[e.code]; if(k&&k!=
    (v21.1; the stick-up tilt still jumps too). Pointer events keep
    multi-touch working (stick and buttons can be held at the same time),
    and stick-up + smash button gives up-smash, stick-down + smash gives
-   down-smash. */
+   down-smash. Since v25 the stick's jump and down directions can each be
+   switched OFF, the stick sensitivity is adjustable, and the round
+   buttons can be rearranged by dragging — all in the 「スマホ操作設定」
+   card (see TOUCH_CFG / BTN_LAYOUT above). */
 (function(){
   var layer=$("touchLayer"); if(!layer) return;
   layer.addEventListener("contextmenu",function(e){ e.preventDefault(); });
@@ -4644,7 +4822,7 @@ document.addEventListener("keyup",function(e){ var k=CODE2ACT[e.code]; if(k&&k!=
   layer.querySelectorAll(".tbtn").forEach(function(b){
     var k=b.getAttribute("data-k");
     function on(e){ e.preventDefault(); try{ b.setPointerCapture(e.pointerId); }catch(err){} if(k==="jump") jumpBtnHeld=true; keys[k]=true; b.classList.add("on"); buzz(); }
-    function off(){ if(k==="jump"){ jumpBtnHeld=false; keys.jump=stickJump; } else { keys[k]=false; } b.classList.remove("on"); }
+    function off(){ if(k==="jump"){ jumpBtnHeld=false; keys.jump=(TOUCH_CFG.stickJump&&stickJump)||jumpBtnHeld; } else { keys[k]=false; } b.classList.remove("on"); }
     b.addEventListener("pointerdown",on);
     b.addEventListener("pointerup",off);
     b.addEventListener("pointercancel",off);
@@ -4654,10 +4832,17 @@ document.addEventListener("keyup",function(e){ var k=CODE2ACT[e.code]; if(k&&k!=
   var sid=null, bx=0, by=0;
   function wrapPos(e){ var r=$("gameCanvasWrap").getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; }
   function setStickKeys(dx,dy){
-    keys.left=dx<-17; keys.right=dx>17;
-    keys.down=dy>26;
-    if(dy<-34) stickJump=true; else if(dy>-16) stickJump=false;
-    keys.jump=stickJump||jumpBtnHeld;
+    /* v25: thresholds scale with the sensitivity setting, and the stick's
+       up (jump) and down (fast-fall / drop-through) directions can each be
+       switched OFF in the 「スマホ操作設定」 card (TOUCH_CFG). When jump is
+       OFF the dedicated jump button still works; when down is OFF the
+       stick simply never produces a down input. */
+    var mul=TOUCH_CFG.sens==="high"? 0.65 : TOUCH_CFG.sens==="low"? 1.45 : 1;
+    keys.left=dx<-17*mul; keys.right=dx>17*mul;
+    keys.down=TOUCH_CFG.stickDown? dy>26*mul : false;
+    if(!TOUCH_CFG.stickJump) stickJump=false;
+    else if(dy<-34*mul) stickJump=true; else if(dy>-16*mul) stickJump=false;
+    keys.jump=(TOUCH_CFG.stickJump&&stickJump)||jumpBtnHeld;
   }
   function clearStickKeys(){ keys.left=false; keys.right=false; keys.down=false; stickJump=false; keys.jump=jumpBtnHeld; }
   zone.addEventListener("pointerdown",function(e){
