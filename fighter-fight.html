@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v25.1-ios-zoom-pwa-skin 2026-12-09 -->
+<!-- build: v25.2-net-errcodes-keepalive 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -347,6 +347,14 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 #introCount.pop{animation:countPop .5s ease}
 @media(prefers-reduced-motion:reduce){#introOverlay.pop #introFig,#introCount.pop{animation:none}}
 
+/* ===== Online error codes & keep-alive notes (v25.2) ===== */
+.netErr{margin-top:10px;background:rgba(46,12,16,.65);border:1px solid rgba(255,90,100,.6);border-radius:12px;padding:12px 14px;text-align:left}
+.netErrHead{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.netErrCode{font-family:"Orbitron",monospace;font-weight:900;font-size:13px;background:#2a0d12;border:1px solid rgba(255,120,130,.7);color:#ffb3ba;border-radius:7px;padding:3px 9px;letter-spacing:.06em}
+.netErr p{margin:7px 0 0;font-size:12.8px;line-height:1.7;color:var(--txt)}
+.netErr .netErrHint{color:var(--sub)}
+.matchErr{margin-top:10px;background:rgba(46,12,16,.7);border:1px solid rgba(255,90,100,.6);border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.65;text-align:left}
+.keepNote{margin-top:10px;background:rgba(18,34,24,.55);border:1px solid rgba(80,200,140,.4);border-radius:10px;padding:8px 11px;text-align:left}
 /* ===== Ghost system (v23) ===== */
 .ghostDraft{background:rgba(20,16,44,.55);border:1px solid rgba(165,180,255,.45);border-radius:12px;padding:12px 14px;margin-top:10px;text-align:left}
 .ghostDraft h3{margin:0 0 6px;font-size:14px;color:#c6d0ff}
@@ -404,8 +412,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v25.1（iPhone表示修正＆スキン保存）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v25.1 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v25.2（接続エラーコード＆切断対策）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v25.2 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -419,6 +427,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <div class="card">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
+        <p class="small" style="margin-top:6px">🆕 v25.2：接続に失敗すると<b>エラーコード（DFF-○○○）</b>と対処法が下に表示されます。ルーム待機中に他のタブやアプリを開いても、自動再接続で待機を続けます（タブ自体は閉じないでください）。</p>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
@@ -437,6 +446,12 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <button class="btn blue" id="btnJoin" style="width:auto;padding-left:22px;padding-right:22px">参加</button>
         </div>
         <div class="statusbar" style="margin-bottom:0"><span><span class="dot" id="netDot"></span><span id="netStatus">未接続 — モードを選んでください</span></span></div>
+        <div class="netErr hidden" id="netErrorBox" role="alert">
+          <div class="netErrHead"><span class="netErrCode" id="netErrCode">DFF-000</span><b id="netErrTitle">接続エラー</b></div>
+          <p id="netErrDetail"></p>
+          <p class="netErrHint" id="netErrHint"></p>
+          <div class="copyRow"><button class="btn ghost copyBtn" id="btnCopyNetErr" type="button">📋 エラー情報をコピー</button><span class="copyMsg" id="netErrCopyMsg" role="status"></span><button class="btn ghost copyBtn" id="btnDismissNetErr" type="button">閉じる</button></div>
+        </div>
         <h3>⚙️ バトル設定（CPU戦・ホスト時に反映）</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
           <div><label class="fl" for="stockSel" style="margin-top:0">ストック</label><select id="stockSel"><option value="1">1本勝負</option><option value="2">2</option><option value="3" selected>3（標準）</option><option value="5">5（長丁場）</option></select></div>
@@ -837,7 +852,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v25.1（iPhone表示修正＆スキン保存）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v25.2（接続エラーコード＆切断対策）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -846,18 +861,26 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v25.1 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v25.2 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v25.1）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v25.2）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v25.1</p>
+    <p class="histEra">大型アップデート期 ― v13〜v25.2</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v25.1</span> iPhone表示修正＆スキン保存・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v25.2</span> 接続エラーコード＆切断対策・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>接続に失敗したときにエラーコードが表示される</b>ようになりました。通信ライブラリの読み込み失敗（DFF-101）、仲介サーバーへの接続失敗（DFF-102）、ルームが見つからない（DFF-103）、タイムアウト（DFF-105）、対戦中の切断（DFF-106）など、原因ごとにコード・内容・対処法が対戦画面に残り、<b>ワンタップでコピー</b>もできます</li>
+            <li><b>ルーム待機中に他のサイトやアプリを開いても接続が切れにくく</b>なりました。仲介サーバーとの接続が一時的に切れた場合は<b>自動で再接続</b>し、<b>同じルームコードのまま待機を継続</b>します。タブに戻ってきたときも接続を自動で確認・復旧し、対応端末では待機中の画面スリープも防ぎます（タブ自体を閉じるとルームは終了します）</li>
+            <li><b>アプリ内ブラウザでブロックされにくく</b>しました。通信ライブラリの配信元を3か所に増やして、1か所が遮断されても自動で切り替えます。Museなどの埋め込みブラウザで通信が制限された場合は、専用の案内とエラーコードが表示され、標準ブラウザで開き直す方法が分かります</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v25.1</span> iPhone表示修正＆スキン保存・アップデート <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>iPhoneで画面がズームしてしまう問題を修正</b>しました。ピンチやダブルタップでの意図しない拡大を防ぎ、入力欄の文字サイズも調整したので、対戦中や設定中に画面が勝手に大きくなることがなくなります</li>
             <li><b>対戦画面でUIが重なる問題を修正</b>しました。画面下のファイター情報（名前・％・ストック）をステージの下の独立した帯に移し、ステージ上のファイターや足場が隠れなくなりました。あわせて、ファイター同士が近づいたときに頭上の名前・％が重なって読めなくなる問題も、ラベルを上下にずらして表示するよう直しました</li>
@@ -1096,6 +1119,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="spin" id="matchSpin"></div>
     <div class="code hidden" id="matchCode"></div>
     <p class="small" id="matchMsg">対戦相手を探しています。</p>
+    <p class="small keepNote" id="matchKeepNote">📌 待機中はこのタブを開いたままにしてください。他のタブやアプリを見ても接続は自動で保たれ、一時的に切れても自動で再接続します。タブ自体を閉じるとルームは終了します。</p>
+    <div class="matchErr hidden" id="matchError" role="alert"><span class="netErrCode" id="matchErrCode">DFF-000</span> <span id="matchErrText"></span></div>
     <button class="btn" id="btnCancelMatch">キャンセル</button>
     <button class="btn yellow hidden" id="btnCpuInstead" style="margin-top:8px">かわりにCPUと対戦する</button>
   </div>
@@ -2403,7 +2428,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v25.1";
+var APP_VERSION="v25.2";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -5056,7 +5081,7 @@ function ensurePeer(cb){
   if(typeof Peer!=="undefined"){ cb(true); return; }
   peerLibQueue.push(cb);
   if(peerLibLoading) return; peerLibLoading=true;
-  var urls=["https://cdn.jsdelivr.net/npm/peerjs@1.5.2/dist/peerjs.min.js","https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"];
+  var urls=["https://cdn.jsdelivr.net/npm/peerjs@1.5.2/dist/peerjs.min.js","https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js","https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.2/peerjs.min.js"];
   var i=0;
   function done(ok){ peerLibLoading=false; var q=peerLibQueue; peerLibQueue=[]; q.forEach(function(f){ f(ok); }); }
   function next(){
@@ -5067,32 +5092,169 @@ function ensurePeer(cb){
   next();
 }
 function startOnline(fn){
+  clearNetError();
+  if(typeof navigator!=="undefined" && navigator.onLine===false){ showNetError(NET_ERR.offline,"端末がオフラインのため、オンライン対戦を開始できませんでした。"); return; }
   setNetStatus("通信ライブラリを確認しています…","y");
   ensurePeer(function(ok){
-    if(!ok){ setNetStatus("通信ライブラリ（PeerJS）を読み込めませんでした。ネット環境を確認して、もう一度お試しください。","r"); return; }
+    if(!ok){ showNetError(NET_ERR.lib,"通信ライブラリ（PeerJS）をどの配信元からも読み込めませんでした。"); return; }
     fn();
   });
 }
 
 function cleanupPeer(){
+  peerDestroying=true;
   lobbyActive=false; clearJoinWatch();
+  waitingRoom=null;
+  releaseWakeLock();
   try{ if(conn) conn.close(); }catch(e){}
   try{ if(peer) peer.destroy(); }catch(e){}
   conn=null; peer=null; guestChar=null; NEXT_RAID_ROLE=null;
   if(matchTimerId){ clearTimeout(matchTimerId); matchTimerId=null; }
+  peerDestroying=false;
 }
 function openMatchModal(title,msg,showCpuBtn){
   $("matchTitle").textContent=title; $("matchMsg").textContent=msg;
   $("matchCode").classList.add("hidden"); $("matchSpin").style.display="block";
+  var me=$("matchError"); if(me) me.classList.add("hidden");
   $("btnCpuInstead").classList.toggle("hidden",!showCpuBtn);
   $("matchModal").classList.add("show");
+  requestWakeLock();
 }
 function closeMatchModal(){ $("matchModal").classList.remove("show"); }
-function peerErrorToMsg(err){
-  if(!err) return "接続エラーが発生しました。";
-  if(err.type==="network"||err.type==="server-error") return "PeerJSサーバーに接続できませんでした。ネット環境を確認してもう一度お試しください。";
-  if(err.type==="peer-unavailable") return "相手が見つかりませんでした。コードを確認してください。";
-  return "接続エラー（"+err.type+"）が発生しました。";
+/* ================= v25.2: connection error codes =================
+   Every online failure is reported with a stable code (DFF-1xx) plus a
+   plain-language cause and a remedy. The latest error stays visible in
+   the #netErrorBox panel on the fight tab (with a copy button) and, when
+   the matching dialog is open, inside it too — so a player can always
+   tell (and report) exactly why a match could not be made. */
+var IN_FRAME=false;
+try{ IN_FRAME = window.self!==window.top; }catch(e){ IN_FRAME=true; }
+var NET_ERR={
+  lib:    {code:"DFF-101", title:"通信ライブラリを読み込めませんでした", hint:"通信環境を確認して、ページを再読み込みしてください。広告ブロック等でCDNが遮断されている場合もこのエラーになります。"},
+  server: {code:"DFF-102", title:"仲介サーバーに接続できませんでした", hint:"ネットワーク接続を確認して、少し待ってからもう一度お試しください。Wi-Fiとモバイル回線を切り替えると改善することもあります。"},
+  notfound:{code:"DFF-103", title:"相手のルームが見つかりませんでした", hint:"ルームコードが正しいか、相手が「ルームを作る」で待機中かを確認してください。相手がタブを閉じるとルームは消えます。"},
+  idtaken:{code:"DFF-104", title:"ルームコードを確保できませんでした", hint:"少し待ってから、もう一度「ルームを作る」を押してください（新しいコードで立て直されます）。"},
+  timeout:{code:"DFF-105", title:"接続がタイムアウトしました", hint:"相手が応答しませんでした。相手が待機中かを確認し、コードを入れ直してもう一度お試しください。"},
+  dropped:{code:"DFF-106", title:"対戦相手との接続が切れました", hint:"相手がタブやアプリを閉じたか、通信が切れた可能性があります。再戦するか、ルームを作り直してください。"},
+  browser:{code:"DFF-107", title:"このブラウザではオンライン対戦に対応していません", hint:"WebRTCに対応した最新のブラウザ（Chrome / Safari / Edgeなど）で開いてください。"},
+  invalid:{code:"DFF-108", title:"接続IDが不正です", hint:"ページを再読み込みして、もう一度お試しください。"},
+  ssl:    {code:"DFF-109", title:"安全な接続（HTTPS）が必要です", hint:"https:// で始まるURLでページを開いてください。"},
+  offline:{code:"DFF-110", title:"オフラインです（ネットワーク未接続）", hint:"端末のネットワーク接続を確認してください。接続が戻ると自動で再接続を試みます。"},
+  ice:    {code:"DFF-111", title:"相手との直接接続を確立できませんでした", hint:"厳しいネットワーク制限（学校・会社などの回線や、アプリ内ブラウザ）で遮断されている可能性があります。別の回線や標準ブラウザでお試しください。"},
+  unknown:{code:"DFF-199", title:"予期しない接続エラーが発生しました", hint:"ページを再読み込みしてもう一度お試しください。直らない場合は、このエラーコードを添えてお知らせください。"}
+};
+var lastNetError=null;
+function netErrFromPeer(err){
+  var t=(err&&err.type)? String(err.type) : "";
+  if(t==="network"||t==="server-error"||t==="socket-error"||t==="socket-closed") return NET_ERR.server;
+  if(t==="peer-unavailable") return NET_ERR.notfound;
+  if(t==="unavailable-id") return NET_ERR.idtaken;
+  if(t==="browser-incompatible") return NET_ERR.browser;
+  if(t==="invalid-id"||t==="invalid-key") return NET_ERR.invalid;
+  if(t==="ssl-unavailable") return NET_ERR.ssl;
+  if(t==="webrtc") return NET_ERR.ice;
+  return {code:NET_ERR.unknown.code, title:NET_ERR.unknown.title+(t? "（"+t+"）" : ""), hint:NET_ERR.unknown.hint};
+}
+function peerErrorToMsg(err){ var i=netErrFromPeer(err); return i.code+"："+i.title; }
+function showNetError(info, detail){
+  if(!info) info=NET_ERR.unknown;
+  lastNetError={code:info.code, title:info.title, detail:detail||"", hint:info.hint};
+  setNetStatus("⚠️ エラー "+info.code+"："+info.title,"r");
+  var box=$("netErrorBox");
+  if(box){
+    $("netErrCode").textContent=info.code;
+    $("netErrTitle").textContent=info.title;
+    $("netErrDetail").textContent=detail||info.title;
+    var hint=info.hint;
+    if(IN_FRAME) hint+=" アプリ内ブラウザ（Museなど）で開いている場合、通信が制限されることがあります。そのときは標準ブラウザでこのページを開き直すと改善することがあります。";
+    $("netErrHint").textContent="対処法："+hint;
+    box.classList.remove("hidden");
+  }
+  var me=$("matchError");
+  if(me && $("matchModal").classList.contains("show")){
+    $("matchErrCode").textContent=info.code;
+    $("matchErrText").textContent=info.title+(detail? "（"+detail+"）" : "");
+    me.classList.remove("hidden");
+    var sp=$("matchSpin"); if(sp) sp.style.display="none";
+  }
+}
+function clearNetError(){
+  lastNetError=null;
+  var b=$("netErrorBox"); if(b) b.classList.add("hidden");
+  var me=$("matchError"); if(me) me.classList.add("hidden");
+}
+/* ================= v25.2: keep the room alive in the background =================
+   A waiting room lives on a PeerJS WebSocket, not on the render loop, so
+   switching to another tab or app does not end it by itself — what used
+   to kill it was the signalling socket dropping (sleep, network switch,
+   browser throttling) with nobody putting it back. Now:
+   - every Peer gets a "disconnected" guard that calls peer.reconnect()
+     (same peer ID, so the same room code / lobby slot keeps working),
+   - a slow keep-alive interval plus the return-to-tab handler re-check
+     the socket and reconnect or rebuild the waiting room if needed,
+   - a screen Wake Lock (where supported) stops the phone sleeping
+     while the player waits for an opponent. */
+var peerDestroying=false, waitingRoom=null, wakeLockObj=null;
+function requestWakeLock(){
+  if(!("wakeLock" in navigator)) return;
+  if(wakeLockObj) return;
+  try{
+    navigator.wakeLock.request("screen").then(function(wl){
+      wakeLockObj=wl;
+      wl.addEventListener("release",function(){ if(wakeLockObj===wl) wakeLockObj=null; });
+    }).catch(function(){});
+  }catch(e){}
+}
+function releaseWakeLock(){ if(wakeLockObj){ try{ wakeLockObj.release(); }catch(e){} wakeLockObj=null; } }
+function peerReconnectTry(){
+  if(!peer||peerDestroying||peer.destroyed) return;
+  if(peer.disconnected){ try{ peer.reconnect(); }catch(e){} }
+}
+function onPeerReopened(){
+  if(waitingRoom){
+    setNetStatus(waitingRoom.kind==="room"? "再接続しました。ルーム "+waitingRoom.code+" で待機中…" : "再接続しました。待機中…","y");
+    var m=$("matchMsg");
+    if(m && $("matchModal").classList.contains("show")) m.textContent= waitingRoom.kind==="room"? "再接続しました！ルームコードは "+waitingRoom.code+" のままです。相手が「参加」すると始まります。" : "再接続しました！対戦相手が来るのを待っています。";
+  } else if(netBusy||game){
+    setNetStatus("再接続しました","g");
+  }
+}
+function attachPeerGuard(p){
+  if(!p||p._dffGuarded) return; p._dffGuarded=true;
+  p.on("disconnected",function(){
+    if(peerDestroying||peer!==p||p.destroyed) return;
+    setNetStatus("仲介サーバーとの接続が一時切れました。自動で再接続しています…","y");
+    var m=$("matchMsg");
+    if(m && $("matchModal").classList.contains("show")) m.textContent="接続が一時的に切れました。自動で再接続しています。そのままお待ちください…";
+    var tries=0;
+    (function retry(){
+      if(peer!==p||peerDestroying||p.destroyed) return;
+      if(p.open){ onPeerReopened(); return; }
+      peerReconnectTry();
+      tries++;
+      if(tries<6) setTimeout(retry,2500);
+      else if(waitingRoom) restoreWaitingRoom();
+      else if(netBusy && !game){ showNetError(NET_ERR.server,"自動再接続に失敗しました。"); netBusy=false; closeMatchModal(); }
+    })();
+  });
+}
+function restoreWaitingRoom(){
+  var w=waitingRoom; if(!w) return;
+  if(w.kind==="room"){
+    setNetStatus("ルーム "+w.code+" を復旧しています…","y");
+    var m=$("matchMsg");
+    if(m) m.textContent="接続を復旧しています。ルームコード "+w.code+" のまま待機を再開します…";
+    /* Drop the stale Peer first (NOT via cleanupPeer, which would forget
+       the room we are trying to save), then re-claim the same code. */
+    try{ if(conn) conn.close(); }catch(e){} conn=null;
+    try{ if(peer) peer.destroy(); }catch(e){} peer=null;
+    netBusy=true; isHost=true; NET_KIND=w.roomKind||"versus";
+    createRoomTry(0, w.code);
+  } else if(w.kind==="lobby"){
+    var kind=w.lobbyKind||"versus";
+    waitingRoom=null; netBusy=false; lobbyActive=false;
+    tryRandomMatch(kind);
+  }
 }
 function setupConn(c){
   conn=c;
@@ -5104,22 +5266,37 @@ function setupConn(c){
   c.on("close",function(){
     if(game && !game.over && MODE==="dragon" && game.raidRole){
       game.over=true; netBusy=false;
-      setGameStatus("相手との接続が切れました","r"); setNetStatus("接続が切断されました","r");
+      setGameStatus("相手との接続が切れました","r");
+      showNetError(NET_ERR.dropped,"オンライン協力レイドの接続が切れてしまいました。");
       $("resultTitle").textContent="📡 接続が切れました";
-      $("resultMsg").innerHTML="オンライン協力レイドの接続が切れてしまいました。";
+      $("resultMsg").innerHTML="オンライン協力レイドの接続が切れてしまいました。<br>エラーコード：<b>DFF-106</b>（対戦相手との接続が切れました）";
       $("resultCapture").innerHTML="";
       $("resultModal").classList.add("show");
     }
-    else if(game && !game.over){ setGameStatus("相手との接続が切れました","r"); finishMatch(game.p1); setNetStatus("接続が切断されました","r"); netBusy=false; }
+    else if(game && !game.over){ setGameStatus("相手との接続が切れました","r"); finishMatch(game.p1); showNetError(NET_ERR.dropped,"対戦中に相手との接続が切断されました。"); netBusy=false; }
     else if(!game){ failPendingJoin(); }
   });
-  c.on("error",function(){ if(game){ setNetStatus("通信エラーが発生しました","r"); } else { failPendingJoin(); } });
+  c.on("error",function(){ if(game){ showNetError(NET_ERR.dropped,"対戦中に通信エラーが発生しました。"); } else { failPendingJoin(); } });
+  /* v25.2: watch the WebRTC transport itself. "disconnected" is usually
+     temporary (the browser recovers on its own); "failed" is terminal
+     and gets the DFF-111 code with the network-restriction hint. */
+  try{
+    var pc=c.peerConnection;
+    if(pc && pc.addEventListener){
+      pc.addEventListener("iceconnectionstatechange",function(){
+        var st=pc.iceConnectionState;
+        if(st==="disconnected"){ setNetStatus("接続が不安定です…自動で復帰を試みています","y"); if(game) setGameStatus("接続が不安定です…復帰を試みています","y"); }
+        else if(st==="failed"){ showNetError(NET_ERR.ice,"相手との直接接続（WebRTC）を確立できませんでした。"); }
+        else if((st==="connected"||st==="completed") && lastNetError && lastNetError.code==="DFF-111"){ clearNetError(); setNetStatus("接続が復帰しました","g"); }
+      });
+    }
+  }catch(e){}
 }
 function onNetData(d){
   if(!d||!d.t) return;
   if(d.t==="char" && isHost){
     if(game && !game.over) return;
-    lobbyActive=false; clearJoinWatch();
+    lobbyActive=false; clearJoinWatch(); waitingRoom=null;
     guestChar=ensureChar(d.char);
     closeMatchModal();
     if(NET_KIND==="raid"){
@@ -5135,7 +5312,7 @@ function onNetData(d){
     }
   }
   if(d.t==="start" && !isHost){
-    lobbyActive=false; clearJoinWatch();
+    lobbyActive=false; clearJoinWatch(); waitingRoom=null;
     if(d.settings){
       STAGE_ID=d.settings.stage||STAGE_ID;
       MATCH_STOCKS=d.settings.stocks||3;
@@ -5282,15 +5459,17 @@ function scanLobbySlot(){
   var slot=lobbyIdx;
   $("matchMsg").textContent="待機中のプレイヤーを探しています…（ロビー "+(slot+1)+" を確認中）";
   var testPeer;
-  try{ testPeer=new Peer(lobbyPeerId(slot), PEER_OPTS); }catch(e){ lobbyActive=false; netBusy=false; closeMatchModal(); setNetStatus(peerErrorToMsg(e),"r"); return; }
-  peer=testPeer;
+  try{ testPeer=new Peer(lobbyPeerId(slot), PEER_OPTS); }catch(e){ lobbyActive=false; netBusy=false; closeMatchModal(); showNetError(netErrFromPeer(e),"ロビーへの接続を開始できませんでした。"); return; }
+  peer=testPeer; attachPeerGuard(testPeer);
   var settled=false;
   testPeer.on("open",function(){
     if(settled) return; settled=true;
     if(!lobbyActive){ try{ testPeer.destroy(); }catch(e){} return; }
     // Slot was free -> we are the waiting host on the lowest free slot.
     isHost=true;
-    $("matchMsg").textContent="待機中… 対戦相手が来るのを待っています（ロビー "+(slot+1)+"）。";
+    waitingRoom={kind:"lobby", lobbyKind:LOBBY_KIND, slot:slot};
+    requestWakeLock();
+    $("matchMsg").textContent="待機中… 対戦相手が来るのを待っています（ロビー "+(slot+1)+"）。他のタブを開いても待機は続きます。";
     setNetStatus("ランダムマッチ待機中…","y");
     testPeer.on("connection",function(c){ hostAccept(c); });
     testPeer.on("error",function(){});
@@ -5304,7 +5483,7 @@ function scanLobbySlot(){
       // A host is waiting (or playing) on this slot -> try to join it.
       joinLobbySlot(slot);
     } else if(err.type==="network"||err.type==="server-error"){
-      settled=true; lobbyActive=false; netBusy=false; closeMatchModal(); setNetStatus(peerErrorToMsg(err),"r");
+      settled=true; lobbyActive=false; netBusy=false; closeMatchModal(); showNetError(netErrFromPeer(err),"仲介サーバーに接続できず、マッチングを開始できませんでした。");
     } else {
       settled=true; try{ testPeer.destroy(); }catch(e){} if(peer===testPeer) peer=null; lobbyIdx++; scanLobbySlot();
     }
@@ -5315,7 +5494,7 @@ function joinLobbySlot(slot){
   isHost=false;
   var myPeer;
   try{ myPeer=new Peer(PEER_OPTS); }catch(e){ lobbyIdx++; scanLobbySlot(); return; }
-  peer=myPeer;
+  peer=myPeer; attachPeerGuard(myPeer);
   var failed=false;
   function fail(){
     if(failed) return; failed=true;
@@ -5326,15 +5505,16 @@ function joinLobbySlot(slot){
     lobbyIdx++; scanLobbySlot();
   }
   armJoinWatch(fail, 9000);
+  var joinOpened=false;
   myPeer.on("open",function(){
-    if(failed) return;
+    if(failed||joinOpened) return; joinOpened=true;
     var c=myPeer.connect(lobbyPeerId(slot),{reliable:true});
     setupConn(c);
     $("matchMsg").textContent="相手が見つかりました！接続しています…";
   });
   myPeer.on("error",function(err){
     if(err.type==="peer-unavailable"){ fail(); }
-    else if(err.type==="network"||err.type==="server-error"){ lobbyActive=false; netBusy=false; clearJoinWatch(); closeMatchModal(); setNetStatus(peerErrorToMsg(err),"r"); }
+    else if(err.type==="network"||err.type==="server-error"){ lobbyActive=false; netBusy=false; clearJoinWatch(); closeMatchModal(); showNetError(netErrFromPeer(err),"仲介サーバーに接続できず、マッチングを続けられませんでした。"); }
   });
 }
 function createRoom(kind){
@@ -5342,22 +5522,36 @@ function createRoom(kind){
   NET_KIND=kind||"versus";
   createRoomTry(0);
 }
-function createRoomTry(n){
-  var code=String(Math.floor(1000+Math.random()*9000));
+function createRoomTry(n, fixedCode){
+  var code=fixedCode|| String(Math.floor(1000+Math.random()*9000));
   openMatchModal(NET_KIND==="raid"? "ボス討伐ルーム待機中" : "ルーム待機中", NET_KIND==="raid"? "このコードを協力相手に伝えてください。相手が「参加」すると、2人でボス討伐が始まります。" : "このコードを相手に伝えてください。相手が「参加」すると始まります。",false);
   $("matchCode").textContent=code; $("matchCode").classList.remove("hidden");
   setNetStatus("ルーム "+code+" で待機中…","y");
   var myPeer;
-  try{ myPeer=new Peer(PREFIX+"room-"+code, PEER_OPTS); }catch(e){ netBusy=false; closeMatchModal(); setNetStatus(peerErrorToMsg(e),"r"); return; }
-  peer=myPeer;
-  myPeer.on("open",function(){ myPeer.on("connection",function(c){ hostAccept(c); }); });
+  try{ myPeer=new Peer(PREFIX+"room-"+code, PEER_OPTS); }catch(e){ netBusy=false; closeMatchModal(); showNetError(netErrFromPeer(e),"ルームを作成できませんでした。"); return; }
+  peer=myPeer; attachPeerGuard(myPeer);
+  myPeer.on("open",function(){
+    /* v25.2: remember the waiting room so a dropped signalling socket can
+       be rebuilt under the SAME code after the player returns. */
+    waitingRoom={kind:"room", code:code, roomKind:NET_KIND};
+    requestWakeLock();
+    if(!myPeer._connHooked){ myPeer._connHooked=true; myPeer.on("connection",function(c){ hostAccept(c); }); }
+  });
   myPeer.on("error",function(err){
     if(err.type==="unavailable-id" && n<6){
-      // Code already taken by another room: pick a fresh code and retry.
       try{ myPeer.destroy(); }catch(e){} if(peer===myPeer) peer=null;
-      createRoomTry(n+1); return;
+      if(fixedCode){
+        // Restoring the same room: the old registration can linger on the
+        // broker for a few seconds, so wait and claim the code again.
+        setNetStatus("ルーム "+code+" を復旧しています…","y");
+        setTimeout(function(){ if(netBusy && !game) createRoomTry(n+1, fixedCode); },3000);
+      } else {
+        // Code already taken by another room: pick a fresh code and retry.
+        createRoomTry(n+1);
+      }
+      return;
     }
-    netBusy=false; closeMatchModal(); setNetStatus(peerErrorToMsg(err),"r");
+    netBusy=false; closeMatchModal(); showNetError(netErrFromPeer(err), err.type==="unavailable-id"? "ルームコード "+code+" を確保できませんでした。" : "ルームの作成に失敗しました。");
   });
 }
 function joinRoom(){
@@ -5368,24 +5562,73 @@ function joinRoom(){
   openMatchModal("ルームに参加中…","ルーム "+code+" に接続しています…",false);
   setNetStatus("ルーム "+code+" に接続中…","y");
   var myPeer;
-  try{ myPeer=new Peer(PEER_OPTS); }catch(e){ netBusy=false; closeMatchModal(); setNetStatus(peerErrorToMsg(e),"r"); return; }
-  peer=myPeer;
+  try{ myPeer=new Peer(PEER_OPTS); }catch(e){ netBusy=false; closeMatchModal(); showNetError(netErrFromPeer(e),"ルームへの参加を開始できませんでした。"); return; }
+  peer=myPeer; attachPeerGuard(myPeer);
+  var joinFailInfo=null;
   function joinFailed(){
     if(game) return;
+    var info=joinFailInfo||NET_ERR.timeout;
     cleanupPeer(); netBusy=false; closeMatchModal();
-    setNetStatus("ルーム "+code+" が見つかりませんでした。コードと、相手が「ルームを作る」で待機中かを確認してください。","r");
+    showNetError(info,"ルーム "+code+" への参加に失敗しました。");
   }
   armJoinWatch(joinFailed, 9000);
+  var roomOpened=false;
   myPeer.on("open",function(){
+    if(roomOpened) return; roomOpened=true;
     var c=myPeer.connect(PREFIX+"room-"+code,{reliable:true});
     setupConn(c);
   });
   myPeer.on("error",function(err){
     if(game) return;
-    if(err.type==="peer-unavailable"){ failPendingJoin(); }
-    else if(err.type==="network"||err.type==="server-error"){ cleanupPeer(); netBusy=false; closeMatchModal(); setNetStatus(peerErrorToMsg(err),"r"); }
+    if(err.type==="peer-unavailable"){ joinFailInfo=NET_ERR.notfound; failPendingJoin(); }
+    else if(err.type==="network"||err.type==="server-error"){ cleanupPeer(); netBusy=false; closeMatchModal(); showNetError(netErrFromPeer(err),"仲介サーバーに接続できず、ルームに参加できませんでした。"); }
   });
 }
+
+/* ================= v25.2: background keep-alive wiring =================
+   Returning to the tab re-checks the signalling socket immediately
+   (instead of waiting for the slow interval): reconnect if it dropped,
+   rebuild the waiting room under the same code if the Peer is gone,
+   and re-take the Wake Lock the browser released while hidden. The
+   online/offline events do the same for network switches. */
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden) return;
+  if(!(netBusy||game)) return;
+  requestWakeLock();
+  if(peer && !peer.destroyed && peer.disconnected){
+    setNetStatus("おかえりなさい。接続を確認しています…","y");
+    peerReconnectTry();
+    setTimeout(function(){ if(peer && peer.open) onPeerReopened(); },1500);
+  } else if(waitingRoom && (!peer || peer.destroyed)){
+    restoreWaitingRoom();
+  }
+});
+window.addEventListener("online",function(){
+  if(!(netBusy||game)) return;
+  setNetStatus("ネットワークが復帰しました。再接続しています…","y");
+  if(lastNetError && (lastNetError.code==="DFF-110"||lastNetError.code==="DFF-102")) clearNetError();
+  if(peer && !peer.destroyed && peer.disconnected) peerReconnectTry();
+  else if(waitingRoom && (!peer || peer.destroyed)) restoreWaitingRoom();
+});
+window.addEventListener("offline",function(){
+  if(netBusy||game) showNetError(NET_ERR.offline,"端末がオフラインになりました。接続が戻ると自動で再接続を試みます。");
+});
+setInterval(function(){
+  if(peerDestroying) return;
+  if(peer && !peer.destroyed && peer.disconnected && (netBusy||game)) peerReconnectTry();
+},15000);
+var _bCopyNetErr=$("btnCopyNetErr");
+if(_bCopyNetErr) _bCopyNetErr.addEventListener("click",function(){
+  if(!lastNetError){ var m0=$("netErrCopyMsg"); if(m0) m0.textContent="コピーできるエラー情報がまだありません。"; return; }
+  var txt="エラーコード："+lastNetError.code+"\n内容："+lastNetError.title+(lastNetError.detail? "\n詳細："+lastNetError.detail : "")+"\n対処法："+lastNetError.hint+"\n版："+APP_VERSION+"／"+navigator.userAgent;
+  copyTextWithFallback(txt,function(ok){
+    var m=$("netErrCopyMsg"); if(!m) return;
+    m.textContent= ok? "コピーしました ✓" : "コピーできませんでした。文章を選択してコピーしてください。";
+    setTimeout(function(){ m.textContent=""; },2800);
+  });
+});
+var _bDismissNetErr=$("btnDismissNetErr");
+if(_bDismissNetErr) _bDismissNetErr.addEventListener("click",function(){ clearNetError(); });
 
 /* ================= Opponent collection: save fighters you battled =================
    Kept in memory for this page session only, exactly like the creator's
