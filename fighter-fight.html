@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v25.2-net-errcodes-keepalive 2026-12-09 -->
+<!-- build: v25.3-ranked-matchmaking-fix 2026-12-09 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -412,8 +412,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v25.2（接続エラーコード＆切断対策）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v25.2 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v25.3（ランクマッチ マッチング修正）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v25.3 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -427,7 +427,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <div class="card">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <p class="small" style="margin-top:6px">🆕 v25.2：接続に失敗すると<b>エラーコード（DFF-○○○）</b>と対処法が下に表示されます。ルーム待機中に他のタブやアプリを開いても、自動再接続で待機を続けます（タブ自体は閉じないでください）。</p>
+        <p class="small" style="margin-top:6px">🆕 v25.3：ランクマッチで「見つかった」あと接続が確定せず、別のロビーで待機し合ってしまう不具合を修正しました。見つけた相手への接続に失敗したときは<b>同じ相手へ自動で再接続</b>し、それでもつながらない場合は<b>理由とエラーコード（DFF-○○○）</b>を表示して止まります（無言で別のロビーへ移ることはありません）。</p>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
@@ -852,7 +852,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v25.2（接続エラーコード＆切断対策）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v25.3（ランクマッチ マッチング修正）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -861,18 +861,26 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v25.2 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v25.3 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v25.2）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v25.3）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v25.2</p>
+    <p class="histEra">大型アップデート期 ― v13〜v25.3</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v25.2</span> 接続エラーコード＆切断対策・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v25.3</span> ランクマッチ マッチング修正・アップデート <span class="hd">2026年12月9日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>ランクマッチで「相手が見つかった」と表示されたのに試合が始まらない不具合を修正</b>しました。接続が確定しないまま次々と別のロビーへ移されてしまい、相手はロビー1で待機・自分はロビー2やロビー3で待機というすれ違いが起きていました</li>
+            <li><b>見つけた相手への接続に失敗したときは、同じ相手へ自動で再接続（最大3回）</b>するようになりました。待機側（ホスト）と探索側（ゲスト）が入れ替わって別々のロビーで待ち合うことはありません。あわせて、ホスト側に残った中途半端な接続を自動で片づけるようにし、再接続を受け入れやすくしました</li>
+            <li><b>接続に失敗した理由が必ず画面に表示</b>されます。再接続のたびに理由とエラーコード（DFF-105 タイムアウト／DFF-111 直接接続の遮断など）を表示し、最終的につながらなかった場合も<b>エラーコードを表示して止まります</b>。相手が対戦中・不在で次のロビーへ移るときも、その理由（DFF-112／DFF-103）を表示します</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v25.2</span> 接続エラーコード＆切断対策・アップデート <span class="hd">2026年12月9日</span></summary>
           <div class="hbody"><ul>
             <li><b>接続に失敗したときにエラーコードが表示される</b>ようになりました。通信ライブラリの読み込み失敗（DFF-101）、仲介サーバーへの接続失敗（DFF-102）、ルームが見つからない（DFF-103）、タイムアウト（DFF-105）、対戦中の切断（DFF-106）など、原因ごとにコード・内容・対処法が対戦画面に残り、<b>ワンタップでコピー</b>もできます</li>
             <li><b>ルーム待機中に他のサイトやアプリを開いても接続が切れにくく</b>なりました。仲介サーバーとの接続が一時的に切れた場合は<b>自動で再接続</b>し、<b>同じルームコードのまま待機を継続</b>します。タブに戻ってきたときも接続を自動で確認・復旧し、対応端末では待機中の画面スリープも防ぎます（タブ自体を閉じるとルームは終了します）</li>
@@ -2428,7 +2436,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v25.2";
+var APP_VERSION="v25.3";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -5070,9 +5078,18 @@ function lobbyPeerId(slot){
 function clearJoinWatch(){ if(joinTimerId){ clearTimeout(joinTimerId); joinTimerId=null; } pendingJoinFail=null; }
 function armJoinWatch(fn, ms){ clearJoinWatch(); pendingJoinFail=fn; joinTimerId=setTimeout(function(){ var f=pendingJoinFail; clearJoinWatch(); if(f) f(); }, ms||9000); }
 function failPendingJoin(){ if(joinTimerId){ clearTimeout(joinTimerId); joinTimerId=null; } var f=pendingJoinFail; pendingJoinFail=null; if(f) f(); }
+var hostGotChar=false;
 function hostAccept(c){
-  // Already matched / in a game: refuse extra connections so a third player cannot hijack the match.
-  if(conn && (conn.open || (game && !game.over))){ try{ c.close(); }catch(e){} return; }
+  // A match is already running: refuse extra connections so a third player cannot hijack the match.
+  if(game && !game.over){ try{ c.close(); }catch(e){} return; }
+  // This guest already delivered its character and the start is on its way: refuse duplicates.
+  if(conn && conn.open && hostGotChar){ try{ c.close(); }catch(e){} return; }
+  /* v25.3: a previous guest connection that never delivered its character
+     is stale — that guest's side failed mid-handshake and it is now
+     retrying the SAME host, or it vanished. It must not block the retry:
+     drop it and take the newest connection instead of refusing it. */
+  if(conn && conn!==c){ try{ conn.close(); }catch(e){} conn=null; clearHostCharWatch(); }
+  hostGotChar=false;
   setupConn(c);
 }
 /* Load PeerJS from a fallback CDN if the primary one failed. */
@@ -5104,6 +5121,8 @@ function startOnline(fn){
 function cleanupPeer(){
   peerDestroying=true;
   lobbyActive=false; clearJoinWatch();
+  joinTarget=null; joinBusy=false; joinAttemptSeq++;
+  clearHostCharWatch(); hostGotChar=false;
   waitingRoom=null;
   releaseWakeLock();
   try{ if(conn) conn.close(); }catch(e){}
@@ -5141,6 +5160,7 @@ var NET_ERR={
   ssl:    {code:"DFF-109", title:"安全な接続（HTTPS）が必要です", hint:"https:// で始まるURLでページを開いてください。"},
   offline:{code:"DFF-110", title:"オフラインです（ネットワーク未接続）", hint:"端末のネットワーク接続を確認してください。接続が戻ると自動で再接続を試みます。"},
   ice:    {code:"DFF-111", title:"相手との直接接続を確立できませんでした", hint:"厳しいネットワーク制限（学校・会社などの回線や、アプリ内ブラウザ）で遮断されている可能性があります。別の回線や標準ブラウザでお試しください。"},
+  busy:   {code:"DFF-112", title:"相手が対戦中か、接続を受け付けませんでした", hint:"そのロビーの相手は別の試合に入っている可能性があります。もう一度マッチングするか、少し待ってからお試しください。"},
   unknown:{code:"DFF-199", title:"予期しない接続エラーが発生しました", hint:"ページを再読み込みしてもう一度お試しください。直らない場合は、このエラーコードを添えてお知らせください。"}
 };
 var lastNetError=null;
@@ -5234,7 +5254,7 @@ function attachPeerGuard(p){
       tries++;
       if(tries<6) setTimeout(retry,2500);
       else if(waitingRoom) restoreWaitingRoom();
-      else if(netBusy && !game){ showNetError(NET_ERR.server,"自動再接続に失敗しました。"); netBusy=false; closeMatchModal(); }
+      else if(netBusy && !game){ joinTarget=null; lobbyActive=false; clearJoinWatch(); showNetError(NET_ERR.server,"自動再接続に失敗しました。"); netBusy=false; closeMatchModal(); }
     })();
   });
 }
@@ -5256,14 +5276,35 @@ function restoreWaitingRoom(){
     tryRandomMatch(kind);
   }
 }
+/* ================= v25.3: host-side stale-guest watchdog =================
+   If a guest's connection opens on the host but its character never
+   arrives (the guest's side failed mid-handshake), the half-open
+   connection used to sit in `conn` indefinitely and block that guest's
+   retries — one half of the "found each other but the match never
+   started" bug. Close it after a grace period so the retry can get in. */
+var hostCharTimer=null;
+function clearHostCharWatch(){ if(hostCharTimer){ clearTimeout(hostCharTimer); hostCharTimer=null; } }
+function armHostCharWatch(c){
+  clearHostCharWatch();
+  hostCharTimer=setTimeout(function(){
+    hostCharTimer=null;
+    if(conn===c && !game){
+      try{ c.close(); }catch(e){}
+      if(conn===c) conn=null;
+      if(waitingRoom||lobbyActive) setNetStatus("相手の接続が途切れました。待機を続けます…","y");
+    }
+  },9000);
+}
 function setupConn(c){
   conn=c;
   c.on("open",function(){
     // guest sends its character; host sends on receiving guest char
     if(!isHost){ c.send({t:"char", char:cloneChar(myChar)}); setNetStatus("接続しました！相手の準備を待っています…","y"); $("matchMsg").textContent="接続しました！対戦開始まであと少し…"; }
+    else armHostCharWatch(c);
   });
   c.on("data",function(d){ onNetData(d); });
   c.on("close",function(){
+    if(conn===c) clearHostCharWatch();
     if(game && !game.over && MODE==="dragon" && game.raidRole){
       game.over=true; netBusy=false;
       setGameStatus("相手との接続が切れました","r");
@@ -5274,9 +5315,13 @@ function setupConn(c){
       $("resultModal").classList.add("show");
     }
     else if(game && !game.over){ setGameStatus("相手との接続が切れました","r"); finishMatch(game.p1); showNetError(NET_ERR.dropped,"対戦中に相手との接続が切断されました。"); netBusy=false; }
+    /* v25.3: the found lobby host closed our connection before the match
+       started (it is busy in another match): classify it so the join
+       logic can say WHY and move on visibly, never silently. */
+    else if(!game && lobbyActive && joinTarget && !isHost && conn===c){ handleJoinFailure("busy"); }
     else if(!game){ failPendingJoin(); }
   });
-  c.on("error",function(){ if(game){ showNetError(NET_ERR.dropped,"対戦中に通信エラーが発生しました。"); } else { failPendingJoin(); } });
+  c.on("error",function(){ if(game){ showNetError(NET_ERR.dropped,"対戦中に通信エラーが発生しました。"); } else if(lobbyActive && joinTarget && !isHost && conn===c){ handleJoinFailure("timeout"); } else { failPendingJoin(); } });
   /* v25.2: watch the WebRTC transport itself. "disconnected" is usually
      temporary (the browser recovers on its own); "failed" is terminal
      and gets the DFF-111 code with the network-restriction hint. */
@@ -5286,7 +5331,14 @@ function setupConn(c){
       pc.addEventListener("iceconnectionstatechange",function(){
         var st=pc.iceConnectionState;
         if(st==="disconnected"){ setNetStatus("接続が不安定です…自動で復帰を試みています","y"); if(game) setGameStatus("接続が不安定です…復帰を試みています","y"); }
-        else if(st==="failed"){ showNetError(NET_ERR.ice,"相手との直接接続（WebRTC）を確立できませんでした。"); }
+        else if(st==="failed"){
+          /* v25.3: during lobby matchmaking, an ICE failure is a join
+             failure against the found host — route it into the retry
+             logic instead of only flashing an error while the scanner
+             silently wandered off to another lobby. */
+          if(lobbyActive && joinTarget && !isHost && !game && conn===c){ handleJoinFailure("ice"); }
+          else showNetError(NET_ERR.ice,"相手との直接接続（WebRTC）を確立できませんでした。");
+        }
         else if((st==="connected"||st==="completed") && lastNetError && lastNetError.code==="DFF-111"){ clearNetError(); setNetStatus("接続が復帰しました","g"); }
       });
     }
@@ -5297,6 +5349,7 @@ function onNetData(d){
   if(d.t==="char" && isHost){
     if(game && !game.over) return;
     lobbyActive=false; clearJoinWatch(); waitingRoom=null;
+    clearHostCharWatch(); hostGotChar=true;
     guestChar=ensureChar(d.char);
     closeMatchModal();
     if(NET_KIND==="raid"){
@@ -5312,7 +5365,7 @@ function onNetData(d){
     }
   }
   if(d.t==="start" && !isHost){
-    lobbyActive=false; clearJoinWatch(); waitingRoom=null;
+    lobbyActive=false; clearJoinWatch(); waitingRoom=null; joinTarget=null;
     if(d.settings){
       STAGE_ID=d.settings.stage||STAGE_ID;
       MATCH_STOCKS=d.settings.stocks||3;
@@ -5489,33 +5542,103 @@ function scanLobbySlot(){
     }
   });
 }
+/* ================= v25.3: joining a found lobby host =================
+   The old join logic gave up on a found host after a single silent 9s
+   timeout and moved on to the next slot — where the player then waited
+   as a HOST while the found opponent kept waiting on the first slot.
+   Two players, two lobbies, no match, and no error anywhere.
+   The rules now:
+   - Once a host is found, we are committed to THAT host. A timeout or
+     ICE failure retries the SAME slot (up to JOIN_MAX_TRIES attempts);
+     the guest never flips into a waiting host on another slot, so the
+     two sides cannot end up waiting in different lobbies.
+   - Every failure is announced in the dialog with its reason and DFF
+     code — a retry, a move to the next slot, and the final give-up all
+     say why. Nothing advances silently.
+   - Only two failures may move us to the next slot, because they prove
+     that host can never be our opponent: "gone" (DFF-103, the host left
+     the broker) and "busy" (DFF-112, the host refused us because its
+     match already started). Both are shown before moving on.
+   - If retries against a possibly-still-waiting host are exhausted,
+     matchmaking STOPS with the error code on screen instead of
+     drifting off to wait elsewhere. */
+var JOIN_MAX_TRIES=3, JOIN_TIMEOUT_MS=12000;
+var joinTarget=null, joinAttemptSeq=0, joinBusy=false;
 function joinLobbySlot(slot){
   if(!lobbyActive) return;
+  if(matchTimerId){ clearTimeout(matchTimerId); matchTimerId=null; }
+  joinTarget={slot:slot, tries:0};
+  attemptJoinLobby();
+}
+function attemptJoinLobby(){
+  if(!lobbyActive||!joinTarget) return;
+  joinBusy=false;
+  joinTarget.tries++;
   isHost=false;
+  var slot=joinTarget.slot, tries=joinTarget.tries;
   var myPeer;
-  try{ myPeer=new Peer(PEER_OPTS); }catch(e){ lobbyIdx++; scanLobbySlot(); return; }
+  try{ myPeer=new Peer(PEER_OPTS); }catch(e){ handleJoinFailure("timeout"); return; }
   peer=myPeer; attachPeerGuard(myPeer);
-  var failed=false;
-  function fail(){
-    if(failed) return; failed=true;
-    try{ if(conn) conn.close(); }catch(e){} conn=null;
-    try{ myPeer.destroy(); }catch(e){} if(peer===myPeer) peer=null;
-    if(!lobbyActive) return;
-    // Host was busy in a match or never answered: move on to the next slot.
-    lobbyIdx++; scanLobbySlot();
-  }
-  armJoinWatch(fail, 9000);
-  var joinOpened=false;
+  var seq=++joinAttemptSeq;
+  armJoinWatch(function(){ if(seq===joinAttemptSeq) handleJoinFailure("timeout"); }, JOIN_TIMEOUT_MS);
+  var opened=false;
   myPeer.on("open",function(){
-    if(failed||joinOpened) return; joinOpened=true;
+    if(seq!==joinAttemptSeq){ try{ myPeer.destroy(); }catch(e){} return; }
+    if(opened) return; opened=true;
     var c=myPeer.connect(lobbyPeerId(slot),{reliable:true});
     setupConn(c);
-    $("matchMsg").textContent="相手が見つかりました！接続しています…";
+    $("matchMsg").textContent= tries>1
+      ? "同じ相手へ再接続しています…（ロビー "+(slot+1)+"・"+tries+"回目）"
+      : "相手が見つかりました！接続しています…（ロビー "+(slot+1)+"）";
+    setNetStatus("相手が見つかりました！接続しています…","y");
   });
   myPeer.on("error",function(err){
-    if(err.type==="peer-unavailable"){ fail(); }
-    else if(err.type==="network"||err.type==="server-error"){ lobbyActive=false; netBusy=false; clearJoinWatch(); closeMatchModal(); showNetError(netErrFromPeer(err),"仲介サーバーに接続できず、マッチングを続けられませんでした。"); }
+    if(seq!==joinAttemptSeq) return;
+    if(err.type==="peer-unavailable"){ handleJoinFailure("gone"); }
+    else if(err.type==="network"||err.type==="server-error"){
+      joinTarget=null; lobbyActive=false; netBusy=false; clearJoinWatch(); closeMatchModal();
+      showNetError(netErrFromPeer(err),"仲介サーバーに接続できず、マッチングを続けられませんでした。");
+    }
   });
+}
+function handleJoinFailure(kind){
+  if(!joinTarget||joinBusy||!lobbyActive) return;
+  joinBusy=true;
+  joinAttemptSeq++; // invalidate the failed attempt's callbacks
+  clearJoinWatch();
+  var slot=joinTarget.slot, tries=joinTarget.tries;
+  try{ if(conn) conn.close(); }catch(e){} conn=null;
+  if(peer){ try{ peer.destroy(); }catch(e){} peer=null; }
+  if(kind==="gone"||kind==="busy"){
+    var info=(kind==="gone")? NET_ERR.notfound : NET_ERR.busy;
+    joinTarget=null;
+    $("matchMsg").textContent= (kind==="gone")
+      ? "ロビー "+(slot+1)+" の相手はいなくなっていました（"+info.code+"："+info.title+"）。次のロビーを探します…"
+      : "ロビー "+(slot+1)+" の相手は対戦中でした（"+info.code+"："+info.title+"）。次のロビーを探します…";
+    setNetStatus(info.code+"："+info.title+" — 次のロビーを探します","y");
+    joinBusy=false;
+    lobbyIdx=slot+1;
+    setTimeout(function(){ if(lobbyActive) scanLobbySlot(); },1600);
+    return;
+  }
+  /* timeout / ice: the found host may still be sitting on that slot
+     waiting for us. Retry the SAME opponent — never wander off. */
+  if(tries<JOIN_MAX_TRIES){
+    var rinfo=(kind==="ice")? NET_ERR.ice : NET_ERR.timeout;
+    $("matchMsg").textContent="相手への接続がうまくいきませんでした（"+rinfo.code+"："+rinfo.title+"）。同じ相手へ再接続します…（"+(tries+1)+"回目／最大"+JOIN_MAX_TRIES+"回）";
+    setNetStatus(rinfo.code+"："+rinfo.title+" — 同じ相手へ再接続しています","y");
+    setTimeout(function(){ if(lobbyActive&&joinTarget) attemptJoinLobby(); },900);
+    return;
+  }
+  /* Retries exhausted: stop here, with the code on screen. Becoming a
+     host on another lobby is exactly the mismatch being fixed, so the
+     player is told what happened and can start matchmaking again. */
+  var finfo=(kind==="ice")? NET_ERR.ice : NET_ERR.timeout;
+  joinTarget=null; lobbyActive=false; netBusy=false;
+  if(matchTimerId){ clearTimeout(matchTimerId); matchTimerId=null; }
+  $("btnCpuInstead").classList.remove("hidden");
+  showNetError(finfo,"ロビー "+(slot+1)+" で見つけた相手へ "+JOIN_MAX_TRIES+" 回接続を試みましたが、接続が確定しませんでした。相手はまだそのロビーで待機している可能性があります。お手数ですが、もう一度マッチングをお試しください。");
+  joinBusy=false;
 }
 function createRoom(kind){
   if(netBusy) return; netBusy=true; cleanupPeer(); isHost=true;
