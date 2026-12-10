@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v29-friendly-fire-fix-boss-cine-guide 2026-12-09 -->
+<!-- build: v29.3-boss-images 2026-12-10 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -474,8 +474,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29.2（ボス形態変化で見た目変更＆雑魚討伐の大増援）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29.2 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29.3（ボスにも画像を追加できるように）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29.3 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -489,7 +489,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       <div class="card">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <p class="small" style="margin-top:6px">🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p>
+        <p class="small" style="margin-top:6px">🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p>
         <div class="btnrow" style="margin-top:12px">
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
@@ -544,7 +544,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         </div>
         <div class="bossGuide" id="bossGuide" aria-live="polite"></div>
         <div style="margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px">
-          <label class="fl" for="bossJsonText" style="margin-top:0">📥 カスタムボス（JSONで作ったボスを読み込む）✨新（v29.2：形態変化の見た目 forms 対応）</label>
+          <label class="fl" for="bossJsonText" style="margin-top:0">📥 カスタムボス（JSONで作ったボスを読み込む）✨新（v29.3：画像追加対応）</label>
           <p class="small" style="margin:0 0 6px">JSONで作ったボスキャラを読み込むと、上の「ボス（協力レイドの相手）」に <b style="color:var(--txt)">カスタムボス</b> として追加され、いつもの「👹 ボス討伐」ボタンで戦えます。ボスの強さ・仲間の設定もそのまま使えます。オンライン協力レイドでは、ホストのカスタムボスがゲストにも自動で送られます。<b style="color:var(--txt)">v28では、JSONに moves（新しい技）と effects（エフェクトの色）を書けるようになりました</b>。技は base の技に「追加」で使われます。サンプルJSONに技とエフェクトの例が入っています。</p>
           <textarea id="bossJsonText" rows="7" placeholder="ここにボスのJSONを貼り付けます（「🧪 サンプルJSONを入れる」から書き換えるのがおすすめです）" style="width:100%;font-family:ui-monospace,monospace;font-size:12px"></textarea>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
@@ -556,10 +556,44 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           </div>
           <input type="file" id="bossJsonFileInput" accept=".json,application/json,text/plain" class="hidden">
           <p class="small" id="bossJsonMsg" style="margin:8px 0 0"></p>
-          <p class="small" style="margin:6px 0 0">書ける項目：<b style="color:var(--txt)">name</b>（名前・10文字まで）／ <b style="color:var(--txt)">emoji</b>（絵文字）／ <b style="color:var(--txt)">base</b>（技と動きのもとになるボス：dragon・golem・mage・frost・knight・void・demon のいずれか）／ <b style="color:var(--txt)">hp</b>（HP。仲間が増えるごとに hpPer ぶん増えます）／ <b style="color:var(--txt)">color・accent</b>（色・#rrggbb形式）／ <b style="color:var(--txt)">shape・face・accessory・pattern・weapon・special・aura</b>（キャラ作成と同じ選択肢）／ <b style="color:var(--txt)">size</b>（0.7〜1.4）／ <b style="color:var(--txt)">stats</b>（atk・def・spd・jmp・wgt、各1〜12）。キャラ作成で作ったキャラのJSONをそのまま貼っても読み込めます（その場合は base=dragon・HPはドラゴンの標準値で戦えます）。読み込んだボスは、このページを開いている間だけ有効です。</p>
+          <p class="small" style="margin:6px 0 0">書ける項目：<b style="color:var(--txt)">name</b>（名前・10文字まで）／ <b style="color:var(--txt)">emoji</b>（絵文字）／ <b style="color:var(--txt)">base</b>（技と動きのもとになるボス：dragon・golem・mage・frost・knight・void・demon のいずれか）／ <b style="color:var(--txt)">hp</b>（HP。仲間が増えるごとに hpPer ぶん増えます）／ <b style="color:var(--txt)">color・accent</b>（色・#rrggbb形式）／ <b style="color:var(--txt)">shape・face・accessory・pattern・weapon・special・aura</b>（キャラ作成と同じ選択肢）／ <b style="color:var(--txt)">size</b>（0.7〜1.4）／ <b style="color:var(--txt)">stats</b>（atk・def・spd・jmp・wgt、各1〜12）／ <b style="color:var(--txt)">decos</b>（キャラ作成と同じデコ配列。type:"img" の画像デコもそのまま使えます）／ <b style="color:var(--txt)">fxImg</b>（エフェクト画像のデータURL。必殺技の弾とヒット時の粒がその画像になります）。キャラ作成で作ったキャラのJSONをそのまま貼っても読み込めます（その場合は base=dragon・HPはドラゴンの標準値で戦えます）。読み込んだボスは、このページを開いている間だけ有効です。</p>
           <p class="small" style="margin:6px 0 0">🆕 <b style="color:var(--txt)">技の追加（moves）</b>：技の配列（最大8個）を書くと、base の技に加えてその技も使うようになります。各技は <b style="color:var(--txt)">{ }</b> で書き、共通項目は <b style="color:var(--txt)">type</b>（技の種類）／ <b style="color:var(--txt)">name</b>（使うときに表示される技名・12文字まで）／ <b style="color:var(--txt)">dmg</b>（ダメージ1〜30）／ <b style="color:var(--txt)">kb</b>（吹っ飛ばし0〜14）／ <b style="color:var(--txt)">color</b>（弾やエフェクトの色）／ <b style="color:var(--txt)">phase</b>（第何形態から使うか1〜3）／ <b style="color:var(--txt)">cd</b>（その技の再使用までの秒数）／ <b style="color:var(--txt)">weight</b>（選ばれやすさ）です。技と技の間隔はトップレベルの <b style="color:var(--txt)">moveGap</b>（秒・0.8〜12）で調整できます。ダメージはボスの強さ設定でも増減します。<br>・<b style="color:var(--txt)">shot</b>（狙撃）：相手を狙って弾を撃ちます。<b style="color:var(--txt)">count</b>＝連射数、<b style="color:var(--txt)">interval</b>＝連射の間隔、<b style="color:var(--txt)">ways</b>＝同時発射数、<b style="color:var(--txt)">spread</b>＝扇の広がり（度）、<b style="color:var(--txt)">speed</b>＝弾速、<b style="color:var(--txt)">kind</b>＝弾の種類（blast まっすぐ／homing 追尾／bomb 爆弾／wave 衝撃波）、<b style="color:var(--txt)">big</b>＝大きな弾にするか<br>・<b style="color:var(--txt)">ring</b>（全方位バースト）：自分の周囲に <b style="color:var(--txt)">count</b> 発を円形に放ちます<br>・<b style="color:var(--txt)">rain</b>（隕石の雨）：空から爆弾が <b style="color:var(--txt)">count</b> 発、<b style="color:var(--txt)">interval</b> 間隔で降ります<br>・<b style="color:var(--txt)">wave</b>（衝撃波）：地面を衝撃波が走ります。<b style="color:var(--txt)">both</b>=true で両方向<br>・<b style="color:var(--txt)">nova</b>（爆発ノヴァ）：自分の周囲 <b style="color:var(--txt)">radius</b> の範囲が爆発します<br>・<b style="color:var(--txt)">circle</b>（爆発サークル）：相手の位置に警告サークルが出て、<b style="color:var(--txt)">warn</b> 秒後に <b style="color:var(--txt)">radius</b> の範囲が爆発します<br>・<b style="color:var(--txt)">laser</b>（レーザー）：警告のあと、相手の高さに横一直線のレーザー<br>・<b style="color:var(--txt)">hole</b>（ブラックホール）：相手の位置に引き寄せる穴を <b style="color:var(--txt)">duration</b> 秒出します<br>・<b style="color:var(--txt)">pillar</b>（炎柱）：全員の足元から炎の柱が噴き上がります</p>
           <p class="small" style="margin:6px 0 0">🆕 <b style="color:var(--txt)">エフェクト（effects）</b>：色（#rrggbb形式）で見た目の演出を指定できます。<b style="color:var(--txt)">trail</b>＝移動中に残る軌跡の色／ <b style="color:var(--txt)">aura</b>＝体のまわりに漂うオーラの色／ <b style="color:var(--txt)">hit</b>＝攻撃を受けたときの火花の色／ <b style="color:var(--txt)">ring</b>＝体のまわりのリングの色（指定すると第1形態から表示）／ <b style="color:var(--txt)">death</b>＝倒したときの爆発の色（配列で最大4色）。数値が範囲外の項目は自動で丸められ、知らない type の技は無視されます。</p>
-          <p class="small" style="margin:6px 0 0">🆕 <b style="color:var(--txt)">形態変化の見た目（forms）</b>（v29.2）：<b style="color:var(--txt)">&quot;2&quot;</b> と <b style="color:var(--txt)">&quot;3&quot;</b> のキーに、第2形態・最終形態での見た目の上書きを書くと、形態変化の瞬間にボスの姿がその見た目に変わります。書けるのは通常の見た目項目（<b style="color:var(--txt)">name・color・accent・shape・face・accessory・pattern・weapon・special・aura・fxColor・size</b>）と <b style="color:var(--txt)">emoji</b> で、書いた項目だけが差し替わります（例：色だけ変える、最終形態だけ形と名前も変える、など）。サンプルJSONには第2形態・最終形態の見た目入りです。書き出しとオンライン協力への送信にも forms は含まれます。なお既存ボス（ドラゴンなど）も、形態が進むと体の色・大きさ・オーラの色が変わるようになりました。</p>
+          <p class="small" style="margin:6px 0 0">🆕 <b style="color:var(--txt)">形態変化の見た目（forms）</b>（v29.2）：<b style="color:var(--txt)">&quot;2&quot;</b> と <b style="color:var(--txt)">&quot;3&quot;</b> のキーに、第2形態・最終形態での見た目の上書きを書くと、形態変化の瞬間にボスの姿がその見た目に変わります。書けるのは通常の見た目項目（<b style="color:var(--txt)">name・color・accent・shape・face・accessory・pattern・weapon・special・aura・fxColor・size・decos・fxImg</b>）と <b style="color:var(--txt)">emoji</b> で、書いた項目だけが差し替わります（例：色だけ変える、最終形態だけ形と名前も変える、形態ごとに貼る画像を変える、など）。サンプルJSONには第2形態・最終形態の見た目入りです。書き出しとオンライン協力への送信にも forms は含まれます。なお既存ボス（ドラゴンなど）も、形態が進むと体の色・大きさ・オーラの色が変わるようになりました。</p>
+          <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:10px">
+            <h3 style="margin:0 0 4px">🖼️ ボスへの画像追加（キャラ作成と同じ方式）✨新（v29.3）</h3>
+            <p class="small" style="margin:0 0 6px">キャラ作成の「デコレーション工房」と同じように、端末の画像をボスの体に貼り付けられます。追加した画像はプレビュー上で<b style="color:var(--txt)">ドラッグして移動</b>でき、大きさ・回転・前後（体のうしろ／まえ）も調整できます（画像デコは最大12個まで）。あわせて、必殺技の弾とヒット時の粒になる<b style="color:var(--txt)">エフェクト画像</b>も設定できます。画像はその場でカスタムボスに反映され、JSONの <b style="color:var(--txt)">decos／fxImg</b> として書き出し・オンライン協力への送信にも含まれます。カスタムボスが未設定のときは、上のテキスト欄のJSON（なければ選択中のボス）からカスタムボスを自動で作って画像を付けます。</p>
+            <canvas id="bossPrevCanvas" width="640" height="400" style="width:100%;height:auto;display:block;background:radial-gradient(ellipse at 50% 78%,#2a3850 0%,#131a28 62%);border-radius:12px;border:1px solid var(--line);touch-action:none"></canvas>
+            <p class="small" style="margin-top:6px">現在の画像デコ：<b id="bossDecoCount" style="color:var(--txt)">0</b> 個 ／ 画像をタップ（クリック）で選択、ドラッグで移動</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;align-items:center">
+              <label class="btn" style="width:auto;margin:0" for="bossDecoImgFile">🖼️ 画像を追加（端末から選ぶ）</label>
+              <input type="file" id="bossDecoImgFile" accept="image/*" class="hidden">
+              <button class="btn" id="btnBossDecoClear" type="button" style="width:auto">🗑️ 画像デコを全部消す</button>
+            </div>
+            <p class="small" id="bossImgMsg" style="margin-top:6px"></p>
+            <div id="bossDecoNoSel" class="small" style="margin-top:8px">画像デコを選ぶと、大きさ・回転・前後を調整できます。</div>
+            <div id="bossDecoSelPanel" class="hidden">
+              <h3>選択中の画像デコを調整</h3>
+              <div class="decoCtl">
+                <div><label class="fl" for="bossDecoSize" style="margin-top:0">大きさ：<span id="bossDecoSizeVal">1.00</span></label><input type="range" id="bossDecoSize" class="big" min="0.1" max="1.3" step="0.05" value="1"></div>
+                <div><label class="fl" for="bossDecoRot" style="margin-top:0">回転：<span id="bossDecoRotVal">0°</span></label><input type="range" id="bossDecoRot" class="big" min="0" max="360" step="5" value="0"></div>
+                <div><label class="fl" for="bossDecoLayer" style="margin-top:0">前後</label><select id="bossDecoLayer"><option value="front">体のまえ</option><option value="back">体のうしろ</option></select></div>
+              </div>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                <button class="btn" id="btnBossDecoDup" type="button" style="width:auto">📄 複製</button>
+                <button class="btn" id="btnBossDecoDel" type="button" style="width:auto">🗑️ この画像を消す</button>
+              </div>
+            </div>
+            <h3>✨ ボスのエフェクト画像（必殺技・ヒット演出）</h3>
+            <p class="small">キャラ作成のエフェクト設定と同じく、画像を指定するとボスの必殺技の弾と、攻撃が当たったときの粒がその画像になります。</p>
+            <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:8px">
+              <label class="btn" style="width:auto;margin:0" for="bossFxImgFile">🖼️ エフェクト画像を選ぶ</label>
+              <input type="file" id="bossFxImgFile" accept="image/*" class="hidden">
+              <img id="bossFxImgPreview" alt="ボスのエフェクト画像プレビュー" style="width:44px;height:44px;object-fit:contain;display:none;border:1px solid var(--line);border-radius:8px;background:#0a0e14">
+              <button class="btn" id="btnBossFxImgClear" type="button" style="width:auto">画像を外す</button>
+            </div>
+            <p class="small" id="bossFxMsg" style="margin-top:6px"></p>
+          </div>
         </div>
         <p class="small" style="margin-top:8px">※ タッグマッチは2対2のチーム戦です。あなたとパートナー（上の「タッグのパートナー」で、CPUファイターや自作キャラ＝セーブスロット／コレクション／今の自分のキャラのコピーから選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋仲間）で、選んだボス1体に挑みます。仲間はバトル設定の「ボス討伐の仲間1〜3」で、CPUファイターや自作キャラ（セーブスロット／コレクション／今の自分のキャラのコピー）から指名できます（ランダムも可。人数が2人のときは仲間1だけ、3人のときは仲間1〜2が使われます）。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。<br>※ <b style="color:var(--txt)">v22新要素</b>：「切り札アイテム」をONにすると、バトル中にまれに<b style="color:var(--txt)">決戦ボール🔮</b>が出現します。取ったファイターは必殺（Kキー）で、周囲をまとめて吹っ飛ばす超必殺<b style="color:var(--txt)">「決戦スマッシュ」</b>を1回だけ放てます（ボス討伐ではボスに大ダメージ）。「ランダムイベント」は、突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類が時々起こる仕組みで、なし／少なめ／ふつう／多めから頻度を選べます。<b style="color:var(--txt)">オンライン対戦では、切り札アイテムとランダムイベントの設定はホストのものがゲストに自動で同期されます</b>（再戦時も同じです）。</p>
         <label class="fl">ステージ</label>
@@ -943,7 +977,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v29.2（ボス形態変化で見た目変更＆雑魚討伐の大増援）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v29.3（ボスにも画像を追加できるように）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -952,18 +986,27 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v29.2 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v29.3 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29.2）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29.3）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v29.2</p>
+    <p class="histEra">大型アップデート期 ― v13〜v29.3</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v29.2</span> ボス形態変化で見た目変更＆雑魚討伐の大増援・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v29.3</span> ボスにも画像を追加できるように・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内に「🖼️ ボスへの画像追加」を新設しました。端末から選んだ画像をボスの体に貼るデコ画像として追加でき、プレビュー上でドラッグして移動、大きさ・回転・前後（体のうしろ／まえ）の調整、複製・削除までキャラ作成のデコレーション工房と同じ操作でできます（最大12個）</li>
+            <li><b>ボスのエフェクト画像も設定できるようになりました</b>。キャラ作成のエフェクト設定と同じく、画像を指定するとボスの必殺技の弾と、攻撃が当たったときの粒がその画像になります</li>
+            <li><b>画像はJSON・書き出し・オンライン協力でも保持されます</b>。画像はJSONの decos／fxImg として扱われ、「📤 選択中のボスをJSONにする」で画像入りのJSONが書き出せるようになりました（従来は書き出しで画像が落ちていました）。オンライン協力レイドではホストのボスの画像がゲストにも送られ、同じ姿で表示されます。形態変化の forms でも decos・fxImg を形態ごとに指定でき、書き出した forms が読み込み直しでも姿を保つようになりました</li>
+            <li><b>カスタムボス未設定でも画像を付けられます</b>。画像を追加すると、テキスト欄のJSON（なければ選択中の既存ボス）からカスタムボスが自動で作られ、そのボスに画像が付きます。既存ボスの技と動きのまま、写真やイラストを貼ったボスと戦えます</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v29.2</span> ボス形態変化で見た目変更＆雑魚討伐の大増援・アップデート <span class="hd">2026年12月10日</span></summary>
           <div class="hbody"><ul>
             <li><b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボス7体は、第2形態で体の色が形態色に染まって一回り大きくなり、オーラリングもその色に変わります。最終形態ではさらに色が濃く・体も大きくなります。「色が変わった＝形態が進んだ」が戦闘中ひと目で分かります</li>
             <li><b>カスタムボスJSONに「forms」を追加しました</b>。"2" と "3" のキーに第2形態・最終形態での見た目の上書き（name・color・accent・shape・face・accessory・pattern・weapon・special・aura・fxColor・size・emoji）を書くと、形態変化の瞬間にボスの姿がその見た目に差し替わります。色だけ変えることも、最終形態だけ形と名前ごと変えることもできます。サンプルJSON（ひのたま大王）に forms を追加し、書き出し・オンライン協力への送信にも forms が含まれるようにしました。攻略説明にも、形態ごとの姿の名前が表示されます。オンライン協力レイドではゲスト側でも同じ姿に変化します</li>
@@ -1632,7 +1675,7 @@ function bossJsonMsg(t){ var m=$("bossJsonMsg"); if(m) m.textContent=t; }
 function tryLoadBossJson(silent){
   try{
     var spec=loadCustomBossFromText(($("bossJsonText")||{}).value||"");
-    if(!silent) bossJsonMsg("✅ 「"+spec.name+"」をカスタムボスに設定しました（技のもと："+spec.base+"／HP "+spec.hp+(spec.moves? "／カスタム技 "+spec.moves.length+"個" : "")+(spec.effects? "／エフェクト設定あり" : "")+(spec.forms? "／形態変化の見た目あり" : "")+"）。上の「ボス（協力レイドの相手）」にも追加されています。「👹 ボス討伐」ボタンで戦えます。");
+    if(!silent) bossJsonMsg("✅ 「"+spec.name+"」をカスタムボスに設定しました（技のもと："+spec.base+"／HP "+spec.hp+(spec.moves? "／カスタム技 "+spec.moves.length+"個" : "")+(spec.effects? "／エフェクト設定あり" : "")+(spec.forms? "／形態変化の見た目あり" : "")+bossImgSummary(spec)+"）。上の「ボス（協力レイドの相手）」にも追加されています。「👹 ボス討伐」ボタンで戦えます。");
     return spec;
   }catch(e){
     if(!silent) bossJsonMsg("⚠️ "+(e&&e.message? e.message : "読み込みに失敗しました。"));
@@ -1659,6 +1702,198 @@ $("btnBossJsonFight").addEventListener("click",function(){
   startDragonBattle();
 });
 function dragonNameForCustom(){ var d=BOSS_DEFS.custom; return d? d.char.name : "カスタムボス"; }
+/* ================= v29.3: boss image studio （ボスへの画像追加） =================
+   Mirrors the character creator's decoration studio for the boss:
+   image decos (decos[] with type:"img") pasted on the body — drag to
+   move, size / rotation / layer controls — plus the FX image (fxImg)
+   that becomes the boss's special projectiles and hit particles.
+   Everything lives on the custom boss's char, so the images ride the
+   existing JSON paths unchanged: bossSpecFromDef exports them,
+   bossJsonForNet ships them to online-raid guests, and forms can
+   override decos / fxImg per phase. Adding an image before any
+   custom boss exists builds one from the JSON in the textarea (or
+   from the currently selected built-in boss) so the image has
+   somewhere to live. */
+var bossSelDeco=-1, bossDragInfo=null;
+var BOSS_PREV_R=118;
+function bossImgSummary(spec){
+  var ch=(spec&&spec.char)||{};
+  var n=0;
+  (ch.decos||[]).forEach(function(d){ if(d&&d.type==="img") n++; });
+  return (n? "／画像デコ "+n+"個" : "")+(ch.fxImg? "／エフェクト画像あり" : "");
+}
+function bossImgSpec(){ return (typeof CUSTOM_BOSS_SPEC!=="undefined"&&CUSTOM_BOSS_SPEC&&BOSS_DEFS.custom)? CUSTOM_BOSS_SPEC : null; }
+function ensureBossForImages(){
+  var spec=bossImgSpec();
+  if(spec) return spec;
+  var txt=(($("bossJsonText")||{}).value||"").trim();
+  if(txt){ try{ return loadCustomBossFromText(txt); }catch(e){} }
+  try{ return applyCustomBoss(normalizeBossSpec(bossSpecFromDef(BOSS_ID))); }catch(e){ return null; }
+}
+function bossPrevCenter(){ var cv=$("bossPrevCanvas"); return {x:cv.width/2, y:cv.height/2-4}; }
+function drawBossPreview(){
+  var cv=$("bossPrevCanvas"); if(!cv) return;
+  var ctx=cv.getContext("2d"), W=cv.width, H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  var spec=bossImgSpec();
+  var c=bossPrevCenter();
+  ctx.fillStyle="#3a4a66"; ctx.fillRect(c.x-170,c.y+BOSS_PREV_R+18,340,10);
+  ctx.fillStyle="#2a3850"; ctx.fillRect(c.x-170,c.y+BOSS_PREV_R+18,340,3);
+  if(!spec||!spec.char){
+    ctx.fillStyle="#a8b4c8"; ctx.font="800 19px sans-serif"; ctx.textAlign="center";
+    ctx.fillText("カスタムボスはまだ設定されていません", W/2, H/2-12);
+    ctx.font="700 15px sans-serif";
+    ctx.fillText("画像を追加すると、選択中のボスから自動で作られます", W/2, H/2+18);
+    var cnt0=$("bossDecoCount"); if(cnt0) cnt0.textContent="0";
+    return;
+  }
+  var ch=spec.char, R=BOSS_PREV_R*(ch.size||1);
+  ctx.save(); ctx.strokeStyle="rgba(255,255,255,.13)"; ctx.lineWidth=1.5; ctx.setLineDash([6,6]);
+  ctx.beginPath(); ctx.arc(c.x,c.y,R,0,Math.PI*2); ctx.stroke(); ctx.restore();
+  drawFighterShape(ctx,ch,c.x,c.y,R,1,performance.now());
+  ctx.fillStyle="#fff"; ctx.font="800 17px sans-serif"; ctx.textAlign="center";
+  ctx.fillText((spec.emoji||"👹")+" "+(ch.name||"カスタムボス"), W/2, 32);
+  var list=ch.decos||[];
+  var cnt=$("bossDecoCount"); if(cnt) cnt.textContent=list.filter(function(d){ return d.type==="img"; }).length;
+  if(bossSelDeco>=0&&list[bossSelDeco]){
+    var d=list[bossSelDeco], s=d.size*R;
+    ctx.save(); ctx.translate(c.x+d.x*R,c.y+d.y*R); ctx.rotate((d.rot||0)*Math.PI/180);
+    ctx.strokeStyle="#ffd21f"; ctx.lineWidth=2; ctx.setLineDash([5,4]); ctx.strokeRect(-s,-s,s*2,s*2); ctx.setLineDash([]);
+    ctx.fillStyle="#ffd21f"; ctx.beginPath(); ctx.arc(0,-s,5,0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  }
+}
+function syncBossImgUI(){
+  var spec=bossImgSpec();
+  var ch=spec? spec.char : null;
+  var list=(ch&&ch.decos)||[];
+  if(bossSelDeco>=list.length) bossSelDeco=-1;
+  var has=bossSelDeco>=0&&!!list[bossSelDeco]&&list[bossSelDeco].type==="img";
+  var sp=$("bossDecoSelPanel"), ns=$("bossDecoNoSel");
+  if(sp) sp.classList.toggle("hidden",!has);
+  if(ns) ns.classList.toggle("hidden",has);
+  if(has){
+    var d=list[bossSelDeco];
+    $("bossDecoSize").value=d.size; $("bossDecoSizeVal").textContent=Number(d.size).toFixed(2);
+    $("bossDecoRot").value=d.rot||0; $("bossDecoRotVal").textContent=(d.rot||0)+"°";
+    $("bossDecoLayer").value=d.layer||"front";
+  }
+  var fxp=$("bossFxImgPreview");
+  if(fxp){
+    if(ch&&ch.fxImg){ fxp.src=ch.fxImg; fxp.style.display=""; }
+    else { fxp.removeAttribute("src"); fxp.style.display="none"; }
+  }
+  drawBossPreview();
+}
+function commitBossImgChange(msg){
+  var spec=bossImgSpec(); if(!spec) return;
+  ensureChar(spec.char);
+  applyCustomBoss(spec);
+  syncBossImgUI();
+  if(msg) bossJsonMsg(msg);
+}
+function bossDecoHit(px,py){
+  var spec=bossImgSpec(); if(!spec||!spec.char) return -1;
+  var list=spec.char.decos||[]; if(!list.length) return -1;
+  var R=BOSS_PREV_R*(spec.char.size||1), c=bossPrevCenter();
+  var order=[], i;
+  for(i=list.length-1;i>=0;i--) if((list[i].layer||"front")==="front") order.push(i);
+  for(i=list.length-1;i>=0;i--) if(list[i].layer==="back") order.push(i);
+  for(var k=0;k<order.length;k++){
+    var d=list[order[k]];
+    if(d.type!=="img") continue;
+    var dx=px-(c.x+d.x*R), dy=py-(c.y+d.y*R);
+    var rot=-(d.rot||0)*Math.PI/180;
+    var lx=dx*Math.cos(rot)-dy*Math.sin(rot), ly=dx*Math.sin(rot)+dy*Math.cos(rot);
+    var s=d.size*R;
+    if(Math.abs(lx)<=s&&Math.abs(ly)<=s) return order[k];
+  }
+  return -1;
+}
+$("bossDecoImgFile").addEventListener("change",function(){
+  var f=this.files&&this.files[0]; this.value="";
+  if(!f) return;
+  var spec=ensureBossForImages();
+  if(!spec){ $("bossImgMsg").textContent="カスタムボスを用意できませんでした。先にJSONを読み込んでください。"; return; }
+  if(!spec.char.decos) spec.char.decos=[];
+  if(spec.char.decos.length>=12){ $("bossImgMsg").textContent="デコは12個までです。いらないデコを消してから追加してください。"; return; }
+  fileToDataURL(f,128,function(url){
+    spec.char.decos.push({type:"img",img:url,x:0,y:0,size:1,rot:0,color:"#ffffff",layer:"front"});
+    bossSelDeco=spec.char.decos.length-1;
+    $("bossImgMsg").textContent="画像デコを追加しました。プレビュー上でドラッグして好きな場所へ動かせます。";
+    commitBossImgChange("🖼️ 「"+spec.name+"」に画像を追加しました"+bossImgSummary(spec)+"。このまま「👹 ボス討伐」ボタンで戦えます。");
+  });
+});
+$("btnBossDecoClear").addEventListener("click",function(){
+  var spec=bossImgSpec();
+  if(!spec||!spec.char){ $("bossImgMsg").textContent="カスタムボスがまだ設定されていません。"; return; }
+  spec.char.decos=(spec.char.decos||[]).filter(function(d){ return d.type!=="img"; });
+  bossSelDeco=-1;
+  $("bossImgMsg").textContent="画像デコを全部消しました（図形デコは残っています）。";
+  commitBossImgChange("🗑️ 「"+spec.name+"」の画像デコを消しました。");
+});
+$("bossDecoSize").addEventListener("input",function(){ var spec=bossImgSpec(); var d=spec&&spec.char.decos? spec.char.decos[bossSelDeco] : null; if(!d) return; d.size=parseFloat(this.value); $("bossDecoSizeVal").textContent=d.size.toFixed(2); drawBossPreview(); });
+$("bossDecoSize").addEventListener("change",function(){ commitBossImgChange(); });
+$("bossDecoRot").addEventListener("input",function(){ var spec=bossImgSpec(); var d=spec&&spec.char.decos? spec.char.decos[bossSelDeco] : null; if(!d) return; d.rot=parseInt(this.value,10); $("bossDecoRotVal").textContent=d.rot+"°"; drawBossPreview(); });
+$("bossDecoRot").addEventListener("change",function(){ commitBossImgChange(); });
+$("bossDecoLayer").addEventListener("change",function(){ var spec=bossImgSpec(); var d=spec&&spec.char.decos? spec.char.decos[bossSelDeco] : null; if(!d) return; d.layer=this.value; commitBossImgChange(); });
+$("btnBossDecoDel").addEventListener("click",function(){
+  var spec=bossImgSpec(); if(!spec||bossSelDeco<0||!spec.char.decos) return;
+  spec.char.decos.splice(bossSelDeco,1); bossSelDeco=-1;
+  $("bossImgMsg").textContent="選択中の画像デコを消しました。";
+  commitBossImgChange();
+});
+$("btnBossDecoDup").addEventListener("click",function(){
+  var spec=bossImgSpec(); var d=spec&&spec.char.decos? spec.char.decos[bossSelDeco] : null; if(!d) return;
+  if(spec.char.decos.length>=12){ $("bossImgMsg").textContent="デコは12個までです。"; return; }
+  var nd=JSON.parse(JSON.stringify(d));
+  nd.x=Math.max(-1.8,Math.min(1.8,nd.x+0.18)); nd.y=Math.max(-1.8,Math.min(1.8,nd.y+0.18));
+  spec.char.decos.push(nd); bossSelDeco=spec.char.decos.length-1;
+  commitBossImgChange();
+});
+$("bossFxImgFile").addEventListener("change",function(){
+  var f=this.files&&this.files[0]; this.value=""; if(!f) return;
+  var spec=ensureBossForImages();
+  if(!spec){ $("bossFxMsg").textContent="カスタムボスを用意できませんでした。先にJSONを読み込んでください。"; return; }
+  fileToDataURL(f,96,function(url){
+    spec.char.fxImg=url;
+    $("bossFxMsg").textContent="エフェクト画像を設定しました。ボスの必殺技の弾とヒット時の粒がこの画像になります。";
+    commitBossImgChange("✨ 「"+spec.name+"」にエフェクト画像を設定しました。");
+  });
+});
+$("btnBossFxImgClear").addEventListener("click",function(){
+  var spec=bossImgSpec();
+  if(!spec){ $("bossFxMsg").textContent="カスタムボスがまだ設定されていません。"; return; }
+  spec.char.fxImg=null;
+  $("bossFxMsg").textContent="エフェクト画像を外しました（色だけのエフェクトに戻ります）。";
+  commitBossImgChange("✨ 「"+spec.name+"」のエフェクト画像を外しました。");
+});
+(function(){
+  var cv=$("bossPrevCanvas"); if(!cv) return;
+  function pos(e){ var rct=cv.getBoundingClientRect(); return {x:(e.clientX-rct.left)*cv.width/rct.width, y:(e.clientY-rct.top)*cv.height/rct.height}; }
+  cv.addEventListener("pointerdown",function(e){
+    var p=pos(e); var idx=bossDecoHit(p.x,p.y); bossSelDeco=idx;
+    if(idx>=0){
+      var spec=bossImgSpec(); var R=BOSS_PREV_R*(spec.char.size||1), c=bossPrevCenter(), d=spec.char.decos[idx];
+      bossDragInfo={idx:idx,dx:p.x-(c.x+d.x*R),dy:p.y-(c.y+d.y*R)};
+      try{ cv.setPointerCapture(e.pointerId); }catch(err){}
+    }
+    syncBossImgUI();
+  });
+  cv.addEventListener("pointermove",function(e){
+    if(!bossDragInfo) return;
+    var spec=bossImgSpec(); var d=spec&&spec.char.decos? spec.char.decos[bossDragInfo.idx] : null;
+    if(!d){ bossDragInfo=null; return; }
+    var p=pos(e), R=BOSS_PREV_R*(spec.char.size||1), c=bossPrevCenter();
+    d.x=Math.max(-1.8,Math.min(1.8,(p.x-bossDragInfo.dx-c.x)/R));
+    d.y=Math.max(-1.8,Math.min(1.8,(p.y-bossDragInfo.dy-c.y)/R));
+    drawBossPreview();
+  });
+  function endDrag(){ if(bossDragInfo){ bossDragInfo=null; commitBossImgChange(); } }
+  cv.addEventListener("pointerup",endDrag);
+  cv.addEventListener("pointercancel",endDrag);
+})();
+syncBossImgUI();
 $("bossLvSel").addEventListener("change",function(){ BOSS_LEVEL=this.value; renderBossGuide(); });
 $("tourneySel").addEventListener("change",function(){ TOURNEY_SIZE=parseInt(this.value,10)||8; });
 $("sfxSel").addEventListener("change",function(){ SFX_ON=this.value!=="off"; });
@@ -2674,7 +2909,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v29.2";
+var APP_VERSION="v29.3";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -3287,7 +3522,7 @@ function normalizeCustomMoves(arr, dftColor){
 /* ================= v29.2: per-phase looks in boss JSON ("forms") =================
    "forms" maps "2" / "3" to look overrides for that phase: any of
    name / color / accent / shape / face / accessory / pattern /
-   weapon / special / aura / fxColor / size / decos written there
+   weapon / special / aura / fxColor / size / decos / fxImg written there
    replaces the base look when the boss transforms (an "emoji" next
    to them swaps the emoji too). Each form is stored as a complete
    merged char, so exporting and re-importing — and shipping the spec
@@ -3298,12 +3533,16 @@ function normalizeBossForms(raw, baseChar){
   [2,3].forEach(function(ph){
     var f=raw[ph];
     if(!f||typeof f!=="object"||Array.isArray(f)) return;
+    /* v29.3: a form may be written flat ({color:…, decos:…, fxImg:…})
+       or in the exported nested shape ({char:{…}, emoji:…}) — both
+       mean the same overrides, so images survive an export round-trip. */
+    var srcF=(f.char&&typeof f.char==="object"&&!Array.isArray(f.char))? f.char : f;
     var merged=cloneChar(baseChar);
-    ["name","color","accent","shape","face","accessory","pattern","weapon","special","aura","fxColor","size"].forEach(function(k){ if(f[k]!==undefined) merged[k]=f[k]; });
-    if(Array.isArray(f.decos)) merged.decos=f.decos;
+    ["name","color","accent","shape","face","accessory","pattern","weapon","special","aura","fxColor","size","fxImg"].forEach(function(k){ if(srcF[k]!==undefined) merged[k]=srcF[k]; });
+    if(Array.isArray(srcF.decos)) merged.decos=srcF.decos;
     ensureChar(merged);
     if(!out) out={};
-    out[ph]={char:merged, emoji:(typeof f.emoji==="string"&&f.emoji)? f.emoji.slice(0,4) : null};
+    out[ph]={char:merged, emoji:(typeof f.emoji==="string"&&f.emoji)? f.emoji.slice(0,4) : ((typeof srcF.emoji==="string"&&srcF.emoji)? srcF.emoji.slice(0,4) : null)};
   });
   return out;
 }
@@ -3367,6 +3606,10 @@ function applyCustomBoss(spec){
   BOSS_ID="custom";
   renderArchive();
   renderBossGuide();
+  /* v29.3: keep the boss image studio (preview / deco list / FX
+     thumbnail) in step with whichever boss was just applied — this
+     also runs for online guests receiving the host's boss. */
+  if(typeof syncBossImgUI==="function") syncBossImgUI();
   return spec;
 }
 function loadCustomBossFromText(text){
@@ -3381,13 +3624,34 @@ function bossSpecFromDef(kind){
   var spec={name:c.name, emoji:def.emoji, base:def.baseKind||kind, hp:def.hpBase, hpPer:def.hpPer,
     color:c.color, accent:c.accent, shape:c.shape, face:c.face, accessory:c.accessory, pattern:c.pattern,
     weapon:c.weapon, special:c.special, aura:c.aura, size:c.size, stats:cloneChar(c.stats)};
+  /* v29.3: the look's images export too — decos (image decos included)
+     and fxImg used to be dropped here, so an exported boss lost every
+     picture the image studio (or the JSON) had given it. */
+  if(c.decos&&c.decos.length) spec.decos=cloneChar(c.decos);
+  if(c.fxImg) spec.fxImg=c.fxImg;
   /* v28: exporting the loaded custom boss keeps its moves / effects,
      so an exported JSON can be edited and re-imported without losing
      the custom attacks. */
   if(def.custom&&CUSTOM_BOSS_SPEC){
     if(CUSTOM_BOSS_SPEC.moves){ spec.moves=CUSTOM_BOSS_SPEC.moves; spec.moveGap=CUSTOM_BOSS_SPEC.moveGap; }
     if(CUSTOM_BOSS_SPEC.effects) spec.effects=CUSTOM_BOSS_SPEC.effects;
-    if(CUSTOM_BOSS_SPEC.forms) spec.forms=CUSTOM_BOSS_SPEC.forms;
+    if(CUSTOM_BOSS_SPEC.forms){
+      /* v29.3: forms are stored internally as full merged chars
+         ({char, emoji}); export them back as flat per-phase overrides
+         so a re-import rebuilds the same forms — image decos and
+         fxImg included. */
+      var fexp={};
+      [2,3].forEach(function(ph){
+        var fm=CUSTOM_BOSS_SPEC.forms[ph];
+        if(!fm||!fm.char) return;
+        var fc=fm.char, fo={};
+        ["name","color","accent","shape","face","accessory","pattern","weapon","special","aura","fxColor","size","fxImg"].forEach(function(k){ fo[k]=fc[k]; });
+        if(fc.decos&&fc.decos.length) fo.decos=cloneChar(fc.decos);
+        if(fm.emoji) fo.emoji=fm.emoji;
+        fexp[ph]=fo;
+      });
+      if(Object.keys(fexp).length) spec.forms=fexp;
+    }
   }
   return spec;
 }
