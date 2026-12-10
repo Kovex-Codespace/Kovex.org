@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v29.4-home-cleanup 2026-12-10 -->
+<!-- build: v29.5-watch-battle 2026-12-10 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,6 +334,16 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 .hud.many .fighterHud .stocks{font-size:10px;letter-spacing:1px}
 .hud.many .fighterHud .pchip{font-size:9px;padding:1px 5px}
 @media(max-width:560px){.hud.many .fighterHud .pct{font-size:16px}.hud.many .fighterHud .nm{display:none}.hud.many .fighterHud .comboTag{display:none}}
+/* ===== v29.5: CPU watch battle (up to 12 fighters) ===== */
+.hud.mega{flex-wrap:wrap}
+.hud.mega .fighterHud{flex:1 1 128px}
+.watchGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;margin-top:10px}
+.watchChip{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);color:var(--txt);font-size:13.5px;font-weight:800;text-align:left;cursor:pointer;min-height:44px;width:100%}
+.watchChip .wdot{width:14px;height:14px;border-radius:50%;flex:none;border:2px solid rgba(255,255,255,.55)}
+.watchChip .wnm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.watchChip .wck{flex:none;font-weight:900;color:var(--acc2);visibility:hidden}
+.watchChip.on{border-color:var(--acc2);background:#2b2410}
+.watchChip.on .wck{visibility:visible}
 /* ===== Tournament bracket ===== */
 .bracket{display:grid;gap:12px}
 .bracket .bround{background:rgba(10,14,22,.45);border:1px solid rgba(110,135,180,.3);border-radius:12px;padding:10px 12px}
@@ -513,8 +523,8 @@ details.foldNote .small{margin-top:6px}
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29.4（ホーム画面を整理）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29.4 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29.5（CPU検証バトル追加）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29.5 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -527,6 +537,7 @@ details.foldNote .small{margin-top:6px}
     <nav class="homeNav" aria-label="ホーム画面メニュー">
       <a href="#playCard">⚔️ 対戦する</a>
       <a href="#settingsCard">⚙️ バトル設定</a>
+      <a href="#watchCard">🔬 CPU検証</a>
       <a href="#customBossCard">👹 カスタムボス</a>
       <a href="#rankCard">🏅 ランク・戦績</a>
       <a href="#howtoCard">📖 あそび方・設定</a>
@@ -536,7 +547,7 @@ details.foldNote .small{margin-top:6px}
       <div class="card" id="playCard">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <details class="foldNote"><summary>🆕 更新情報（v29.4〜v28）</summary><p class="small" style="margin-top:6px">🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
+        <details class="foldNote"><summary>🆕 更新情報（v29.5〜v28）</summary><p class="small" style="margin-top:6px">🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
         <div class="btnrow" style="margin-top:12px">
           <div class="modeGroupLabel">🌐 オンライン対戦</div>
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
@@ -548,6 +559,7 @@ details.foldNote .small{margin-top:6px}
           <button class="btn" id="btnHorde" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👾 雑魚討伐スタート（ソロ）</button>
           <button class="btn" id="btnAthletic" style="background:linear-gradient(135deg,#ff7a1a,#c21847);color:#ffe9d9;border-color:#ffb08a;box-shadow:0 10px 26px -8px rgba(255,90,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">🌋 火山アスレチック（30秒・残機1）</button>
           <button class="btn" id="btnEight" style="background:linear-gradient(135deg,#571c87,#c21847);color:#ffe9f3;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,40,120,.75),inset 0 1px 0 rgba(255,255,255,.35)">💥 禁断の8人モード（8人乱闘）</button>
+          <button class="btn" id="btnGoWatch" style="background:linear-gradient(135deg,#0f766e,#155e75);color:#e6fffa;border-color:#5eead4;box-shadow:0 10px 26px -8px rgba(20,160,150,.7),inset 0 1px 0 rgba(255,255,255,.35)">🔬 CPU検証バトル（好きなCPUを最大12人で観戦）✨新</button>
           <div class="modeGroupLabel">👥 チーム・協力・大会</div>
           <button class="btn" id="btnTag" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👥 タッグマッチ（2対2チーム戦）✨新</button>
           <button class="btn" id="btnDragon" style="background:linear-gradient(135deg,#ff5030,#a1123a);color:#ffe9d9;border-color:#ff9a6a;box-shadow:0 10px 26px -8px rgba(255,60,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">👹 ボス討伐（協力レイド）</button>
@@ -615,7 +627,22 @@ details.foldNote .small{margin-top:6px}
           <div><label class="fl" for="hordeLvSel" style="margin-top:0">雑魚討伐のレベル（ソロ専用）</label><select id="hordeLvSel"><option value="1" selected>Lv1 ― 16体（大増援・v29.2）</option><option value="2">Lv2 ― 26体</option><option value="3">Lv3 ― 38体</option><option value="4">Lv4 ― 52体（手強い）</option><option value="5">Lv5 ― 70体（最強の大群）</option></select></div>
         </div>
         <div class="bossGuide" id="bossGuide" aria-live="polite"></div>
-        <details class="foldNote"><summary>📝 各モードの詳しい仕様・注意事項</summary><p class="small" style="margin-top:6px">※ タッグマッチは2対2のチーム戦です。あなたとパートナー（上の「タッグのパートナー」で、CPUファイターや自作キャラ＝セーブスロット／コレクション／今の自分のキャラのコピーから選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋仲間）で、選んだボス1体に挑みます。仲間はバトル設定の「ボス討伐の仲間1〜3」で、CPUファイターや自作キャラ（セーブスロット／コレクション／今の自分のキャラのコピー）から指名できます（ランダムも可。人数が2人のときは仲間1だけ、3人のときは仲間1〜2が使われます）。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。<br>※ <b style="color:var(--txt)">v22新要素</b>：「切り札アイテム」をONにすると、バトル中にまれに<b style="color:var(--txt)">決戦ボール🔮</b>が出現します。取ったファイターは必殺（Kキー）で、周囲をまとめて吹っ飛ばす超必殺<b style="color:var(--txt)">「決戦スマッシュ」</b>を1回だけ放てます（ボス討伐ではボスに大ダメージ）。「ランダムイベント」は、突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類が時々起こる仕組みで、なし／少なめ／ふつう／多めから頻度を選べます。<b style="color:var(--txt)">オンライン対戦では、切り札アイテムとランダムイベントの設定はホストのものがゲストに自動で同期されます</b>（再戦時も同じです）。</p></details>
+        <details class="foldNote"><summary>📝 各モードの詳しい仕様・注意事項</summary><p class="small" style="margin-top:6px">※ タッグマッチは2対2のチーム戦です。あなたとパートナー（上の「タッグのパートナー」で、CPUファイターや自作キャラ＝セーブスロット／コレクション／今の自分のキャラのコピーから選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋仲間）で、選んだボス1体に挑みます。仲間はバトル設定の「ボス討伐の仲間1〜3」で、CPUファイターや自作キャラ（セーブスロット／コレクション／今の自分のキャラのコピー）から指名できます（ランダムも可。人数が2人のときは仲間1だけ、3人のときは仲間1〜2が使われます）。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。<br>※ <b style="color:var(--txt)">CPU検証バトル（観戦）</b>は、対戦タブの「🔬 CPU検証バトル」カードでCPUを2〜12体まで選んでCPU同士を戦わせる観戦専用モードです。あなたは操作せず、結果は戦績・ミッション・ランク・ゴーストに記録されません。ストック・制限時間・CPUの強さ・ステージ・アイテムはこのバトル設定がそのまま使われます。<br>※ <b style="color:var(--txt)">v22新要素</b>：「切り札アイテム」をONにすると、バトル中にまれに<b style="color:var(--txt)">決戦ボール🔮</b>が出現します。取ったファイターは必殺（Kキー）で、周囲をまとめて吹っ飛ばす超必殺<b style="color:var(--txt)">「決戦スマッシュ」</b>を1回だけ放てます（ボス討伐ではボスに大ダメージ）。「ランダムイベント」は、突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類が時々起こる仕組みで、なし／少なめ／ふつう／多めから頻度を選べます。<b style="color:var(--txt)">オンライン対戦では、切り札アイテムとランダムイベントの設定はホストのものがゲストに自動で同期されます</b>（再戦時も同じです）。</p></details>
+    </div>
+
+    <h2 class="homeSecTitle">🔬 CPU検証バトル（観戦）</h2>
+    <div class="card" id="watchCard" style="margin-top:14px">
+        <h2>🔬 CPU検証バトル（観戦）</h2>
+        <p class="small">CPUファイターを<b style="color:var(--txt)">2〜12体まで好きに選んで、CPU同士で戦わせる観戦専用モード</b>です。あなたは操作せず、試合は最後の1体が残るまで（または制限時間いっぱいまで）自動で進みます。キャラ同士の強さ比べやバランス検証にどうぞ。ストック・制限時間・CPUの強さ・ステージ・アイテムは上の「⚙️ バトル設定」がそのまま使われます。このモードの結果は、戦績・ミッション・ランク・ゴーストには記録されません。</p>
+        <div class="watchGrid" id="watchGrid"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center">
+          <button class="btn" id="btnWatchAll" type="button" style="width:auto">全員えらぶ</button>
+          <button class="btn" id="btnWatchNone" type="button" style="width:auto">すべて外す</button>
+          <button class="btn" id="btnWatchRandom" type="button" style="width:auto">🎲 ランダム4人</button>
+          <span class="small" id="watchCount" style="margin:0"></span>
+        </div>
+        <button class="btn primary" id="btnWatchStart" style="margin-top:12px">▶ 観戦スタート</button>
+        <p class="small" id="watchMsg" style="margin-top:8px"></p>
     </div>
 
     <div class="card foldable" id="customBossCard" style="margin-top:14px">
@@ -1096,7 +1123,7 @@ details.foldNote .small{margin-top:6px}
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v29.4（ホーム画面を整理）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v29.5（CPU検証バトル追加）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -1105,18 +1132,27 @@ details.foldNote .small{margin-top:6px}
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v29.4 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v29.5 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29.4）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29.5）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v29.4</p>
+    <p class="histEra">大型アップデート期 ― v13〜v29.5</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v29.4</span> ホーム画面の整理・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v29.5</span> CPU検証バトル（観戦）・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。対戦タブに専用カードを新設し、CPUファイター12体の中から好きなCPUをタップで選んで（2〜12体）、CPU同士で戦わせる観戦専用モードです。「全員えらぶ」「すべて外す」「🎲 ランダム4人」の補助ボタンも用意しました</li>
+            <li><b>あなたは操作せず、試合は全自動で進みます</b>。最後の1体が残るまで（または制限時間いっぱいまで）CPU同士が戦い、結果画面では順位に加えて詳細リザルト（与ダメージ・被ダメージ・撃墜・落下・だれがだれに何％与えたか・撃墜ログ）まで全員分を確認できます。「同じメンバーでもう一度」で同じ顔ぶれのまま再戦もできます。キャラ同士の強さ比べやバランス検証にどうぞ</li>
+            <li><b>バトル設定がそのまま使われます</b>。ストック・制限時間・CPUの強さ・ステージ・アイテム・切り札・ランダムイベントは「⚙️ バトル設定」の内容で戦います。観戦モードの結果は、セッション戦績・今日のミッション・ファイターランク・ゴースト記録・戦った相手コレクションには記録されません（純粋な検証用です）</li>
+            <li><b>12人対戦に対応しました</b>。これまでの最大8人から12人まで同時参戦できるようになり、登場時の並びも12人用に広げました。ファイター情報の帯（HUD）は9人以上で2段に折り返して全員分を表示し、頭上のP番号カラーも8色から12色に増やしました。入場紹介は観戦モードでは少し速く進みます</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v29.4</span> ホーム画面の整理・アップデート <span class="hd">2026年12月10日</span></summary>
           <div class="hbody"><ul>
             <li><b>ホーム画面（対戦タブ）の並びを全面的に整理しました</b>。これまでは対戦モード・バトル設定・カスタムボスが1枚の長いカードに詰め込まれ、その下にもカードが十枚以上まっすぐ積み上がっていました</li>
             <li><b>対戦モードのボタンを3グループに分けました</b>（🌐オンライン対戦／🎮ひとりで遊ぶ／👥チーム・協力・大会）。バトル設定とステージ選択は専用の「⚙️ バトル設定」カードへ、カスタムボスと画像追加は専用の「👹 カスタムボス工房」カード（開閉式）へ引っ越しました。更新情報と各モードの詳しい仕様は折りたたみに収納しています</li>
@@ -1516,6 +1552,10 @@ var NEXT_TAG=false; /* set by startTagBattle so startGame builds a 2v2 team game
    ATHLETIC_SAVE remembers the menu settings the volcano athletic mode
    overrides (scroll stage / 1 stock / 30 s) so they can be restored. */
 var NEXT_EIGHT=false;
+/* v29.5: NEXT_WATCH flags the next startGame as the CPU watch battle —
+   an all-CPU spectator match (MODE "watch") built only from the CPUs
+   the player picked in the watch card (2-12 of them, no player char). */
+var NEXT_WATCH=false;
 var mobs=[];
 var hordeState=null;
 /* v29.2: the horde was far too easy — totals roughly tripled and the
@@ -3226,15 +3266,20 @@ function startGame(oppChars, mode, label){
   MODE=mode;
   if(mode!=="dragon") dragon=null;
   mobs=[]; if(mode!=="horde") hordeState=null;
-  var chars=[cloneChar(myChar)].concat(oppChars.map(function(c){ return cloneChar(c); }));
+  /* v29.5: in the watch battle there is no player character at all —
+     every fighter is one of the picked CPUs (oppChars holds them all). */
+  var watchMode=!!NEXT_WATCH; NEXT_WATCH=false;
+  var chars= watchMode? oppChars.map(function(c){ return cloneChar(c); }) : [cloneChar(myChar)].concat(oppChars.map(function(c){ return cloneChar(c); }));
   var n=chars.length;
   var fighters=chars.map(function(c,i){
     /* v26: with 5+ fighters (the 8-player brawl) the wide formation no
-       longer fits the main platform, so spawn in a tight row across it */
-    var x = n===2? (i===0?330:630) : n>4? Math.round(225+i*(510/(n-1))) : Math.round(GW/2+(i-(n-1)/2)*185);
+       longer fits the main platform, so spawn in a tight row across it.
+       v29.5: 9+ fighters (watch battle) spread a little wider still. */
+    var x = n===2? (i===0?330:630) : n>8? Math.round(190+i*(580/(n-1))) : n>4? Math.round(225+i*(510/(n-1))) : Math.round(GW/2+(i-(n-1)/2)*185);
     return makeFighter(ensureChar(c), x, i);
   });
   game={ fighters:fighters, p1:fighters[0], p2:fighters[1], over:false, startedAt:Date.now(), elimCounter:0 };
+  game.isWatch=watchMode;
   /* Tag match: fighters[0..1] are the player's team (A), fighters[2..3] the
      enemy team (B). game.controlIdx is which team-A fighter the local
      player is currently controlling (T key / 交代 button swaps it). */
@@ -3254,11 +3299,12 @@ function startGame(oppChars, mode, label){
   /* In a tag match only the enemy team counts as "opponents" for the
      collection; oppChars[0] is your own partner. */
   if(game.isEight) lastBattleSource="禁断の8人モード（8人乱闘）";
+  else if(game.isWatch) lastBattleSource="CPU検証バトル（観戦）";
   else if(mode==="horde") lastBattleSource="雑魚討伐";
   else if(mode==="athletic") lastBattleSource="火山アスレチック";
   /* In the co-op solo modes the other fighters are teammates, not
      opponents, so nothing is saved into the opponent collection. */
-  lastBattleOpponents = (mode==="horde"||mode==="athletic")? [] : (mode==="dragon" && dragon)? [bossCaptureChar(dragon)] : (mode==="tag"? oppChars.slice(1) : oppChars).map(function(c){ return cloneChar(c); });
+  lastBattleOpponents = (mode==="horde"||mode==="athletic"||game.isWatch)? [] : (mode==="dragon" && dragon)? [bossCaptureChar(dragon)] : (mode==="tag"? oppChars.slice(1) : oppChars).map(function(c){ return cloneChar(c); });
   setStagePlatforms();
   projectiles=[]; particles=[]; floatTexts=[]; items=[]; itemTimer=500; bossFx=[]; screenShake=0; hitstop=0; gamePaused=false; stageTime=0; cineFreezeT=0;
   var bc0=$("bossCine"); if(bc0) bc0.classList.remove("on","phase","p2","p3"); if(bossCineTimer){ clearTimeout(bossCineTimer); bossCineTimer=null; }
@@ -3361,7 +3407,7 @@ function stepIntro(dt, now){
   it.t+=dt;
   renderIntroPortrait(now);
   if(it.phase==="show"){
-    if(it.t>=48){
+    if(it.t>=(game.isWatch?26:48)){ /* v29.5: the 12-fighter showcase moves faster in watch mode */
       it.t=0; it.idx++;
       if(it.idx>=it.entries.length){ it.phase="count"; it.count=3; showIntroCount("3"); }
       else showIntroEntry();
@@ -4082,6 +4128,44 @@ function startEightBattle(){
   var label="💥 禁断の8人モード（8人乱闘）— 最後に残るのはだれだ！";
   setNetStatus(label,"g");
   startGame(opps, "cpu", label);
+}
+/* ================= v29.5: CPU watch battle (verification) =================
+   Pick 2-12 of the built-in CPUs and let them fight each other while
+   the player only watches. watchSel holds indices into CPU_CHARS and
+   survives the match, so the result screen's rematch button replays
+   the exact same line-up. Stocks / time / CPU level / stage / items
+   all come from the normal battle settings. */
+var watchSel=null; /* null = not initialised yet (defaults to all 12) */
+function renderWatchPicker(){
+  var grid=$("watchGrid"); if(!grid) return;
+  if(!watchSel) watchSel=CPU_CHARS.map(function(c,i){ return i; });
+  grid.innerHTML="";
+  CPU_CHARS.forEach(function(c,i){
+    var b=document.createElement("button");
+    b.type="button";
+    b.className="watchChip"+(watchSel.indexOf(i)>=0? " on":"");
+    b.setAttribute("aria-pressed", watchSel.indexOf(i)>=0? "true":"false");
+    b.innerHTML='<span class="wdot" style="background:'+c.color+'"></span><span class="wnm">'+escapeHtml(c.name)+'</span><span class="wck">✓</span>';
+    b.addEventListener("click",function(){
+      var k=watchSel.indexOf(i);
+      if(k>=0) watchSel.splice(k,1); else watchSel.push(i);
+      var m=$("watchMsg"); if(m) m.textContent="";
+      renderWatchPicker();
+    });
+    grid.appendChild(b);
+  });
+  var cnt=$("watchCount"); if(cnt) cnt.textContent="選択中："+watchSel.length+"人（2〜12人）";
+  var st=$("btnWatchStart"); if(st) st.disabled=watchSel.length<2;
+}
+function startWatchBattle(){
+  if(!watchSel||watchSel.length<2){ var m=$("watchMsg"); if(m) m.textContent="CPUを2人以上えらんでください。"; return; }
+  cleanupPeer(); netBusy=false; closeMatchModal();
+  var picks=watchSel.slice().sort(function(a,b){ return a-b; });
+  var chars=picks.map(function(i){ return CPU_CHARS[i]; });
+  NEXT_WATCH=true;
+  var label="🔬 CPU検証バトル（観戦・"+chars.length+"人）— 最後に残るのはだれだ！";
+  setNetStatus(label,"g");
+  startGame(chars, "watch", label);
 }
 function applyDragonHit(att, baseDmg){
   var d=dragon; if(!d||d.dead) return;
@@ -5550,11 +5634,12 @@ function drawDragonArt(ctx, d, now){
   ctx.fillStyle="#b23427"; ctx.beginPath(); ctx.ellipse(-r*0.4, r*0.72, r*0.2, r*0.14, 0, 0, Math.PI*2); ctx.ellipse(r*0.4, r*0.72, r*0.2, r*0.14, 0, 0, Math.PI*2); ctx.fill();
   ctx.restore();
 }
-var PCOL=["#ffb37a","#8ec9ff","#9dff9d","#ffc2e1","#ffe259","#7ee8fa","#c39bff","#ff9d7d"];
+var PCOL=["#ffb37a","#8ec9ff","#9dff9d","#ffc2e1","#ffe259","#7ee8fa","#c39bff","#ff9d7d","#ffffff","#90a4ae","#dce775","#ba68c8"]; /* v29.5: 12 colours for the 12-fighter watch battle */
 function buildHud(){
   var row=$("hudRow"); if(!row||!game) return;
   row.innerHTML="";
   row.classList.toggle("many", game.fighters.length>=5); /* v26: compact HUD for the 8-player brawl */
+  row.classList.toggle("mega", game.fighters.length>=9); /* v29.5: wrap to two rows so all 12 stay readable */
   game.fighters.forEach(function(f,i){
     var d=document.createElement("div"); d.className="fighterHud"; d.id="hudF"+i;
     row.appendChild(d); f._hudCache="";
@@ -5729,7 +5814,7 @@ function stepFighter(f, inp, foes, dt){
       foes.forEach(function(foe){ if(foe.dead||foe.respawn>0) return; var dx=foe.x-f.x, dy=foe.y-f.y; if(dx*dx+dy*dy<250*250) applyHit(f, foe, 17, 12.5, dx>=0?1:-1, 1, 0.85); });
       if(MODE==="dragon") applyDragonHit(f, 55);
       beep(70,0.4,"sawtooth",0.1); setTimeout(function(){ beep(1250,0.2,"square",0.06); },90);
-      if(game && (game.isTag? (game.fighters[game.controlIdx||0]===f) : (f===game.p1))) addMissionProg("super",1);
+      if(MODE!=="watch" && game && (game.isTag? (game.fighters[game.controlIdx||0]===f) : (f===game.p1))) addMissionProg("super",1);
     }
     else if(inp.spc && !prev.spc && f.spcCd<=0){
       var wp2=WEAPONS[f.char.weapon||"fist"]||WEAPONS.fist;
@@ -6056,8 +6141,10 @@ function frame(now){
       if(stageTime>=game.evNext){ game.evNext=stageTime+randEventInterval(); triggerRandomEvent(); }
       updateMeteors(dt);
     }
-    if(MODE==="cpu"||MODE==="tourney"){
-      for(var ci=1;ci<F.length;ci++){ var cf=F[ci]; var cfoes=F.filter(function(o){ return o!==cf; }); stepFighter(cf, aiControl(cf, cfoes), cfoes, dt); }
+    if(MODE==="cpu"||MODE==="tourney"||MODE==="watch"){
+      /* v29.5: in the watch battle EVERY fighter is CPU-driven, slot 0
+         included — the player only spectates. */
+      for(var ci=(MODE==="watch"?0:1);ci<F.length;ci++){ var cf=F[ci]; var cfoes=F.filter(function(o){ return o!==cf; }); stepFighter(cf, aiControl(cf, cfoes), cfoes, dt); }
     }
     else if(MODE==="ghost"){
       for(var gi=1;gi<F.length;gi++){ var gf=F[gi]; var gfoes=F.filter(function(o){ return o!==gf; }); stepFighter(gf, aiControl(gf, gfoes, gf.ghostProfile? gf.ghostProfile.ai : null), gfoes, dt); }
@@ -6119,7 +6206,7 @@ function frame(now){
         var ctrlF2=game.fighters[game.controlIdx||0];
         stepFighter(ctrlF2, keys, F.filter(function(o){ return o.team!==ctrlF2.team; }), dt);
       }
-      else stepFighter(game.p1, keys, MODE==="dragon"? [] : (MODE==="horde"||MODE==="athletic")? mobs.filter(function(m){ return !m.dead; }) : F.slice(1), dt);
+      else if(MODE!=="watch") stepFighter(game.p1, keys, MODE==="dragon"? [] : (MODE==="horde"||MODE==="athletic")? mobs.filter(function(m){ return !m.dead; }) : F.slice(1), dt);
       // projectiles (hit any fighter except the owner; wave passes through but hits each fighter once)
       for(var i=projectiles.length-1;i>=0;i--){ var pr=projectiles[i];
         if(pr.kind==="homing"){ var tg=null, bd=1e12; F.forEach(function(o){ if(o===pr.owner||o.dead||o.respawn>0) return; if(game.isTag && pr.owner && typeof pr.owner.team==="number" && o.team===pr.owner.team) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); if((MODE==="horde"||MODE==="athletic") && pr.owner && !pr.owner.isMob){ /* v26: team homing rounds chase mobs, not teammates */ tg=null; bd=1e12; mobs.forEach(function(o){ if(o.dead) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); } if(MODE==="dragon" && dragon && !dragon.dead && pr.owner && pr.owner!==dragon && isTeamFighter(pr.owner)){ /* v29: a teammate's homing shot homes on the BOSS, never on a teammate (it used to chase allies around the stage) */ tg=dragon; } if(tg){ var hy=tg.y-pr.y; pr.vy=(pr.vy||0)+Math.sign(hy)*0.18*dt; if(pr.vy>3)pr.vy=3; if(pr.vy<-3)pr.vy=-3; } }
@@ -6272,6 +6359,7 @@ function finishMatch(forcedWinner){
   var winner=forcedWinner||ranking[0];
   if(winner && ranking[0]!==winner){ ranking.splice(ranking.indexOf(winner),1); ranking.unshift(winner); }
   var iWon = game.isTag? !!(winner && winner.team===0) : winner===game.p1;
+  if(MODE==="watch"){ showWatchResult(winner, ranking); beep(880,0.3,"square",0.07); return; }
   if(MODE==="host") sendEvent({t:"end", winnerIsHost:iWon, stats:battleStats});
   showResult(iWon, winner, ranking);
   beep(iWon?880:220,0.3,"square",0.07);
@@ -6296,6 +6384,21 @@ function showResult(iWon, winner, ranking){
   }).join("<br>") + buildResultStatsHtml() + buildCoachHtml(iWon) + rankHtmlForResult(iWon);
   captureOpponents();
   fillResultCapture();
+  $("resultModal").classList.add("show");
+}
+/* ================= v29.5: watch battle result =================
+   Ranking + the full detailed stats, but nothing is written to the
+   session record, missions, match history, rank, ghost draft or the
+   opponent collection: the player only watched, so none of it counts
+   as their play. */
+function showWatchResult(winner, ranking){
+  $("btnRematch").textContent="🔁 同じメンバーでもう一度";
+  $("resultTitle").textContent="🔬 観戦結果 — 優勝："+(winner? winner.char.name : "—");
+  $("resultMsg").innerHTML="CPU検証バトル（"+game.fighters.length+"人）の結果<br>"+ranking.map(function(f,i){
+    return (i===0?"👑 ":"")+(i+1)+"位：<b>"+escapeHtml(f.char.name)+"</b>（残りストック "+Math.max(0,f.stocks)+"）";
+  }).join("<br>")+buildResultStatsHtml();
+  var rc=$("resultCapture"); if(rc) rc.innerHTML="";
+  var rg=$("resultGhost"); if(rg) rg.innerHTML="";
   $("resultModal").classList.add("show");
 }
 function escapeHtml(s){ return String(s).replace(/[&<>"']/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m];}); }
@@ -7854,6 +7957,16 @@ $("btnDragon").addEventListener("click",function(){
 $("btnHorde").addEventListener("click",function(){ startHordeBattle(); });
 $("btnAthletic").addEventListener("click",function(){ startAthletic(); });
 $("btnEight").addEventListener("click",function(){ startEightBattle(); });
+$("btnGoWatch").addEventListener("click",function(){ if(window.__openHomeCard) window.__openHomeCard("watchCard"); });
+$("btnWatchStart").addEventListener("click",function(){ startWatchBattle(); });
+$("btnWatchAll").addEventListener("click",function(){ watchSel=CPU_CHARS.map(function(c,i){ return i; }); renderWatchPicker(); });
+$("btnWatchNone").addEventListener("click",function(){ watchSel=[]; renderWatchPicker(); });
+$("btnWatchRandom").addEventListener("click",function(){
+  var idx=CPU_CHARS.map(function(c,i){ return i; });
+  for(var i=idx.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=idx[i]; idx[i]=idx[j]; idx[j]=t; }
+  watchSel=idx.slice(0,4); renderWatchPicker();
+});
+renderWatchPicker();
 $("btnCpuInstead").addEventListener("click",function(){
   cleanupPeer(); netBusy=false; closeMatchModal();
   startCpuBattle();
@@ -7888,6 +8001,7 @@ $("btnRematch").addEventListener("click",function(){
   else if(MODE==="dragon"){ startDragonBattle(); }
   else if(MODE==="horde"){ startHordeBattle(); }
   else if(MODE==="athletic"){ startAthletic(); }
+  else if(MODE==="watch"){ startWatchBattle(); }
   else if(MODE==="cpu"&&game&&game.isEight){ startEightBattle(); }
   else if(MODE==="tag"){ startTagBattle(); }
   else if(MODE==="cpu"){ startCpuBattle(); }
