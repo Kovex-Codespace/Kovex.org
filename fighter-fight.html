@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v29.6-stat-linked-ai 2026-12-10 -->
+<!-- build: v29.7-result-copy-timeline 2026-12-10 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -135,7 +135,7 @@ kbd{background:#0a0e14;border:1px solid var(--line);border-bottom-width:3px;bord
 .rsum .rrow b{font-size:13.5px}
 .rsum .rrow span{color:var(--sub)}
 .rsum .rrow span b{color:var(--txt);font-size:13px}
-.rpair,.rko{font-size:12.5px;line-height:1.85;color:var(--sub)}
+.rpair,.rko,.rtime{font-size:12.5px;line-height:1.85;color:var(--sub)}
 .rpair b,.rko b{color:var(--txt)}
 .rankmsg{margin-top:12px;background:linear-gradient(135deg,rgba(255,210,31,.16),rgba(255,122,26,.1));border:1px solid rgba(255,207,77,.6);border-radius:12px;padding:11px 14px;font-size:14px;line-height:1.7;text-align:left}
 /* ===== AI coach analysis (result screen) ===== */
@@ -523,8 +523,8 @@ details.foldNote .small{margin-top:6px}
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29.6（ステータス連動CPU AI）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29.6 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29.7（リザルトのコピー＆脱落タイムライン）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29.7 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -547,7 +547,7 @@ details.foldNote .small{margin-top:6px}
       <div class="card" id="playCard">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <details class="foldNote"><summary>🆕 更新情報（v29.6〜v28）</summary><p class="small" style="margin-top:6px">🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
+        <details class="foldNote"><summary>🆕 更新情報（v29.7〜v28）</summary><p class="small" style="margin-top:6px">🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
         <div class="btnrow" style="margin-top:12px">
           <div class="modeGroupLabel">🌐 オンライン対戦</div>
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
@@ -1123,7 +1123,7 @@ details.foldNote .small{margin-top:6px}
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v29.6（ステータス連動CPU AI）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v29.7（リザルトのコピー＆脱落タイムライン）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -1132,18 +1132,27 @@ details.foldNote .small{margin-top:6px}
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v29.6 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v29.7 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29.6）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29.7）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v29.6</p>
+    <p class="histEra">大型アップデート期 ― v13〜v29.7</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v29.6</span> ステータス連動CPU AI・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v29.7</span> リザルトのコピー＆脱落タイムライン・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンを追加し、順位だけ・詳細リザルトだけ・両方まとめて、をプレーンテキストでコピーできます。チャットなどにそのまま貼って試合結果を共有できます</li>
+            <li><b>対応する結果画面はすべてです</b>。通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦（ホスト／ゲスト）・CPU検証バトル（観戦）の、詳細リザルトが表示される画面すべてにボタンが付きます。順位テキストは画面に表示されている順位そのまま（タッグはチーム表記つき、ボス討伐は各ファイターの残りストック表示）で、結果タイトル行も含みます</li>
+            <li><b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの経過秒数で記録し、撃墜ログの後に「○○秒：ここで ○○ 脱落！」の形式で時系列に表示します。制限時間いっぱいで終わった試合では、末尾にその旨（残りのファイターは脱落しなかったこと）も表示されます</li>
+            <li>脱落タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではホストの記録がゲストへ送られる既存の仕組みにタイムラインも乗り、ゲスト側の結果画面でも正しい順序・秒数で表示とコピーができます</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v29.6</span> ステータス連動CPU AI・アップデート <span class="hd">2026年12月10日</span></summary>
           <div class="hbody"><ul>
             <li>CPUの動きが、キャラのステータスに合わせて変わるようになりました。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります</li>
             <li>スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がります。ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります</li>
@@ -2599,9 +2608,12 @@ var matchTime=180, lastTickSec=-1;
    Participants are the fighters (0..n-1) plus the boss at index n in raids.
    battleStats.log lists every KO in order: who defeated whom, and the
    victim's accumulated % at that moment. A killer of -1 means the fall was
-   not credited to anyone (self-KO / stage). */
+   not credited to anyone (self-KO / stage). battleStats.elims (v29.7)
+   lists each fighter's final elimination as {v, sec} — seconds since GO —
+   for the result screen's 脱落タイムライン; timeUp / endSec mark how the
+   match ended. */
 var battleStats=null;
-function resetBattleStats(){ battleStats={dmg:{}, kos:{}, falls:{}, log:[], maxCombo:{}, comboHits:{}, blocked:{}, hits:{}}; resetGhostTrack(); }
+function resetBattleStats(){ battleStats={dmg:{}, kos:{}, falls:{}, log:[], maxCombo:{}, comboHits:{}, blocked:{}, hits:{}, elims:[], timeUp:false, endSec:null}; resetGhostTrack(); }
 function partIndex(o){
   if(!game||!o) return -1;
   if(o===dragon||o.isDragon) return game.fighters.length;
@@ -2927,9 +2939,50 @@ function buildResultStatsHtml(){
       html+=(idx+1)+'. '+(e.k>=0? '<b>'+escapeHtml(partName(e.k))+'</b> が ' : '場外で ')+'<b>'+escapeHtml(partName(e.v))+'</b> を撃墜（'+escapeHtml(partName(e.v))+' の蓄積 '+e.pct+'%）<br>';
     });
   } else html+='撃墜はありませんでした。';
-  html+='</div></div>';
+  html+='</div>';
+  /* v29.7: elimination timeline — when each fighter lost their last
+     stock, in seconds since GO. Shown only when someone actually was
+     eliminated, or when the clock ran out (raids etc. stay clean). */
+  var elimSorted=(battleStats.elims||[]).slice().sort(function(a,b){ return a.sec-b.sec; });
+  var tlLines=elimSorted.map(function(e){ return e.sec+'秒：ここで '+partName(e.v)+' 脱落！'; });
+  if(battleStats.timeUp) tlLines.push('制限時間いっぱいで終了（残りのファイターは脱落しませんでした）');
+  if(tlLines.length){
+    html+='<h4>⏱ 脱落タイムライン</h4><div class="rtime">'+tlLines.map(function(t){ return escapeHtml(t); }).join('<br>')+'</div>';
+  }
+  /* v29.7: copy buttons (順位／詳細／全部) at the end of the stats block */
+  html+='<div class="copyRow">'
+    +'<button class="btn ghost copyBtn" data-copy-result="rank" type="button">📋 順位をコピー</button>'
+    +'<button class="btn ghost copyBtn" data-copy-result="detail" type="button">📋 詳細をコピー</button>'
+    +'<button class="btn ghost copyBtn" data-copy-result="all" type="button">📋 全部コピー</button>'
+    +'<span class="copyMsg" role="status"></span></div>';
+  html+='</div>';
+  /* v29.7: the same detail as plain text, for the copy buttons */
+  var dLines=['【詳細リザルト】'];
+  for(var di=0;di<total;di++){
+    dLines.push(partName(di)+'：与ダメージ '+dealt(di).toFixed(1)+'% ／ 被ダメージ '+taken(di).toFixed(1)+'% ／ 撃墜 '+(battleStats.kos[di]||0)+' ／ 落下 '+(battleStats.falls[di]||0));
+  }
+  dLines.push('', '■ だれが → だれに 何％与えたか');
+  var anyPairTxt=false;
+  for(var ta=0;ta<total;ta++) for(var tv=0;tv<total;tv++){
+    if(ta===tv) continue;
+    var tval=battleStats.dmg[ta+">"+tv]||0;
+    if(tval>0){ anyPairTxt=true; dLines.push(partName(ta)+' → '+partName(tv)+'：'+tval.toFixed(1)+'%'); }
+  }
+  if(!anyPairTxt) dLines.push('ダメージの記録はありませんでした。');
+  dLines.push('', '■ 撃墜ログ（だれが だれを倒したか）');
+  if(battleStats.log.length){
+    battleStats.log.forEach(function(e,idx){
+      dLines.push((idx+1)+'. '+(e.k>=0? partName(e.k)+' が ' : '場外で ')+partName(e.v)+' を撃墜（'+partName(e.v)+' の蓄積 '+e.pct+'%）');
+    });
+  } else dLines.push('撃墜はありませんでした。');
+  if(tlLines.length){
+    dLines.push('', '■ 脱落タイムライン');
+    tlLines.forEach(function(t){ dLines.push(t); });
+  }
+  LAST_RESULT_DETAIL_TEXT=dLines.join('\n');
   return html;
 }
+var LAST_RESULT_DETAIL_TEXT="";
 
 /* ================= AI coach analysis =================
    Turns the match record (battleStats) into a short written analysis for
@@ -3086,7 +3139,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v29.6";
+var APP_VERSION="v29.7";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -3223,6 +3276,42 @@ function copyAiTextFrom(el, msgEl, emptyMsg){
     setTimeout(function(){ msgEl.textContent=""; }, 2800);
   });
 }
+/* ================= v29.7: result copy (順位／詳細／全部) =================
+   The 順位 text is read back from the result screen itself (title line +
+   the ranking lines exactly as displayed, team labels and boss stock
+   lines included); the 詳細 text is the plain-text buildResultStatsHtml
+   stored in LAST_RESULT_DETAIL_TEXT. */
+function resultRankText(){
+  var title=($("resultTitle")? $("resultTitle").textContent : "").trim();
+  var box=$("resultMsg"), body="";
+  if(box){
+    var clone=box.cloneNode(true);
+    clone.querySelectorAll(".rstats,.coach,.realai,.missionRank,.rankmsg,.copyRow,button").forEach(function(nd){ nd.remove(); });
+    body=(clone.innerText||clone.textContent||"").replace(/[ \t]+\n/g,"\n").replace(/\n{3,}/g,"\n\n").trim();
+  }
+  var out=[];
+  if(title) out.push(title);
+  if(body) out.push(body);
+  return out.join("\n");
+}
+function copyResultText(kind, msgEl){
+  var rank=resultRankText();
+  var detail=LAST_RESULT_DETAIL_TEXT||"";
+  var text= kind==="rank"? rank : kind==="detail"? detail : [rank, detail].filter(function(s){ return !!s; }).join("\n\n");
+  if(!text){ if(msgEl) msgEl.textContent="コピーできるリザルトがまだありません。"; return; }
+  copyTextWithFallback(text, function(ok){
+    if(!msgEl) return;
+    msgEl.textContent= ok? "コピーしました ✓" : "コピーできませんでした。文章を選択してコピーしてください。";
+    setTimeout(function(){ msgEl.textContent=""; }, 2800);
+  });
+}
+document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest? e.target.closest("[data-copy-result]") : null;
+  if(!b) return;
+  var row=b.closest? b.closest(".copyRow") : b.parentElement;
+  var msg=row? row.querySelector(".copyMsg") : null;
+  copyResultText(b.getAttribute("data-copy-result"), msg);
+});
 function runRealAiCoach(){
   var out=$("realAiOut"), meta=$("realAiMeta"), btn=$("btnRealAi");
   if(!out) return;
@@ -3999,6 +4088,7 @@ function updateMobs(dt){
 }
 function finishHorde(win){
   if(!game||game.over) return; game.over=true;
+  if(battleStats) battleStats.endSec=Math.round(matchDurationSec()); /* v29.7 */
   var kills=hordeState? hordeState.kills:0, total=hordeState? hordeState.total:0, lvLabel=hordeState? hordeState.label:"Lv1";
   if(hordeState&&hordeState.prevStage){ STAGE_ID=hordeState.prevStage; syncCreatorControls(); }
   recordSession(win,false);
@@ -4055,6 +4145,7 @@ function runnerControl(f){
 }
 function finishAthletic(win){
   if(!game||game.over) return; game.over=true;
+  if(battleStats) battleStats.endSec=Math.round(matchDurationSec()); /* v29.7 */
   var survived=Math.min(30, Math.max(0, Math.round(matchDurationSec())));
   var matesLeft=game.fighters.filter(function(f){ return !f.dead; }).length;
   var aKills=athleticState? athleticState.kills:0;
@@ -4631,6 +4722,7 @@ function renderArchive(){
 renderArchive();
 function finishDragon(win){
   if(!game||game.over) return; game.over=true;
+  if(battleStats) battleStats.endSec=Math.round(matchDurationSec()); /* v29.7 */
   recordSession(win,true);
   addMissionProg("matches",1); addMissionProg("kos", battleStats.kos[0]||0); if(win){ addMissionProg("wins",1); addMissionProg("raid",1); }
   var remain=dragon? Math.max(0, Math.round(dragon.hp/dragon.maxHp*100)) : 0;
@@ -5908,6 +6000,9 @@ function ko(f){
       return;
     }
     f.dead=true; f.elimSeq=++game.elimCounter;
+    /* v29.7: note the elimination moment (seconds since GO) for the
+       result screen's 脱落タイムライン and its copy text. */
+    if(battleStats&&battleStats.elims) battleStats.elims.push({v:partIndex(f), sec:Math.round(matchDurationSec())});
     if(game.isTag){
       /* Tag match ends only when a whole team is eliminated. */
       var tA=game.fighters.filter(function(x){ return !x.dead && x.team===0; });
@@ -6424,6 +6519,7 @@ function computeRanking(){
 }
 function timeUp(){
   if(!game||game.over) return;
+  if(battleStats) battleStats.timeUp=true; /* v29.7: the result timeline notes that the clock ran out */
   if(MODE==="dragon"){ finishDragon(false); return; }
   if(MODE==="athletic"){ finishAthletic(true); return; } /* v26: the 30 s timer reaching zero means the team survived */
   if(MODE==="horde"){ finishHorde(false); return; } /* v26: time out before clearing the wave = defeat */
@@ -6445,6 +6541,7 @@ function timeUp(){
 }
 function finishMatch(forcedWinner){
   if(!game||game.over) return; game.over=true;
+  if(battleStats) battleStats.endSec=Math.round(matchDurationSec()); /* v29.7 */
   if(MODE==="tourney"){ handleTourneyFinish(forcedWinner); return; }
   var ranking=computeRanking();
   var winner=forcedWinner||ranking[0];
@@ -7355,7 +7452,7 @@ function onNetData(d){
 function remapStatsForGuest(s){
   if(!s||typeof s!=="object") return battleStats;
   function sw(i){ return i===0?1 : i===1?0 : i; }
-  var out={dmg:{}, kos:{}, falls:{}, log:[], maxCombo:{}, comboHits:{}, blocked:{}, hits:{}};
+  var out={dmg:{}, kos:{}, falls:{}, log:[], maxCombo:{}, comboHits:{}, blocked:{}, hits:{}, elims:[], timeUp:!!s.timeUp, endSec:(typeof s.endSec==="number"? s.endSec : null)};
   Object.keys(s.dmg||{}).forEach(function(k){
     var p=k.split(">"); out.dmg[sw(+p[0])+">"+sw(+p[1])]=s.dmg[k];
   });
@@ -7365,6 +7462,7 @@ function remapStatsForGuest(s){
     Object.keys(s[fld]||{}).forEach(function(k){ out[fld][sw(+k)]=s[fld][k]; });
   });
   (s.log||[]).forEach(function(e){ out.log.push({k:(typeof e.k==="number"&&e.k>=0)? sw(e.k) : -1, v:sw(e.v), pct:e.pct}); });
+  (s.elims||[]).forEach(function(e){ out.elims.push({v:sw(e.v), sec:e.sec}); }); /* v29.7: timeline indices swap too */
   return out;
 }
 /* Online boss raid: two human players co-op against one boss. The host
