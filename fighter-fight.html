@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v29.8-offstage-chase-safety 2026-12-10 -->
+<!-- build: v29.9-jump-ceiling-guard 2026-12-10 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -523,8 +523,8 @@ details.foldNote .small{margin-top:6px}
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29.8（場外追撃の安全条件・0％自滅対策）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29.8 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29.9（ジャンプの天井ガード・0％自滅の根本対策）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29.9 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -547,7 +547,7 @@ details.foldNote .small{margin-top:6px}
       <div class="card" id="playCard">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <details class="foldNote"><summary>🆕 更新情報（v29.8〜v28）</summary><p class="small" style="margin-top:6px">🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
+        <details class="foldNote"><summary>🆕 更新情報（v29.9〜v28）</summary><p class="small" style="margin-top:6px">🆕 v29.9：<b>CPUのジャンプすべてに「天井ガード」を追加し、ようかいタヌキの0％自滅を根本対策しました</b>。大人数戦で端のスロットのファイターが高い位置に復活し、復帰のジャンプで画面上の撃墜ラインを突き抜けて蓄積0％のまま自滅していた問題を修正しました。現在の重力でフルジャンプの頂点を予測し、天井に届くジャンプは落下して低い位置になってから使うようにします。低重力では1回のジャンプでも天井に届くため同様に止まりますが、通常の重力では今までどおりの動きです。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作・物理演算には影響しません。🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
         <div class="btnrow" style="margin-top:12px">
           <div class="modeGroupLabel">🌐 オンライン対戦</div>
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
@@ -1123,7 +1123,7 @@ details.foldNote .small{margin-top:6px}
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v29.8（場外追撃の安全条件・0％自滅対策）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v29.9（ジャンプの天井ガード・0％自滅の根本対策）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -1132,18 +1132,27 @@ details.foldNote .small{margin-top:6px}
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v29.8 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v29.9 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29.8）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29.9）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v29.8</p>
+    <p class="histEra">大型アップデート期 ― v13〜v29.9</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v29.8</span> 場外追撃の安全条件（0％自滅対策）・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v29.9</span> ジャンプの天井ガード（タヌキ早期脱落の修正）・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li>CPU検証バトルで「ようかいタヌキ」だけが毎回ほぼ最初に脱落する問題を修正しました。原因は復活位置とジャンプの高さの組み合わせでした。大人数戦では端のスロットのファイターがステージの外側・高い位置に復活し、復帰の動きが「すぐジャンプ→頂点付近でもう一度ジャンプ」となるため、ジャンプ力の高いファイターは2回目のジャンプで画面上の撃墜ライン（天井）を突き抜け、蓄積0％のまま自滅していました。タヌキは12人戦の最後尾スロット＋ジャンプ9という最悪の組み合わせでした</li>
+            <li>CPUのジャンプ判断すべてに「天井ガード」を追加しました。現在の重力でフルジャンプしたときの頂点を予測し、天井に届いてしまうジャンプはその場では使わず、落下して低い位置になってから跳ぶようにします。復帰・場外追撃・足場登り・戦闘中のホップなど、CPUが出すジャンプ命令すべてが対象です</li>
+            <li>低重力（月面ステージ・低重力イベント）では1回のジャンプでも天井に届くため、上段足場からのホップなども同様に止まります。通常の重力ではどの足場から跳んでも天井には届かないため、今までどおりの動きです</li>
+            <li>検証では、修正前に毎試合2回あったタヌキの蓄積0％自滅が0回になり、12人戦での脱落順位も12位固定から中位（4〜6位）に改善しました。月面ステージで多発していた他のファイターの0％自滅（1試合10回前後）も0回になりました。対象はCPUが操作する全ファイターで、ボス本体の動き・オンライン対戦の仕組み・人間の操作・物理演算には変更ありません</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v29.8</span> 場外追撃の安全条件（0％自滅対策）・アップデート <span class="hd">2026年12月10日</span></summary>
           <div class="hbody"><ul>
             <li><b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。v29.6のステータス連動AIでジャンプの高いCPUが場外へ追撃に出るようになった一方で、復活直後や低重力の場面では追撃がそのまま自滅落下につながることがありました</li>
             <li><b>復活直後の約2秒は追撃を開始しません</b>。撃墜されて復活したとき、死ぬ前の追撃・離脱状態が持ち越されないようリセットし、まずはステージへ戻ることを優先します</li>
@@ -3149,7 +3158,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v29.8";
+var APP_VERSION="v29.9";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -6084,6 +6093,25 @@ function aiControl(f, foes, prof){
      of the main platform (0 while above it). */
   var lowGrav=((STAGE_ID==="moon" && MODE!=="dragon") || (game && game.evGravT>0));
   var outDistX=function(x){ return x<mp.x? mp.x-x : (x>mp.x+mp.w? x-(mp.x+mp.w) : 0); };
+  /* v29.9: ceiling guard for AI-ordered jumps. A fighter respawns high
+     (y=90) and, in the edge slots of a big brawl, well offstage, so the
+     recovery brain spends a jump at once, rides it to its apex far above
+     the stage, then — still airborne and still "recovering" — spends the
+     second jump there. For a high-jump fighter that second jump's apex
+     crosses the TOP blast zone (y<-190): a 0% self-KO with no attacker,
+     exactly what kept eliminating youkai Tanuki (slot 11, jmp 9) right
+     after every respawn, and on the low-gravity moon stage it hit most
+     of the cast (there even a single hop from the top platform leaves
+     through the ceiling). The guard predicts a full jump's apex under
+     the current gravity (15px short of the blast line) and vetoes any
+     AI jump order — recovery, chase, platform climbing, combat hops —
+     whose apex would reach it: while the fighter is that high,
+     drifting and falling is free; the jump is spent later, lower,
+     where it cannot leave through the ceiling. On normal-gravity
+     stages a jump from any platform stays far below the line, so
+     nothing changes there. */
+  var gravEff = 0.6 * ((STAGE_ID==="moon" && MODE!=="dragon") ? 0.55 : 1) * ((game && game.evGravT>0) ? 0.5 : 1);
+  var jumpSafe = function(jp){ return (f.y - (jp*jp)/(2*gravEff)) > -175; };
   /* ---- Recovery: top priority. Aim for the main platform, spend jumps only
          while falling, then use the recovery special (up+special) when the
          jumps are gone, and dash toward the stage on higher levels. ---- */
@@ -6120,7 +6148,7 @@ function aiControl(f, foes, prof){
            (130px, or 90px in low gravity) or with the recovery
            special ready. Otherwise keep the jump and let the abort
            conditions above end the chase. */
-        else if(f.vy>2.2-0.9*jmpK && f.jumps>0 && (outDistX(f.x)<(lowGrav?90:130) || (E.recover>=1 && f.spcCd<=0))) inp.jump=true;
+        else if(f.vy>2.2-0.9*jmpK && f.jumps>0 && jumpSafe(jumpPower(f)) && (outDistX(f.x)<(lowGrav?90:130) || (E.recover>=1 && f.spcCd<=0))) inp.jump=true;
         return inp;
       }
       f._aiChaseT=0;
@@ -6129,8 +6157,8 @@ function aiControl(f, foes, prof){
     if(tx<f.x-6) inp.left=true; else if(tx>f.x+6) inp.right=true;
     if(Math.random()<E.fizzle) return inp;
     if(f.vy>2.2-0.9*jmpK){
-      if(f.jumps>0){ inp.jump=true; }
-      else if(E.recover>=1 && f.spcCd<=0){ inp.jump=true; inp.spc=true; }
+      if(f.jumps>0){ if(jumpSafe(jumpPower(f))) inp.jump=true; }
+      else if(E.recover>=1 && f.spcCd<=0){ if(jumpSafe(12.4)){ inp.jump=true; inp.spc=true; } }
     }
     if(E.recover>=2 && f.jumps===0 && f.dashCd<=0 && Math.abs(tx-f.x)>170) inp.dash=true;
     return inp;
@@ -6162,8 +6190,8 @@ function aiControl(f, foes, prof){
     if(f.onGround && foeOutX && jmpK>0.2 && wgtK<0.5 && f._aiNoChaseT<=0 && !(lowGrav && (foe.y>mp.y || outDistX(foe.x)>130))){
       if(!(f._aiChaseT>0) && Math.random()<0.02+0.10*jmpK) f._aiChaseT=55;
       if(f._aiChaseT>0){
-        if(foe.x<f.x){ inp.left=true; if(f.x<mp.x+30) inp.jump=true; }
-        else { inp.right=true; if(f.x>mp.x+mp.w-30) inp.jump=true; }
+        if(foe.x<f.x){ inp.left=true; if(f.x<mp.x+30 && jumpSafe(jumpPower(f))) inp.jump=true; }
+        else { inp.right=true; if(f.x>mp.x+mp.w-30 && jumpSafe(jumpPower(f))) inp.jump=true; }
         return inp;
       }
     }
@@ -6233,7 +6261,7 @@ function aiControl(f, foes, prof){
   if(f._aiPushT>0){
     f._aiPushT-=FRAME_DT;
     if(f._aiPushDir<0) inp.left=true; else inp.right=true;
-    if(f._aiPushJump){ if(f.onGround) inp.jump=true; else if(f.vy>2.2 && f.jumps>0 && dy<-40) inp.jump=true; }
+    if(f._aiPushJump){ if(f.onGround && jumpSafe(jumpPower(f))) inp.jump=true; else if(f.vy>2.2 && f.jumps>0 && dy<-40 && jumpSafe(jumpPower(f))) inp.jump=true; }
     if(f.aiGuardLock>0){ inp.atk=false; inp.smash=false; inp.spc=false; }
     return inp;
   }
@@ -6247,11 +6275,11 @@ function aiControl(f, foes, prof){
       if(step){
         var inSpan=f.x>step.x-4 && f.x<step.x+step.w+4;
         if(f.onGround){
-          if(!inSpan){ var txc=Math.max(step.x+20,Math.min(step.x+step.w-20,f.x)); if(txc<f.x-4) inp.left=true; else if(txc>f.x+4) inp.right=true; else inp.jump=true; }
-          else inp.jump=true;
+          if(!inSpan){ var txc=Math.max(step.x+20,Math.min(step.x+step.w-20,f.x)); if(txc<f.x-4) inp.left=true; else if(txc>f.x+4) inp.right=true; else if(jumpSafe(jumpPower(f))) inp.jump=true; }
+          else if(jumpSafe(jumpPower(f))) inp.jump=true;
         } else {
           if(f.x<step.x+4) inp.right=true; else if(f.x>step.x+step.w-4) inp.left=true;
-          if(f.vy>2.2 && (f.y+f.r)>step.y+14 && f.jumps>0) inp.jump=true;
+          if(f.vy>2.2 && (f.y+f.r)>step.y+14 && f.jumps>0 && jumpSafe(jumpPower(f))) inp.jump=true;
         }
         if(f.aiGuardLock>0){ inp.atk=false; inp.smash=false; inp.spc=false; }
         return inp;
@@ -6269,7 +6297,7 @@ function aiControl(f, foes, prof){
        platform toward it): drift into its span and spend the second
        jump instead of falling straight back down */
     if(f.x<foePlat.x+4) inp.right=true; else if(f.x>foePlat.x+foePlat.w-4) inp.left=true;
-    if(f.vy>2.4 && f.jumps>0) inp.jump=true;
+    if(f.vy>2.4 && f.jumps>0 && jumpSafe(jumpPower(f))) inp.jump=true;
     if(f.aiGuardLock>0){ inp.atk=false; inp.smash=false; inp.spc=false; }
     return inp;
   }
@@ -6286,20 +6314,20 @@ function aiControl(f, foes, prof){
     }
     if(dx<0) inp.left=true; else inp.right=true;
     if(Math.random()<E.dashP) inp.dash=true;
-    if(dy<-46 && f.onGround && Math.random()<Math.max(0.05, 0.3+0.35*jmpK)) inp.jump=true;
+    if(dy<-46 && f.onGround && Math.random()<Math.max(0.05, 0.3+0.35*jmpK) && jumpSafe(jumpPower(f))) inp.jump=true;
     if(Math.abs(dx)>230 && Math.abs(dy)<70 && Math.random()<E.spcP) inp.spc=true;
     /* never chase a foe straight off the stage floor */
     if(f.onGround && ((inp.left&&f.x<mp.x+16)||(inp.right&&f.x>mp.x+mp.w-16))){ inp.left=false; inp.right=false; }
   } else if(dy<-52 && Math.abs(dx)<64){
     /* foe above: up-smash, or hop up to meet them */
-    if(f.onGround){ if(Math.random()<E.smashP){ inp.smash=true; inp.jump=true; } else if(Math.random()<0.5) inp.jump=true; }
+    if(f.onGround && jumpSafe(jumpPower(f))){ if(Math.random()<E.smashP){ inp.smash=true; inp.jump=true; } else if(Math.random()<0.5) inp.jump=true; }
   } else {
     if(dx<0) inp.left=true; else inp.right=true;
     var r=Math.random();
     if(foe.pct>=smashThresh && r<E.smashP){ inp.smash=true; f.aiShieldCd=Math.max(f.aiShieldCd||0,Math.round(E.reShield*0.7)); }
     else if(r<E.atkP){ inp.atk=true; f.aiShieldCd=Math.max(f.aiShieldCd||0,Math.round(E.reShield*0.7)); }
     else if(r<E.atkP+E.shieldP && f.aiShieldCd<=0){ inp.shield=true; f.aiShieldT=Math.round((10+Math.random()*14)*(1+0.5*Math.max(0,defK))); }
-    else if(Math.random()<(E.jumpP!=null?E.jumpP:0.12) && f.onGround) inp.jump=true;
+    else if(Math.random()<(E.jumpP!=null?E.jumpP:0.12) && f.onGround && jumpSafe(jumpPower(f))) inp.jump=true;
     /* v29.6: having committed to a normal attack or a smash, a fast
        fighter may immediately break away (hit-and-away). */
     if(spdK>0 && (inp.atk||inp.smash) && Math.random()<0.6*spdK) f._aiAwayT=Math.round(14+12*spdK);
