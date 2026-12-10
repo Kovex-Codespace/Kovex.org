@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v29.3-boss-images 2026-12-10 -->
+<!-- build: v29.4-home-cleanup 2026-12-10 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -426,6 +426,45 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 .ghostReport li{font-size:12.8px;line-height:1.75;color:var(--sub)}
 #resultGhost{margin-top:12px}
 #resultGhost .ghostDraft{margin-top:0}
+
+/* ===== v29.4: home screen reorganization =====
+   The fight tab used to be one giant left column (play + settings +
+   custom boss + guides all in a single card) with a short fighter card
+   beside it, followed by a dozen full-width cards piled straight down.
+   Now: a compact play card + sticky fighter card on top, battle settings
+   and the custom-boss workshop as their own cards, a 3-up dashboard row
+   (rank / session / missions), and the long guide & collection cards in
+   a tidy two-column foldable grid. */
+.hero{padding:18px 6px 6px}
+.hero p{margin-top:8px}
+.homeNav{position:sticky;top:8px;z-index:30;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 14px;padding:8px;background:rgba(13,17,23,.82);border:1px solid rgba(110,135,180,.35);border-radius:999px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.homeNav a{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);color:var(--txt);font-size:13px;font-weight:800;text-decoration:none}
+.homeNav a:active{background:var(--acc);color:#14100a}
+.playGrid{grid-template-columns:1.55fr 1fr;align-items:start}
+@media(min-width:761px){#fighterCard{position:sticky;top:64px}}
+.btnrow{grid-template-columns:1fr 1fr}
+@media(max-width:560px){.btnrow{grid-template-columns:1fr}}
+.modeGroupLabel{grid-column:1/-1;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--gold);margin-top:6px;padding-bottom:2px;border-bottom:1px dashed rgba(255,207,77,.35)}
+.modeGroupLabel:first-child{margin-top:0}
+details.foldNote{margin-top:10px;background:rgba(10,14,22,.45);border:1px solid rgba(110,135,180,.35);border-radius:12px;padding:10px 12px}
+details.foldNote>summary{cursor:pointer;font-weight:900;font-size:13.5px;color:var(--gold);min-height:32px;display:flex;align-items:center}
+details.foldNote .small{margin-top:6px}
+.homeSecTitle{font-size:17px;font-weight:900;margin:22px 2px 0;display:flex;align-items:center;gap:10px}
+.homeSecTitle::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,207,77,.55),transparent)}
+.homeDash{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;align-items:start}
+.homeDash>.card{margin-top:0!important;height:100%}
+@media(max-width:900px){.homeDash{grid-template-columns:1fr}}
+.homeFoldGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;align-items:start}
+.homeFoldGrid>.card{margin-top:0!important}
+@media(max-width:860px){.homeFoldGrid{grid-template-columns:1fr}}
+.card.foldable>h2{display:flex;align-items:center;gap:8px;padding-right:104px;position:relative}
+.foldBtn{position:absolute;right:0;top:50%;transform:translateY(-50%);width:auto;min-height:34px;padding:5px 13px;font-size:12.5px;background:var(--panel2);color:var(--gold);border:1px solid rgba(255,207,77,.55);border-radius:999px}
+.foldable .foldBody{display:none}
+.foldable.open .foldBody{display:block}
+.foldable .foldBtn .foldChev{display:inline-block;transition:transform .2s ease}
+.foldable.open .foldBtn .foldChev{transform:rotate(180deg)}
+#secFight>.card{scroll-margin-top:70px}
+.homeDash>.card,.homeFoldGrid>.card{scroll-margin-top:70px}
 </style>
 </head>
 <body>
@@ -474,8 +513,8 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29.3（ボスにも画像を追加できるように）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29.3 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v29.4（ホーム画面を整理）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v29.4 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -485,27 +524,38 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 
   <!-- ===== FIGHT TAB ===== -->
   <section id="secFight">
-    <div class="grid2">
-      <div class="card">
+    <nav class="homeNav" aria-label="ホーム画面メニュー">
+      <a href="#playCard">⚔️ 対戦する</a>
+      <a href="#settingsCard">⚙️ バトル設定</a>
+      <a href="#customBossCard">👹 カスタムボス</a>
+      <a href="#rankCard">🏅 ランク・戦績</a>
+      <a href="#howtoCard">📖 あそび方・設定</a>
+      <a href="#rosterCard">📚 図鑑・コレクション</a>
+    </nav>
+    <div class="grid2 playGrid">
+      <div class="card" id="playCard">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <p class="small" style="margin-top:6px">🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p>
+        <details class="foldNote"><summary>🆕 更新情報（v29.4〜v28）</summary><p class="small" style="margin-top:6px">🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
         <div class="btnrow" style="margin-top:12px">
+          <div class="modeGroupLabel">🌐 オンライン対戦</div>
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
           <button class="btn" id="btnRanked" style="background:linear-gradient(135deg,#ffe259,#ff8a1a);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.8),inset 0 1px 0 rgba(255,255,255,.55)">🏅 ランクマッチ（オンライン）</button>
+          <button class="btn" id="btnCreateRoom">🏠 ルームを作る（コードで招待）</button>
+          <div class="modeGroupLabel">🎮 ひとりで遊ぶ</div>
           <button class="btn yellow" id="btnCpu">🤖 CPUと対戦（オフライン練習）</button>
           <button class="btn" id="btnGoGhost" style="background:linear-gradient(135deg,#7b6cff,#b04dff);color:#f3e8ff;border-color:#c9a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">👻 ゴーストバトル（自分のゴーストと対戦）✨新</button>
+          <button class="btn" id="btnHorde" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👾 雑魚討伐スタート（ソロ）</button>
+          <button class="btn" id="btnAthletic" style="background:linear-gradient(135deg,#ff7a1a,#c21847);color:#ffe9d9;border-color:#ffb08a;box-shadow:0 10px 26px -8px rgba(255,90,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">🌋 火山アスレチック（30秒・残機1）</button>
+          <button class="btn" id="btnEight" style="background:linear-gradient(135deg,#571c87,#c21847);color:#ffe9f3;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,40,120,.75),inset 0 1px 0 rgba(255,255,255,.35)">💥 禁断の8人モード（8人乱闘）</button>
+          <div class="modeGroupLabel">👥 チーム・協力・大会</div>
           <button class="btn" id="btnTag" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👥 タッグマッチ（2対2チーム戦）✨新</button>
           <button class="btn" id="btnDragon" style="background:linear-gradient(135deg,#ff5030,#a1123a);color:#ffe9d9;border-color:#ff9a6a;box-shadow:0 10px 26px -8px rgba(255,60,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">👹 ボス討伐（協力レイド）</button>
           <button class="btn" id="btnDragonOnline" style="background:linear-gradient(135deg,#ff7a4d,#c21847);color:#ffe9d9;border-color:#ffb08a;box-shadow:0 10px 26px -8px rgba(255,60,60,.7),inset 0 1px 0 rgba(255,255,255,.35)">🌐 ボス討伐オンライン（ランダム協力）</button>
           <button class="btn" id="btnDragonRoom" style="background:linear-gradient(135deg,#b04dff,#5b2a86);color:#f3e8ff;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">🏠 ボス討伐ルームを作る（コードで協力）</button>
           <button class="btn" id="btnTourney" style="background:linear-gradient(135deg,#ffe259,#c47b12);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.75),inset 0 1px 0 rgba(255,255,255,.5)">🏆 トーナメント戦（勝ち抜き）</button>
-          <button class="btn" id="btnCreateRoom">🏠 ルームを作る（コードで招待）</button>
-          <button class="btn" id="btnHorde" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👾 雑魚討伐スタート（ソロ）</button>
-          <button class="btn" id="btnAthletic" style="background:linear-gradient(135deg,#ff7a1a,#c21847);color:#ffe9d9;border-color:#ffb08a;box-shadow:0 10px 26px -8px rgba(255,90,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">🌋 火山アスレチック（30秒・残機1）</button>
-          <button class="btn" id="btnEight" style="background:linear-gradient(135deg,#571c87,#c21847);color:#ffe9f3;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,40,120,.75),inset 0 1px 0 rgba(255,255,255,.35)">💥 禁断の8人モード（8人乱闘）</button>
         </div>
-        <p class="small" style="margin-top:10px">🎮 <b style="color:var(--txt)">ひとりであそぶ（ソロモード）</b>：上のボタン列の「👾 雑魚討伐」「🌋 火山アスレチック」「💥 禁断の8人モード」がソロ専用モードです。仲間はバトル設定の「ボス討伐の仲間1〜3」で指名できます（ボス討伐・雑魚討伐・アスレチック共通）。<br>・<b style="color:var(--txt)">雑魚討伐</b>：あなた＋CPU仲間3人のチームで、次々に湧いてくる小さな雑魚敵を吹っ飛ばして蹴散らすウェーブ討伐です。雑魚は軽くてよく飛ぶので、スマッシュで場外へ送るのが近道。たまに％がたまりすぎて破裂することもあります。目標数を倒し切ればクリア、全員のストックが尽きると敗北です。レベルは下のバトル設定「雑魚討伐のレベル」で変更できます。<br>・<b style="color:var(--txt)">火山アスレチック</b>：火山コースを強制スクロールで進みながら、<b style="color:var(--txt)">残機（ストック）1で30秒耐え抜けばクリア</b>の協力アスレチックです。コース上には<b style="color:var(--txt)">敵</b>が立ちはだかり、空からは<b style="color:var(--txt)">隕石</b>も降ってきます（赤い円は落下地点の警告）。敵は蹴散らしても、かわして進んでもOK。左の壁に追いつかれたり足場から落ちたりしたら脱落で、仲間が落ちても、あなたが30秒耐え切ればクリア。あなたが落ちたら、その場で挑戦失敗です。<br>・<b style="color:var(--txt)">禁断の8人モード</b>：通常は最大4人までのところ、<b style="color:var(--txt)">あなた＋CPU7体の合計8人</b>で入り乱れる大乱闘です。ストック・制限時間・アイテム・ステージ・CPUの強さはバトル設定がそのまま使われます。</p>
+        <details class="foldNote"><summary>🎮 ソロモードの説明（雑魚討伐／火山アスレチック／禁断の8人モード）</summary><p class="small" style="margin-top:6px">🎮 <b style="color:var(--txt)">ひとりであそぶ（ソロモード）</b>：上のボタン列の「👾 雑魚討伐」「🌋 火山アスレチック」「💥 禁断の8人モード」がソロ専用モードです。仲間はバトル設定の「ボス討伐の仲間1〜3」で指名できます（ボス討伐・雑魚討伐・アスレチック共通）。<br>・<b style="color:var(--txt)">雑魚討伐</b>：あなた＋CPU仲間3人のチームで、次々に湧いてくる小さな雑魚敵を吹っ飛ばして蹴散らすウェーブ討伐です。雑魚は軽くてよく飛ぶので、スマッシュで場外へ送るのが近道。たまに％がたまりすぎて破裂することもあります。目標数を倒し切ればクリア、全員のストックが尽きると敗北です。レベルは下のバトル設定「雑魚討伐のレベル」で変更できます。<br>・<b style="color:var(--txt)">火山アスレチック</b>：火山コースを強制スクロールで進みながら、<b style="color:var(--txt)">残機（ストック）1で30秒耐え抜けばクリア</b>の協力アスレチックです。コース上には<b style="color:var(--txt)">敵</b>が立ちはだかり、空からは<b style="color:var(--txt)">隕石</b>も降ってきます（赤い円は落下地点の警告）。敵は蹴散らしても、かわして進んでもOK。左の壁に追いつかれたり足場から落ちたりしたら脱落で、仲間が落ちても、あなたが30秒耐え切ればクリア。あなたが落ちたら、その場で挑戦失敗です。<br>・<b style="color:var(--txt)">禁断の8人モード</b>：通常は最大4人までのところ、<b style="color:var(--txt)">あなた＋CPU7体の合計8人</b>で入り乱れる大乱闘です。ストック・制限時間・アイテム・ステージ・CPUの強さはバトル設定がそのまま使われます。</p></details>
         <label class="fl" for="joinCode">ルームコードで参加（4ケタ）</label>
         <div style="display:flex;gap:8px">
           <input type="text" id="joinCode" inputmode="numeric" maxlength="4" placeholder="例： 4821" style="flex:1">
@@ -522,7 +572,29 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <h4>📡 接続ログ（切り分け用：ホスト側への接続要求の到着などが記録されます）</h4>
           <ul id="netLogList"><li>まだ記録はありません。ルームやロビーで待機すると、相手からの接続要求がここに残ります。</li></ul>
         </div>
-        <h3>⚙️ バトル設定（CPU戦・ホスト時に反映）</h3>
+        <p class="small" style="margin-top:10px">※ ランダムマッチは「待機中のプレイヤー同士」をつなぐ方式です。相手が見つからない場合は少し待つか、CPU戦・ルーム対戦をお試しください。相手が見つかると自動でバトルが始まります。</p>
+      </div>
+      <div class="card" id="fighterCard">
+        <h2>あなたのファイター</h2>
+        <canvas id="previewCanvas" width="520" height="300"></canvas>
+        <p style="text-align:center;margin:10px 0 4px"><b id="myNameLabel" style="font-size:18px">マイファイター</b></p>
+        <p class="small" id="myStatSummary" style="text-align:center;margin:0"></p>
+        <button class="btn" id="btnGoCreate" style="margin-top:12px">🛠️ このキャラを編集する</button>
+      </div>
+    </div>
+
+    <h2 class="homeSecTitle">⚙️ バトル設定</h2>
+    <div class="card" id="settingsCard" style="margin-top:14px">
+        <label class="fl">ステージ</label>
+        <div class="chiprow" id="stageRow">
+          <button data-stage="sky" class="on">☁️ 天空アリーナ</button>
+          <button data-stage="isle">🏝️ 浮島アイランド（足場が動く）</button>
+          <button data-stage="volcano">🌋 火山バトル（溶岩バウンド）</button>
+          <button data-stage="scroll">🌆 強制スクロール（追いつかれるとアウト！）</button>
+          <button data-stage="moon">🌙 月面ベース（低重力）✨新</button>
+          <button data-stage="random">🎲 ランダム（押すたび抽選）</button>
+        </div>
+        <h3 style="margin-top:14px">対戦ルール（CPU戦・ホスト時に反映）</h3>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
           <div><label class="fl" for="stockSel" style="margin-top:0">ストック</label><select id="stockSel"><option value="1">1本勝負</option><option value="2">2</option><option value="3" selected>3（標準）</option><option value="5">5（長丁場）</option></select></div>
           <div><label class="fl" for="timeSel" style="margin-top:0">制限時間</label><select id="timeSel"><option value="120">2分</option><option value="180" selected>3分</option><option value="300">5分</option><option value="0">無制限</option></select></div>
@@ -543,7 +615,12 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
           <div><label class="fl" for="hordeLvSel" style="margin-top:0">雑魚討伐のレベル（ソロ専用）</label><select id="hordeLvSel"><option value="1" selected>Lv1 ― 16体（大増援・v29.2）</option><option value="2">Lv2 ― 26体</option><option value="3">Lv3 ― 38体</option><option value="4">Lv4 ― 52体（手強い）</option><option value="5">Lv5 ― 70体（最強の大群）</option></select></div>
         </div>
         <div class="bossGuide" id="bossGuide" aria-live="polite"></div>
-        <div style="margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px">
+        <details class="foldNote"><summary>📝 各モードの詳しい仕様・注意事項</summary><p class="small" style="margin-top:6px">※ タッグマッチは2対2のチーム戦です。あなたとパートナー（上の「タッグのパートナー」で、CPUファイターや自作キャラ＝セーブスロット／コレクション／今の自分のキャラのコピーから選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋仲間）で、選んだボス1体に挑みます。仲間はバトル設定の「ボス討伐の仲間1〜3」で、CPUファイターや自作キャラ（セーブスロット／コレクション／今の自分のキャラのコピー）から指名できます（ランダムも可。人数が2人のときは仲間1だけ、3人のときは仲間1〜2が使われます）。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。<br>※ <b style="color:var(--txt)">v22新要素</b>：「切り札アイテム」をONにすると、バトル中にまれに<b style="color:var(--txt)">決戦ボール🔮</b>が出現します。取ったファイターは必殺（Kキー）で、周囲をまとめて吹っ飛ばす超必殺<b style="color:var(--txt)">「決戦スマッシュ」</b>を1回だけ放てます（ボス討伐ではボスに大ダメージ）。「ランダムイベント」は、突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類が時々起こる仕組みで、なし／少なめ／ふつう／多めから頻度を選べます。<b style="color:var(--txt)">オンライン対戦では、切り札アイテムとランダムイベントの設定はホストのものがゲストに自動で同期されます</b>（再戦時も同じです）。</p></details>
+    </div>
+
+    <div class="card foldable" id="customBossCard" style="margin-top:14px">
+      <h2>👹 カスタムボス工房</h2>
+      <div class="foldBody">
           <label class="fl" for="bossJsonText" style="margin-top:0">📥 カスタムボス（JSONで作ったボスを読み込む）✨新（v29.3：画像追加対応）</label>
           <p class="small" style="margin:0 0 6px">JSONで作ったボスキャラを読み込むと、上の「ボス（協力レイドの相手）」に <b style="color:var(--txt)">カスタムボス</b> として追加され、いつもの「👹 ボス討伐」ボタンで戦えます。ボスの強さ・仲間の設定もそのまま使えます。オンライン協力レイドでは、ホストのカスタムボスがゲストにも自動で送られます。<b style="color:var(--txt)">v28では、JSONに moves（新しい技）と effects（エフェクトの色）を書けるようになりました</b>。技は base の技に「追加」で使われます。サンプルJSONに技とエフェクトの例が入っています。</p>
           <textarea id="bossJsonText" rows="7" placeholder="ここにボスのJSONを貼り付けます（「🧪 サンプルJSONを入れる」から書き換えるのがおすすめです）" style="width:100%;font-family:ui-monospace,monospace;font-size:12px"></textarea>
@@ -594,29 +671,22 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
             </div>
             <p class="small" id="bossFxMsg" style="margin-top:6px"></p>
           </div>
-        </div>
-        <p class="small" style="margin-top:8px">※ タッグマッチは2対2のチーム戦です。あなたとパートナー（上の「タッグのパートナー」で、CPUファイターや自作キャラ＝セーブスロット／コレクション／今の自分のキャラのコピーから選べます）がAチーム、CPU2体がBチームになり、<b style="color:var(--txt)">味方同士の攻撃は当たりません</b>（フレンドリーファイアなし）。相手チームを全員落とし切れば勝ちです。<b style="color:var(--txt)">Tキー（スマホは「交代」ボタン）で操作するキャラをパートナーと交代</b>でき、自分が落とされたら操作は自動でパートナーに移ります。ストック・制限時間・アイテム・ステージ・CPUの強さは上のバトル設定がそのまま使われます（対戦人数の設定はタッグ戦では使いません）。<br>※ 3〜4人バトルはCPU戦専用です（オンライン対戦は1対1、ボス討伐オンラインは2人協力）。CPUは人数ぶん最大3体まで同時参戦します。<br>※ ボス討伐オンラインは、ランダム協力（自動マッチング）か、ルームコードで誘った相手と、2人で同じボスに挑む協力プレイです。ボスの種類・強さ・ステージはホストの設定が反映されます。<br>※ ランクマッチはランク専用のオンライン対戦です。勝つとRP（ランクポイント）が増え、ランクが上がります。次のランク目前になると<b style="color:var(--txt)">昇格戦</b>が発生し、その試合に勝てば昇格、負けるとRPが減って昇格戦は終了します。<br>※ 試合後のリザルトでは、だれがだれに何％ダメージを与えたか、だれがだれを撃墜したかを全員分確認できます。<br>※ ボス討伐は協力モードです。「対戦人数」で選んだ人数のチーム（あなた＋仲間）で、選んだボス1体に挑みます。仲間はバトル設定の「ボス討伐の仲間1〜3」で、CPUファイターや自作キャラ（セーブスロット／コレクション／今の自分のキャラのコピー）から指名できます（ランダムも可。人数が2人のときは仲間1だけ、3人のときは仲間1〜2が使われます）。ボスのHPを0にすれば討伐成功、全員のストックが尽きると敗北です。「ボスの強さ」でHP・攻撃力・攻撃頻度や速度・形態変化の激しさが変わります（CPUの強さとは別の、ボス専用の設定です）。<b style="color:var(--txt)">ボスはHPが減ると第2形態・最終形態へ変化</b>し、攻撃が激しくなります。攻撃を当て続けると<b style="color:var(--txt)">ボスがダウン（大チャンス）</b>して受けるダメージが増えますが、<b style="color:var(--txt)">強さが「ふつう」以上のボスは通常攻撃では怯まず（吹っ飛びなし）、ダウンも発生しにくく短くなります。「つよい」ではさらに短く、「さいきょう（鬼）」ではダウン自体が発生しません</b>。新ボスの終焉竜ヴォイドと魔王アスモデウスは特に強力です。<br>※ トーナメント戦は1対1の勝ち抜きです。あなたの試合は自分で戦い、CPU同士の試合は自動で結果が出ます。相手のCPUの強さは、準々決勝では上の「CPUの強さ」で設定した強さそのまま、準決勝で1段階だけ上、決勝で2段階上（上限は「さいきょう」）という緩やかな上がり方です。<br>※ 「強制スクロール」ステージは画面が自動で右へ進み続けます。左端の赤い壁に追いつかれると場外になるので、足場を渡りながら前へ進み続けてください（ボス討伐ではスクロールしません）。<br>※ 新ステージ「🌙 月面ベース」は重力が約55%の低重力ステージです。高くふわりと跳べるぶん、吹っ飛んだときも遠くまで流れやすいので復帰の早めの判断が大切です（ボス討伐では通常の重力になります）。ステージの「🎲 ランダム」は押すたびにステージを抽選します。<br>※ <b style="color:var(--txt)">v22新要素</b>：「切り札アイテム」をONにすると、バトル中にまれに<b style="color:var(--txt)">決戦ボール🔮</b>が出現します。取ったファイターは必殺（Kキー）で、周囲をまとめて吹っ飛ばす超必殺<b style="color:var(--txt)">「決戦スマッシュ」</b>を1回だけ放てます（ボス討伐ではボスに大ダメージ）。「ランダムイベント」は、突風・低重力・流星群・アイテムラッシュ・フィーバーの5種類が時々起こる仕組みで、なし／少なめ／ふつう／多めから頻度を選べます。<b style="color:var(--txt)">オンライン対戦では、切り札アイテムとランダムイベントの設定はホストのものがゲストに自動で同期されます</b>（再戦時も同じです）。</p>
-        <label class="fl">ステージ</label>
-        <div class="chiprow" id="stageRow">
-          <button data-stage="sky" class="on">☁️ 天空アリーナ</button>
-          <button data-stage="isle">🏝️ 浮島アイランド（足場が動く）</button>
-          <button data-stage="volcano">🌋 火山バトル（溶岩バウンド）</button>
-          <button data-stage="scroll">🌆 強制スクロール（追いつかれるとアウト！）</button>
-          <button data-stage="moon">🌙 月面ベース（低重力）✨新</button>
-          <button data-stage="random">🎲 ランダム（押すたび抽選）</button>
-        </div>
-        <p class="small" style="margin-top:10px">※ ランダムマッチは「待機中のプレイヤー同士」をつなぐ方式です。相手が見つからない場合は少し待つか、CPU戦・ルーム対戦をお試しください。相手が見つかると自動でバトルが始まります。</p>
-      </div>
-      <div class="card">
-        <h2>あなたのファイター</h2>
-        <canvas id="previewCanvas" width="520" height="300"></canvas>
-        <p style="text-align:center;margin:10px 0 4px"><b id="myNameLabel" style="font-size:18px">マイファイター</b></p>
-        <p class="small" id="myStatSummary" style="text-align:center;margin:0"></p>
-        <button class="btn" id="btnGoCreate" style="margin-top:12px">🛠️ このキャラを編集する</button>
       </div>
     </div>
 
-    <div class="card" style="margin-top:14px">
+    <div class="card hidden" id="tourneyCard" style="margin-top:14px">
+      <h2>🏆 トーナメント表</h2>
+      <p class="small" id="tourneyInfo">トーナメント進行中です。あなたの試合に勝つと次のラウンドへ進みます。</p>
+      <div class="bracket" id="tourneyBracket" style="margin-top:10px"></div>
+      <div class="tourneyBar">
+        <button class="btn primary" id="btnTourneyNext" style="width:auto;padding-left:22px;padding-right:22px">▶ 次の試合へ</button>
+        <button class="btn ghost" id="btnTourneyQuit" style="width:auto">トーナメントをやめる</button>
+      </div>
+    </div>
+
+    <h2 class="homeSecTitle">🏅 ランクと戦績</h2>
+    <div class="homeDash">
+<div class="card" id="rankCard" style="margin-top:14px">
       <h2>🏅 ファイターランク</h2>
       <div class="rankPanel">
         <div class="rankBadge" id="rankIcon">🥉</div>
@@ -631,45 +701,76 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
       </div>
       <p class="small" style="margin-top:10px">ランクマッチ勝利：<b style="color:var(--txt)">RP +25</b> ／ 敗北：<b style="color:var(--txt)">RP −15</b>。ランクは ブロンズ → シルバー → ゴールド → プラチナ → ダイヤモンド → マスター の6段階。次のランクのRPに届くと<b style="color:var(--txt)">昇格戦</b>が発生し、昇格戦に勝てば昇格、負けると RP −25 で昇格戦は終了します。</p>
     </div>
-
-    <div class="card" style="margin-top:14px">
-      <h2>🤖 本物のAIコーチ（生成AI）</h2>
-      <p class="small">これは定型文ではなく、<b style="color:var(--txt)">外部の生成AI（大規模言語モデル）</b>がその場で文章を作る本物のAIです。試合後のリザルトでは、この試合の記録をAIに送って自由文で分析してもらえます。ここでは対戦のコツなどを直接AIに質問もできます。利用には通信が発生します。</p>
-      <label class="fl" for="aiProvider">AIの接続先</label>
-      <select id="aiProvider">
-        <option value="pollinations" selected>無料AI（Pollinations／キー不要・回数制限あり）</option>
-        <option value="custom">自分のAPIキーを使う（OpenAI互換）</option>
-      </select>
-      <div id="aiKeyBox" class="hidden">
-        <label class="fl" for="aiEndpoint">サービス</label>
-        <select id="aiEndpoint">
-          <option value="openai">OpenAI（gpt-4o-mini）</option>
-          <option value="groq">Groq（llama-3.3-70b・高速）</option>
-          <option value="openrouter">OpenRouter（gpt-4o-mini）</option>
-          <option value="gemini">Google Gemini（OpenAI互換・gemini-2.0-flash）</option>
-        </select>
-        <label class="fl" for="aiApiKey">APIキー（このタブを開いている間だけ保持・保存しません）</label>
-        <input type="password" id="aiApiKey" placeholder="sk-..." autocomplete="off">
-        <p class="small">キーはページ内のメモリにだけ置かれ、入力したサービス以外へは送られません。</p>
+<div class="card" id="sessionCard" style="margin-top:14px">
+      <h2>📊 このセッションの戦績 ✨新</h2>
+      <p class="small">このページを開いてから戦った試合の記録です（ページを閉じるとリセットされます）。対戦・トーナメント・ボス討伐の結果が自動でたまっていきます。</p>
+      <div class="sessGrid">
+        <div>総試合数<b id="sessMatches">0</b></div>
+        <div>勝利<b id="sessWins">0</b></div>
+        <div>敗北<b id="sessLosses">0</b></div>
+        <div>勝率<b id="sessRate">—</b></div>
+        <div>現在の連勝<b id="sessStreak">0</b></div>
+        <div>ボス討伐成功<b id="sessRaid">0</b></div>
       </div>
-      <label class="fl" for="aiAskText">AIへの質問</label>
-      <textarea id="aiAskText" rows="3" placeholder="例：メタルゴーレムに勝つにはどうすればいい？／復帰が弱いときの練習法を教えて"></textarea>
-      <button class="btn blue" id="btnAiAsk" style="margin-top:10px">🤖 本物のAIに聞く</button>
-      <div class="realai" style="margin-top:12px"><div class="aiout" id="aiAskOut"></div><p class="aimeta" id="aiAskMeta"></p><div class="copyRow"><button class="btn ghost copyBtn" id="btnCopyAiAsk" type="button">📋 AIの回答をコピー</button><span class="copyMsg" id="copyAiAskMsg" role="status"></span></div></div>
+      <p class="small" id="sessMsg" style="margin-top:8px">まだ試合をしていません。まずは「CPUと対戦」からどうぞ。</p>
+    </div>
+<div class="card" id="missionCard" style="margin-top:14px">
+      <h2>🎯 今日のミッション ✨新（v22）</h2>
+      <p class="small">日替わりで3つのミッションが出ます。進み具合はこのページを開いている間の記録です。全部達成して、今日のバトルを締めくくろう！</p>
+      <div id="missionList" style="margin-top:8px"></div>
+    </div>
     </div>
 
-    <div class="card hidden" id="tourneyCard" style="margin-top:14px">
-      <h2>🏆 トーナメント表</h2>
-      <p class="small" id="tourneyInfo">トーナメント進行中です。あなたの試合に勝つと次のラウンドへ進みます。</p>
-      <div class="bracket" id="tourneyBracket" style="margin-top:10px"></div>
-      <div class="tourneyBar">
-        <button class="btn primary" id="btnTourneyNext" style="width:auto;padding-left:22px;padding-right:22px">▶ 次の試合へ</button>
-        <button class="btn ghost" id="btnTourneyQuit" style="width:auto">トーナメントをやめる</button>
+<div class="card foldable" style="margin-top:14px" id="archiveCard">
+      <h2>🗂️ タクティカル・アーカイブ（戦歴・ボス討伐実績）✨新<button class="foldBtn" type="button" data-fold-toggle aria-expanded="false">開く <span class="foldChev">▾</span></button></h2>
+      <div class="foldBody">
+      <h3 style="margin-top:4px">📖 戦歴（今までの履歴）</h3>
+      <p class="small" id="histCount" style="margin:0"></p>
+      <div id="histList"></div>
+      <h3>👹 ボス討伐実績</h3>
+      <p class="small" style="margin-top:0">ボス戦のあとには<b style="color:var(--txt)">任務評価ランク（S〜Eの6段階）</b>が出ます。ここではボスごとに、挑戦回数・討伐成功・最速討伐タイム・最高評価と、直近の記録（人数・キャラ・かかった時間・評価）を確認できます。記録はこのページを開いている間のものです。</p>
+      <div id="bossRecList"></div>
       </div>
     </div>
 
-    <div class="card" style="margin-top:14px">
-      <h2>あそび方</h2>
+    <h2 class="homeSecTitle">📚 図鑑・コレクション・ゴースト</h2>
+    <div class="homeFoldGrid">
+<div class="card foldable" style="margin-top:14px" id="rosterCard">
+      <h2>CPUファイター図鑑<button class="foldBtn" type="button" data-fold-toggle aria-expanded="false">開く <span class="foldChev">▾</span></button></h2>
+      <div class="foldBody">
+      <p class="small">CPU戦ではこの12体の中からランダムで登場します（v22で「でんげきボルト」「ようかいタヌキ」が新加入）。「対戦人数」を増やすと最大3体まで同時参戦するバトルロイヤルになります。ステータスの配分しだいで戦い方が大きく変わります。CPUは強さ「さいきょう」だと復帰必殺で粘り強く戻り、崖際ガードやスマッシュで仕留めに来ます。</p>
+      <div class="roster" id="roster" style="margin-top:10px"></div>
+      </div>
+    </div>
+<div class="card foldable" style="margin-top:14px" id="collectedCard">
+      <h2>💾 戦った相手コレクション<button class="foldBtn" type="button" data-fold-toggle aria-expanded="false">開く <span class="foldChev">▾</span></button></h2>
+      <div class="foldBody">
+      <p class="small">対戦が終わると、戦った相手のキャラがここに自動で保存されます（最大12体・同じキャラは1体だけ、このページを開いている間）。「使う」を押すとそのキャラがあなたのファイターになり、そのまま対戦できます。「編集する」でキャラ作成画面に読み込んでアレンジもできます。オンラインで戦った相手のキャラも、見た目・ステータス・デコ・必殺技ごと保存されます。</p>
+      <div class="roster" id="collectedList" style="margin-top:10px"></div>
+      <p class="small" id="collectedMsg" style="margin-top:8px"></p>
+      </div>
+    </div>
+<div class="card foldable" style="grid-column:1/-1;margin-top:14px" id="ghostCard">
+      <h2>👻 ゴースト工房（ゴースト投稿＆ゴーストバトル）✨新<button class="foldBtn" type="button" data-fold-toggle aria-expanded="false">開く <span class="foldChev">▾</span></button></h2>
+      <div class="foldBody">
+      <p class="small">自作キャラで試合をすると、あなたの操作（攻撃・必殺・スマッシュ・ガード・ダッシュ・ジャンプ・復帰のしかた）を記録し、<b style="color:var(--txt)">AIが動きを分析</b>して「戦い方のクセ」を再現するゴーストを作れます。分析できたら<b style="color:var(--txt)">ゴーストを投稿</b>して、ゴーストボードからいつでもそのゴーストに挑戦できます。投稿と記録はこのページを開いている間のものです。オンライン対戦は相手側で試合が進むため対象外で、CPU戦・トーナメント・タッグマッチ・ボス討伐・ゴースト戦が対象です（10秒以上の試合が対象）。</p>
+      <div class="ghostDraft" id="ghostDraftBox"></div>
+      <label class="fl" for="ghostComment">ゴーストへの一言（任意・30文字まで）</label>
+      <input type="text" id="ghostComment" maxlength="30" placeholder="例：ガードのあとに反撃してくるタイプです">
+      <button class="btn" id="btnPostGhost" type="button" style="margin-top:10px;background:linear-gradient(135deg,#7b6cff,#b04dff);color:#f3e8ff;border-color:#c9a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">👻 直近の試合のゴーストを投稿する</button>
+      <p class="small" id="ghostMsg" style="margin-top:8px"></p>
+      <h3>👻 ゴーストボード（投稿したゴースト）</h3>
+      <p class="small" style="margin-top:0">投稿したゴーストがここに並びます。「⚔️ 戦う」を押すと、そのゴーストがあなたのキャラと戦い方そのままに相手をします。ゴースト戦の勝敗は各ゴーストの記録に残ります。</p>
+      <div class="roster" id="ghostList" style="margin-top:10px"></div>
+      </div>
+    </div>
+    </div>
+
+    <h2 class="homeSecTitle">📖 あそび方と操作設定</h2>
+    <div class="homeFoldGrid">
+<div class="card foldable" style="grid-column:1/-1;margin-top:14px" id="howtoCard">
+      <h2>あそび方<button class="foldBtn" type="button" data-fold-toggle aria-expanded="false">開く <span class="foldChev">▾</span></button></h2>
+      <div class="foldBody">
       <div class="keys">
         <div><b>移動</b><br><kbd>◀</kbd><kbd>▶</kbd> または <kbd>A</kbd><kbd>D</kbd></div>
         <div><b>ジャンプ（2段まで）</b><br><kbd>▲</kbd> または <kbd>W</kbd> / <kbd>Space</kbd></div>
@@ -692,18 +793,20 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <div><b>スマホ操作 ✨新</b><br>画面左半分をドラッグすると<b>スティック</b>が出ます（左右＝移動、上＝ジャンプ、下＝急降下）。右側の大きな丸ボタンで攻撃・必殺・スマッシュ・ガード・ダッシュ・交代に加え、<b>緑の「ジャンプ」ボタン</b>でもジャンプできます（2段ジャンプ・復帰必殺の入力にも使えます）。スティックを倒しながらスマッシュボタンで方向スマッシュも出せます。<b>スティックの「上＝ジャンプ」「下＝急降下・すり抜け」は、下の「📱 スマホ操作設定」カードでそれぞれON／OFFを切り替えられます</b>（誤操作が気になる方はOFFがおすすめ）。<b>ボタンの並びも同じカードでドラッグして自由に変えられます</b></div>
       </div>
       <p class="small" style="margin-top:10px">ルール：攻撃で相手の％をためるほど吹っ飛びが強くなります。ステージの外（上下左右）に落とすと相手のストックが1つ減ります。選んだストック数を先に奪った方の勝ちです（標準は3ストック）。制限時間も設定で選べます（標準3分／無制限も可）で、時間切れの場合は残りストック→％の順で判定します。スマホ・タブレットでは画面ボタンでも操作できます。コヨーテタイム＆ジャンプ先行入力で、足場の端や着地直前でもジャンプが通りやすくしています。なお、上のキー表示は初期配置です。キーは下の「⌨️ キー配置」カードですべて変更できます。</p>
+      </div>
     </div>
-
-    <div class="card" style="margin-top:14px">
-      <h2>⌨️ キー配置（キーコンフィグ）✨新</h2>
+<div class="card foldable" style="margin-top:14px" id="keyCfgCard">
+      <h2>⌨️ キー配置（キーコンフィグ）✨新<button class="foldBtn" type="button" data-fold-toggle aria-expanded="false">開く <span class="foldChev">▾</span></button></h2>
+      <div class="foldBody">
       <p class="small">すべての戦闘ボタンのキーを自由に変更できます。変更したいキーのボタンを押してから、割り当てたいキーを押してください。1つのキーに2つの役割は付きません（押したキーは、ほかの役割に付いていたらそちらから外れます）。キーは1つの役割に最大4つまで付けられます。設定はこのページを開いている間だけ有効です。スマホのタッチボタンは今までどおり使えます。</p>
       <div id="keyCfgRows" style="margin-top:6px"></div>
       <p class="small" id="keyCfgMsg" style="margin-top:8px"></p>
       <button class="btn" id="btnKeyReset" type="button" style="width:auto;padding-left:18px;padding-right:18px">↩️ 初期配置に戻す</button>
+      </div>
     </div>
-
-    <div class="card" style="margin-top:14px" id="touchCfgCard">
-      <h2>📱 スマホ操作設定 ✨新（v25）</h2>
+<div class="card foldable" style="margin-top:14px" id="touchCfgCard">
+      <h2>📱 スマホ操作設定 ✨新（v25）<button class="foldBtn" type="button" data-fold-toggle aria-expanded="false">開く <span class="foldChev">▾</span></button></h2>
+      <div class="foldBody">
       <p class="small">スマホ・タブレットのタッチ操作を自分好みに変えられます。設定はこのページを開いている間だけ有効で、選んだ瞬間から次の操作に反映されます（対戦中でも、ポーズして戻れば変えられます）。</p>
       <h3 style="margin-top:10px">🕹️ ジョイスティック（スティック）の設定</h3>
       <div class="touchCfgGrid">
@@ -728,62 +831,35 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
         <button type="button" data-layout-preset="jumpnear">⬆️ ジャンプを攻撃のそばへ</button>
       </div>
       <p class="small" id="touchCfgMsg" style="margin-top:8px"></p>
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <h2>CPUファイター図鑑</h2>
-      <p class="small">CPU戦ではこの12体の中からランダムで登場します（v22で「でんげきボルト」「ようかいタヌキ」が新加入）。「対戦人数」を増やすと最大3体まで同時参戦するバトルロイヤルになります。ステータスの配分しだいで戦い方が大きく変わります。CPUは強さ「さいきょう」だと復帰必殺で粘り強く戻り、崖際ガードやスマッシュで仕留めに来ます。</p>
-      <div class="roster" id="roster" style="margin-top:10px"></div>
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <h2>💾 戦った相手コレクション</h2>
-      <p class="small">対戦が終わると、戦った相手のキャラがここに自動で保存されます（最大12体・同じキャラは1体だけ、このページを開いている間）。「使う」を押すとそのキャラがあなたのファイターになり、そのまま対戦できます。「編集する」でキャラ作成画面に読み込んでアレンジもできます。オンラインで戦った相手のキャラも、見た目・ステータス・デコ・必殺技ごと保存されます。</p>
-      <div class="roster" id="collectedList" style="margin-top:10px"></div>
-      <p class="small" id="collectedMsg" style="margin-top:8px"></p>
-    </div>
-
-    <div class="card" style="margin-top:14px" id="ghostCard">
-      <h2>👻 ゴースト工房（ゴースト投稿＆ゴーストバトル）✨新</h2>
-      <p class="small">自作キャラで試合をすると、あなたの操作（攻撃・必殺・スマッシュ・ガード・ダッシュ・ジャンプ・復帰のしかた）を記録し、<b style="color:var(--txt)">AIが動きを分析</b>して「戦い方のクセ」を再現するゴーストを作れます。分析できたら<b style="color:var(--txt)">ゴーストを投稿</b>して、ゴーストボードからいつでもそのゴーストに挑戦できます。投稿と記録はこのページを開いている間のものです。オンライン対戦は相手側で試合が進むため対象外で、CPU戦・トーナメント・タッグマッチ・ボス討伐・ゴースト戦が対象です（10秒以上の試合が対象）。</p>
-      <div class="ghostDraft" id="ghostDraftBox"></div>
-      <label class="fl" for="ghostComment">ゴーストへの一言（任意・30文字まで）</label>
-      <input type="text" id="ghostComment" maxlength="30" placeholder="例：ガードのあとに反撃してくるタイプです">
-      <button class="btn" id="btnPostGhost" type="button" style="margin-top:10px;background:linear-gradient(135deg,#7b6cff,#b04dff);color:#f3e8ff;border-color:#c9a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">👻 直近の試合のゴーストを投稿する</button>
-      <p class="small" id="ghostMsg" style="margin-top:8px"></p>
-      <h3>👻 ゴーストボード（投稿したゴースト）</h3>
-      <p class="small" style="margin-top:0">投稿したゴーストがここに並びます。「⚔️ 戦う」を押すと、そのゴーストがあなたのキャラと戦い方そのままに相手をします。ゴースト戦の勝敗は各ゴーストの記録に残ります。</p>
-      <div class="roster" id="ghostList" style="margin-top:10px"></div>
-    </div>
-
-    <div class="card" style="margin-top:14px">
-      <h2>📊 このセッションの戦績 ✨新</h2>
-      <p class="small">このページを開いてから戦った試合の記録です（ページを閉じるとリセットされます）。対戦・トーナメント・ボス討伐の結果が自動でたまっていきます。</p>
-      <div class="sessGrid">
-        <div>総試合数<b id="sessMatches">0</b></div>
-        <div>勝利<b id="sessWins">0</b></div>
-        <div>敗北<b id="sessLosses">0</b></div>
-        <div>勝率<b id="sessRate">—</b></div>
-        <div>現在の連勝<b id="sessStreak">0</b></div>
-        <div>ボス討伐成功<b id="sessRaid">0</b></div>
       </div>
-      <p class="small" id="sessMsg" style="margin-top:8px">まだ試合をしていません。まずは「CPUと対戦」からどうぞ。</p>
     </div>
-
-    <div class="card" style="margin-top:14px">
-      <h2>🎯 今日のミッション ✨新（v22）</h2>
-      <p class="small">日替わりで3つのミッションが出ます。進み具合はこのページを開いている間の記録です。全部達成して、今日のバトルを締めくくろう！</p>
-      <div id="missionList" style="margin-top:8px"></div>
+<div class="card foldable" style="margin-top:14px" id="aiCard">
+      <h2>🤖 本物のAIコーチ（生成AI）<button class="foldBtn" type="button" data-fold-toggle aria-expanded="false">開く <span class="foldChev">▾</span></button></h2>
+      <div class="foldBody">
+      <p class="small">これは定型文ではなく、<b style="color:var(--txt)">外部の生成AI（大規模言語モデル）</b>がその場で文章を作る本物のAIです。試合後のリザルトでは、この試合の記録をAIに送って自由文で分析してもらえます。ここでは対戦のコツなどを直接AIに質問もできます。利用には通信が発生します。</p>
+      <label class="fl" for="aiProvider">AIの接続先</label>
+      <select id="aiProvider">
+        <option value="pollinations" selected>無料AI（Pollinations／キー不要・回数制限あり）</option>
+        <option value="custom">自分のAPIキーを使う（OpenAI互換）</option>
+      </select>
+      <div id="aiKeyBox" class="hidden">
+        <label class="fl" for="aiEndpoint">サービス</label>
+        <select id="aiEndpoint">
+          <option value="openai">OpenAI（gpt-4o-mini）</option>
+          <option value="groq">Groq（llama-3.3-70b・高速）</option>
+          <option value="openrouter">OpenRouter（gpt-4o-mini）</option>
+          <option value="gemini">Google Gemini（OpenAI互換・gemini-2.0-flash）</option>
+        </select>
+        <label class="fl" for="aiApiKey">APIキー（このタブを開いている間だけ保持・保存しません）</label>
+        <input type="password" id="aiApiKey" placeholder="sk-..." autocomplete="off">
+        <p class="small">キーはページ内のメモリにだけ置かれ、入力したサービス以外へは送られません。</p>
+      </div>
+      <label class="fl" for="aiAskText">AIへの質問</label>
+      <textarea id="aiAskText" rows="3" placeholder="例：メタルゴーレムに勝つにはどうすればいい？／復帰が弱いときの練習法を教えて"></textarea>
+      <button class="btn blue" id="btnAiAsk" style="margin-top:10px">🤖 本物のAIに聞く</button>
+      <div class="realai" style="margin-top:12px"><div class="aiout" id="aiAskOut"></div><p class="aimeta" id="aiAskMeta"></p><div class="copyRow"><button class="btn ghost copyBtn" id="btnCopyAiAsk" type="button">📋 AIの回答をコピー</button><span class="copyMsg" id="copyAiAskMsg" role="status"></span></div></div>
+      </div>
     </div>
-
-    <div class="card" style="margin-top:14px">
-      <h2>🗂️ タクティカル・アーカイブ（戦歴・ボス討伐実績）✨新</h2>
-      <h3 style="margin-top:4px">📖 戦歴（今までの履歴）</h3>
-      <p class="small" id="histCount" style="margin:0"></p>
-      <div id="histList"></div>
-      <h3>👹 ボス討伐実績</h3>
-      <p class="small" style="margin-top:0">ボス戦のあとには<b style="color:var(--txt)">任務評価ランク（S〜Eの6段階）</b>が出ます。ここではボスごとに、挑戦回数・討伐成功・最速討伐タイム・最高評価と、直近の記録（人数・キャラ・かかった時間・評価）を確認できます。記録はこのページを開いている間のものです。</p>
-      <div id="bossRecList"></div>
     </div>
 
   </section>
@@ -961,6 +1037,49 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     </div>
   </section>
 
+<script>
+/* ===== v29.4: home card folding + quick nav ===== */
+(function(){
+  function setBtn(card){
+    var b=card.querySelector(".foldBtn"); if(!b) return;
+    var open=card.classList.contains("open");
+    b.innerHTML=(open?"閉じる ":"開く ")+'<span class="foldChev">\u25be</span>';
+    b.setAttribute("aria-expanded", open?"true":"false");
+  }
+  var foldCards=document.querySelectorAll(".card.foldable");
+  for(var i=0;i<foldCards.length;i++){
+    (function(card){
+      setBtn(card);
+      var b=card.querySelector(".foldBtn");
+      if(b) b.addEventListener("click",function(){ card.classList.toggle("open"); setBtn(card); });
+    })(foldCards[i]);
+  }
+  window.__openHomeCard=function(id){
+    var el=document.getElementById(id); if(!el) return;
+    if(el.classList.contains("foldable")&&!el.classList.contains("open")){
+      el.classList.add("open"); setBtn(el);
+    }
+    el.scrollIntoView({behavior:"smooth",block:"start"});
+  };
+  var navLinks=document.querySelectorAll(".homeNav a");
+  for(var j=0;j<navLinks.length;j++){
+    (function(a){
+      a.addEventListener("click",function(e){
+        var id=a.getAttribute("href").slice(1);
+        if(document.getElementById(id)){ e.preventDefault(); window.__openHomeCard(id); }
+      });
+    })(navLinks[j]);
+  }
+  var bg=document.getElementById("btnGoGhost");
+  if(bg) bg.addEventListener("click",function(){
+    var el=document.getElementById("ghostCard");
+    if(el&&el.classList.contains("foldable")&&!el.classList.contains("open")){
+      el.classList.add("open"); setBtn(el);
+    }
+  });
+})();
+</script>
+
   <!-- ===== GAME ===== -->
   <section id="gameWrap">
     <div class="gameTop">
@@ -977,7 +1096,7 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v29.3（ボスにも画像を追加できるように）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v29.4（ホーム画面を整理）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -986,18 +1105,27 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v29.3 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v29.4 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29.3）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v29.4）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v29.3</p>
+    <p class="histEra">大型アップデート期 ― v13〜v29.4</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v29.3</span> ボスにも画像を追加できるように・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v29.4</span> ホーム画面の整理・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>ホーム画面（対戦タブ）の並びを全面的に整理しました</b>。これまでは対戦モード・バトル設定・カスタムボスが1枚の長いカードに詰め込まれ、その下にもカードが十枚以上まっすぐ積み上がっていました</li>
+            <li><b>対戦モードのボタンを3グループに分けました</b>（🌐オンライン対戦／🎮ひとりで遊ぶ／👥チーム・協力・大会）。バトル設定とステージ選択は専用の「⚙️ バトル設定」カードへ、カスタムボスと画像追加は専用の「👹 カスタムボス工房」カード（開閉式）へ引っ越しました。更新情報と各モードの詳しい仕様は折りたたみに収納しています</li>
+            <li><b>下部のカードをダッシュボード化しました</b>。ファイターランク・このセッションの戦績・今日のミッションは横並びの1段にまとめ、図鑑・コレクション・ゴースト工房・あそび方・キー配置・スマホ操作設定・AIコーチ・タクティカルアーカイブは「開く」ボタンで開閉できるカードとして2列グリッドに整理しました</li>
+            <li><b>画面上部にクイックメニューを追加しました</b>。対戦タブの先頭のメニューから、対戦・設定・カスタムボス・ランク・あそび方・図鑑へ一気に移動でき、閉じているカードは自動で開きます。ファイターのプレビューは画面に追随するようになりました。中身の機能・設定項目はすべて今までどおりです</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v29.3</span> ボスにも画像を追加できるように・アップデート <span class="hd">2026年12月10日</span></summary>
           <div class="hbody"><ul>
             <li><b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内に「🖼️ ボスへの画像追加」を新設しました。端末から選んだ画像をボスの体に貼るデコ画像として追加でき、プレビュー上でドラッグして移動、大きさ・回転・前後（体のうしろ／まえ）の調整、複製・削除までキャラ作成のデコレーション工房と同じ操作でできます（最大12個）</li>
             <li><b>ボスのエフェクト画像も設定できるようになりました</b>。キャラ作成のエフェクト設定と同じく、画像を指定するとボスの必殺技の弾と、攻撃が当たったときの粒がその画像になります</li>
