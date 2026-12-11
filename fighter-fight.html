@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v31-doll-fighter-creator 2026-12-11 -->
+<!-- build: v32-replay-commentary 2026-12-11 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -486,6 +486,31 @@ details.foldNote .small{margin-top:6px}
 .foldable.open .foldBtn .foldChev{transform:rotate(180deg)}
 #secFight>.card{scroll-margin-top:70px}
 .homeDash>.card,.homeFoldGrid>.card{scroll-margin-top:70px}
+/* ===== v32: replay （過去5試合） + live commentary ===== */
+.rpList{display:grid;gap:8px;margin-top:10px}
+.rpItem{display:grid;grid-template-columns:1fr auto;gap:2px 10px;text-align:left;width:100%;padding:11px 13px;background:linear-gradient(180deg,rgba(35,46,66,.95),rgba(22,29,44,.95));border:1px solid rgba(110,135,180,.45);border-radius:12px;color:var(--txt)}
+.rpItem:active{border-color:var(--gold)}
+.rpMode{font-weight:900;font-size:14px}
+.rpWhen{font-size:12px;color:var(--sub);white-space:nowrap}
+.rpNames{grid-column:1/-1;font-size:13px;color:var(--sub);line-height:1.55;overflow-wrap:anywhere}
+.rpWin{grid-column:1/-1;font-size:13px;font-weight:800;color:var(--gold);overflow-wrap:anywhere}
+.rpEmpty{margin-top:10px;background:rgba(10,14,22,.45);border:1px dashed rgba(110,135,180,.45);border-radius:12px;padding:14px;font-size:13.5px;color:var(--sub);line-height:1.7}
+#replaySub{position:absolute;left:10px;right:10px;bottom:10px;z-index:6;pointer-events:none;text-align:center;font-weight:900;font-size:clamp(15px,2.6vw,22px);line-height:1.45;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.85),0 0 14px rgba(0,0,0,.8);background:linear-gradient(90deg,transparent,rgba(4,8,16,.78) 12%,rgba(4,8,16,.78) 88%,transparent);padding:8px 18px;border-radius:10px}
+#replaySub .rpSubTag{display:inline-block;background:linear-gradient(135deg,#ff5f1a,#c21847);color:#fff;font-size:11px;font-weight:900;padding:2px 9px;border-radius:999px;margin-right:8px;vertical-align:2px;letter-spacing:.08em}
+#replayBar{flex:none;background:linear-gradient(180deg,rgba(31,42,66,.95),rgba(15,21,35,.95));border:1px solid rgba(255,207,77,.45);border-radius:14px;padding:9px 12px;box-shadow:0 10px 30px -12px rgba(0,0,0,.85)}
+.rpCtl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rpCtl button{width:auto;min-height:40px;padding:8px 13px}
+.rpCtl .rpSeek{flex:1 1 140px;min-width:110px;accent-color:#ff7a1a;height:32px}
+.rpTime{font-family:"Orbitron","Hiragino Kaku Gothic ProN",sans-serif;font-weight:900;font-size:13px;color:var(--gold);white-space:nowrap}
+.rpSpeed{display:inline-flex;gap:4px}
+.rpSpeed button{padding:8px 10px;background:var(--panel2);color:var(--sub);border:1px solid var(--line)}
+.rpSpeed button.on{background:linear-gradient(135deg,#ffa02e,#ff5f1a);color:#fff8ee;border-color:#ffcf7a}
+#replayLog{margin-top:8px;max-height:150px;overflow-y:auto;background:rgba(8,12,20,.65);border:1px solid rgba(110,135,180,.35);border-radius:10px;padding:6px}
+.rpLogRow{display:flex;gap:10px;width:100%;text-align:left;background:transparent;color:var(--sub);font-weight:700;font-size:13px;line-height:1.55;padding:6px 8px;border-radius:8px;min-height:34px}
+.rpLogRow .rpLogT{flex:none;font-family:"Orbitron",sans-serif;font-size:11.5px;color:var(--gold);padding-top:2px;min-width:38px}
+.rpLogRow.on{background:rgba(255,122,26,.22);color:#fff}
+#gameWrap.replaying #touchLayer,#gameWrap.replaying #introOverlay,#gameWrap.replaying #bossCine{display:none!important}
+@media(max-width:560px){#replayBar{padding:8px 10px}.rpCtl{gap:6px}.rpCtl button{padding:7px 8px;font-size:12.5px;min-height:38px}.rpCtl .rpSeek{order:-2;flex:1 1 180px}.rpTime{order:-1;font-size:12px}.rpSpeed button{padding:7px 7px}#replayLog{max-height:118px}}
 </style>
 </head>
 <body>
@@ -534,8 +559,8 @@ details.foldNote .small{margin-top:6px}
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v31（人形ファイター作成）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v31 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v32（過去5試合のリプレイ＆実況）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v32 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -549,6 +574,7 @@ details.foldNote .small{margin-top:6px}
       <a href="#playCard">⚔️ 対戦する</a>
       <a href="#settingsCard">⚙️ バトル設定</a>
       <a href="#watchCard">🔬 CPU検証</a>
+      <a href="#replayCard">🎬 リプレイ</a>
       <a href="#customBossCard">👹 カスタムボス</a>
       <a href="#rankCard">🏅 ランク・戦績</a>
       <a href="#howtoCard">📖 あそび方・設定</a>
@@ -558,7 +584,7 @@ details.foldNote .small{margin-top:6px}
       <div class="card" id="playCard">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <details class="foldNote"><summary>🆕 更新情報（v31〜v29）</summary><p class="small" style="margin-top:6px">🆕 v31：<b>キャラ作成に「人形（人型）」の体を追加しました</b>。キャラ作成タブの「体のタイプ」で「いつもの体形」と「🧍 人形（人型）」を切り替えられ、人形モードでは<b>頭</b>（形・大きさ・肌の色・髪型・髪の色）、<b>胴</b>（服の色・模様・太さ・高さ）、<b>腕</b>（長さ・太さ・袖の色）、<b>脚</b>（長さ・太さ・ズボンの色・靴の色）をそれぞれ指定できます。顔・アクセサリー・武器・必殺技・オーラ・デコレーション工房・エフェクト設定はそのまま使えます。対戦中は移動で脚が振れ、ジャンプ・落下で脚が開き、攻撃・スマッシュ・必殺技で腕を振り、ガードでは腕を前に出します。武器は手に持ち、向きで前後の腕・脚が入れ替わります。人形の指定はセーブスロット・ビルドコード・ブラウザ保存・オンライン対戦のキャラ送信・戦った相手コレクションのすべてに含まれ、カスタムボスJSONでも bodyType と doll で人形ボスを作れます。今までの体形のキャラやCPU12体の見た目はそのままです。🆕 v30：<b>CPU検証バトル（観戦）に「チーム戦」を追加しました</b>。観戦カードの「対戦形式」で個人戦／チーム戦を切り替えられ、チーム戦では選んだ各CPUに赤・青・黄・緑のチームボタンをタップで割り当てられます。人数配分は自由で、<b>1対2・1対3のようなハンデ戦</b>や2対2、1対1対1、3対3対3なども作れます（チームは2〜4つ、ファイターのいるチームが2つ未満だと開始できません）。味方同士の攻撃はタッグマッチと同じ仕組みで当たらず、相性表にも記録されません。AIも味方を狙いません。チーム全員が脱落したら敗北、最後に残ったチームの勝ちで、結果画面とコピー文にはチーム順位が入ります。個人戦の観戦は今までどおりで、結果は戦績などに記録されません。🆕 v29.9：<b>CPUのジャンプすべてに「天井ガード」を追加し、ようかいタヌキの0％自滅を根本対策しました</b>。大人数戦で端のスロットのファイターが高い位置に復活し、復帰のジャンプで画面上の撃墜ラインを突き抜けて蓄積0％のまま自滅していた問題を修正しました。現在の重力でフルジャンプの頂点を予測し、天井に届くジャンプは落下して低い位置になってから使うようにします。低重力では1回のジャンプでも天井に届くため同様に止まりますが、通常の重力では今までどおりの動きです。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作・物理演算には影響しません。🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
+        <details class="foldNote"><summary>🆕 更新情報（v32〜v29）</summary><p class="small" style="margin-top:6px">🆕 v32：<b>過去5試合のリプレイ機能と、リプレイ中の実況を追加しました</b>。対戦が終わるたびに試合が自動で記録され、対戦タブの「🎬 リプレイ」カードから直近5試合（モード・参加者・勝者・日時・試合時間の一覧）をタップして見返せます。再生画面には再生／一時停止・シークバー・再生速度切替（0.5倍／1倍／2倍）・最初に戻る・閉じるがあり、人形ファイターの腕脚の動きもそのまま再現されます。再生中は撃墜・脱落・蓄積100％超え・ストックリードの変化・逆転・ボスの形態変化・勝者決定などの場面に合わせてスポーツ中継風の<b>実況字幕</b>が表示され、実況ログの一覧（タップでその場面へジャンプ、再生位置に追随してハイライト）と実況のON／OFF切替も付いています。結果画面の「🎬 この試合のリプレイを見る」からもすぐ再生できます。対象はCPU戦・タッグ・トーナメント・CPU検証バトル（個人戦／チーム戦）・ボス討伐・雑魚討伐・火山アスレチック・8人モード・ゴースト・オンライン対戦で、記録はこのページを開いている間だけ保持されます（再読み込みで消えます）。観戦バトルの結果が戦績に残らない仕様は今までどおりです。🆕 v31：<b>キャラ作成に「人形（人型）」の体を追加しました</b>。キャラ作成タブの「体のタイプ」で「いつもの体形」と「🧍 人形（人型）」を切り替えられ、人形モードでは<b>頭</b>（形・大きさ・肌の色・髪型・髪の色）、<b>胴</b>（服の色・模様・太さ・高さ）、<b>腕</b>（長さ・太さ・袖の色）、<b>脚</b>（長さ・太さ・ズボンの色・靴の色）をそれぞれ指定できます。顔・アクセサリー・武器・必殺技・オーラ・デコレーション工房・エフェクト設定はそのまま使えます。対戦中は移動で脚が振れ、ジャンプ・落下で脚が開き、攻撃・スマッシュ・必殺技で腕を振り、ガードでは腕を前に出します。武器は手に持ち、向きで前後の腕・脚が入れ替わります。人形の指定はセーブスロット・ビルドコード・ブラウザ保存・オンライン対戦のキャラ送信・戦った相手コレクションのすべてに含まれ、カスタムボスJSONでも bodyType と doll で人形ボスを作れます。今までの体形のキャラやCPU12体の見た目はそのままです。🆕 v30：<b>CPU検証バトル（観戦）に「チーム戦」を追加しました</b>。観戦カードの「対戦形式」で個人戦／チーム戦を切り替えられ、チーム戦では選んだ各CPUに赤・青・黄・緑のチームボタンをタップで割り当てられます。人数配分は自由で、<b>1対2・1対3のようなハンデ戦</b>や2対2、1対1対1、3対3対3なども作れます（チームは2〜4つ、ファイターのいるチームが2つ未満だと開始できません）。味方同士の攻撃はタッグマッチと同じ仕組みで当たらず、相性表にも記録されません。AIも味方を狙いません。チーム全員が脱落したら敗北、最後に残ったチームの勝ちで、結果画面とコピー文にはチーム順位が入ります。個人戦の観戦は今までどおりで、結果は戦績などに記録されません。🆕 v29.9：<b>CPUのジャンプすべてに「天井ガード」を追加し、ようかいタヌキの0％自滅を根本対策しました</b>。大人数戦で端のスロットのファイターが高い位置に復活し、復帰のジャンプで画面上の撃墜ラインを突き抜けて蓄積0％のまま自滅していた問題を修正しました。現在の重力でフルジャンプの頂点を予測し、天井に届くジャンプは落下して低い位置になってから使うようにします。低重力では1回のジャンプでも天井に届くため同様に止まりますが、通常の重力では今までどおりの動きです。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作・物理演算には影響しません。🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
         <div class="btnrow" style="margin-top:12px">
           <div class="modeGroupLabel">🌐 オンライン対戦</div>
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
@@ -570,6 +596,7 @@ details.foldNote .small{margin-top:6px}
           <button class="btn" id="btnHorde" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👾 雑魚討伐スタート（ソロ）</button>
           <button class="btn" id="btnAthletic" style="background:linear-gradient(135deg,#ff7a1a,#c21847);color:#ffe9d9;border-color:#ffb08a;box-shadow:0 10px 26px -8px rgba(255,90,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">🌋 火山アスレチック（30秒・残機1）</button>
           <button class="btn" id="btnEight" style="background:linear-gradient(135deg,#571c87,#c21847);color:#ffe9f3;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,40,120,.75),inset 0 1px 0 rgba(255,255,255,.35)">💥 禁断の8人モード（8人乱闘）</button>
+          <button class="btn" id="btnGoReplay" style="background:linear-gradient(135deg,#c21847,#571c87);color:#ffe9f3;border-color:#ff8ab0;box-shadow:0 10px 26px -8px rgba(194,24,71,.7),inset 0 1px 0 rgba(255,255,255,.35)">🎬 リプレイ（過去5試合を見返す・実況付き）✨新</button>
           <button class="btn" id="btnGoWatch" style="background:linear-gradient(135deg,#0f766e,#155e75);color:#e6fffa;border-color:#5eead4;box-shadow:0 10px 26px -8px rgba(20,160,150,.7),inset 0 1px 0 rgba(255,255,255,.35)">🔬 CPU検証バトル（好きなCPUを最大12人で観戦）✨新</button>
           <div class="modeGroupLabel">👥 チーム・協力・大会</div>
           <button class="btn" id="btnTag" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👥 タッグマッチ（2対2チーム戦）✨新</button>
@@ -660,6 +687,15 @@ details.foldNote .small{margin-top:6px}
         </div>
         <button class="btn primary" id="btnWatchStart" style="margin-top:12px">▶ 観戦スタート</button>
         <p class="small" id="watchMsg" style="margin-top:8px"></p>
+    </div>
+
+    <h2 class="homeSecTitle">🎬 リプレイ</h2>
+    <div class="card foldable open" id="replayCard" style="margin-top:14px">
+      <h2>🎬 リプレイ（過去5試合）<button class="foldBtn" type="button" aria-expanded="true">閉じる <span class="foldChev">▾</span></button></h2>
+      <div class="foldBody">
+        <p class="small">対戦が終わるたびに試合が自動で記録され、<b style="color:var(--txt)">直近5試合</b>までここから見返せます。タップすると再生画面が開き、再生／一時停止・シークバー・再生速度切替（0.5倍／1倍／2倍）が使えます。再生中は撃墜・脱落・逆転などの場面に合わせて<b style="color:var(--txt)">実況字幕</b>が流れ、実況ログの一覧とON／OFF切替も付いています。人形ファイターの腕脚の動きも再現されます。対象はCPU戦・タッグ・トーナメント・CPU検証バトル（個人戦／チーム戦）・ボス討伐・雑魚討伐・火山アスレチック・8人モード・ゴースト・オンライン対戦です。<b style="color:var(--txt)">リプレイはこのページを開いている間だけ保持され、再読み込みすると消えます</b>（6試合目からは古いものから順に消えます。とても長い試合は記録の上限で途中までの再生になることがあります）。</p>
+        <div class="rpList" id="replayList"></div>
+      </div>
     </div>
 
     <div class="card foldable" id="customBossCard" style="margin-top:14px">
@@ -1182,12 +1218,27 @@ details.foldNote .small{margin-top:6px}
         <button class="btn ghost" id="btnQuit" style="width:auto;padding:8px 14px;min-height:40px">✕ やめる</button>
       </span>
     </div>
-    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div id="hordeBar" class="hidden"><div class="dname"><span id="hordeName">👾 雑魚敵を蹴散らせ！</span><span id="hordeTxt"></span></div><div class="dtrack"><div class="dfill" id="hordeFill" style="width:0%"></div></div><div class="small" id="hordeSub" style="color:#7dffb0;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="bossCine" aria-hidden="true"><div class="cineShade"></div><div class="cineBar"></div><div class="cineTitle" id="bossCineTitle">降臨</div><div class="cineName" id="bossCineName"></div><div class="cineSub" id="bossCineSub"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbJump" data-k="jump" aria-label="ジャンプ">⬆<span>ジャンプ</span></button><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn" id="tbTag" data-k="tag">🔁<span>交代</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
+    <div id="gameCanvasWrap"><canvas id="gameCanvas" width="960" height="540"></canvas><div id="replaySub" class="hidden" aria-live="polite"></div><div id="dragonBar" class="hidden"><div class="dname"><span id="dragonName">🐉 ドラゴン</span><span id="dragonHpTxt"></span></div><div class="dtrack"><div class="dfill" id="dragonFill" style="width:100%"></div></div><div class="dphase"><i id="dph1" class="on"></i><i id="dph2"></i><i id="dph3"></i></div><div class="small" id="dragonPhaseTxt" style="color:#ffb03a;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div id="hordeBar" class="hidden"><div class="dname"><span id="hordeName">👾 雑魚敵を蹴散らせ！</span><span id="hordeTxt"></span></div><div class="dtrack"><div class="dfill" id="hordeFill" style="width:0%"></div></div><div class="small" id="hordeSub" style="color:#7dffb0;font-weight:800;margin-top:3px;font-size:11.5px"></div></div><div id="introOverlay"><div id="introBand"></div><div id="introFig"><canvas id="introCanvas" width="360" height="360"></canvas></div><div id="introName"></div><div id="introCount"></div></div><div id="bossCine" aria-hidden="true"><div class="cineShade"></div><div class="cineBar"></div><div class="cineTitle" id="bossCineTitle">降臨</div><div class="cineName" id="bossCineName"></div><div class="cineSub" id="bossCineSub"></div></div><div id="touchLayer"><div id="stickZone"><div id="stick"><div id="stickKnob"></div></div></div><div id="rotateHint">📱 横画面にすると遊びやすいよ</div><div id="touchBtns"><button class="tbtn" id="tbJump" data-k="jump" aria-label="ジャンプ">⬆<span>ジャンプ</span></button><button class="tbtn" id="tbShield" data-k="shield">🛡<span>ガード</span></button><button class="tbtn" id="tbSpc" data-k="spc">✨<span>必殺</span></button><button class="tbtn" id="tbDash" data-k="dash">💨<span>ダッシュ</span></button><button class="tbtn" id="tbTag" data-k="tag">🔁<span>交代</span></button><button class="tbtn big" id="tbAtk" data-k="atk">👊<span>攻撃</span></button><button class="tbtn" id="tbSmash" data-k="smash">💥<span>スマッシュ</span></button></div></div></div>
     <div class="hud" id="hudRow"></div>
+    <div id="replayBar" class="hidden">
+      <div class="rpCtl">
+        <button class="btn primary" id="rpPlayBtn" type="button" style="width:auto">⏸ 一時停止</button>
+        <button class="btn ghost" id="rpRestartBtn" type="button" style="width:auto">⏮ 最初に戻る</button>
+        <input type="range" class="rpSeek" id="rpSeek" min="0" max="0" step="0.05" value="0" aria-label="リプレイの再生位置">
+        <span class="rpTime" id="rpTimeLbl">0:00 / 0:00</span>
+        <span class="rpSpeed" role="group" aria-label="再生速度">
+          <button type="button" data-speed="0.5">0.5倍</button><button type="button" data-speed="1" class="on">1倍</button><button type="button" data-speed="2">2倍</button>
+        </span>
+        <button class="btn ghost" id="rpCommBtn" type="button" style="width:auto">🎙 実況 ON</button>
+        <button class="btn ghost" id="rpLogBtn" type="button" style="width:auto">📜 実況ログ</button>
+        <button class="btn ghost" id="rpCloseBtn" type="button" style="width:auto">✕ 閉じる</button>
+      </div>
+      <div id="replayLog" class="hidden" aria-label="実況ログ"></div>
+    </div>
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v31（人形ファイター作成）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v32（過去5試合のリプレイ＆実況）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -1196,18 +1247,28 @@ details.foldNote .small{margin-top:6px}
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v31 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v32 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v31）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v32）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v31</p>
+    <p class="histEra">大型アップデート期 ― v13〜v32</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v31</span> 人形ファイター作成・アップデート <span class="hd">2026年12月11日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v32</span> 過去5試合のリプレイ＆実況・アップデート <span class="hd">2026年12月11日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>過去5試合を見返せるリプレイ機能を追加しました</b>。対戦が始まるたびに試合の状態（各ファイターの位置・速度・向き・蓄積％・残りストック・行動状態、弾・アイテム・雑魚・ボスの状態・ステージ・制限時間など）を毎秒約20回記録し、終了時に直近5試合分を保持します（6試合目からは古いものから順に消えます）。記録は再シミュレーションではなく状態スナップショット方式なので、乱数に左右されずそのままの試合が再現されます。とても長い試合では記録の上限に達した時点で途中までの再生になります</li>
+            <li><b>対戦タブに「🎬 リプレイ」カードを追加しました</b>。過去5試合がモード・参加者・勝者・日時・試合時間の一覧で並び、タップで再生画面が開きます。再生コントロールは再生／一時停止・シークバー（経過秒表示）・再生速度切替（0.5倍／1倍／2倍）・最初に戻る・閉じるで、キーボードではスペースで再生／一時停止、←→で5秒移動、Escで閉じられます。描画は通常の対戦描画をそのまま使うため、人形ファイターの腕脚アニメーション、ボスの形態変化の姿、チーム色の表示なども再生時に再現されます。結果画面の「🎬 この試合のリプレイを見る」からもすぐ再生できます</li>
+            <li><b>リプレイ中は実況が付きます</b>。試合開始の参加者紹介、最初の撃墜、連続撃墜、蓄積100％超えの大ダメージ局面、あと1ストックの選手、脱落、ストックリードの変化、逆転、ボスの形態変化・ダウン・HPの節目、最後の撃墜と勝者コールなどを、スポーツ中継風の文体で字幕バーに表示します（言い回しにはバリエーションがあります）。実況ログは一覧でも見られ、再生位置に追随してハイライトされ、行をタップするとその場面へジャンプします。実況のON／OFF切替も付いています</li>
+            <li>対象モードはCPU戦・タッグ・トーナメント・CPU検証バトル（個人戦／チーム戦）・ボス討伐・雑魚討伐・火山アスレチック・禁断の8人モード・ゴーストバトル・オンライン対戦（ホスト／ゲスト／協力レイド）です。記録は対戦の進行・物理・AI・オンライン同期に影響せず、観戦バトルの結果が戦績・ミッション・ランク・ゴーストに残らない仕様も今までどおりです（リプレイ記録は戦績とは別扱いです）</li>
+            <li>リプレイはこのページを開いている間だけ保持されます（再読み込みすると消えます）。キャラの画像デコやエフェクト画像は容量の上限の範囲でリプレイにも含まれます</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v31</span> 人形ファイター作成・アップデート <span class="hd">2026年12月11日</span></summary>
           <div class="hbody"><ul>
             <li><b>キャラ作成に「体のタイプ」切替を追加しました</b>。「いつもの体形（まる・しかくなどの従来の体）」と「🧍 人形（人型）」を切り替えられ、人形モードの設定はキャラ作成タブの中に収まっています。今まで作ったキャラはそのまま従来の体形で読み込まれ、CPUファイター12体と既存ボスの見た目も変わりません</li>
             <li><b>人形のパーツを細かく指定できます</b>。頭は形（まる・しかく・たまご型・よこなが）・大きさ・肌の色（プリセット＋自由色）・髪型（なし・短髪・長髪・ツインテール・ポニーテール・モヒカン）・髪の色、胴は服の色・模様・体の太さ・高さ、腕は長さ・太さ・袖の色、脚は長さ・太さ・ズボンの色・靴の色を指定でき、プレビューに即時反映されます。顔・アクセサリー・武器・必殺技・オーラ・体の大きさ・デコレーション工房の図形と画像・エフェクト設定は人形モードでもそのまま使えます（アクセサリーは頭に、デコは体の中心基準で付きます）。🎲 ランダムで作るも、人形モードではパーツまでランダムになります</li>
@@ -1638,6 +1699,7 @@ details.foldNote .small{margin-top:6px}
     <div id="resultCapture"></div>
     <div id="resultGhost"></div>
     <button class="btn primary" id="btnRematch">🔁 もう一度たたかう</button>
+    <button class="btn" id="btnResultReplay" style="margin-top:8px;display:none;background:linear-gradient(135deg,#c21847,#571c87);color:#ffe9f3;border-color:#ff8ab0">🎬 この試合のリプレイを見る（実況付き）</button>
     <button class="btn" id="btnBackMenu" style="margin-top:8px">メニューに戻る</button>
   </div>
 </div>
@@ -2337,7 +2399,7 @@ document.querySelectorAll("[data-hfilter]").forEach(function(b){
   });
 });
 document.addEventListener("visibilitychange",function(){
-  if(document.hidden && game && !game.over && !gamePaused){
+  if(document.hidden && game && !game.over && !gamePaused && !(typeof RP!=="undefined"&&RP.active)){
     gamePaused=true; var pl=$("pauseLabel"); if(pl) pl.textContent="自動で一時停止中 — Pで再開";
   }
 });
@@ -3099,6 +3161,7 @@ function recordKO(killer, victim, pctAt){
   if(killer>=0) battleStats.kos[killer]=(battleStats.kos[killer]||0)+1;
   battleStats.falls[victim]=(battleStats.falls[victim]||0)+1;
   battleStats.log.push({k:killer, v:victim, pct:Math.round(pctAt||0)});
+  rpOnKO(killer, victim, pctAt); /* v32: replay event log */
 }
 /* ================= Ghost system (v23) =================
    While the player fights (offline modes), trackGhost() records how they
@@ -3613,7 +3676,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v31";
+var APP_VERSION="v32";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -3896,6 +3959,7 @@ function startGame(oppChars, mode, label){
   cancelAnimationFrame(rafId); lastFrame=performance.now();
   rafId=requestAnimationFrame(frame);
   startIntro();
+  rpBegin(label); /* v32: start recording this match for the replay list */
 }
 function startCpuBattle(){
   var pool=CPU_CHARS.slice();
@@ -4015,6 +4079,7 @@ function endIntro(){
   var ov=$("introOverlay"); if(ov) ov.classList.remove("on");
   var c=$("introCount"); if(c) c.classList.remove("on");
   if(game){ game.startedAt=Date.now(); lastTickSec=-1; }
+  rpGo(); /* v32: GO! — replay clock starts here */
 }
 function renderIntroPortrait(now){
   var it=game&&game.intro; if(!it||it.phase!=="show") return;
@@ -4572,6 +4637,7 @@ function updateMobs(dt){
 function finishHorde(win){
   if(!game||game.over) return; game.over=true;
   if(battleStats) battleStats.endSec=Math.round(matchDurationSec()); /* v29.7 */
+  rpFinishHorde(win); /* v32 */
   var kills=hordeState? hordeState.kills:0, total=hordeState? hordeState.total:0, lvLabel=hordeState? hordeState.label:"Lv1";
   if(hordeState&&hordeState.prevStage){ STAGE_ID=hordeState.prevStage; syncCreatorControls(); }
   recordSession(win,false);
@@ -4629,6 +4695,7 @@ function runnerControl(f){
 function finishAthletic(win){
   if(!game||game.over) return; game.over=true;
   if(battleStats) battleStats.endSec=Math.round(matchDurationSec()); /* v29.7 */
+  rpFinishAthletic(win); /* v32 */
   var survived=Math.min(30, Math.max(0, Math.round(matchDurationSec())));
   var matesLeft=game.fighters.filter(function(f){ return !f.dead; }).length;
   var aKills=athleticState? athleticState.kills:0;
@@ -5278,6 +5345,7 @@ renderArchive();
 function finishDragon(win){
   if(!game||game.over) return; game.over=true;
   if(battleStats) battleStats.endSec=Math.round(matchDurationSec()); /* v29.7 */
+  rpFinishDragon(win); /* v32 */
   recordSession(win,true);
   addMissionProg("matches",1); addMissionProg("kos", battleStats.kos[0]||0); if(win){ addMissionProg("wins",1); addMissionProg("raid",1); }
   var remain=dragon? Math.max(0, Math.round(dragon.hp/dragon.maxHp*100)) : 0;
@@ -6302,6 +6370,7 @@ function buildHud(){
   });
 }
 function endGameLocal(){
+  rpDiscard(); /* v32: an unfinished recording never reaches the list */
   if(rafId) cancelAnimationFrame(rafId); rafId=null; game=null;
   $("gameWrap").style.display="none"; document.body.classList.remove("inGame"); $("secFight").classList.remove("hidden");
 }
@@ -7067,6 +7136,7 @@ function frame(now){
       sendInput();
     }
   }
+  rpTick(); /* v32: snapshot + event diff (read-only) */
   updateParticles(dt); drawGame(now); updateHud();
   rafId=requestAnimationFrame(frame);
 }
@@ -7162,6 +7232,7 @@ function computeWatchTeamRanking(){
 function timeUp(){
   if(!game||game.over) return;
   if(battleStats) battleStats.timeUp=true; /* v29.7: the result timeline notes that the clock ran out */
+  rpOnTimeUp(); /* v32 */
   if(MODE==="dragon"){ finishDragon(false); return; }
   if(MODE==="athletic"){ finishAthletic(true); return; } /* v26: the 30 s timer reaching zero means the team survived */
   if(MODE==="horde"){ finishHorde(false); return; } /* v26: time out before clearing the wave = defeat */
@@ -7195,6 +7266,7 @@ function timeUp(){
 function finishMatch(forcedWinner){
   if(!game||game.over) return; game.over=true;
   if(battleStats) battleStats.endSec=Math.round(matchDurationSec()); /* v29.7 */
+  rpFinishMatch(forcedWinner); /* v32: keep this match in the replay list */
   if(MODE==="tourney"){ handleTourneyFinish(forcedWinner); return; }
   var ranking=computeRanking();
   var winner=forcedWinner||ranking[0];
@@ -7533,12 +7605,885 @@ function drawGame(now){
   if(gamePaused){ ctx.fillStyle="rgba(5,8,14,.6)"; ctx.fillRect(0,0,GW,GH); ctx.fillStyle="#fff"; ctx.font="900 38px sans-serif"; ctx.textAlign="center"; ctx.fillText("⏸ 一時停止中",GW/2,GH/2-10); ctx.font="700 16px sans-serif"; ctx.fillText(pauseKeyLabel()+"キーでもう一度押すと再開",GW/2,GH/2+24); }
 }
 
+/* ================= v32: replay （過去5試合） + 実況 =================
+   Every battle is recorded as state snapshots (not re-simulation, so
+   randomness never has to be reproduced): fighters / projectiles /
+   items / mobs / boss / hazards are sampled ~20x per second while the
+   match runs, and the last 5 finished matches are kept for this page
+   session only. Playback interpolates between snapshots and reuses
+   the normal battle renderer (drawGame / updateHud) by swapping the
+   live globals for a replay world and restoring them on close, so
+   doll limbs, boss forms, team rings and labels all look exactly as
+   they did live. Events (KO / elimination / phase change / danger %)
+   are logged during the match and turned into sports-style Japanese
+   commentary lines at finalize time. Recording only reads state; it
+   never touches physics, AI or online sync. */
+var replays=[]; /* finished replays, newest first, max 5, session only */
+var rpRec=null; /* in-progress recording, or null */
+var rpSeq=0;
+var rpResultReplayId=null; /* replay of the match on the result screen */
+var RP={active:false, replay:null, t:0, playing:false, speed:1, commOn:true, raf:null, lastNow:0, save:null, fromResult:false, fighters:[], dragon:null, mobs:[], commIdx:-2, scrubbing:false};
+var RP_MAX_FRAMES=9000; /* ~7.5 min at 20fps / 10 min at 15fps, then sampling stops (events keep logging) */
+
+function rpR1(v){ return Math.round((+v||0)*10)/10; }
+function rpR2(v){ return Math.round((+v||0)*100)/100; }
+function rpClock(sec){ sec=Math.max(0,Math.round(sec||0)); var m=Math.floor(sec/60), s=sec%60; return m+":"+((s<10?"0":"")+s); }
+function rpSlimChar(c, budget){
+  var x;
+  try{ x=cloneChar(c); }catch(e){ x={name:(c&&c.name)||"ファイター"}; }
+  x=ensureChar(x);
+  /* Image decos / FX images can be hundreds of KB each; keep them only
+     while the replay's image budget lasts so 5 replays stay light. */
+  if(x.fxImg){ if(x.fxImg.length>budget.left) x.fxImg=null; else budget.left-=x.fxImg.length; }
+  x.decos=(x.decos||[]).filter(function(d){
+    if(d.type!=="img") return true;
+    if(!d.img||d.img.length>budget.left) return false;
+    budget.left-=d.img.length; return true;
+  });
+  return x;
+}
+function rpModeLabel(){
+  var base=lastBattleSource||"対戦";
+  if(game&&game.isWatch) base="CPU検証バトル（観戦）"+(game.isWatchTeam? "・チーム戦" : "・個人戦");
+  else if(MODE==="tourney") base="トーナメント戦";
+  else if(MODE==="ghost") base="ゴーストバトル";
+  return base;
+}
+function rpBegin(label){
+  rpRec=null; rpResultReplayId=null;
+  if(!game||!game.fighters||!game.fighters.length) return;
+  var budget={left:520000};
+  var rec={
+    id:++rpSeq, at:new Date(), mode:MODE, modeLabel:rpModeLabel(), label:label||"",
+    stageId:STAGE_ID, matchTimeSetting:MATCH_TIME, stocksSetting:MATCH_STOCKS, bossLevel:BOSS_LEVEL,
+    isTag:!!game.isTag, isWatch:!!game.isWatch, isWatchTeam:!!game.isWatchTeam, isEight:!!game.isEight,
+    guest:(MODE==="guest"||game.raidRole==="guest"),
+    fighters:game.fighters.map(function(f){ return {char:rpSlimChar(f.char,budget), team:(typeof f.team==="number"? f.team : null), isGhost:!!f.isGhost}; }),
+    boss:null, bossChars:[], bossCharKey:"", mobChars:[], mobCharKeys:{},
+    hordeTotal:(MODE==="horde"&&hordeState)? hordeState.total : 0,
+    hordeLabel:(MODE==="horde"&&hordeState)? hordeState.label : "",
+    frames:[], events:[], commentary:[], duration:0, winnerLabel:"", resultLabel:"", endKind:"", winnerIdx:null, winnerTeam:null,
+    maxFrames:(game.fighters.length>=9? 5400 : RP_MAX_FRAMES),
+    koLog:[], truncated:false, started:false, interval:(game.fighters.length>=9? 4 : 3), lastSample:-999,
+    prev:null, dangerStage:{}, mileDone:{}, budget:budget
+  };
+  if(MODE==="dragon"&&dragon){
+    rec.boss={kind:dragon.kind, bossId:dragon.bossId||BOSS_ID, customBoss:!!dragon.customBoss, emoji:dragon.emoji||"👹", fx:dragon.fx||null, name:dragon.char.name};
+  }
+  rpRec=rec;
+}
+function rpGo(){
+  if(!rpRec||rpRec.started) return;
+  rpRec.started=true;
+  rpRec.events.push({t:0, type:"start"});
+  rpDiffEvents();
+  rpSample(true);
+}
+function rpDiscard(){ rpRec=null; }
+function rpFighterTuple(f){
+  var flags=(f.dead?1:0)|(f.shield?2:0)|(f.onGround?4:0)|(f.superReady?8:0)|(f.isGhost?16:0);
+  var sk=f.smashKind==="side"?1 : f.smashKind==="up"?2 : f.smashKind==="down"?3 : 0;
+  return [rpR1(f.x),rpR1(f.y),rpR2(f.vx),rpR2(f.vy),f.facing>=0?1:-1,rpR1(f.pct),Math.max(0,f.stocks|0),flags,
+    Math.round(f.walkPhase||0),rpR1(f.atkT||0),rpR1(f.spcT||0),rpR1(f.smashT||0),sk,rpR1(f.hitstun||0),
+    rpR1(f.respawn||0),rpR1(f.invuln||0),rpR1(f.atkCd||0),f.combo||0,rpR1(f.slowT||0),rpR1(f.dashTime||0)];
+}
+function rpMobCharIdx(rec, mb){
+  var c=mb.char, key=c.name+"|"+c.color+"|"+c.shape+"|"+c.weapon;
+  if(rec.mobCharKeys[key]===undefined){
+    rec.mobCharKeys[key]=rec.mobChars.length;
+    rec.mobChars.push(rpSlimChar(c, rec.budget));
+  }
+  return rec.mobCharKeys[key];
+}
+function rpSample(force){
+  var rec=rpRec;
+  if(!rec||!rec.started||!game) return;
+  if(!force && stageTime-rec.lastSample<rec.interval) return;
+  if(rec.frames.length>=rec.maxFrames){ rec.truncated=true; return; }
+  rec.lastSample=stageTime;
+  var F=game.fighters;
+  var pr=[];
+  for(var i=0;i<projectiles.length&&pr.length<60;i++){
+    var p=projectiles[i];
+    var own=-1;
+    if(dragon&&p.owner===dragon) own=-2;
+    else { var oi=F.indexOf(p.owner); if(oi>=0) own=oi; }
+    pr.push([rpR1(p.x),rpR1(p.y),rpR2(p.vx||0),rpR2(p.vy||0),p.color||"#ffd21f",p.big?1:0,p.kind||"blast",own]);
+  }
+  var mb=[];
+  if(MODE==="horde"||MODE==="athletic"){
+    for(var mi=0;mi<mobs.length&&mb.length<16;mi++){
+      var m=mobs[mi]; if(m.dead) continue;
+      mb.push([mi, rpMobCharIdx(rec,m), rpR1(m.r)].concat(rpFighterTuple(m)));
+    }
+  }
+  var boss=null;
+  if(MODE==="dragon"&&dragon){
+    var d=dragon;
+    var ckey=(d.phase||1)+"|"+d.char.name+"|"+d.char.color+"|"+d.char.shape+"|"+d.char.size;
+    if(ckey!==rec.bossCharKey){
+      rec.bossCharKey=ckey;
+      rec.bossChars.push(rpSlimChar(d.char, rec.budget));
+    }
+    boss=[rpR1(d.x),rpR1(d.y),rpR2(d.vx||0),rpR2(d.vy||0),d.facing>=0?1:-1,Math.round(d.hp),d.maxHp,rpR1(d.pct),
+      d.phase||1,d.state||"hover",rpR1(d.stateT||0),rpR1(d.staggerT||0),rpR1(d.hitFlash||0),rpR1(d.r),d.dead?1:0,
+      rpR1(d.phaseFxT||0),d.formTint||null,d.formRing||null,rec.bossChars.length-1,d.onGround?1:0,rpR2(d.seed||0)];
+  }
+  rec.frames.push({
+    t:rpR2(stageTime/60), st:rpR1(stageTime), cam:rpR1(camX), mt:rpR1(matchTime),
+    wind:(game.evWindT>0)? [rpR1(game.evWindT), game.evWindDir||1] : null,
+    grav:(game.evGravT>0)? rpR1(game.evGravT) : 0,
+    ctrl:game.controlIdx||0,
+    f:F.map(rpFighterTuple), pr:pr,
+    it:items.slice(0,20).map(function(it){ return [rpR1(it.x),rpR1(it.y),it.emoji]; }),
+    mb:mb, boss:boss,
+    bf:bossFx.slice(0,30).map(function(fx){ return [fx.kind,rpR1(fx.x),rpR1(fx.y||0),rpR1(fx.t),fx.dur||60,rpR1(fx.r||0),fx.color||""]; }),
+    met:meteors.slice(0,20).map(function(mt){ return [rpR1(mt.x),rpR1(mt.y),rpR1(mt.warn||0),rpR2(mt.vy||0)]; }),
+    ft:floatTexts.slice(0,8).map(function(t){ return [rpR1(t.x),rpR1(t.y),t.txt,t.color,rpR1(t.life)]; }),
+    horde:(MODE==="horde"&&hordeState)? [hordeState.kills,hordeState.total] : null,
+    athKills:(MODE==="athletic"&&athleticState)? athleticState.kills : 0
+  });
+}
+/* Event detection by diffing live state against the previous tick.
+   Runs every simulated frame (cheap: <=12 fighters) so eliminations,
+   phase changes and danger-% crossings get accurate timestamps even
+   between snapshots. KO attribution comes from recordKO (rpOnKO);
+   online guests never run that, so their stock drops are diffed here
+   and the killer is backfilled from the host's stats at the end. */
+function rpDiffEvents(){
+  var rec=rpRec;
+  if(!rec||!rec.started||!game) return;
+  var t=stageTime/60, F=game.fighters, prev=rec.prev;
+  var cur={stocks:[],dead:[],pct:[],bossPhase:(MODE==="dragon"&&dragon)? (dragon.phase||1) : 1,
+    bossRatio:(MODE==="dragon"&&dragon&&dragon.maxHp)? Math.max(0,dragon.hp)/dragon.maxHp : 1,
+    stagger:(MODE==="dragon"&&dragon)? (dragon.staggerT||0) : 0,
+    hordeKills:(MODE==="horde"&&hordeState)? hordeState.kills : 0};
+  F.forEach(function(f,i){
+    cur.stocks[i]=f.stocks; cur.dead[i]=!!f.dead; cur.pct[i]=f.pct;
+    if(!prev) return;
+    if(rec.guest && !prev.dead[i] && f.stocks<prev.stocks[i]){
+      rec.events.push({t:rpR2(t), type:"ko", k:-2, v:i, pct:Math.round(prev.pct[i]||0)});
+    }
+    if(!prev.dead[i] && f.dead){
+      rec.events.push({t:rpR2(t), type:"elim", v:i});
+    }
+    if(!f.dead && f.respawn<=0){
+      var stage=rec.dangerStage[i]||0;
+      if(f.pct>=150 && stage<2){ rec.dangerStage[i]=2; rec.events.push({t:rpR2(t), type:"danger", v:i, pct:Math.round(f.pct)}); }
+      else if(f.pct>=100 && stage<1){ rec.dangerStage[i]=1; rec.events.push({t:rpR2(t), type:"danger", v:i, pct:Math.round(f.pct)}); }
+      else if(f.pct<60 && stage>0){ rec.dangerStage[i]=0; }
+    }
+  });
+  if(prev){
+    if(cur.bossPhase>prev.bossPhase) rec.events.push({t:rpR2(t), type:"phase", phase:cur.bossPhase});
+    if(MODE==="dragon"&&dragon&&!dragon.dead){
+      if(prev.bossRatio>0.5&&cur.bossRatio<=0.5&&!rec.mileDone.boss50){ rec.mileDone.boss50=1; rec.events.push({t:rpR2(t), type:"mile", kind:"boss50"}); }
+      if(prev.bossRatio>0.25&&cur.bossRatio<=0.25&&!rec.mileDone.boss25){ rec.mileDone.boss25=1; rec.events.push({t:rpR2(t), type:"mile", kind:"boss25"}); }
+      if(prev.stagger<=0&&cur.stagger>0&&t-(rec.mileDone.staggerT||-99)>8){ rec.mileDone.staggerT=t; rec.events.push({t:rpR2(t), type:"mile", kind:"stagger"}); }
+    }
+    if(MODE==="horde"&&hordeState&&hordeState.total>0){
+      [0.25,0.5,0.75].forEach(function(q){
+        var key="horde"+q;
+        if(!rec.mileDone[key]&&cur.hordeKills>=Math.ceil(hordeState.total*q)&&cur.hordeKills<hordeState.total){
+          rec.mileDone[key]=1; rec.events.push({t:rpR2(t), type:"mile", kind:"horde", kills:cur.hordeKills, total:hordeState.total});
+        }
+      });
+    }
+    if(MODE==="athletic"){
+      [10,20].forEach(function(s){
+        var key="ath"+s;
+        if(!rec.mileDone[key]&&t>=s){ rec.mileDone[key]=1; rec.events.push({t:rpR2(t), type:"mile", kind:"athletic", sec:s}); }
+      });
+    }
+  }
+  rec.prev=cur;
+}
+function rpTick(){
+  if(!rpRec||!rpRec.started||RP.active) return;
+  rpDiffEvents();
+  rpSample(false);
+}
+function rpOnKO(killer, victim, pctAt){
+  if(!rpRec||!rpRec.started||RP.active) return;
+  rpRec.events.push({t:rpR2(stageTime/60), type:"ko", k:killer, v:victim, pct:Math.round(pctAt||0)});
+}
+function rpOnTimeUp(){
+  if(!rpRec||!rpRec.started||RP.active) return;
+  rpRec.events.push({t:rpR2(stageTime/60), type:"timeup"});
+}
+function rpFinish(winnerLabel, resultLabel, endKind, winnerIdx, winnerTeam){
+  var rec=rpRec; rpRec=null;
+  if(!rec||!rec.started||!game) return;
+  rpRec=rec; rpDiffEvents(); rpSample(true); rpRec=null;
+  rec.duration=rpR2(stageTime/60);
+  if(rec.duration<1||rec.frames.length<5) return;
+  rec.winnerLabel=winnerLabel||""; rec.resultLabel=resultLabel||"";
+  rec.endKind=endKind||"win"; rec.winnerIdx=(typeof winnerIdx==="number"? winnerIdx : null);
+  rec.winnerTeam=(typeof winnerTeam==="number"? winnerTeam : null);
+  rec.events.push({t:rec.duration, type:"end"});
+  /* Online guest: fill in who KO'd whom from the host's detailed stats
+     (indices already remapped to this screen's fighter order). */
+  if(rec.guest&&battleStats&&battleStats.log&&battleStats.log.length){
+    var koEvs=rec.events.filter(function(e){ return e.type==="ko"; });
+    var log=battleStats.log;
+    if(koEvs.length===log.length){
+      koEvs.forEach(function(e,i){ if(e.v===log[i].v){ e.k=log[i].k; e.pct=log[i].pct; } });
+    }
+  }
+  var n=rec.fighters.length;
+  rec.koLog=rec.events.filter(function(e){ return e.type==="ko"; }).map(function(e){
+    return {t:e.t, k:(e.k>=0? (e.k===n&&rec.boss? rec.boss.name : (rec.fighters[e.k]? rec.fighters[e.k].char.name : "?")) : null),
+      v:(e.v===n&&rec.boss? rec.boss.name : (rec.fighters[e.v]? rec.fighters[e.v].char.name : "?")), pct:e.pct};
+  });
+  rec.commentary=rpBuildCommentary(rec);
+  replays.unshift(rec);
+  if(replays.length>5) replays.length=5;
+  rpResultReplayId=rec.id;
+  renderReplayList();
+  rpSyncResultBtn();
+}
+function rpFinishMatch(forcedWinner){
+  if(!game) return;
+  var ranking=computeRanking();
+  var winner=forcedWinner||ranking[0];
+  var wIdx=winner? game.fighters.indexOf(winner) : null;
+  if(game.isWatchTeam){
+    var tRank=computeWatchTeamRanking();
+    var winTeam=tRank.length? tRank[0].team : (winner? winner.team : null);
+    rpFinish(winTeam!=null? watchTeamName(winTeam) : "—", "優勝", "teamWin", wIdx, winTeam);
+  } else if(game.isTag){
+    var wt=winner? winner.team : null;
+    rpFinish(wt===0? "Aチーム" : wt===1? "Bチーム" : "—", "勝利", "teamWin", wIdx, wt);
+  } else if(MODE==="watch"){
+    rpFinish(winner? winner.char.name : "—", "優勝", "watchWin", wIdx, null);
+  } else {
+    rpFinish(winner? winner.char.name : "—", "勝利", "win", wIdx, null);
+  }
+}
+function rpFinishDragon(win){
+  var bname=(dragon&&dragon.char)? dragon.char.name : (rpRec&&rpRec.boss? rpRec.boss.name : "ボス");
+  rpFinish(win? "討伐チーム" : bname, win? "討伐成功" : "討伐失敗", win? "dragonWin" : "dragonLose", null, null);
+}
+function rpFinishHorde(win){
+  rpFinish(win? "討伐チーム" : "雑魚の大群", win? "クリア" : "失敗", win? "hordeWin" : "hordeLose", null, null);
+}
+function rpFinishAthletic(win){
+  rpFinish(win? game.fighters[0].char.name+"たち" : "火山コース", win? "クリア" : "失敗", win? "athWin" : "athLose", null, null);
+}
+function rpFinishGuest(winnerFighter){
+  rpFinish(winnerFighter? winnerFighter.char.name : "—", "勝利", "win", winnerFighter? game.fighters.indexOf(winnerFighter) : null, null);
+}
+function rpAbort(){
+  if(!rpRec) return;
+  if(rpRec.started&&stageTime/60>=3) rpFinish("途中終了", "途中終了", "abort", null, null);
+  else rpRec=null;
+}
+
+/* ---------- commentary generation ---------- */
+function rpPickFactory(seed){
+  var state=seed>>>0||1, last={};
+  return function(cat, arr){
+    state=(state*1664525+1013904223)>>>0;
+    var idx=Math.floor((state/4294967296)*arr.length)%arr.length;
+    if(arr.length>1&&last[cat]===idx) idx=(idx+1)%arr.length;
+    last[cat]=idx;
+    return arr[idx];
+  };
+}
+function rpBuildCommentary(rp){
+  var pick=rpPickFactory(rp.id*7919+13);
+  var lines=[];
+  function add(t,prio,text){ if(text) lines.push({t:Math.max(0,rpR2(t)), prio:prio, text:text}); }
+  var names=rp.fighters.map(function(f){ return f.char.name; });
+  var n=names.length, bossName=rp.boss? rp.boss.name : "ボス";
+  function nm(i){ return i===n? bossName : (names[i]||"?"); }
+  /* intro */
+  var intro="";
+  if(rp.isWatchTeam){
+    var teams={};
+    rp.fighters.forEach(function(f){ if(f.team!=null){ (teams[f.team]=teams[f.team]||[]).push(f.char.name); } });
+    var tKeys=Object.keys(teams).sort();
+    intro="チーム戦の火ぶたが切られた！"+tKeys.map(function(t){ return watchTeamName(+t)+"（"+teams[t].join("・")+"）"; }).join(" 対 ")+"。生き残るのはどのチームか！";
+  } else if(rp.isWatch){
+    intro="さあ始まりました、CPU検証バトル！"+names.slice(0,4).join("、")+(n>4? "ほか全"+n+"人" : "")+"の大乱闘、最後に残るのはだれか！";
+  } else if(rp.isTag){
+    intro="タッグマッチ開始！Aチーム（"+names[0]+"＆"+names[1]+"）対Bチーム（"+names[2]+"＆"+names[3]+"）、味方との連携が勝負を分ける！";
+  } else if(rp.mode==="dragon"){
+    intro=bossName+"討伐戦、開始！"+names[0]+"ら"+n+"人のチームが挑む！";
+  } else if(rp.mode==="horde"){
+    intro="雑魚討伐スタート！目標は"+rp.hordeTotal+"体、"+names[0]+"たちチームで蹴散らせ！";
+  } else if(rp.mode==="athletic"){
+    intro="火山アスレチック開始！残機1で30秒、敵と隕石をかわして耐え抜けるか！";
+  } else if(rp.isEight){
+    intro="禁断の8人モード開始！入り乱れる大乱闘、最後に立つのはだれだ！";
+  } else if(rp.mode==="tourney"){
+    intro="トーナメント、"+names[0]+"対"+names[1]+"！勝ち上がるのはどちらか！";
+  } else if(n===2){
+    intro=pick("intro",["さあ始まりました！"+names[0]+"対"+names[1]+"、吹っ飛ばして落としたら勝ちです！",
+      "試合開始！"+names[0]+"と"+names[1]+"、真っ向勝負の幕開けです！",
+      "ゴングが鳴った！"+names[0]+"対"+names[1]+"、先に流れをつかむのはどちらか！"]);
+  } else {
+    intro="試合開始！"+names.join("、")+"の"+n+"人バトル、最後の1人まで生き残れ！";
+  }
+  add(0,5,intro);
+  if(rp.mode==="dragon") add(2.5,1,"ボスのHPを削り切れば討伐成功。ダウンした瞬間の集中攻撃が鍵になります！");
+  else if(rp.mode==="horde") add(2.5,1,"雑魚は軽くてよく飛びます。端へ追い込んでスマッシュで送り出しましょう！");
+  else if(rp.mode==="athletic") add(2.5,1,"左の壁に追いつかれたら脱落。前へ、前へ進み続けましょう！");
+  else add(2.5,1,"ストック"+rp.stocksSetting+"、制限時間"+(rp.matchTimeSetting===0? "なし" : Math.round(rp.matchTimeSetting/60)+"分")+"。蓄積％がたまるほど遠くへ吹っ飛びます！");
+
+  /* event lines */
+  var koCount=0, streak={}, lastKoT={}, lastKoKiller=-99, lastKoAnyT=-99, alive=n, elimSet={};
+  var teamAlive={};
+  rp.fighters.forEach(function(f){ if(f.team!=null) teamAlive[f.team]=(teamAlive[f.team]||0)+1; });
+  rp.events.forEach(function(e){
+    if(e.type==="ko"){
+      koCount++;
+      var v=nm(e.v), k=e.k>=0? nm(e.k) : null;
+      if(e.v===n&&rp.boss){
+        add(e.t,5,(k? k+"がとどめを刺した！" : "")+bossName+"、ついに倒れた！");
+        return;
+      }
+      if(k&&e.k<n){
+        /* 連続撃墜 = the same fighter scores back-to-back KOs with
+           nobody else's KO in between (within 15 s) */
+        streak[e.k]=(lastKoKiller===e.k&&e.t-lastKoAnyT<=15)? (streak[e.k]||1)+1 : 1;
+        lastKoT[e.k]=e.t;
+        if(streak[e.k]>=3) add(e.t,4,k+"、"+streak[e.k]+"連続撃墜！大暴れです！"+v+"も場外へ！");
+        else if(streak[e.k]===2) add(e.t,4,k+"、連続撃墜！勢いが止まらない！"+v+"を落とした！");
+        else if(koCount===1) add(e.t,4,"最初の撃墜は"+k+"！"+v+"を落として先手を取りました！");
+        else if(e.pct<55) add(e.t,4,"まさか！蓄積"+e.pct+"％の"+v+"を"+k+"が落とした！早すぎる撃墜だ！");
+        else if(e.pct>=135) add(e.t,4,"粘る"+v+"（蓄積"+e.pct+"％）をついに"+k+"が仕留めた！");
+        else add(e.t,4,pick("ko",["決まった！"+k+"が"+v+"を吹っ飛ばした！（蓄積"+e.pct+"％）",
+          k+"の一撃！"+v+"、場外へ消えた！",
+          "ここで"+v+"が落ちた！"+k+"、貴重な1ストックを奪う！",
+          v+"、耐え切れず落下！"+k+"が仕留めた！",
+          k+"の攻撃が"+v+"を捉えた！蓄積"+e.pct+"％、これは戻れない！"]));
+      } else if(e.k===-1){
+        add(e.t,4,pick("self",["痛恨！"+v+"、自ら場外へ…！これは痛い！",
+          v+"、まさかの自滅！流れが大きく変わる！",
+          "ああっと、"+v+"が落ちてしまった！自滅です！"]));
+      } else {
+        add(e.t,4,v+"、ストックを失った！");
+      }
+      lastKoKiller=(e.k>=0&&e.k<n)? e.k : -99; lastKoAnyT=e.t;
+    } else if(e.type==="elim"){
+      if(elimSet[e.v]) return;
+      elimSet[e.v]=1; alive=Math.max(0,alive-1);
+      var f=rp.fighters[e.v];
+      if(f&&f.team!=null&&teamAlive[f.team]!=null){
+        teamAlive[f.team]--;
+        var tName=rp.isWatchTeam? watchTeamName(f.team) : (f.team===0? "Aチーム" : "Bチーム");
+        if(teamAlive[f.team]<=0) add(e.t,5,nm(e.v)+"脱落！"+tName+"、全員脱落で敗退が決まった！");
+        else add(e.t,5,"ここで"+nm(e.v)+"、脱落！"+tName+"は残り"+teamAlive[f.team]+"人！");
+      } else if(rp.mode==="dragon"||rp.mode==="horde"||rp.mode==="athletic"){
+        add(e.t,5,"ここで"+nm(e.v)+"、脱落！残り"+alive+"人で戦い続ける！");
+      } else if(lastKoKiller>=0&&e.t-lastKoAnyT<0.25){
+        /* the KO line and the elimination land together; name the
+           killer here so thinning never loses who scored it */
+        add(e.t,5,nm(lastKoKiller)+"の撃墜で"+nm(e.v)+"、脱落！残りは"+alive+"人！");
+      } else {
+        add(e.t,5,pick("elim",["ここで"+nm(e.v)+"、脱落！残りは"+alive+"人！",
+          nm(e.v)+"、力尽きて脱落。戦いは"+alive+"人に絞られた！",
+          nm(e.v)+"、ここで散った！生き残りは"+alive+"人！"]));
+      }
+    } else if(e.type==="phase"){
+      if(e.phase>=3) add(e.t,5,"最終形態！"+bossName+"が真の姿を見せた！ここからが本当の勝負だ！");
+      else add(e.t,5,bossName+"、第2形態に変化！攻撃が一段と激しくなる！");
+    } else if(e.type==="danger"){
+      if(e.pct>=150) add(e.t,2,nm(e.v)+"、蓄積"+e.pct+"％！もはや風前の灯火、触れたら飛ぶ！");
+      else add(e.t,2,pick("danger",[nm(e.v)+"、蓄積"+e.pct+"％！一撃で吹っ飛ぶ危険水域だ！",
+        nm(e.v)+"のダメージが"+e.pct+"％までたまった！次の一撃が怖い！",
+        nm(e.v)+"、"+e.pct+"％！崖際では一瞬の油断も許されない！"]));
+    } else if(e.type==="mile"){
+      if(e.kind==="boss50") add(e.t,3,bossName+"のHPが半分を切った！討伐が見えてきた！");
+      else if(e.kind==="boss25") add(e.t,3,bossName+"、残りHPわずか！あと一押しだ！");
+      else if(e.kind==="stagger") add(e.t,3,"ボスがダウン！今が集中攻撃のチャンスだ！");
+      else if(e.kind==="horde") add(e.t,2,"撃破"+e.kills+"体！残り"+(e.total-e.kills)+"体、チームの連携が光る！");
+      else if(e.kind==="athletic") add(e.t,2,e.sec+"秒経過！残り"+(30-e.sec)+"秒、耐え抜け！");
+    } else if(e.type==="timeup"){
+      add(e.t,5,"ここでタイムアップ！勝敗は判定に入ります！");
+    }
+  });
+
+  /* frame-scan lines: last stock, lead changes, comeback */
+  var lastStockDone={}, leader=null, lastLeadT=-99, winnerTrailed=false, comebackDone=false;
+  var teamMode=rp.isTag||rp.isWatchTeam;
+  function leaderOf(fr){
+    if(teamMode){
+      /* average stocks per alive member, so a 4v8 handicap does not
+         read as the bigger team "leading" all match */
+      var ts={}, tp={}, tc={};
+      fr.f.forEach(function(tu,i){
+        var tm=rp.fighters[i].team; if(tm==null) return;
+        if(!(tu[7]&1)){ ts[tm]=(ts[tm]||0)+tu[6]; tp[tm]=(tp[tm]||0)+tu[5]; tc[tm]=(tc[tm]||0)+1; }
+      });
+      var best=null,bestS=-1,bestP=1e9;
+      Object.keys(ts).forEach(function(tm){
+        var avg=ts[tm]/Math.max(1,tc[tm]), avgP=tp[tm]/Math.max(1,tc[tm]);
+        if(avg>bestS||(avg===bestS&&avgP<bestP)){ best=+tm; bestS=avg; bestP=avgP; }
+      });
+      return best==null? null : {id:"t"+best, team:best, stocks:bestS,
+        label:rp.isWatchTeam? watchTeamName(best) : (best===0? "Aチーム" : "Bチーム")};
+    }
+    var bi=null,bs=-1,bp=1e9;
+    fr.f.forEach(function(tu,i){
+      if(tu[7]&1) return;
+      if(tu[6]>bs||(tu[6]===bs&&tu[5]<bp)){ bi=i; bs=tu[6]; bp=tu[5]; }
+    });
+    return bi==null? null : {id:"f"+bi, idx:bi, stocks:bs, label:names[bi]};
+  }
+  function winnerStocks(fr){
+    if(teamMode&&rp.winnerTeam!=null){
+      var s=0,c=0; fr.f.forEach(function(tu,i){ if(rp.fighters[i].team===rp.winnerTeam&&!(tu[7]&1)){ s+=tu[6]; c++; } });
+      return c? s/c : 0;
+    }
+    if(rp.winnerIdx!=null&&fr.f[rp.winnerIdx]) return fr.f[rp.winnerIdx][7]&1? 0 : fr.f[rp.winnerIdx][6];
+    return null;
+  }
+  rp.frames.forEach(function(fr,fi){
+    if(fi%10!==0) return; /* ~2x per second is plenty */
+    if(rp.stocksSetting>1){
+      fr.f.forEach(function(tu,i){
+        if(!lastStockDone[i]&&tu[6]===1&&!(tu[7]&1)&&fr.t>3){
+          lastStockDone[i]=1;
+          add(fr.t,3,pick("last",[names[i]+"、あと1ストック！後がなくなった！",
+            names[i]+"は残り1ストック。次に落ちたら脱落だ！",
+            "追い詰められた"+names[i]+"、残りは1ストックのみ！"]));
+        }
+      });
+    }
+    if(rp.mode==="dragon"||rp.mode==="horde"||rp.mode==="athletic") return;
+    var lead=leaderOf(fr);
+    if(!lead) return;
+    var ws=winnerStocks(fr);
+    if(ws!=null&&lead.stocks-ws>=(teamMode?0.8:2)) winnerTrailed=true;
+    if(leader===null){ leader=lead; return; }
+    if(lead.id!==leader.id&&fr.t>8&&fr.t-lastLeadT>=10&&fr.t<rp.duration-2){
+      var isWinnerLead=(teamMode&&rp.winnerTeam!=null&&lead.team===rp.winnerTeam)||(!teamMode&&rp.winnerIdx!=null&&lead.idx===rp.winnerIdx);
+      if(isWinnerLead&&winnerTrailed&&!comebackDone&&fr.t>rp.duration*0.35){
+        comebackDone=true;
+        add(fr.t,4,pick("comeback",["大逆転！"+lead.label+"がついに前に出た！",
+          "まさかの展開！追い上げた"+lead.label+"がリードを奪った！",
+          "信じられない追い上げ！"+lead.label+"、逆転に成功！"]));
+      } else {
+        add(fr.t,2,pick("lead",["リードが入れ替わった！いま前に出ているのは"+lead.label+"！",
+          "流れが変わった！"+lead.label+"が一歩リードしている！",
+          lead.label+"が前に出た！このまま押し切れるか！"]));
+      }
+      lastLeadT=fr.t;
+    }
+    leader=lead;
+  });
+
+  /* end call */
+  var endText="";
+  if(rp.endKind==="dragonWin") endText="討伐成功！チームの連携が"+bossName+"を打ち破った！見事な勝利です！";
+  else if(rp.endKind==="dragonLose") endText="全滅…"+bossName+"の前にチームは力尽きた。次こそ討伐を！";
+  else if(rp.endKind==="hordeWin") endText="雑魚討伐クリア！"+rp.hordeTotal+"体の大群を蹴散らした！";
+  else if(rp.endKind==="hordeLose") endText="チームは力尽きた…雑魚の大群に押し切られた！";
+  else if(rp.endKind==="athWin") endText="30秒耐え抜いた！火山アスレチック、クリアです！";
+  else if(rp.endKind==="athLose") endText="力尽きた…火山コースの壁は厚かった！";
+  else if(rp.endKind==="abort") endText="試合はここで終了となりました。";
+  else if(rp.endKind==="watchWin") endText="決着！優勝は"+rp.winnerLabel+"！最後に立っていたのはこのファイターだ！";
+  else if(rp.endKind==="teamWin") endText="決着！勝者は"+rp.winnerLabel+"！チームの連携が勝利を呼び込んだ！";
+  else endText=pick("end",["決着！勝者は"+rp.winnerLabel+"！見事な戦いでした！",
+    "試合終了！"+rp.winnerLabel+"が最後に立っていた！",
+    "ここで決着！"+rp.winnerLabel+"の勝利で幕を閉じました！"]);
+  var lastKoEv=null;
+  rp.events.forEach(function(e){ if(e.type==="ko"&&e.k>=0&&e.k<n&&e.v<n) lastKoEv=e; });
+  if(lastKoEv&&rp.duration-lastKoEv.t<1.5&&(rp.endKind==="win"||rp.endKind==="watchWin"||rp.endKind==="teamWin")){
+    endText=nm(lastKoEv.k)+"が"+nm(lastKoEv.v)+"を吹っ飛ばして決着！勝者は"+rp.winnerLabel+"！見事な戦いでした！";
+  }
+  if(comebackDone&&rp.endKind!=="abort") endText+="大逆転劇の結末でした！";
+  add(rp.duration,6,endText);
+
+  /* filler situation lines for long quiet stretches */
+  lines.sort(function(a,b){ return a.t-b.t||b.prio-a.prio; });
+  var filled=[], lastT=-99;
+  lines.forEach(function(ln){
+    if(ln.t-lastT>30&&ln.t>20){
+      var ft=lastT+22;
+      var fr=null;
+      for(var i=0;i<rp.frames.length;i++){ if(rp.frames[i].t>=ft){ fr=rp.frames[i]; break; } }
+      if(fr){
+        var hot=null,hotPct=-1;
+        fr.f.forEach(function(tu,idx){ if(!(tu[7]&1)&&tu[5]>hotPct){ hotPct=tu[5]; hot=idx; } });
+        var lead2=(rp.mode==="dragon"||rp.mode==="horde"||rp.mode==="athletic")? null : leaderOf(fr);
+        var txt=null;
+        if(rp.mode==="dragon"&&fr.boss) txt=bossName+"のHPは残り"+Math.max(0,Math.round(fr.boss[5]/fr.boss[6]*100))+"％。チームの攻撃が続く！";
+        else if(rp.mode==="horde"&&fr.horde) txt="撃破"+fr.horde[0]+"／"+fr.horde[1]+"体。まだまだ雑魚は湧いてくる！";
+        else if(lead2&&hotPct>=70) txt=lead2.label+"がリード。"+names[hot]+"の蓄積は"+Math.round(hotPct)+"％までたまっている！";
+        else if(lead2) txt="試合は"+lead2.label+"が一歩リード。次の撃墜が流れを決める！";
+        else if(hot!=null) txt=names[hot]+"の蓄積は"+Math.round(hotPct)+"％。一撃の重みが増してきた！";
+        if(txt){ filled.push({t:rpR2(ft), prio:1, text:txt}); lastT=ft; }
+      }
+    }
+    filled.push(ln); lastT=ln.t;
+  });
+  /* thin out lines that land on top of each other, keep the important ones */
+  function thin(list, gap){
+    var out=[];
+    list.forEach(function(ln){
+      var prev=out[out.length-1];
+      if(prev&&ln.t-prev.t<gap){
+        if(ln.prio>prev.prio) out[out.length-1]=ln;
+        return;
+      }
+      out.push(ln);
+    });
+    return out;
+  }
+  var out=thin(filled,1.0);
+  if(out.length>140) out=thin(out,2.0);
+  if(out.length>140) out=out.filter(function(ln,i){ return ln.prio>=3||i%2===0; });
+  return out.map(function(ln){ return {t:ln.t, text:ln.text}; });
+}
+
+/* ---------- replay list (home card) ---------- */
+function rpParticipantsLabel(rp){
+  var names=rp.fighters.map(function(f){ return f.char.name; });
+  if(rp.mode==="dragon"&&rp.boss) return names.join("・")+" vs 👹"+rp.boss.name;
+  if(rp.isTag) return names[0]+"＆"+names[1]+" vs "+names[2]+"＆"+names[3];
+  if(names.length===2) return names[0]+" vs "+names[1];
+  if(names.length<=6) return names.join("・");
+  return names.slice(0,5).join("・")+" ほか全"+names.length+"人";
+}
+function renderReplayList(){
+  var box=$("replayList"); if(!box) return;
+  if(!replays.length){
+    box.innerHTML='<div class="rpEmpty">まだリプレイがありません。CPU戦・タッグ・トーナメント・CPU検証バトル・ボス討伐などを1試合終えると、ここに自動で記録されます（直近5試合まで）。</div>';
+    return;
+  }
+  box.innerHTML=replays.map(function(rp){
+    var d=rp.at, mm=d.getMinutes();
+    var when=(d.getMonth()+1)+"/"+d.getDate()+" "+d.getHours()+":"+((mm<10?"0":"")+mm);
+    return '<button type="button" class="rpItem" data-rp="'+rp.id+'">'
+      +'<span class="rpMode">🎬 '+escapeHtml(rp.modeLabel)+'</span>'
+      +'<span class="rpWhen">'+when+' ・ '+rpClock(rp.duration)+'</span>'
+      +'<span class="rpNames">'+escapeHtml(rpParticipantsLabel(rp))+'</span>'
+      +'<span class="rpWin">👑 '+escapeHtml(rp.resultLabel? rp.resultLabel+"：" : "")+escapeHtml(rp.winnerLabel)+' ／ 🎙 実況'+rp.commentary.length+'行</span>'
+      +'</button>';
+  }).join("");
+}
+function rpSyncResultBtn(){
+  var b=$("btnResultReplay"); if(!b) return;
+  var show=!!(rpResultReplayId&&replays.some(function(r){ return r.id===rpResultReplayId; }));
+  b.style.display=show? "" : "none";
+}
+
+/* ---------- playback ---------- */
+function rpLerp(a,b,u){ return a+(b-a)*u; }
+function rpApplyTuple(f, tu, char){
+  f.char=char; f.x=tu[0]; f.y=tu[1]; f.vx=tu[2]; f.vy=tu[3]; f.facing=tu[4]; f.pct=tu[5]; f.stocks=tu[6];
+  f.dead=!!(tu[7]&1); f.shield=!!(tu[7]&2); f.onGround=!!(tu[7]&4); f.superReady=!!(tu[7]&8); f.isGhost=!!(tu[7]&16);
+  f.walkPhase=tu[8]; f.atkT=tu[9]; f.spcT=tu[10]; f.smashT=tu[11];
+  f.smashKind=tu[12]===1?"side":tu[12]===2?"up":tu[12]===3?"down":null;
+  f.hitstun=tu[13]; f.respawn=tu[14]; f.invuln=tu[15]; f.atkCd=tu[16]; f.combo=tu[17]; f.comboT=tu[17]>=2?60:0;
+  f.slowT=tu[18]; f.dashTime=tu[19];
+}
+function rpInterpTuple(a,b,u){
+  if(!b||u<=0) return a;
+  var jump=Math.abs(b[0]-a[0])>260||Math.abs(b[1]-a[1])>260;
+  var src=jump? (u<0.5? a : b) : null;
+  var disc=u<0.5? a : b;
+  return [
+    src? src[0] : rpLerp(a[0],b[0],u), src? src[1] : rpLerp(a[1],b[1],u),
+    rpLerp(a[2],b[2],u), rpLerp(a[3],b[3],u), disc[4], rpLerp(a[5],b[5],u), disc[6], disc[7],
+    rpLerp(a[8],b[8],u), rpLerp(a[9],b[9],u), rpLerp(a[10],b[10],u), rpLerp(a[11],b[11],u), disc[12],
+    rpLerp(a[13],b[13],u), rpLerp(a[14],b[14],u), rpLerp(a[15],b[15],u), rpLerp(a[16],b[16],u),
+    disc[17], rpLerp(a[18],b[18],u), rpLerp(a[19],b[19],u)
+  ];
+}
+function openReplay(id, fromResult){
+  var rp=null;
+  replays.forEach(function(r){ if(r.id===id) rp=r; });
+  if(!rp||RP.active) return;
+  RP.save={
+    game:game, MODE:MODE, STAGE_ID:STAGE_ID, dragon:dragon, mobs:mobs, projectiles:projectiles,
+    particles:particles, floatTexts:floatTexts, items:items, meteors:meteors, bossFx:bossFx,
+    camX:camX, stageTime:stageTime, matchTime:matchTime, MATCH_TIME:MATCH_TIME, MATCH_STOCKS:MATCH_STOCKS,
+    BOSS_LEVEL:BOSS_LEVEL, PLATFORMS:PLATFORMS, screenShake:screenShake, hitstop:hitstop,
+    gamePaused:gamePaused, hordeState:hordeState, athleticState:athleticState,
+    statusTxt:$("gameStatus").textContent, quitTxt:$("btnQuit").textContent,
+    secFightHidden:$("secFight").classList.contains("hidden"),
+    secCreateHidden:$("secCreate").classList.contains("hidden"),
+    resultShown:$("resultModal").classList.contains("show")
+  };
+  if(rafId) cancelAnimationFrame(rafId); rafId=null;
+  RP.active=true; RP.replay=rp; RP.t=0; RP.playing=true; RP.fromResult=!!fromResult; RP.commIdx=-2; RP.scrubbing=false;
+  MODE=rp.mode; STAGE_ID=rp.stageId; MATCH_TIME=rp.matchTimeSetting; MATCH_STOCKS=rp.stocksSetting; BOSS_LEVEL=rp.bossLevel;
+  screenShake=0; hitstop=0; gamePaused=false; particles=[];
+  RP.fighters=rp.fighters.map(function(meta,i){
+    return {char:meta.char, team:meta.team, isGhost:meta.isGhost, slot:i, r:30*(meta.char.size||1),
+      x:0,y:0,vx:0,vy:0,facing:1,pct:0,stocks:rp.stocksSetting,dead:false,respawn:0,invuln:0,shield:false,
+      superReady:false,slowT:0,combo:0,comboT:0,smashT:0,smashKind:null,atkCd:0,atkT:0,spcT:0,hitstun:0,
+      onGround:false,walkPhase:0,dashTime:0,_hudCache:"",_hudPct:0};
+  });
+  game={fighters:RP.fighters, p1:RP.fighters[0], p2:RP.fighters[1], over:false, intro:null,
+    isTag:rp.isTag, isWatch:rp.isWatch, isWatchTeam:rp.isWatchTeam, isEight:rp.isEight,
+    controlIdx:0, evWindT:0, evWindDir:1, evGravT:0, raidRole:null, ranked:false};
+  RP.dragon=null;
+  if(rp.boss){
+    RP.dragon={isDragon:true, kind:rp.boss.kind, bossId:rp.boss.bossId, customBoss:rp.boss.customBoss,
+      emoji:rp.boss.emoji, fx:rp.boss.fx, char:rp.bossChars[0]||rp.fighters[0].char,
+      x:GW/2,y:150,vx:0,vy:0,r:58,facing:-1,hp:1,maxHp:1,pct:0,phase:1,state:"hover",stateT:0,
+      staggerT:0,hitFlash:0,dead:false,phaseFxT:0,formTint:null,formRing:null,onGround:false,seed:0,
+      shield:false,combo:0,comboT:0,smashT:0,smashKind:null,atkCd:0,atkT:0,spcT:0,hitstun:0,walkPhase:0,dashTime:0,respawn:0,invuln:0,slowT:0,superReady:false};
+  }
+  dragon=RP.dragon;
+  RP.mobs=[]; mobs=RP.mobs;
+  hordeState=(rp.mode==="horde")? {label:rp.hordeLabel||"Lv1", total:rp.hordeTotal, kills:0} : null;
+  athleticState=(rp.mode==="athletic")? {kills:0} : null;
+  setStagePlatforms();
+  if(window.__syncViewport) window.__syncViewport();
+  try{ window.scrollTo(0,0); }catch(e){}
+  $("resultModal").classList.remove("show");
+  $("gameWrap").style.display="flex"; $("gameWrap").classList.add("replaying");
+  document.body.classList.add("inGame");
+  $("secFight").classList.add("hidden"); $("secCreate").classList.add("hidden");
+  $("replayBar").classList.remove("hidden");
+  $("replaySub").classList.remove("hidden");
+  var hint=document.querySelector(".pauseHint"); if(hint) hint.style.display="none";
+  $("btnPause").style.display="none";
+  $("btnQuit").textContent="✕ 閉じる";
+  setGameStatus("🎬 リプレイ再生中 — "+rp.modeLabel,"g");
+  $("pauseLabel").textContent="";
+  var seek=$("rpSeek"); seek.max=rp.duration; seek.value=0;
+  rpBuildLog();
+  rpSyncCtl();
+  buildHud();
+  rpRender();
+  RP.lastNow=performance.now();
+  RP.raf=requestAnimationFrame(rpLoop);
+}
+function closeReplay(){
+  if(!RP.active) return;
+  if(RP.raf) cancelAnimationFrame(RP.raf); RP.raf=null;
+  var s=RP.save||{};
+  RP.active=false; RP.replay=null; RP.playing=false;
+  game=s.game||null; MODE=s.MODE||"cpu"; STAGE_ID=s.STAGE_ID||"sky"; dragon=s.dragon||null;
+  mobs=s.mobs||[]; projectiles=s.projectiles||[]; particles=s.particles||[]; floatTexts=s.floatTexts||[];
+  items=s.items||[]; meteors=s.meteors||[]; bossFx=s.bossFx||[];
+  camX=s.camX||0; stageTime=s.stageTime||0; matchTime=(typeof s.matchTime==="number"? s.matchTime : 180);
+  MATCH_TIME=(typeof s.MATCH_TIME==="number"? s.MATCH_TIME : 180);
+  MATCH_STOCKS=s.MATCH_STOCKS||3; BOSS_LEVEL=s.BOSS_LEVEL||"normal";
+  PLATFORMS=s.PLATFORMS||PLATFORMS; screenShake=s.screenShake||0; hitstop=s.hitstop||0;
+  gamePaused=!!s.gamePaused; hordeState=s.hordeState||null; athleticState=s.athleticState||null;
+  Object.keys(keys).forEach(function(k){ keys[k]=false; });
+  $("gameWrap").classList.remove("replaying");
+  $("replayBar").classList.add("hidden");
+  $("replaySub").classList.add("hidden");
+  var hint=document.querySelector(".pauseHint"); if(hint) hint.style.display="";
+  $("btnPause").style.display="";
+  $("btnQuit").textContent=s.quitTxt||"✕ やめる";
+  if(s.statusTxt) setGameStatus(s.statusTxt,"g");
+  if(game){
+    buildHud(); updateHud();
+    lastFrame=performance.now();
+    rafId=requestAnimationFrame(frame);
+    if(RP.fromResult||s.resultShown) $("resultModal").classList.add("show");
+  } else {
+    $("gameWrap").style.display="none";
+    document.body.classList.remove("inGame");
+    $("secFight").classList.toggle("hidden", !!s.secFightHidden);
+    $("secCreate").classList.toggle("hidden", !!s.secCreateHidden);
+    if(s.secFightHidden&&s.secCreateHidden) $("secFight").classList.remove("hidden");
+  }
+  RP.save=null; RP.fromResult=false;
+}
+function rpFrameAt(t){
+  var frames=RP.replay.frames;
+  if(!frames.length) return {a:null,b:null,u:0};
+  if(t<=frames[0].t) return {a:frames[0],b:frames[0],u:0};
+  var lo=0, hi=frames.length-1;
+  while(lo<hi){
+    var mid=(lo+hi+1)>>1;
+    if(frames[mid].t<=t) lo=mid; else hi=mid-1;
+  }
+  var a=frames[lo], b=frames[Math.min(lo+1,frames.length-1)];
+  var span=b.t-a.t;
+  return {a:a,b:b,u:span>0? Math.max(0,Math.min(1,(t-a.t)/span)) : 0};
+}
+function rpRender(){
+  var rp=RP.replay; if(!rp) return;
+  var pos=rpFrameAt(RP.t), a=pos.a, b=pos.b, u=pos.u;
+  if(!a) return;
+  var dtTicks=(b.st-a.st)||0;
+  stageTime=rpLerp(a.st,b.st,u);
+  camX=rpLerp(a.cam,b.cam,u);
+  matchTime=rpLerp(a.mt,b.mt,u);
+  game.evWindT=a.wind? a.wind[0] : 0; game.evWindDir=a.wind? a.wind[1] : 1;
+  game.evGravT=a.grav||0; game.controlIdx=a.ctrl||0;
+  game.over=RP.t>=rp.duration-0.001;
+  if(isScroll()) ensureScrollPlatforms();
+  PLATFORMS.forEach(function(pl){ if(pl.moving) pl.x=pl.baseX+Math.sin(stageTime/90+(pl.phase||0))*pl.range; });
+  RP.fighters.forEach(function(f,i){
+    rpApplyTuple(f, rpInterpTuple(a.f[i], b.f[i], u), rp.fighters[i].char);
+    f.team=rp.fighters[i].team;
+  });
+  /* mobs keep their spawn index across frames, so interpolate by index */
+  var mobByIdx={};
+  b.mb.forEach(function(m){ mobByIdx[m[0]]=m; });
+  mobs=a.mb.map(function(m){
+    var bm=mobByIdx[m[0]];
+    var tu=bm? rpInterpTuple(m.slice(3), bm.slice(3), u) : m.slice(3);
+    var f={slot:m[0], r:m[2], team:null, _hudCache:"", _hudPct:0};
+    rpApplyTuple(f, tu, rp.mobChars[m[1]]||rp.fighters[0].char);
+    f.isMob=true;
+    return f;
+  });
+  RP.mobs=mobs;
+  if(RP.dragon&&a.boss){
+    var d=RP.dragon, ba=a.boss, bb=b.boss||ba, disc=u<0.5? ba : bb;
+    d.x=rpLerp(ba[0],bb[0],u); d.y=rpLerp(ba[1],bb[1],u); d.vx=rpLerp(ba[2],bb[2],u); d.vy=rpLerp(ba[3],bb[3],u);
+    d.facing=disc[4]; d.hp=rpLerp(ba[5],bb[5],u); d.maxHp=ba[6]; d.pct=rpLerp(ba[7],bb[7],u);
+    d.phase=disc[8]; d.state=disc[9]; d.stateT=rpLerp(ba[10],bb[10],u); d.staggerT=rpLerp(ba[11],bb[11],u);
+    d.hitFlash=rpLerp(ba[12],bb[12],u); d.r=rpLerp(ba[13],bb[13],u); d.dead=!!disc[14];
+    d.phaseFxT=rpLerp(ba[15],bb[15],u); d.formTint=disc[16]; d.formRing=disc[17];
+    d.char=rp.bossChars[disc[18]]||d.char; d.onGround=!!disc[19]; d.seed=ba[20]||0;
+  }
+  projectiles=a.pr.map(function(p){
+    return {x:p[0]+p[2]*u*dtTicks, y:p[1]+p[3]*u*dtTicks, vx:p[2], vy:p[3], color:p[4], big:!!p[5], kind:p[6],
+      owner:p[7]===-2? RP.dragon : (p[7]>=0? RP.fighters[p[7]] : null), own:p[7], life:2};
+  });
+  items=a.it.map(function(it){ return {x:it[0], y:it[1], emoji:it[2], kind:"", vy:0, life:600}; });
+  bossFx=a.bf.map(function(fx){ return {kind:fx[0], x:fx[1], y:fx[2], t:fx[3]-u*dtTicks, dur:fx[4], r:fx[5], color:fx[6]}; });
+  meteors=a.met.map(function(mt){ return {x:mt[0], y:mt[1]+(mt[2]>0?0:mt[3]*u*dtTicks), warn:mt[2]-u*dtTicks, vy:mt[3]}; });
+  floatTexts=a.ft.map(function(t){ return {x:t[0], y:t[1]-0.7*u*dtTicks, txt:t[2], color:t[3], life:t[4]-u*dtTicks}; })
+    .filter(function(t){ return t.life>0; });
+  particles=[];
+  if(hordeState&&a.horde){ hordeState.kills=a.horde[0]; hordeState.total=a.horde[1]; }
+  FRAME_DT=1;
+  drawGame(RP.t*1000);
+  updateHud();
+  rpSyncSub();
+  rpSyncTime();
+}
+function rpLoop(now){
+  if(!RP.active) return;
+  var dt=Math.min(0.1,(now-RP.lastNow)/1000); RP.lastNow=now;
+  if(RP.playing&&!RP.scrubbing){
+    RP.t+=dt*RP.speed;
+    if(RP.t>=RP.replay.duration){ RP.t=RP.replay.duration; RP.playing=false; rpSyncCtl(); }
+  }
+  rpRender();
+  RP.raf=requestAnimationFrame(rpLoop);
+}
+function rpSyncCtl(){
+  var btn=$("rpPlayBtn");
+  if(btn) btn.textContent=!RP.playing&&RP.t>=((RP.replay||{}).duration||0)-0.001&&RP.t>0? "↺ もう一度" : (RP.playing? "⏸ 一時停止" : "▶ 再生");
+  document.querySelectorAll(".rpSpeed button").forEach(function(b){
+    b.classList.toggle("on", parseFloat(b.getAttribute("data-speed"))===RP.speed);
+  });
+  var cb=$("rpCommBtn");
+  if(cb) cb.textContent=RP.commOn? "🎙 実況 ON" : "🎙 実況 OFF";
+}
+function rpSyncTime(){
+  var rp=RP.replay; if(!rp) return;
+  var lbl=$("rpTimeLbl");
+  if(lbl) lbl.textContent=rpClock(RP.t)+" / "+rpClock(rp.duration);
+  var seek=$("rpSeek");
+  if(seek&&!RP.scrubbing&&document.activeElement!==seek) seek.value=RP.t;
+}
+function rpCommIndexAt(t){
+  var lines=RP.replay.commentary, idx=-1;
+  for(var i=0;i<lines.length;i++){ if(lines[i].t<=t) idx=i; else break; }
+  return idx;
+}
+function rpSyncSub(){
+  var sub=$("replaySub"); if(!sub||!RP.replay) return;
+  var idx=RP.commOn? rpCommIndexAt(RP.t) : -1;
+  var stale=idx>=0&&RP.t-RP.replay.commentary[idx].t>9;
+  if(idx===RP.commIdx&&!(stale&&sub.style.visibility!=="hidden")) return;
+  RP.commIdx=idx;
+  if(idx<0||RP.t-RP.replay.commentary[idx].t>9){
+    sub.style.visibility="hidden"; sub.innerHTML="";
+  } else {
+    sub.style.visibility="visible";
+    sub.innerHTML='<span class="rpSubTag">実況</span>'+escapeHtml(RP.replay.commentary[idx].text);
+  }
+  var log=$("replayLog");
+  if(log){
+    log.querySelectorAll(".rpLogRow").forEach(function(row,i){
+      row.classList.toggle("on", i===idx);
+    });
+    if(idx>=0&&!log.classList.contains("hidden")){
+      var cur=log.children[idx];
+      if(cur&&cur.scrollIntoView) cur.scrollIntoView({block:"nearest"});
+    }
+  }
+}
+function rpBuildLog(){
+  var log=$("replayLog"); if(!log||!RP.replay) return;
+  log.innerHTML=RP.replay.commentary.map(function(ln,i){
+    return '<button type="button" class="rpLogRow" data-rpt="'+ln.t+'"><span class="rpLogT">'+rpClock(ln.t)+'</span><span>'+escapeHtml(ln.text)+'</span></button>';
+  }).join("");
+  RP.commIdx=-2;
+}
+function rpTogglePlay(){
+  if(!RP.active) return;
+  if(!RP.playing&&RP.t>=RP.replay.duration-0.001) RP.t=0;
+  RP.playing=!RP.playing;
+  RP.lastNow=performance.now();
+  rpSyncCtl(); rpRender();
+}
+function rpSeekTo(t){
+  if(!RP.active) return;
+  RP.t=Math.max(0,Math.min(RP.replay.duration,t));
+  RP.commIdx=-2;
+  rpSyncCtl(); rpRender();
+}
+(function rpBind(){
+  var list=$("replayList");
+  if(list) list.addEventListener("click",function(e){
+    var b=e.target.closest? e.target.closest("[data-rp]") : null;
+    if(b) openReplay(parseInt(b.getAttribute("data-rp"),10), false);
+  });
+  var go=$("btnGoReplay");
+  if(go) go.addEventListener("click",function(){ if(window.__openHomeCard) window.__openHomeCard("replayCard"); });
+  var rb=$("btnResultReplay");
+  if(rb) rb.addEventListener("click",function(){ if(rpResultReplayId) openReplay(rpResultReplayId, true); });
+  var play=$("rpPlayBtn"); if(play) play.addEventListener("click",rpTogglePlay);
+  var rst=$("rpRestartBtn"); if(rst) rst.addEventListener("click",function(){ rpSeekTo(0); RP.playing=true; rpSyncCtl(); });
+  var cls=$("rpCloseBtn"); if(cls) cls.addEventListener("click",closeReplay);
+  var seek=$("rpSeek");
+  if(seek){
+    seek.addEventListener("input",function(){ RP.scrubbing=true; rpSeekTo(parseFloat(seek.value)||0); });
+    seek.addEventListener("change",function(){ RP.scrubbing=false; RP.lastNow=performance.now(); });
+    seek.addEventListener("pointerup",function(){ RP.scrubbing=false; RP.lastNow=performance.now(); });
+  }
+  document.querySelectorAll(".rpSpeed button").forEach(function(b){
+    b.addEventListener("click",function(){ RP.speed=parseFloat(b.getAttribute("data-speed"))||1; rpSyncCtl(); });
+  });
+  var comm=$("rpCommBtn");
+  if(comm) comm.addEventListener("click",function(){ RP.commOn=!RP.commOn; RP.commIdx=-2; rpSyncCtl(); rpSyncSub(); });
+  var logBtn=$("rpLogBtn"), log=$("replayLog");
+  if(logBtn&&log) logBtn.addEventListener("click",function(){
+    log.classList.toggle("hidden");
+    logBtn.textContent=log.classList.contains("hidden")? "📜 実況ログ" : "📜 ログを閉じる";
+    RP.commIdx=-2; rpSyncSub();
+  });
+  if(log) log.addEventListener("click",function(e){
+    var b=e.target.closest? e.target.closest("[data-rpt]") : null;
+    if(b) rpSeekTo(parseFloat(b.getAttribute("data-rpt"))||0);
+  });
+  renderReplayList();
+  rpSyncResultBtn();
+})();
+
 /* ================= Input =================
    Key bindings are user-configurable since v21: CODE2ACT (built from
    KEYBINDS by the key-config system above) maps KeyboardEvent.code to an
    action. Escape always works as a pause key too, as before. */
 var lastTap={left:0,right:0};
 document.addEventListener("keydown",function(e){
+  if(RP.active){ /* v32: replay transport keys */
+    if(e.code==="Space"){ e.preventDefault(); rpTogglePlay(); }
+    else if(e.code==="ArrowRight"){ e.preventDefault(); rpSeekTo(RP.t+5); }
+    else if(e.code==="ArrowLeft"){ e.preventDefault(); rpSeekTo(RP.t-5); }
+    else if(e.code==="Escape"){ closeReplay(); }
+    return;
+  }
   if(captureBind) return; /* the key-capture listener handles this press */
   var act=CODE2ACT[e.code];
   if((act==="pause"||e.code==="Escape") && game){ gamePaused=!gamePaused; $("pauseLabel").textContent=gamePaused?"一時停止中 — "+pauseKeyLabel()+"で再開":""; beep(600,0.06,"sine",0.04); return; }
@@ -8114,6 +9059,7 @@ function onNetData(d){
     game.over=true;
     if(d.stats) battleStats=remapStatsForGuest(d.stats);
     var gw2 = d.winnerIsHost? game.p2 : game.p1;
+    rpFinishGuest(gw2); /* v32: guest-side replay, killers backfilled from host stats */
     showResult(!d.winnerIsHost, gw2, computeRanking());
   }
   if(d.t==="raidEnd" && !isHost && game && MODE==="dragon" && !game.over){
@@ -8854,8 +9800,10 @@ $("btnCpuInstead").addEventListener("click",function(){
   startCpuBattle();
 });
 $("btnCancelMatch").addEventListener("click",function(){ cleanupPeer(); netBusy=false; closeMatchModal(); setNetStatus("マッチングをキャンセルしました",""); });
-$("btnPause").addEventListener("click",function(){ if(game){ gamePaused=!gamePaused; $("pauseLabel").textContent=gamePaused?"一時停止中":""; } });
+$("btnPause").addEventListener("click",function(){ if(RP.active){ rpTogglePlay(); return; } if(game){ gamePaused=!gamePaused; $("pauseLabel").textContent=gamePaused?"一時停止中":""; } });
 $("btnQuit").addEventListener("click",function(){
+  if(RP.active){ closeReplay(); return; } /* v32: 閉じる during replay */
+  rpAbort(); /* v32: quitting mid-match keeps it as a 途中終了 replay */
   if(MODE==="tourney"&&TOURNEY&&!TOURNEY.done){ TOURNEY.done=true; TOURNEY.pendingNext=false; TOURNEY.playerPlace="棄権"; CPU_LEVEL=TOURNEY.savedCpuLevel; }
   sendEvent({t:"end", winnerIsHost: MODE!=="host"});
   if(MODE==="athletic") restoreAthleticSettings(); /* v26: undo the 1-stock / 30 s / scroll-stage overrides */
