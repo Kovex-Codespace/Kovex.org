@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v30-watch-team-battle 2026-12-10 -->
+<!-- build: v31-doll-fighter-creator 2026-12-11 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -301,6 +301,11 @@ input[type=text]:focus,select:focus,textarea:focus{outline:2px solid rgba(255,17
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 #decoCanvas{width:100%;height:auto;display:block;background:radial-gradient(ellipse at 50% 78%,#2a3850 0%,#131a28 62%);border-radius:12px;border:1px solid var(--line);touch-action:none}
 .decoCtl{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:6px}
+#dollPanel{margin-top:6px}
+#dollPanel h3{margin:16px 0 4px}
+.skinRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.skinRow button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);padding:0}
+.skinRow button.on{border-color:var(--acc2);box-shadow:0 0 0 2px rgba(255,210,31,.45)}
 @media(max-width:560px){.decoCtl{grid-template-columns:1fr}}
 /* ===== Dragon boss HP bar ===== */
 #dragonBar{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:min(620px,86%);z-index:3;background:linear-gradient(180deg,rgba(46,10,10,.88),rgba(18,6,10,.9));border:2px solid rgba(255,110,60,.8);border-radius:12px;padding:6px 14px 9px;box-shadow:0 10px 26px -10px rgba(0,0,0,.85),0 0 24px -6px rgba(255,90,30,.65);pointer-events:none}
@@ -529,8 +534,8 @@ details.foldNote .small{margin-top:6px}
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v30（CPU検証バトルにチーム戦・ハンデ戦）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v30 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v31（人形ファイター作成）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v31 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -553,7 +558,7 @@ details.foldNote .small{margin-top:6px}
       <div class="card" id="playCard">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <details class="foldNote"><summary>🆕 更新情報（v30〜v28）</summary><p class="small" style="margin-top:6px">🆕 v30：<b>CPU検証バトル（観戦）に「チーム戦」を追加しました</b>。観戦カードの「対戦形式」で個人戦／チーム戦を切り替えられ、チーム戦では選んだ各CPUに赤・青・黄・緑のチームボタンをタップで割り当てられます。人数配分は自由で、<b>1対2・1対3のようなハンデ戦</b>や2対2、1対1対1、3対3対3なども作れます（チームは2〜4つ、ファイターのいるチームが2つ未満だと開始できません）。味方同士の攻撃はタッグマッチと同じ仕組みで当たらず、相性表にも記録されません。AIも味方を狙いません。チーム全員が脱落したら敗北、最後に残ったチームの勝ちで、結果画面とコピー文にはチーム順位が入ります。個人戦の観戦は今までどおりで、結果は戦績などに記録されません。🆕 v29.9：<b>CPUのジャンプすべてに「天井ガード」を追加し、ようかいタヌキの0％自滅を根本対策しました</b>。大人数戦で端のスロットのファイターが高い位置に復活し、復帰のジャンプで画面上の撃墜ラインを突き抜けて蓄積0％のまま自滅していた問題を修正しました。現在の重力でフルジャンプの頂点を予測し、天井に届くジャンプは落下して低い位置になってから使うようにします。低重力では1回のジャンプでも天井に届くため同様に止まりますが、通常の重力では今までどおりの動きです。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作・物理演算には影響しません。🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
+        <details class="foldNote"><summary>🆕 更新情報（v31〜v29）</summary><p class="small" style="margin-top:6px">🆕 v31：<b>キャラ作成に「人形（人型）」の体を追加しました</b>。キャラ作成タブの「体のタイプ」で「いつもの体形」と「🧍 人形（人型）」を切り替えられ、人形モードでは<b>頭</b>（形・大きさ・肌の色・髪型・髪の色）、<b>胴</b>（服の色・模様・太さ・高さ）、<b>腕</b>（長さ・太さ・袖の色）、<b>脚</b>（長さ・太さ・ズボンの色・靴の色）をそれぞれ指定できます。顔・アクセサリー・武器・必殺技・オーラ・デコレーション工房・エフェクト設定はそのまま使えます。対戦中は移動で脚が振れ、ジャンプ・落下で脚が開き、攻撃・スマッシュ・必殺技で腕を振り、ガードでは腕を前に出します。武器は手に持ち、向きで前後の腕・脚が入れ替わります。人形の指定はセーブスロット・ビルドコード・ブラウザ保存・オンライン対戦のキャラ送信・戦った相手コレクションのすべてに含まれ、カスタムボスJSONでも bodyType と doll で人形ボスを作れます。今までの体形のキャラやCPU12体の見た目はそのままです。🆕 v30：<b>CPU検証バトル（観戦）に「チーム戦」を追加しました</b>。観戦カードの「対戦形式」で個人戦／チーム戦を切り替えられ、チーム戦では選んだ各CPUに赤・青・黄・緑のチームボタンをタップで割り当てられます。人数配分は自由で、<b>1対2・1対3のようなハンデ戦</b>や2対2、1対1対1、3対3対3なども作れます（チームは2〜4つ、ファイターのいるチームが2つ未満だと開始できません）。味方同士の攻撃はタッグマッチと同じ仕組みで当たらず、相性表にも記録されません。AIも味方を狙いません。チーム全員が脱落したら敗北、最後に残ったチームの勝ちで、結果画面とコピー文にはチーム順位が入ります。個人戦の観戦は今までどおりで、結果は戦績などに記録されません。🆕 v29.9：<b>CPUのジャンプすべてに「天井ガード」を追加し、ようかいタヌキの0％自滅を根本対策しました</b>。大人数戦で端のスロットのファイターが高い位置に復活し、復帰のジャンプで画面上の撃墜ラインを突き抜けて蓄積0％のまま自滅していた問題を修正しました。現在の重力でフルジャンプの頂点を予測し、天井に届くジャンプは落下して低い位置になってから使うようにします。低重力では1回のジャンプでも天井に届くため同様に止まりますが、通常の重力では今までどおりの動きです。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作・物理演算には影響しません。🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
         <div class="btnrow" style="margin-top:12px">
           <div class="modeGroupLabel">🌐 オンライン対戦</div>
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
@@ -672,10 +677,10 @@ details.foldNote .small{margin-top:6px}
           </div>
           <input type="file" id="bossJsonFileInput" accept=".json,application/json,text/plain" class="hidden">
           <p class="small" id="bossJsonMsg" style="margin:8px 0 0"></p>
-          <p class="small" style="margin:6px 0 0">書ける項目：<b style="color:var(--txt)">name</b>（名前・10文字まで）／ <b style="color:var(--txt)">emoji</b>（絵文字）／ <b style="color:var(--txt)">base</b>（技と動きのもとになるボス：dragon・golem・mage・frost・knight・void・demon のいずれか）／ <b style="color:var(--txt)">hp</b>（HP。仲間が増えるごとに hpPer ぶん増えます）／ <b style="color:var(--txt)">color・accent</b>（色・#rrggbb形式）／ <b style="color:var(--txt)">shape・face・accessory・pattern・weapon・special・aura</b>（キャラ作成と同じ選択肢）／ <b style="color:var(--txt)">size</b>（0.7〜1.4）／ <b style="color:var(--txt)">stats</b>（atk・def・spd・jmp・wgt、各1〜12）／ <b style="color:var(--txt)">decos</b>（キャラ作成と同じデコ配列。type:"img" の画像デコもそのまま使えます）／ <b style="color:var(--txt)">fxImg</b>（エフェクト画像のデータURL。必殺技の弾とヒット時の粒がその画像になります）。キャラ作成で作ったキャラのJSONをそのまま貼っても読み込めます（その場合は base=dragon・HPはドラゴンの標準値で戦えます）。読み込んだボスは、このページを開いている間だけ有効です。</p>
+          <p class="small" style="margin:6px 0 0">書ける項目：<b style="color:var(--txt)">name</b>（名前・10文字まで）／ <b style="color:var(--txt)">emoji</b>（絵文字）／ <b style="color:var(--txt)">base</b>（技と動きのもとになるボス：dragon・golem・mage・frost・knight・void・demon のいずれか）／ <b style="color:var(--txt)">hp</b>（HP。仲間が増えるごとに hpPer ぶん増えます）／ <b style="color:var(--txt)">color・accent</b>（色・#rrggbb形式）／ <b style="color:var(--txt)">shape・face・accessory・pattern・weapon・special・aura</b>（キャラ作成と同じ選択肢）／ <b style="color:var(--txt)">bodyType・doll</b>（v31：「doll」と書くと人形（人型）のボスになり、doll に頭・髪・胴・腕・脚のパーツを指定できます）／ <b style="color:var(--txt)">size</b>（0.7〜1.4）／ <b style="color:var(--txt)">stats</b>（atk・def・spd・jmp・wgt、各1〜12）／ <b style="color:var(--txt)">decos</b>（キャラ作成と同じデコ配列。type:"img" の画像デコもそのまま使えます）／ <b style="color:var(--txt)">fxImg</b>（エフェクト画像のデータURL。必殺技の弾とヒット時の粒がその画像になります）。キャラ作成で作ったキャラのJSONをそのまま貼っても読み込めます（その場合は base=dragon・HPはドラゴンの標準値で戦えます）。読み込んだボスは、このページを開いている間だけ有効です。</p>
           <p class="small" style="margin:6px 0 0">🆕 <b style="color:var(--txt)">技の追加（moves）</b>：技の配列（最大8個）を書くと、base の技に加えてその技も使うようになります。各技は <b style="color:var(--txt)">{ }</b> で書き、共通項目は <b style="color:var(--txt)">type</b>（技の種類）／ <b style="color:var(--txt)">name</b>（使うときに表示される技名・12文字まで）／ <b style="color:var(--txt)">dmg</b>（ダメージ1〜30）／ <b style="color:var(--txt)">kb</b>（吹っ飛ばし0〜14）／ <b style="color:var(--txt)">color</b>（弾やエフェクトの色）／ <b style="color:var(--txt)">phase</b>（第何形態から使うか1〜3）／ <b style="color:var(--txt)">cd</b>（その技の再使用までの秒数）／ <b style="color:var(--txt)">weight</b>（選ばれやすさ）です。技と技の間隔はトップレベルの <b style="color:var(--txt)">moveGap</b>（秒・0.8〜12）で調整できます。ダメージはボスの強さ設定でも増減します。<br>・<b style="color:var(--txt)">shot</b>（狙撃）：相手を狙って弾を撃ちます。<b style="color:var(--txt)">count</b>＝連射数、<b style="color:var(--txt)">interval</b>＝連射の間隔、<b style="color:var(--txt)">ways</b>＝同時発射数、<b style="color:var(--txt)">spread</b>＝扇の広がり（度）、<b style="color:var(--txt)">speed</b>＝弾速、<b style="color:var(--txt)">kind</b>＝弾の種類（blast まっすぐ／homing 追尾／bomb 爆弾／wave 衝撃波）、<b style="color:var(--txt)">big</b>＝大きな弾にするか<br>・<b style="color:var(--txt)">ring</b>（全方位バースト）：自分の周囲に <b style="color:var(--txt)">count</b> 発を円形に放ちます<br>・<b style="color:var(--txt)">rain</b>（隕石の雨）：空から爆弾が <b style="color:var(--txt)">count</b> 発、<b style="color:var(--txt)">interval</b> 間隔で降ります<br>・<b style="color:var(--txt)">wave</b>（衝撃波）：地面を衝撃波が走ります。<b style="color:var(--txt)">both</b>=true で両方向<br>・<b style="color:var(--txt)">nova</b>（爆発ノヴァ）：自分の周囲 <b style="color:var(--txt)">radius</b> の範囲が爆発します<br>・<b style="color:var(--txt)">circle</b>（爆発サークル）：相手の位置に警告サークルが出て、<b style="color:var(--txt)">warn</b> 秒後に <b style="color:var(--txt)">radius</b> の範囲が爆発します<br>・<b style="color:var(--txt)">laser</b>（レーザー）：警告のあと、相手の高さに横一直線のレーザー<br>・<b style="color:var(--txt)">hole</b>（ブラックホール）：相手の位置に引き寄せる穴を <b style="color:var(--txt)">duration</b> 秒出します<br>・<b style="color:var(--txt)">pillar</b>（炎柱）：全員の足元から炎の柱が噴き上がります</p>
           <p class="small" style="margin:6px 0 0">🆕 <b style="color:var(--txt)">エフェクト（effects）</b>：色（#rrggbb形式）で見た目の演出を指定できます。<b style="color:var(--txt)">trail</b>＝移動中に残る軌跡の色／ <b style="color:var(--txt)">aura</b>＝体のまわりに漂うオーラの色／ <b style="color:var(--txt)">hit</b>＝攻撃を受けたときの火花の色／ <b style="color:var(--txt)">ring</b>＝体のまわりのリングの色（指定すると第1形態から表示）／ <b style="color:var(--txt)">death</b>＝倒したときの爆発の色（配列で最大4色）。数値が範囲外の項目は自動で丸められ、知らない type の技は無視されます。</p>
-          <p class="small" style="margin:6px 0 0">🆕 <b style="color:var(--txt)">形態変化の見た目（forms）</b>（v29.2）：<b style="color:var(--txt)">&quot;2&quot;</b> と <b style="color:var(--txt)">&quot;3&quot;</b> のキーに、第2形態・最終形態での見た目の上書きを書くと、形態変化の瞬間にボスの姿がその見た目に変わります。書けるのは通常の見た目項目（<b style="color:var(--txt)">name・color・accent・shape・face・accessory・pattern・weapon・special・aura・fxColor・size・decos・fxImg</b>）と <b style="color:var(--txt)">emoji</b> で、書いた項目だけが差し替わります（例：色だけ変える、最終形態だけ形と名前も変える、形態ごとに貼る画像を変える、など）。サンプルJSONには第2形態・最終形態の見た目入りです。書き出しとオンライン協力への送信にも forms は含まれます。なお既存ボス（ドラゴンなど）も、形態が進むと体の色・大きさ・オーラの色が変わるようになりました。</p>
+          <p class="small" style="margin:6px 0 0">🆕 <b style="color:var(--txt)">形態変化の見た目（forms）</b>（v29.2）：<b style="color:var(--txt)">&quot;2&quot;</b> と <b style="color:var(--txt)">&quot;3&quot;</b> のキーに、第2形態・最終形態での見た目の上書きを書くと、形態変化の瞬間にボスの姿がその見た目に変わります。書けるのは通常の見た目項目（<b style="color:var(--txt)">name・color・accent・shape・face・accessory・pattern・weapon・special・aura・fxColor・size・decos・fxImg・bodyType・doll</b>）と <b style="color:var(--txt)">emoji</b> で、書いた項目だけが差し替わります（例：色だけ変える、最終形態だけ形と名前も変える、形態ごとに貼る画像を変える、など）。サンプルJSONには第2形態・最終形態の見た目入りです。書き出しとオンライン協力への送信にも forms は含まれます。なお既存ボス（ドラゴンなど）も、形態が進むと体の色・大きさ・オーラの色が変わるようになりました。</p>
           <div style="margin-top:12px;border-top:1px dashed var(--line);padding-top:10px">
             <h3 style="margin:0 0 4px">🖼️ ボスへの画像追加（キャラ作成と同じ方式）✨新（v29.3）</h3>
             <p class="small" style="margin:0 0 6px">キャラ作成の「デコレーション工房」と同じように、端末の画像をボスの体に貼り付けられます。追加した画像はプレビュー上で<b style="color:var(--txt)">ドラッグして移動</b>でき、大きさ・回転・前後（体のうしろ／まえ）も調整できます（画像デコは最大12個まで）。あわせて、必殺技の弾とヒット時の粒になる<b style="color:var(--txt)">エフェクト画像</b>も設定できます。画像はその場でカスタムボスに反映され、JSONの <b style="color:var(--txt)">decos／fxImg</b> として書き出し・オンライン協力への送信にも含まれます。カスタムボスが未設定のときは、上のテキスト欄のJSON（なければ選択中のボス）からカスタムボスを自動で作って画像を付けます。</p>
@@ -910,6 +915,52 @@ details.foldNote .small{margin-top:6px}
         <h2>見た目を決める</h2>
         <label class="fl" for="charName">ファイター名（10文字まで）</label>
         <input type="text" id="charName" maxlength="10" value="マイファイター">
+        <label class="fl">体のタイプ</label>
+        <div class="chiprow" id="bodyTypeRow">
+          <button type="button" data-bodytype="shape" class="on">● いつもの体形</button>
+          <button type="button" data-bodytype="doll">🧍 人形（人型）</button>
+        </div>
+        <div id="dollPanel" class="hidden">
+          <p class="small" style="margin-top:8px">頭・髪・胴・腕・脚をそれぞれ指定して、人型のファイターを作れます。顔・アクセサリー・武器・必殺技・オーラ・体の大きさは下の設定がそのまま使われ、服の模様は下の「模様（パターン）」で選べます。対戦中は移動で脚が振れ、攻撃で腕を振り、ガードで腕を前に出します。</p>
+          <h3>🧑 頭と髪</h3>
+          <div class="decoCtl">
+            <div><label class="fl" for="dollHeadShape" style="margin-top:0">頭の形</label><select id="dollHeadShape"><option value="round">まる</option><option value="square">しかく</option><option value="egg">たまご型</option><option value="wide">よこなが</option></select></div>
+            <div><label class="fl" for="dollHeadSize" style="margin-top:0">頭の大きさ：<span id="dollHeadSizeVal">1.00</span>倍</label><input type="range" id="dollHeadSize" class="big" min="0.7" max="1.4" step="0.05" value="1"></div>
+            <div><label class="fl" for="dollSkin" style="margin-top:0">肌の色</label><input type="color" id="dollSkin" value="#ffd9b3">
+              <div class="skinRow" id="skinRow">
+                <button type="button" data-skin="#ffe3c2" style="background:#ffe3c2" aria-label="肌色1"></button>
+                <button type="button" data-skin="#ffd9b3" style="background:#ffd9b3" aria-label="肌色2"></button>
+                <button type="button" data-skin="#f2b98a" style="background:#f2b98a" aria-label="肌色3"></button>
+                <button type="button" data-skin="#d18a52" style="background:#d18a52" aria-label="肌色4"></button>
+                <button type="button" data-skin="#9c5a33" style="background:#9c5a33" aria-label="肌色5"></button>
+                <button type="button" data-skin="#6b3a22" style="background:#6b3a22" aria-label="肌色6"></button>
+                <button type="button" data-skin="#cfe8ff" style="background:#cfe8ff" aria-label="水色の肌"></button>
+                <button type="button" data-skin="#c9f2c9" style="background:#c9f2c9" aria-label="緑の肌"></button>
+              </div></div>
+            <div><label class="fl" for="dollHair" style="margin-top:0">髪型</label><select id="dollHair"><option value="none">なし</option><option value="short" selected>短髪</option><option value="long">長髪</option><option value="twin">ツインテール</option><option value="pony">ポニーテール</option><option value="mohawk">モヒカン</option></select></div>
+            <div><label class="fl" for="dollHairColor" style="margin-top:0">髪の色</label><input type="color" id="dollHairColor" value="#4a2f22"></div>
+          </div>
+          <h3>👕 胴（服）</h3>
+          <div class="decoCtl">
+            <div><label class="fl" for="dollShirt" style="margin-top:0">服の色</label><input type="color" id="dollShirt" value="#ff7a1a"></div>
+            <div><label class="fl" for="dollTorsoW" style="margin-top:0">体の太さ：<span id="dollTorsoWVal">1.00</span>倍</label><input type="range" id="dollTorsoW" class="big" min="0.7" max="1.5" step="0.05" value="1"></div>
+            <div><label class="fl" for="dollTorsoH" style="margin-top:0">体の高さ：<span id="dollTorsoHVal">1.00</span>倍</label><input type="range" id="dollTorsoH" class="big" min="0.7" max="1.4" step="0.05" value="1"></div>
+          </div>
+          <h3>💪 腕</h3>
+          <div class="decoCtl">
+            <div><label class="fl" for="dollArmLen" style="margin-top:0">腕の長さ：<span id="dollArmLenVal">1.00</span>倍</label><input type="range" id="dollArmLen" class="big" min="0.7" max="1.5" step="0.05" value="1"></div>
+            <div><label class="fl" for="dollArmW" style="margin-top:0">腕の太さ：<span id="dollArmWVal">1.00</span>倍</label><input type="range" id="dollArmW" class="big" min="0.6" max="1.6" step="0.05" value="1"></div>
+            <div><label class="fl" for="dollSleeve" style="margin-top:0">袖の色</label><input type="color" id="dollSleeve" value="#ff7a1a"></div>
+          </div>
+          <h3>🦵 脚</h3>
+          <div class="decoCtl">
+            <div><label class="fl" for="dollLegLen" style="margin-top:0">脚の長さ：<span id="dollLegLenVal">1.00</span>倍</label><input type="range" id="dollLegLen" class="big" min="0.7" max="1.5" step="0.05" value="1"></div>
+            <div><label class="fl" for="dollLegW" style="margin-top:0">脚の太さ：<span id="dollLegWVal">1.00</span>倍</label><input type="range" id="dollLegW" class="big" min="0.6" max="1.6" step="0.05" value="1"></div>
+            <div><label class="fl" for="dollPants" style="margin-top:0">ズボンの色</label><input type="color" id="dollPants" value="#33507a"></div>
+            <div><label class="fl" for="dollShoes" style="margin-top:0">靴の色</label><input type="color" id="dollShoes" value="#2f3542"></div>
+          </div>
+        </div>
+        <div id="shapeSection">
         <label class="fl">体の形</label>
         <div class="shapes" id="shapeRow">
           <button class="shp on" data-shape="round">● まる</button>
@@ -921,6 +972,7 @@ details.foldNote .small{margin-top:6px}
           <button class="shp" data-shape="ghost">👻 おばけ</button>
           <button class="shp" data-shape="penta">⬟ ごかくけい</button>
           <button class="shp" data-shape="heart">♥ ハート</button>
+        </div>
         </div>
         <label class="fl">模様（パターン）</label>
         <div class="chiprow" id="patternRow">
@@ -1135,7 +1187,7 @@ details.foldNote .small{margin-top:6px}
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v30（CPU検証バトルにチーム戦・ハンデ戦）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v31（人形ファイター作成）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -1144,18 +1196,28 @@ details.foldNote .small{margin-top:6px}
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v30 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v31 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v30）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v31）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v30</p>
+    <p class="histEra">大型アップデート期 ― v13〜v31</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v30</span> CPU検証バトルにチーム戦・ハンデ戦・アップデート <span class="hd">2026年12月10日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v31</span> 人形ファイター作成・アップデート <span class="hd">2026年12月11日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>キャラ作成に「体のタイプ」切替を追加しました</b>。「いつもの体形（まる・しかくなどの従来の体）」と「🧍 人形（人型）」を切り替えられ、人形モードの設定はキャラ作成タブの中に収まっています。今まで作ったキャラはそのまま従来の体形で読み込まれ、CPUファイター12体と既存ボスの見た目も変わりません</li>
+            <li><b>人形のパーツを細かく指定できます</b>。頭は形（まる・しかく・たまご型・よこなが）・大きさ・肌の色（プリセット＋自由色）・髪型（なし・短髪・長髪・ツインテール・ポニーテール・モヒカン）・髪の色、胴は服の色・模様・体の太さ・高さ、腕は長さ・太さ・袖の色、脚は長さ・太さ・ズボンの色・靴の色を指定でき、プレビューに即時反映されます。顔・アクセサリー・武器・必殺技・オーラ・体の大きさ・デコレーション工房の図形と画像・エフェクト設定は人形モードでもそのまま使えます（アクセサリーは頭に、デコは体の中心基準で付きます）。🎲 ランダムで作るも、人形モードではパーツまでランダムになります</li>
+            <li><b>対戦中は人形らしく動きます</b>。移動すると脚が前後に振れて腕も逆に振れ、ジャンプ・落下では脚が開いて腕が上がり、通常攻撃・スマッシュ（横・上・下で振り方が変化）・必殺技では武器を持った腕を振ります。ガード中は両腕を前に出し、ダッシュでは前傾して腕を引き、吹っ飛ばされると腕を振り回します。武器は手に持ち、双剣は両手に持って交互に振ります。向きが変わると前後の腕・脚も入れ替わります</li>
+            <li><b>保存・共有にも人形の指定が含まれます</b>。セーブスロット、ビルドコード、ブラウザへのスキン自動保存、オンライン対戦でのキャラ送信（相手の画面でも腕脚の動きまで再現されます）、戦った相手コレクションのすべてで人形の姿が保持されます。古いビルドコードや保存データ（人形情報なし）は従来どおり読み込めます</li>
+            <li><b>カスタムボスJSONでも人形ボスを作れます</b>。"bodyType":"doll" と "doll"（頭・髪・胴・腕・脚のパーツ指定）を書くと、ボスが人型の姿で登場します。形態変化の forms でも形態ごとに人形パーツを差し替えられ、書き出し・オンライン協力への送信にも含まれます</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v30</span> CPU検証バトルにチーム戦・ハンデ戦・アップデート <span class="hd">2026年12月10日</span></summary>
           <div class="hbody"><ul>
             <li><b>CPU検証バトル（観戦）に「🚩 チーム戦」を追加しました</b>。観戦カードに「対戦形式（個人戦／チーム戦）」の切替が付き、チーム戦を選ぶと選択中の各CPUにチームボタンが現れます。ボタンをタップするたびに 赤→青→黄→緑→赤… と切り替わり、ボタンの色そのものが現在のチーム色になります。既定では選択順に赤・青・黄・緑と交互に振り分けられるので、切り替えた直後からそのまま遊べます</li>
             <li><b>人数配分は自由で、ハンデ戦も作れます</b>。1対2・1対3・2対2・1対1対1・3対3対3など、2〜4チームの好きな組み合わせが可能です。実際にファイターのいるチームが2つ未満（全員同じチームなど）のときは開始できず、理由がカード内に表示されます。CPUが2人未満のときも従来どおり開始できません</li>
@@ -1672,9 +1734,17 @@ var STAT_DEFS = [
   {key:"wgt", name:"おもさ", icon:"⚓", desc:"吹っ飛ばされにくくなる（その分少し鈍重）"}
 ];
 var COLORS = ["#ff4757","#ff7a1a","#ffd21f","#2ed573","#1dd1a1","#3b9eff","#5352ed","#ff6b9d","#eccc68","#a4b0be","#f1f2f6","#2f3542"];
+/* v31: humanoid ("doll") body parts. bodyType "shape" is the classic
+   round/square/etc. body; "doll" draws head / torso / arms / legs from
+   the doll{} parts below. The shirt color is the char's color and the
+   shirt pattern is pattern/accent, so the classic controls keep working
+   in doll mode. Old saves / build codes without these fields normalize
+   to bodyType "shape" with default doll parts in ensureChar(). */
+function defaultDoll(){ return {headShape:"round", headSize:1, skin:"#ffd9b3", hair:"short", hairColor:"#4a2f22", torsoW:1, torsoH:1, armLen:1, armW:1, sleeve:"#ff7a1a", legLen:1, legW:1, pants:"#33507a", shoes:"#2f3542"}; }
 var myChar = {
   name:"マイファイター", shape:"round", color:"#ff7a1a", accent:"#ffd21f",
   face:"genki", accessory:"none", size:1, pattern:"none", weapon:"fist", special:"blast", aura:"none",
+  bodyType:"shape", doll:defaultDoll(),
   decos:[], fxColor:"#ffd21f", fxImg:null,
   stats:{atk:7, def:7, spd:7, jmp:7, wgt:7}
 };
@@ -1705,6 +1775,29 @@ function ensureChar(c){
   c.decos=decos;
   if(!hex.test(c.fxColor||"")) c.fxColor=c.accent;
   if(!(typeof c.fxImg==="string" && c.fxImg.indexOf("data:image/")===0 && c.fxImg.length<320000)) c.fxImg=null;
+  /* v31: doll (humanoid) parts — validated/clamped like everything else,
+     so imported / received chars stay safe and old data (no doll fields)
+     reads as the classic shape body with default parts. */
+  c.bodyType = (c.bodyType==="doll")? "doll" : "shape";
+  var dd=(c.doll&&typeof c.doll==="object"&&!Array.isArray(c.doll))? c.doll : {};
+  var dfl=defaultDoll();
+  var nd2={
+    headShape:["round","square","egg","wide"].indexOf(dd.headShape)>=0? dd.headShape : dfl.headShape,
+    headSize:clampN(dd.headSize,0.7,1.4,dfl.headSize),
+    skin:hex.test(dd.skin||"")? dd.skin : dfl.skin,
+    hair:["none","short","long","twin","pony","mohawk"].indexOf(dd.hair)>=0? dd.hair : dfl.hair,
+    hairColor:hex.test(dd.hairColor||"")? dd.hairColor : dfl.hairColor,
+    torsoW:clampN(dd.torsoW,0.7,1.5,dfl.torsoW),
+    torsoH:clampN(dd.torsoH,0.7,1.4,dfl.torsoH),
+    armLen:clampN(dd.armLen,0.7,1.5,dfl.armLen),
+    armW:clampN(dd.armW,0.6,1.6,dfl.armW),
+    sleeve:hex.test(dd.sleeve||"")? dd.sleeve : c.color,
+    legLen:clampN(dd.legLen,0.7,1.5,dfl.legLen),
+    legW:clampN(dd.legW,0.6,1.6,dfl.legW),
+    pants:hex.test(dd.pants||"")? dd.pants : dfl.pants,
+    shoes:hex.test(dd.shoes||"")? dd.shoes : dfl.shoes
+  };
+  c.doll=nd2;
   return c;
 }
 var CPU_CHARS = [
@@ -1882,6 +1975,31 @@ function syncCreatorControls(){
   document.querySelectorAll("#stageRow button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-stage")===STAGE_ID); });
   var fxc=$("fxColorPick"); if(fxc) fxc.value=(/^#[0-9a-fA-F]{6}$/.test(myChar.fxColor||""))?myChar.fxColor:myChar.accent;
   var fxp=$("fxImgPreview"); if(fxp){ if(myChar.fxImg){ fxp.src=myChar.fxImg; fxp.style.display="block"; } else { fxp.style.display="none"; fxp.removeAttribute("src"); } }
+  syncDollUI();
+}
+/* v31: doll (humanoid) creator controls. The panel lives inside the
+   creator tab; the shirt color picker edits the same myChar.color the
+   classic color controls use, and pattern/accent/face/accessory/weapon/
+   size stay shared between the two body types. */
+function dollOf(){ if(!myChar.doll||typeof myChar.doll!=="object") myChar.doll=defaultDoll(); return myChar.doll; }
+function syncDollUI(){
+  var isDoll=myChar.bodyType==="doll";
+  document.querySelectorAll("#bodyTypeRow button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-bodytype")===(isDoll?"doll":"shape")); });
+  var panel=$("dollPanel"); if(panel) panel.classList.toggle("hidden",!isDoll);
+  var sec=$("shapeSection"); if(sec) sec.classList.toggle("hidden",isDoll);
+  var d=dollOf();
+  function setSel(id,v){ var el=$(id); if(el) el.value=v; }
+  function setCol(id,v){ var el=$(id); if(el&&/^#[0-9a-fA-F]{6}$/.test(v||"")) el.value=v; }
+  function setRange(id,valId,v){ var el=$(id); if(el) el.value=v; var lb=$(valId); if(lb) lb.textContent=Number(v).toFixed(2); }
+  setSel("dollHeadShape",d.headShape); setRange("dollHeadSize","dollHeadSizeVal",d.headSize);
+  setCol("dollSkin",d.skin); setSel("dollHair",d.hair); setCol("dollHairColor",d.hairColor);
+  setCol("dollShirt",myChar.color);
+  setRange("dollTorsoW","dollTorsoWVal",d.torsoW); setRange("dollTorsoH","dollTorsoHVal",d.torsoH);
+  setRange("dollArmLen","dollArmLenVal",d.armLen); setRange("dollArmW","dollArmWVal",d.armW);
+  setCol("dollSleeve",d.sleeve);
+  setRange("dollLegLen","dollLegLenVal",d.legLen); setRange("dollLegW","dollLegWVal",d.legW);
+  setCol("dollPants",d.pants); setCol("dollShoes",d.shoes);
+  document.querySelectorAll("#skinRow button").forEach(function(b){ b.classList.toggle("on", (b.getAttribute("data-skin")||"").toLowerCase()===(d.skin||"").toLowerCase()); });
 }
 document.querySelectorAll("#patternRow button").forEach(function(b){ b.addEventListener("click",function(){ myChar.pattern=b.getAttribute("data-pattern"); syncCreatorControls(); drawPreviews(); }); });
 document.querySelectorAll("#stageRow button").forEach(function(b){ b.addEventListener("click",function(){
@@ -1894,6 +2012,23 @@ $("accentPick").addEventListener("input",function(){ myChar.accent=this.value; r
 $("weaponSel").addEventListener("change",function(){ myChar.weapon=this.value; drawPreviews(); });
 $("specialSel").addEventListener("change",function(){ myChar.special=this.value; drawPreviews(); });
 $("auraSel").addEventListener("change",function(){ myChar.aura=this.value; drawPreviews(); });
+document.querySelectorAll("#bodyTypeRow button").forEach(function(b){
+  b.addEventListener("click",function(){ myChar.bodyType=b.getAttribute("data-bodytype")==="doll"? "doll" : "shape"; dollOf(); syncDollUI(); drawPreviews(); });
+});
+function bindDollRange(id,key,valId){ var el=$(id); if(!el) return; el.addEventListener("input",function(){ dollOf()[key]=parseFloat(this.value); var lb=$(valId); if(lb) lb.textContent=Number(this.value).toFixed(2); drawPreviews(); }); }
+function bindDollColor(id,key){ var el=$(id); if(!el) return; el.addEventListener("input",function(){ dollOf()[key]=this.value; if(key==="skin") syncDollUI(); drawPreviews(); }); }
+function bindDollSelect(id,key){ var el=$(id); if(!el) return; el.addEventListener("change",function(){ dollOf()[key]=this.value; drawPreviews(); }); }
+bindDollSelect("dollHeadShape","headShape"); bindDollRange("dollHeadSize","headSize","dollHeadSizeVal");
+bindDollColor("dollSkin","skin"); bindDollSelect("dollHair","hair"); bindDollColor("dollHairColor","hairColor");
+bindDollRange("dollTorsoW","torsoW","dollTorsoWVal"); bindDollRange("dollTorsoH","torsoH","dollTorsoHVal");
+bindDollRange("dollArmLen","armLen","dollArmLenVal"); bindDollRange("dollArmW","armW","dollArmWVal");
+bindDollColor("dollSleeve","sleeve");
+bindDollRange("dollLegLen","legLen","dollLegLenVal"); bindDollRange("dollLegW","legW","dollLegWVal");
+bindDollColor("dollPants","pants"); bindDollColor("dollShoes","shoes");
+$("dollShirt").addEventListener("input",function(){ myChar.color=this.value; refreshCreator(); });
+document.querySelectorAll("#skinRow button").forEach(function(b){
+  b.addEventListener("click",function(){ dollOf().skin=b.getAttribute("data-skin"); syncDollUI(); drawPreviews(); });
+});
 $("sizeRange").addEventListener("input",function(){ myChar.size=parseFloat(this.value); $("sizeLabel").textContent=myChar.size.toFixed(2); drawPreviews(); });
 $("stockSel").addEventListener("change",function(){ MATCH_STOCKS=parseInt(this.value,10); });
 $("timeSel").addEventListener("change",function(){ MATCH_TIME=parseInt(this.value,10); });
@@ -2239,6 +2374,17 @@ $("btnRandomChar").addEventListener("click",function(){
   myChar.accessory=accs[Math.floor(Math.random()*accs.length)]; myChar.pattern=pats[Math.floor(Math.random()*pats.length)];
   myChar.weapon=weps[Math.floor(Math.random()*weps.length)]; myChar.special=sps[Math.floor(Math.random()*sps.length)]; myChar.aura=auras[Math.floor(Math.random()*auras.length)];
   myChar.color=COLORS[Math.floor(Math.random()*COLORS.length)]; myChar.accent=COLORS[Math.floor(Math.random()*COLORS.length)];
+  if(myChar.bodyType==="doll"){
+    var rd=dollOf(), pick=function(a){ return a[Math.floor(Math.random()*a.length)]; };
+    rd.headShape=pick(["round","square","egg","wide"]); rd.headSize=0.8+Math.random()*0.5;
+    rd.skin=pick(["#ffe3c2","#ffd9b3","#f2b98a","#d18a52","#9c5a33","#6b3a22","#cfe8ff","#c9f2c9"]);
+    rd.hair=pick(["none","short","long","twin","pony","mohawk"]);
+    rd.hairColor=pick(["#2b2118","#4a2f22","#8a5a2b","#e8c15a","#ff6b9d","#3b9eff","#2ed573","#c77dff","#f1f2f6","#e2483d"]);
+    rd.torsoW=0.8+Math.random()*0.55; rd.torsoH=0.8+Math.random()*0.5;
+    rd.armLen=0.8+Math.random()*0.55; rd.armW=0.75+Math.random()*0.65; rd.sleeve=myChar.color;
+    rd.legLen=0.8+Math.random()*0.55; rd.legW=0.75+Math.random()*0.65;
+    rd.pants=pick(COLORS); rd.shoes=pick(COLORS);
+  }
   myChar.size=0.8+Math.random()*0.5;
   var keys2=["atk","def","spd","jmp","wgt"]; var st={atk:1,def:1,spd:1,jmp:1,wgt:1}; var left=TOTAL_POINTS-5;
   while(left>0){ var k=keys2[Math.floor(Math.random()*keys2.length)]; if(st[k]<STAT_MAX){ st[k]++; left--; } }
@@ -2439,9 +2585,281 @@ $("btnFxImgClear").addEventListener("click",function(){ myChar.fxImg=null; syncC
 })();
 
 /* ================= Fighter drawing ================= */
-function drawFighterShape(ctx, c, x, y, r, facing, t){
+/* ================= v31: doll (humanoid) fighter drawing =================
+   A doll fighter is drawn from its doll{} parts (head shape/size, skin,
+   hair, torso, arms, legs) inside the same radius r the classic shape
+   body uses, so hitboxes, labels and shields line up unchanged. The
+   optional anim argument is the live fighter object in battle: walk
+   phase / velocity swing the legs, air time opens them, atkT / smashT /
+   spcT swing or thrust the weapon arm, shield brings both arms forward.
+   Without anim (creator preview, roster, collection) the doll idles
+   with a gentle sway. Local +x is always the facing direction, so the
+   front arm/leg (drawn last, full color) and back arm/leg (drawn first,
+   shaded) swap naturally when the fighter turns around. */
+function shadeHex(hex,f){
+  var n=parseInt(String(hex||"").slice(1),16);
+  if(!isFinite(n)) return hex||"#888";
+  var r=Math.max(0,Math.min(255,Math.round(((n>>16)&255)*f)));
+  var g=Math.max(0,Math.min(255,Math.round(((n>>8)&255)*f)));
+  var b=Math.max(0,Math.min(255,Math.round((n&255)*f)));
+  return "rgb("+r+","+g+","+b+")";
+}
+function drawDollFighter(ctx,c,r,facing,t,anim){
+  var d=(c.doll&&typeof c.doll==="object")? c.doll : defaultDoll();
+  function num(v,dft){ v=parseFloat(v); return isFinite(v)? v : dft; }
+  var skin=d.skin||"#ffd9b3", hairCol=d.hairColor||"#4a2f22";
+  var sleeve=d.sleeve||c.color, pants=d.pants||"#33507a", shoes=d.shoes||"#2f3542";
+  /* ---- pose from animation state ---- */
+  var vx=anim? (anim.vx||0):0, vy=anim? (anim.vy||0):0;
+  var grounded=anim? (anim.onGround!==undefined? !!anim.onGround : Math.abs(vy)<2) : true;
+  var shield=!!(anim&&anim.shield), hitstun=anim? (anim.hitstun||0):0;
+  var smashT=anim? (anim.smashT||0):0, atkT=anim? (anim.atkT||0):0, spcT=anim? (anim.spcT||0):0;
+  /* online guests on an older host build get no atkT — fall back to the
+     synced atkCd so the arm still swings (smash cooldowns sit above the
+     range a normal attack uses, so they don't fake a swing) */
+  if(anim&&atkT<=0&&smashT<=0&&(anim.atkCd||0)>3&&(anim.atkCd||0)<24) atkT=Math.max(1,(anim.atkCd-3)*0.8);
+  var legF=0.12, legB=-0.12, kneeF=0.10, kneeB=0.10;
+  var armF=0.22, armB=-0.22, elbF=0.35, elbB=0.35;
+  var lean=0, crouch=0;
+  if(!anim){
+    var sway=Math.sin(t/520)*0.07;
+    armF=0.24+sway; armB=-0.24-sway;
+  } else if(grounded&&Math.abs(vx)>0.7){
+    var phase=(typeof anim.walkPhase==="number"? anim.walkPhase*0.5 : t/85);
+    var s=Math.sin(phase), amp=Math.min(0.85,0.35+Math.abs(vx)*0.07);
+    legF=s*amp; legB=-s*amp;
+    kneeF=Math.max(0,-Math.cos(phase))*0.95+0.08;
+    kneeB=Math.max(0,Math.cos(phase))*0.95+0.08;
+    armF=-s*amp*0.75+0.12; armB=s*amp*0.75-0.12; elbF=elbB=0.55; lean=0.09;
+  } else if(!grounded){
+    if(vy<-1.5){ legF=0.55; kneeF=0.95; legB=-0.45; kneeB=0.30; armF=2.45; armB=-2.25; elbF=elbB=0.30; lean=-0.06; }
+    else { var fl=Math.sin(t/95)*0.16; legF=0.52; kneeF=0.38; legB=-0.58; kneeB=0.55; armF=2.72+fl; armB=-2.58-fl; elbF=elbB=0.45; lean=0.05; }
+  }
+  if(anim&&anim.dashTime>0){ lean=0.36; armF=-0.95; armB=-1.20; elbF=elbB=0.25; legF=0.72; kneeF=0.45; legB=-0.85; kneeB=0.95; }
+  var acted=false;
+  if(smashT>0){
+    var p=1-Math.max(0,Math.min(1,smashT/13)), e=p*p*(3-2*p);
+    if(anim.smashKind==="up"){ armF=2.15+e*0.95; armB=-2.15-e*0.75; elbF=elbB=0.15; lean=-0.12; }
+    else if(anim.smashKind==="down"){ armF=0.35+e*1.0; armB=-0.35-e*0.65; elbF=elbB=0.20; crouch=0.11*e; legF=0.48; legB=-0.48; kneeF=kneeB=0.55; lean=0.20*e; }
+    else { armF=-2.45+e*3.95; elbF=0.22; armB=-0.75; lean=-0.10+e*0.30; }
+    acted=true;
+  } else if(atkT>0&&!shield){
+    var ap=Math.max(0,Math.min(1,1-atkT/13)), ae=ap*ap*(3-2*ap);
+    armF=-1.95+ae*3.35; elbF=0.20; lean+=ae*0.16;
+    if(c.weapon==="dual"){ armB=1.45-ae*3.15; elbB=0.20; }
+    acted=true;
+  }
+  if(!acted&&spcT>0&&!shield){
+    var sp=Math.max(0,Math.min(1,1-spcT/16));
+    armF=1.48-Math.sin(sp*Math.PI)*0.12; elbF=0.05; armB=-0.88; elbB=0.30; lean+=0.13;
+  }
+  if(shield){ armF=1.12; elbF=1.55; armB=0.72; elbB=1.75; crouch=Math.max(crouch,0.05); legF=0.32; legB=-0.38; kneeF=kneeB=0.38; lean=0.07; }
+  if(hitstun>0){ lean=-0.30; armF=2.40; armB=-2.50; elbF=elbB=0.60; legF=0.42; legB=-0.52; kneeF=kneeB=0.30; }
+
+  /* ---- proportions: segments scaled so the whole doll is ~2r tall ---- */
+  var headR=r*0.37*num(d.headSize,1), torsoH=r*0.68*num(d.torsoH,1);
+  var torsoW=r*0.64*num(d.torsoW,1), legLen=r*0.80*num(d.legLen,1), armLen=r*0.74*num(d.armLen,1);
+  var k=(r*1.98)/(headR*1.86+torsoH+legLen);
+  headR*=k; torsoH*=k; legLen*=k; armLen*=k;
+  torsoW*=Math.max(0.82,Math.min(1.12,k));
+  var armThick=Math.max(2.5,r*0.17*num(d.armW,1)), legThick=Math.max(3,r*0.20*num(d.legW,1));
+  var feetY=r*0.99, hipY=feetY-legLen, shoulderY=hipY-torsoH+crouch*r;
+  var headCY=shoulderY-headR*0.94;
+  var hx=1, hy=1;
+  if(d.headShape==="egg"){ hx=0.84; hy=1.06; } else if(d.headShape==="wide"){ hx=1.14; hy=0.88; } else if(d.headShape==="square"){ hx=0.96; hy=0.96; }
+
+  ctx.save(); ctx.scale(facing>=0?1:-1,1);
+  ctx.lineCap="round"; ctx.lineJoin="round";
+  /* aura ring around the whole doll */
+  if(c.aura&&c.aura!=="none"){
+    ctx.save(); ctx.globalAlpha=0.5+Math.sin(t/160)*0.18; ctx.strokeStyle=fxCol(c); ctx.lineWidth=3;
+    ctx.beginPath(); ctx.ellipse(0,0,r*0.92+Math.sin(t/200)*2,r*1.10,0,0,Math.PI*2); ctx.stroke(); ctx.restore();
+  }
+  function limb(x,y,ang,len,thick,bend,colUpper,colLower){
+    var mx=x+Math.sin(ang)*len*0.52, my=y+Math.cos(ang)*len*0.52;
+    var ang2=ang+bend;
+    var ex=mx+Math.sin(ang2)*len*0.48, ey=my+Math.cos(ang2)*len*0.48;
+    ctx.strokeStyle=colUpper; ctx.lineWidth=thick;
+    ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(mx,my); ctx.stroke();
+    ctx.strokeStyle=colLower; ctx.lineWidth=thick*0.88;
+    ctx.beginPath(); ctx.moveTo(mx,my); ctx.lineTo(ex,ey); ctx.stroke();
+    return {x:ex,y:ey,ang:ang2,mx:mx,my:my};
+  }
+  function shoe(foot,thick,col){
+    ctx.fillStyle=col; ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.lineWidth=1.5;
+    ctx.beginPath(); roundRect(ctx,foot.x-thick*0.42,foot.y-thick*0.30,thick*1.55,thick*0.62,thick*0.30); ctx.fill(); ctx.stroke();
+    ctx.fillStyle="rgba(255,255,255,.85)"; ctx.fillRect(foot.x-thick*0.42,foot.y+thick*0.16,thick*1.55,Math.max(1.5,thick*0.16));
+  }
+  /* long hair / ponytail behind everything */
+  if(d.hair==="long"){
+    ctx.fillStyle=shadeHex(hairCol,0.92); ctx.strokeStyle="rgba(0,0,0,.30)"; ctx.lineWidth=2;
+    ctx.beginPath(); roundRect(ctx,-headR*1.10,headCY-headR*1.02,headR*2.20,(hipY-headCY)+headR*0.55,headR*0.85); ctx.fill(); ctx.stroke();
+  } else if(d.hair==="pony"){
+    ctx.strokeStyle=hairCol; ctx.lineWidth=headR*0.58;
+    ctx.beginPath(); ctx.moveTo(-headR*0.62,headCY-headR*0.72);
+    ctx.quadraticCurveTo(-headR*1.85,headCY+headR*0.35,-headR*1.30,shoulderY+torsoH*0.62); ctx.stroke();
+  } else if(d.hair==="twin"){
+    [-1,1].forEach(function(sd){
+      ctx.strokeStyle=hairCol; ctx.lineWidth=headR*0.55;
+      ctx.beginPath(); ctx.moveTo(sd*headR*0.88,headCY-headR*0.55);
+      ctx.quadraticCurveTo(sd*headR*1.45,headCY+headR*0.75,sd*headR*1.22,shoulderY+torsoH*0.72); ctx.stroke();
+    });
+  }
+  /* back leg, then front leg (torso covers the hip joints) */
+  var hipFX=torsoW*0.24, hipBX=-torsoW*0.24;
+  var footB=limb(hipBX,hipY,legB,legLen,legThick,-kneeB,shadeHex(pants,0.78),shadeHex(pants,0.78));
+  shoe(footB,legThick,shadeHex(shoes,0.8));
+  var footF=limb(hipFX,hipY,legF,legLen,legThick,-kneeF,pants,pants);
+  shoe(footF,legThick,shoes);
+
+  /* upper body leans around the hips */
+  ctx.save(); ctx.translate(0,hipY); ctx.rotate(lean); ctx.translate(0,-hipY);
+  var shFX=torsoW*0.44, shBX=-torsoW*0.44, shY=shoulderY+torsoH*0.14;
+  /* back arm (sleeve upper, skin forearm) */
+  var handB=limb(shBX,shY,armB,armLen,armThick,elbB,shadeHex(sleeve,0.78),shadeHex(skin,0.88));
+  ctx.fillStyle=shadeHex(skin,0.88); ctx.beginPath(); ctx.arc(handB.x,handB.y,armThick*0.52,0,Math.PI*2); ctx.fill();
+  if(c.weapon==="dual") drawDollWeapon(ctx,c,r,handB);
+  /* neck + torso (shirt) */
+  ctx.fillStyle=skin; ctx.fillRect(-headR*0.26,headCY+headR*0.45,headR*0.52,shoulderY-headCY-headR*0.30);
+  ctx.fillStyle=c.color; ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.lineWidth=2;
+  ctx.beginPath(); roundRect(ctx,-torsoW/2,shoulderY,torsoW,torsoH+r*0.07,r*0.17); ctx.fill(); ctx.stroke();
+  if(c.pattern&&c.pattern!=="none"){
+    ctx.save(); ctx.beginPath(); roundRect(ctx,-torsoW/2,shoulderY,torsoW,torsoH+r*0.07,r*0.17); ctx.clip();
+    ctx.globalAlpha=0.35; ctx.fillStyle=c.accent; ctx.strokeStyle=c.accent;
+    if(c.pattern==="stripes"){ for(var si=0;si<5;si++) ctx.fillRect(-torsoW/2,shoulderY+si*torsoH*0.24,torsoW,Math.max(3,r*0.07)); }
+    else if(c.pattern==="dots"){ for(var dx3=-1;dx3<2;dx3++) for(var dy3=0;dy3<3;dy3++){ ctx.beginPath(); ctx.arc(dx3*torsoW*0.30,shoulderY+torsoH*(0.22+dy3*0.30),r*0.075,0,Math.PI*2); ctx.fill(); } }
+    else if(c.pattern==="stars"){ ctx.font="bold "+Math.round(r*0.34)+"px sans-serif"; ctx.textAlign="center"; ctx.fillText("★",-torsoW*0.22,shoulderY+torsoH*0.42); ctx.fillText("★",torsoW*0.24,shoulderY+torsoH*0.74); }
+    else if(c.pattern==="check"){ var cw=torsoW/4; for(var cx3=0;cx3<4;cx3++) for(var cy3=0;cy3<4;cy3++){ if((cx3+cy3)%2===0) ctx.fillRect(-torsoW/2+cx3*cw,shoulderY+cy3*torsoH/4,cw,torsoH/4); } }
+    else if(c.pattern==="flame"){ ctx.font="bold "+Math.round(r*0.42)+"px sans-serif"; ctx.textAlign="center"; ctx.fillText("🔥",0,shoulderY+torsoH*0.72); }
+    ctx.restore(); ctx.globalAlpha=1;
+  }
+  /* collar + belt in the accent color */
+  ctx.fillStyle=c.accent;
+  ctx.beginPath(); ctx.ellipse(0,shoulderY+r*0.02,torsoW*0.24,r*0.075,0,0,Math.PI); ctx.fill();
+  ctx.fillRect(-torsoW*0.48,hipY-r*0.075,torsoW*0.96,r*0.10);
+  ctx.fillStyle="#ffd21f"; ctx.strokeStyle="rgba(0,0,0,.4)"; ctx.lineWidth=1.5;
+  ctx.beginPath(); roundRect(ctx,-r*0.075,hipY-r*0.085,r*0.15,r*0.12,2); ctx.fill(); ctx.stroke();
+  if(c.accessory==="scarf"){
+    ctx.fillStyle=c.accent; ctx.strokeStyle="rgba(0,0,0,.3)"; ctx.lineWidth=1.5;
+    ctx.beginPath(); roundRect(ctx,-torsoW*0.42,shoulderY-r*0.05,torsoW*0.84,r*0.17,r*0.08); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); roundRect(ctx,torsoW*0.16,shoulderY+r*0.10,r*0.17,torsoH*0.55,r*0.06); ctx.fill(); ctx.stroke();
+  }
+  /* ears + head */
+  ctx.fillStyle=skin; ctx.strokeStyle="rgba(0,0,0,.30)"; ctx.lineWidth=1.5;
+  [-1,1].forEach(function(sd){ ctx.beginPath(); ctx.arc(sd*headR*hx*0.98,headCY+headR*0.08,headR*0.20,0,Math.PI*2); ctx.fill(); ctx.stroke(); });
+  ctx.fillStyle=skin; ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.lineWidth=2;
+  ctx.beginPath();
+  if(d.headShape==="square") roundRect(ctx,-headR*0.94,headCY-headR*0.94,headR*1.88,headR*1.88,headR*0.36);
+  else ctx.ellipse(0,headCY,headR*hx,headR*hy,0,0,Math.PI*2);
+  ctx.fill(); ctx.stroke();
+  /* hair (front) */
+  ctx.save(); ctx.translate(0,headCY); ctx.scale(hx,hy);
+  ctx.fillStyle=hairCol; ctx.strokeStyle="rgba(0,0,0,.30)"; ctx.lineWidth=2/Math.max(hx,hy);
+  if(d.hair==="short"||d.hair==="long"||d.hair==="twin"||d.hair==="pony"){
+    var fringe=(d.hair==="short")? -headR*0.18 : -headR*0.30;
+    ctx.beginPath();
+    ctx.moveTo(-headR*1.02,fringe+headR*0.22);
+    ctx.quadraticCurveTo(-headR*1.05,-headR*1.08,0,-headR*1.10);
+    ctx.quadraticCurveTo(headR*1.05,-headR*1.08,headR*1.02,fringe+headR*0.22);
+    var scallops=4;
+    for(var qi=scallops;qi>=1;qi--){
+      var x1=headR*1.02-(qi-0.5)*(headR*2.04/scallops), x0=headR*1.02-qi*(headR*2.04/scallops);
+      ctx.quadraticCurveTo(x1,fringe-headR*0.16,x0,fringe+headR*0.10);
+    }
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    if(d.hair==="twin"){ ctx.fillStyle=c.accent; [-1,1].forEach(function(sd){ ctx.beginPath(); ctx.arc(sd*headR*0.92,-headR*0.58,headR*0.17,0,Math.PI*2); ctx.fill(); }); }
+    if(d.hair==="pony"){ ctx.fillStyle=c.accent; ctx.beginPath(); ctx.arc(-headR*0.66,-headR*0.74,headR*0.18,0,Math.PI*2); ctx.fill(); }
+  } else if(d.hair==="mohawk"){
+    ctx.beginPath();
+    ctx.moveTo(-headR*0.30,-headR*0.72);
+    var spikes=5;
+    for(var mi=0;mi<spikes;mi++){
+      var mx2=-headR*0.30+(mi+0.5)*(headR*0.60/spikes);
+      ctx.lineTo(mx2,-headR*(1.55-Math.abs(mi-(spikes-1)/2)*0.16));
+      ctx.lineTo(-headR*0.30+(mi+1)*(headR*0.60/spikes),-headR*0.86);
+    }
+    ctx.lineTo(headR*0.30,-headR*0.60); ctx.lineTo(-headR*0.30,-headR*0.60); ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else {
+    ctx.fillStyle="rgba(255,255,255,.35)";
+    ctx.beginPath(); ctx.ellipse(-headR*0.34,-headR*0.52,headR*0.30,headR*0.16,-0.6,0,Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+  /* face (shared expressions, at head scale) */
+  ctx.save(); ctx.translate(0,headCY+headR*0.10); drawFace(ctx,c,headR*0.98,1); ctx.restore();
+  drawDollAccessory(ctx,c,headR,headCY,hx,hy);
+  /* front arm + weapon in hand */
+  var handF=limb(shFX,shY,armF,armLen,armThick,elbF,sleeve,skin);
+  ctx.fillStyle=c.accent; ctx.beginPath(); ctx.arc(handF.mx,handF.my,armThick*0.60,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=skin; ctx.strokeStyle="rgba(0,0,0,.30)"; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.arc(handF.x,handF.y,armThick*0.56,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  drawDollWeapon(ctx,c,r,handF);
+  ctx.restore(); /* lean */
+  ctx.restore(); /* facing flip */
+}
+function drawDollWeapon(ctx,c,r,hand){
+  var wemoji={sword:"🗡️",hammer:"🔨",wand:"🪄",dual:"⚔️"}[c.weapon||"fist"];
+  if(!wemoji){
+    ctx.fillStyle=c.accent; ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.lineWidth=1.5;
+    ctx.beginPath(); ctx.arc(hand.x,hand.y,r*0.155,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    return;
+  }
+  ctx.save(); ctx.translate(hand.x,hand.y); ctx.rotate(hand.ang*0.85);
+  ctx.font=Math.round(r*0.82)+"px sans-serif"; ctx.textAlign="center";
+  ctx.fillText(wemoji,0,r*0.10); ctx.restore();
+}
+function drawDollAccessory(ctx,c,hr,headCY,hx,hy){
+  var a=c.accessory;
+  if(!a||a==="none"||a==="scarf") return;
+  ctx.save(); ctx.translate(0,headCY);
+  ctx.strokeStyle="rgba(0,0,0,.35)"; ctx.lineWidth=2;
+  if(a==="horn"){
+    ctx.fillStyle=c.accent;
+    [-1,1].forEach(function(sd){
+      ctx.beginPath(); ctx.moveTo(sd*hr*0.62,-hr*0.72); ctx.lineTo(sd*hr*1.08,-hr*1.38); ctx.lineTo(sd*hr*0.18,-hr*0.98); ctx.closePath(); ctx.fill(); ctx.stroke();
+    });
+  } else if(a==="crown"){
+    ctx.fillStyle="#ffd21f"; ctx.strokeStyle="#b8860b";
+    ctx.beginPath(); ctx.moveTo(-hr*0.55,-hr*0.88); ctx.lineTo(-hr*0.55,-hr*1.32); ctx.lineTo(-hr*0.27,-hr*1.02); ctx.lineTo(0,-hr*1.42); ctx.lineTo(hr*0.27,-hr*1.02); ctx.lineTo(hr*0.55,-hr*1.32); ctx.lineTo(hr*0.55,-hr*0.88); ctx.closePath(); ctx.fill(); ctx.stroke();
+  } else if(a==="antenna"){
+    ctx.strokeStyle="#333"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(0,-hr*0.95); ctx.lineTo(0,-hr*1.45); ctx.stroke();
+    ctx.fillStyle=c.accent; ctx.beginPath(); ctx.arc(0,-hr*1.55,hr*0.18,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  } else if(a==="leaf"){
+    ctx.fillStyle="#2ed573"; ctx.beginPath(); ctx.ellipse(hr*0.24,-hr*1.08,hr*0.36,hr*0.17,-0.5,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  } else if(a==="halo"){
+    ctx.strokeStyle="#ffd21f"; ctx.lineWidth=4; ctx.beginPath(); ctx.ellipse(0,-hr*1.30,hr*0.55,hr*0.16,0,0,Math.PI*2); ctx.stroke();
+  } else if(a==="headphone"){
+    ctx.strokeStyle="#222"; ctx.lineWidth=Math.max(4,hr*0.16);
+    ctx.beginPath(); ctx.arc(0,-hr*0.02,hr*hx*1.02,Math.PI*1.04,Math.PI*1.96); ctx.stroke();
+    ctx.fillStyle=c.accent;
+    ctx.beginPath(); roundRect(ctx,-hr*hx-hr*0.20,-hr*0.30,hr*0.34,hr*0.66,5); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); roundRect(ctx,hr*hx-hr*0.14,-hr*0.30,hr*0.34,hr*0.66,5); ctx.fill(); ctx.stroke();
+  } else if(a==="flower"){
+    ctx.fillStyle="#ff6b9d";
+    for(var fi=0;fi<5;fi++){ var fa=fi*Math.PI*2/5; ctx.beginPath(); ctx.arc(hr*0.52+Math.cos(fa)*hr*0.18,-hr*0.92+Math.sin(fa)*hr*0.18,hr*0.13,0,Math.PI*2); ctx.fill(); }
+    ctx.fillStyle="#ffd21f"; ctx.beginPath(); ctx.arc(hr*0.52,-hr*0.92,hr*0.11,0,Math.PI*2); ctx.fill();
+  } else if(a==="eyepatch"){
+    ctx.fillStyle="#14181f"; ctx.beginPath(); ctx.arc(-hr*0.32,-hr*0.02,hr*0.22,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle="#14181f"; ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(-hr*0.95,-hr*0.62); ctx.lineTo(hr*0.75,hr*0.38); ctx.stroke();
+  } else if(a==="ribbon"){
+    ctx.fillStyle=c.accent;
+    ctx.beginPath(); ctx.moveTo(hr*0.38,-hr*0.84); ctx.lineTo(hr*0.84,-hr*1.12); ctx.lineTo(hr*0.80,-hr*0.56); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(hr*0.38,-hr*0.84); ctx.lineTo(hr*0.02,-hr*1.16); ctx.lineTo(hr*0.0,-hr*0.60); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(hr*0.39,-hr*0.84,hr*0.12,0,Math.PI*2); ctx.fill(); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawFighterShape(ctx, c, x, y, r, facing, t, anim){
   ctx.save(); ctx.translate(x,y);
   var bob = Math.sin(t/280 + x*0.01)*r*0.04; ctx.translate(0,bob);
+  /* v31: doll (humanoid) body — decos stay center-based like the classic
+     body, behind/in front of the doll */
+  if(c.bodyType==="doll"){
+    drawDecoLayer(ctx,c,r,"back");
+    drawDollFighter(ctx,c,r,facing,t,anim);
+    drawDecoLayer(ctx,c,r,"front");
+    ctx.restore();
+    return;
+  }
   // free decorations behind the body
   drawDecoLayer(ctx,c,r,"back");
   // accessory behind
@@ -3195,7 +3613,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v30";
+var APP_VERSION="v31";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -3407,7 +3825,7 @@ function makeFighter(char, x, slot){
     char:char, x:x, y:330, vx:0, vy:0, r:30*char.size, facing:x<=GW/2?1:-1, slot:slot||0,
     pct:0, stocks:MATCH_STOCKS, jumps:2, onGround:false, atkCd:0, spcCd:0, hitstun:0,
     shield:false, shieldLag:0, respawn:0, invuln:0, aiT:0, aiDir:0, aiShieldT:0, aiGuardLock:0, aiShieldCd:0, aiAwayT:0, aiChaseT:0, _aiAwayT:0, _aiChaseT:0, _aiNoChaseT:0, dead:false, walkPhase:0, elimSeq:0,
-    dashCd:0, dashTime:0, coyote:0, jumpBuf:0, dropT:0, combo:0, comboT:0, powerUntil:0, dirT:0, smashT:0, smashKind:null, slowT:0, superReady:false,
+    dashCd:0, dashTime:0, coyote:0, jumpBuf:0, dropT:0, combo:0, comboT:0, powerUntil:0, dirT:0, smashT:0, smashKind:null, slowT:0, superReady:false, atkT:0, spcT:0,
     _pv:{left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smc:false}, _hudCache:"", _hudPct:0
   };
 }
@@ -3873,7 +4291,7 @@ function normalizeBossForms(raw, baseChar){
        mean the same overrides, so images survive an export round-trip. */
     var srcF=(f.char&&typeof f.char==="object"&&!Array.isArray(f.char))? f.char : f;
     var merged=cloneChar(baseChar);
-    ["name","color","accent","shape","face","accessory","pattern","weapon","special","aura","fxColor","size","fxImg"].forEach(function(k){ if(srcF[k]!==undefined) merged[k]=srcF[k]; });
+    ["name","color","accent","shape","face","accessory","pattern","weapon","special","aura","fxColor","size","fxImg","bodyType","doll"].forEach(function(k){ if(srcF[k]!==undefined) merged[k]=srcF[k]; });
     if(Array.isArray(srcF.decos)) merged.decos=srcF.decos;
     ensureChar(merged);
     if(!out) out={};
@@ -3908,7 +4326,7 @@ function normalizeBossSpec(obj){
   var base=String(src.base||src.moveset||src.kind||"dragon").toLowerCase();
   if(!BOSS_DEFS[base]||base==="custom") base="dragon";
   var charIn={};
-  ["name","shape","color","accent","face","accessory","size","pattern","weapon","special","aura","fxColor","stats","decos","fxImg"].forEach(function(k){ if(src[k]!==undefined) charIn[k]=src[k]; });
+  ["name","shape","color","accent","face","accessory","size","pattern","weapon","special","aura","fxColor","stats","decos","fxImg","bodyType","doll"].forEach(function(k){ if(src[k]!==undefined) charIn[k]=src[k]; });
   if(typeof charIn.name!=="string"||!charIn.name) charIn.name="カスタムボス";
   var ch=ensureChar(cloneChar(charIn));
   var emoji=(typeof src.emoji==="string"&&src.emoji)? src.emoji.slice(0,4) : "👹";
@@ -3964,6 +4382,8 @@ function bossSpecFromDef(kind){
      picture the image studio (or the JSON) had given it. */
   if(c.decos&&c.decos.length) spec.decos=cloneChar(c.decos);
   if(c.fxImg) spec.fxImg=c.fxImg;
+  /* v31: a doll-bodied custom boss exports its parts too */
+  if(c.bodyType==="doll"){ spec.bodyType="doll"; spec.doll=cloneChar(c.doll||defaultDoll()); }
   /* v28: exporting the loaded custom boss keeps its moves / effects,
      so an exported JSON can be edited and re-imported without losing
      the custom attacks. */
@@ -3980,7 +4400,7 @@ function bossSpecFromDef(kind){
         var fm=CUSTOM_BOSS_SPEC.forms[ph];
         if(!fm||!fm.char) return;
         var fc=fm.char, fo={};
-        ["name","color","accent","shape","face","accessory","pattern","weapon","special","aura","fxColor","size","fxImg"].forEach(function(k){ fo[k]=fc[k]; });
+        ["name","color","accent","shape","face","accessory","pattern","weapon","special","aura","fxColor","size","fxImg","bodyType"].forEach(function(k){ fo[k]=fc[k]; }); if(fc.bodyType==="doll") fo.doll=cloneChar(fc.doll||defaultDoll());
         if(fc.decos&&fc.decos.length) fo.decos=cloneChar(fc.decos);
         if(fm.emoji) fo.emoji=fm.emoji;
         fexp[ph]=fo;
@@ -5635,7 +6055,7 @@ function drawDragonShape(ctx, d, now){
   if(d.customBoss && d.char){
     /* v27: a custom boss wears its JSON look — the fighter renderer at
        boss scale — with a phase ring once it enrages into phase 2+. */
-    drawFighterShape(ctx, d.char, d.x, d.y, d.r, d.facing, now);
+    drawFighterShape(ctx, d.char, d.x, d.y, d.r, d.facing, now, d);
     /* v28: the ring color can come from the JSON effects (effects.ring);
        with a JSON ring color the ring shows in every phase, otherwise
        it appears from phase 2 as before. */
@@ -5976,6 +6396,7 @@ function stepFighter(f, inp, foes, dt){
   if(f.shieldLag>0)f.shieldLag-=dt;
   if(f.dashCd>0)f.dashCd-=dt; if(f.dashTime>0)f.dashTime-=dt; if(f.dropT>0)f.dropT-=dt; if(f.comboT>0){f.comboT-=dt; if(f.comboT<=0){f.comboT=0;f.combo=0;}}
   if(f.smashT>0)f.smashT-=dt; if(f.slowT>0)f.slowT-=dt;
+  if(f.atkT>0)f.atkT-=dt; if(f.spcT>0)f.spcT-=dt; /* v31: doll arm-swing timers */
   if((inp.left&&!prev.left)||(inp.right&&!prev.right)) f.dirT=7; else if(f.dirT>0) f.dirT-=dt;
   if(f.onGround) f.coyote=8; else if(f.coyote>0) f.coyote-=dt;
   if(inp.jump && !prev.jump) f.jumpBuf=8; else if(f.jumpBuf>0) f.jumpBuf-=dt;
@@ -6027,6 +6448,7 @@ function stepFighter(f, inp, foes, dt){
         spawnParticles(f.x+f.facing*f.r*1.1, f.y, fxCol(f.char), 8);
         beep(smash==="down"?240:320, 0.09, "square", 0.06);
       } else {
+        f.atkT=13; /* v31: doll arm swing */
         f.atkCd=Math.max(8, 26-f.char.stats.spd + wp.cd + (dashAtk?4:0));
         spawnParticles(f.x+f.facing*f.r*1.2, f.y, fxCol(f.char), 4);
         foes.forEach(function(foe){
@@ -6046,7 +6468,7 @@ function stepFighter(f, inp, foes, dt){
       /* v22 切り札「決戦スマッシュ」: the fighter who picked up the 決戦ボール
          trades their next special for a huge shockwave that launches every
          foe around them. One use only; the charge is spent either way. */
-      f.superReady=false; f.spcCd=55;
+      f.superReady=false; f.spcCd=55; f.spcT=16;
       screenShake=16; hitstop=Math.max(hitstop,5);
       spawnParticles(f.x,f.y,"#ffd21f",30); spawnParticles(f.x,f.y,"#ff8ae2",22); spawnParticles(f.x,f.y,"#ffffff",14);
       floatTexts.push({x:f.x,y:f.y-84,txt:"決戦スマッシュ！！",life:70,color:"#ff8ae2"});
@@ -6058,6 +6480,7 @@ function stepFighter(f, inp, foes, dt){
     else if(inp.spc && !prev.spc && f.spcCd<=0){
       var wp2=WEAPONS[f.char.weapon||"fist"]||WEAPONS.fist;
       var upHeld = inp.jump; // recovery special: hold up while pressing special in air
+      f.spcT=16; /* v31: doll special thrust */
       if(upHeld && !f.onGround){
         f.spcCd=70; f.vy=-12.4; f.vx=f.facing*1.2; f.invuln=Math.max(f.invuln,10);
         projectiles.push({x:f.x, y:f.y+f.r+8, vx:0, vy:6, owner:f, color:fxCol(f.char), life:40, kind:"blast"});
@@ -6963,11 +7386,11 @@ function drawGame(now){
     if(f.respawn>0){
       // respawn platform
       ctx.fillStyle="rgba(255,255,255,.35)"; ctx.fillRect(f.x-42,60,84,6);
-      drawFighterShape(ctx,f.char,f.x,96,f.r,f.facing,now);
+      drawFighterShape(ctx,f.char,f.x,96,f.r,f.facing,now,f);
       return;
     }
-    if(f.invuln>0 && Math.floor(now/90)%2===0 && f.respawn<=0){ ctx.save(); ctx.globalAlpha=0.45; drawFighterShape(ctx,f.char,f.x,f.y,f.r,f.facing,now); ctx.restore(); }
-    else drawFighterShape(ctx,f.char,f.x,f.y,f.r,f.facing,now);
+    if(f.invuln>0 && Math.floor(now/90)%2===0 && f.respawn<=0){ ctx.save(); ctx.globalAlpha=0.45; drawFighterShape(ctx,f.char,f.x,f.y,f.r,f.facing,now,f); ctx.restore(); }
+    else drawFighterShape(ctx,f.char,f.x,f.y,f.r,f.facing,now,f);
     if(f.isGhost){ ctx.save(); ctx.strokeStyle="rgba(126,232,250,.85)"; ctx.lineWidth=2.5; ctx.setLineDash([6,5]); ctx.beginPath(); ctx.arc(f.x,f.y,f.r+9+Math.sin(now/150)*2,0,Math.PI*2); ctx.stroke(); ctx.setLineDash([]); ctx.font="15px sans-serif"; ctx.textAlign="center"; ctx.fillText("👻", f.x, f.y-f.r-40); ctx.restore(); }
     // shield bubble
     if(f.shield){ ctx.save(); ctx.strokeStyle="rgba(120,200,255,.9)"; ctx.fillStyle="rgba(90,170,255,.18)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(f.x,f.y,f.r+11,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.restore(); }
@@ -7025,8 +7448,8 @@ function drawGame(now){
   if(MODE==="horde"||MODE==="athletic"){
     mobs.forEach(function(mb){
       if(mb.dead) return;
-      if(mb.invuln>0 && Math.floor(now/90)%2===0){ ctx.save(); ctx.globalAlpha=0.45; drawFighterShape(ctx,mb.char,mb.x,mb.y,mb.r,mb.facing,now); ctx.restore(); }
-      else drawFighterShape(ctx,mb.char,mb.x,mb.y,mb.r,mb.facing,now);
+      if(mb.invuln>0 && Math.floor(now/90)%2===0){ ctx.save(); ctx.globalAlpha=0.45; drawFighterShape(ctx,mb.char,mb.x,mb.y,mb.r,mb.facing,now,mb); ctx.restore(); }
+      else drawFighterShape(ctx,mb.char,mb.x,mb.y,mb.r,mb.facing,now,mb);
       if(mb.shield){ ctx.save(); ctx.strokeStyle="rgba(120,200,255,.9)"; ctx.fillStyle="rgba(90,170,255,.18)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(mb.x,mb.y,mb.r+9,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.restore(); }
       ctx.fillStyle="#fff"; ctx.font="800 11px sans-serif"; ctx.textAlign="center";
       ctx.fillText(mb.char.name, mb.x, mb.y-mb.r-16);
@@ -7746,7 +8169,7 @@ function startRaidBattle(asHost, otherChar){
 function sendState(){
   if(!conn||!conn.open||!game) return;
   var now=performance.now(); if(now-stateSendT<50) return; stateSendT=now;
-  function pack(f){ return {x:Math.round(f.x),y:Math.round(f.y),vx:+f.vx.toFixed(2),vy:+f.vy.toFixed(2),pct:+f.pct.toFixed(1),stocks:f.stocks,facing:f.facing,dead:f.dead,respawn:f.respawn,invuln:f.invuln>0?1:0,shield:f.shield?1:0,atkCd:f.atkCd,sup:f.superReady?1:0}; }
+  function pack(f){ return {x:Math.round(f.x),y:Math.round(f.y),vx:+f.vx.toFixed(2),vy:+f.vy.toFixed(2),pct:+f.pct.toFixed(1),stocks:f.stocks,facing:f.facing,dead:f.dead,respawn:f.respawn,invuln:f.invuln>0?1:0,shield:f.shield?1:0,atkCd:f.atkCd,sup:f.superReady?1:0,og:f.onGround?1:0,wp:f.walkPhase||0,sm:Math.round(f.smashT||0),sk:f.smashKind||null,at:Math.round(f.atkT||0),st:Math.round(f.spcT||0),hs:Math.round(f.hitstun||0)}; }
   var bossPack=null, bfPack=null;
   if(MODE==="dragon"&&dragon){
     bossPack={x:Math.round(dragon.x),y:Math.round(dragon.y),hp:Math.round(dragon.hp),pct:dragon.pct,phase:dragon.phase||1,staggerT:Math.round(dragon.staggerT||0),facing:dragon.facing,state:dragon.state,dead:dragon.dead?1:0,hitFlash:dragon.hitFlash||0};
@@ -7761,7 +8184,7 @@ function sendInput(){
   try{ conn.send({t:"input", k:{left:keys.left,right:keys.right,jump:keys.jump,down:keys.down,atk:keys.atk,spc:keys.spc,shield:keys.shield,dash:keys.dash,smash:keys.smash}}); }catch(e){}
 }
 function applyState(d){
-  function unpack(f,s){ if(!s) return; f.x=s.x; f.y=s.y; f.vx=s.vx; f.vy=s.vy; f.pct=s.pct; f.stocks=s.stocks; f.facing=s.facing; f.dead=s.dead; f.respawn=s.respawn; f.invuln=s.invuln; f.shield=!!s.shield; f.atkCd=s.atkCd; f.superReady=!!s.sup; }
+  function unpack(f,s){ if(!s) return; f.x=s.x; f.y=s.y; f.vx=s.vx; f.vy=s.vy; f.pct=s.pct; f.stocks=s.stocks; f.facing=s.facing; f.dead=s.dead; f.respawn=s.respawn; f.invuln=s.invuln; f.shield=!!s.shield; f.atkCd=s.atkCd; f.superReady=!!s.sup; if(s.og!==undefined)f.onGround=!!s.og; if(s.wp!==undefined)f.walkPhase=s.wp; if(s.sm!==undefined)f.smashT=s.sm; if(s.sk!==undefined)f.smashKind=s.sk; if(s.at!==undefined)f.atkT=s.at; if(s.st!==undefined)f.spcT=s.st; if(s.hs!==undefined)f.hitstun=s.hs; }
   // Host sends p1=host, p2=guest. On the guest screen p1 is the guest (local)
   // and p2 is the host, so the two must be swapped when applying.
   unpack(game.p2,d.p1); unpack(game.p1,d.p2);
