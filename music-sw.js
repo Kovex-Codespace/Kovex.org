@@ -1,10 +1,10 @@
-// Kovex Music Service Worker v8
+// Kovex Music Service Worker v9
 // v8での変更: HTMLドキュメントはネットワーク優先に変更しました。
 // 旧版(v7)は全リクエストをキャッシュ優先で返していたため、同じオリジンの
 // 他ページ(fighter-fight.html等)の旧版がキャッシュに固定され続けていました。
 // 音楽プレイヤーのオフライン起動(アプリシェルのキャッシュ)は従来どおり維持します。
 // 曲データはIndexedDB保存であり、このSWのキャッシュとは無関係です。
-const C='kovex-music-v8';
+const C='kovex-music-v9';
 const A=['./music-player.html','./music-manifest.webmanifest','./icon-192.png','./icon-512.png','./favicon.svg'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A)).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
