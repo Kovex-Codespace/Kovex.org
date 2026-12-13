@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v35.1-performance 2026-12-13 -->
+<!-- build: v35.2-athletic-difficulty 2026-12-13 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -559,8 +559,8 @@ details.foldNote .small{margin-top:6px}
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v35.1（軽量化アップデート）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v35.1 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v35.2（火山アスレチック難易度）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v35.2 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -584,7 +584,7 @@ details.foldNote .small{margin-top:6px}
       <div class="card" id="playCard">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <details class="foldNote"><summary>🆕 更新情報（v35.1〜v29）</summary><p class="small" style="margin-top:6px">🆕 v35.1：<b>⚡ 全体を軽量化しました（ゲームプレイはそのまま）</b>。「なぜか重い」という報告を受けて計測したところ、対戦中も裏でホーム画面のプレビューを毎フレーム描き続けていたこと、ファイター情報の帯（HUD）が毎フレーム書き換わっていたこと、ぼかし効果（backdrop-filter）と影のぼかし描画、消えるタイル105枚や絵文字・グラデーションの毎フレーム再描画が重なっていました。プレビューは表示中だけ描くようにし、HUDは変わったところだけ更新、タイル・絵文字・名前ラベル・グラデーションはキャッシュ、光る演出は軽いグロー表現に置き換え、粒子にも上限を付けました。物理・AI・ダメージ・脱落判定・リプレイ・実況は一切変えていません。🆕 v35：<b>🫧 新モード「止まるなキケン風サバイバル」を追加しました</b>。あなた＋CPU3人の4人が、消えるタイルの層（黄→水色→紫の繰り返し、全7層）の最上層からスタートし、踏んだ床が約1秒で消えていくため穴から下の層へ落ちていきます。最下層の下はスライムで、触れたら脱落、最後の1人が優勝です（制限時間2分30秒、時間切れはいる層の高さで判定）。止まらず移動・ジャンプして床を節約するのがコツで、ジャンプで1枚分の穴、ジャンプ＋ダッシュで2枚分の穴を越えられます。<b>このモードだけ、画面の左右の端から出ると反対側から戻ってくるワープ</b>があります（弾やアイテムも同様）。攻撃も有効で、蓄積％をためて相手を穴やスライムへ落とす駆け引きもできます（脱落はスライム接触のみ、ストック1）。CPUの強さはバトル設定がそのまま使われ、結果画面の順位・詳細リザルト・コピー、リプレイと実況、デイリーミッションと戦歴にも対応しています。他のモードの場外判定は今までどおりです。🆕 v34：<b>🌋 火山アスレチックが60秒耐久になりました</b>。制限時間が30秒から<b>1分（60秒）</b>に延び、後半ほど溶岩渡り区間・ほのおシューター・隕石が増える難易度カーブになりました。溶岩柱・隕石・火の玉・コースの敵の<b>ダメージと吹っ飛びも全体的に増量</b>され、溶岩湖に触れると大ダメージを受けて跳ね上がります（戻れなければ脱落です）。さらに中盤の大噴火に加えて、後半（約42〜48秒）に<b>超大噴火</b>が発生します。大噴火より長く続き、強い画面揺れと溶岩面のさらなる上昇、溶岩柱の大量噴出、隕石の雨が襲ってきます。警告は大噴火より目立つ表示と実況で知らされるので、足場の上で構えて避ければ耐え抜けます。仲間CPUも隕石の警告円や超大噴火に対応して走ります。リプレイと実況にも超大噴火が記録されます。他のモードの挙動と溶岩ダメージは今までどおりです。🆕 v33：<b>🌋 火山アスレチックが難しくなりました</b>。コースに<b>溶岩渡り区間</b>が追加され、足場が途切れた溶岩の上を、乗ると沈んでいく<b>浮き岩</b>を飛び移って渡ります。渡っている間は数秒おきに<b>溶岩柱</b>が噴出します（泡と光の警告が出てから噴き上がるので、タイミングを見て渡れます）。耐久の中盤には警告のあと<b>大噴火イベント</b>が発生し、画面が揺れて溶岩面がせり上がり、溶岩柱と隕石が次々に襲ってきます。さらに、光って構えてから<b>火の玉</b>を撃ってくる敵「<b>ほのおシューター</b>」も登場します（倒すこともできます）。仲間CPUも浮き岩や噴出、火の玉に対応して走るようになりました。リプレイと実況にも大噴火が記録されます。他のモードの挙動は今までどおりです。🆕 v32：<b>過去5試合のリプレイ機能と、リプレイ中の実況を追加しました</b>。対戦が終わるたびに試合が自動で記録され、対戦タブの「🎬 リプレイ」カードから直近5試合（モード・参加者・勝者・日時・試合時間の一覧）をタップして見返せます。再生画面には再生／一時停止・シークバー・再生速度切替（0.5倍／1倍／2倍）・最初に戻る・閉じるがあり、人形ファイターの腕脚の動きもそのまま再現されます。再生中は撃墜・脱落・蓄積100％超え・ストックリードの変化・逆転・ボスの形態変化・勝者決定などの場面に合わせてスポーツ中継風の<b>実況字幕</b>が表示され、実況ログの一覧（タップでその場面へジャンプ、再生位置に追随してハイライト）と実況のON／OFF切替も付いています。結果画面の「🎬 この試合のリプレイを見る」からもすぐ再生できます。対象はCPU戦・タッグ・トーナメント・CPU検証バトル（個人戦／チーム戦）・ボス討伐・雑魚討伐・火山アスレチック・8人モード・ゴースト・オンライン対戦で、記録はこのページを開いている間だけ保持されます（再読み込みで消えます）。観戦バトルの結果が戦績に残らない仕様は今までどおりです。🆕 v31：<b>キャラ作成に「人形（人型）」の体を追加しました</b>。キャラ作成タブの「体のタイプ」で「いつもの体形」と「🧍 人形（人型）」を切り替えられ、人形モードでは<b>頭</b>（形・大きさ・肌の色・髪型・髪の色）、<b>胴</b>（服の色・模様・太さ・高さ）、<b>腕</b>（長さ・太さ・袖の色）、<b>脚</b>（長さ・太さ・ズボンの色・靴の色）をそれぞれ指定できます。顔・アクセサリー・武器・必殺技・オーラ・デコレーション工房・エフェクト設定はそのまま使えます。対戦中は移動で脚が振れ、ジャンプ・落下で脚が開き、攻撃・スマッシュ・必殺技で腕を振り、ガードでは腕を前に出します。武器は手に持ち、向きで前後の腕・脚が入れ替わります。人形の指定はセーブスロット・ビルドコード・ブラウザ保存・オンライン対戦のキャラ送信・戦った相手コレクションのすべてに含まれ、カスタムボスJSONでも bodyType と doll で人形ボスを作れます。今までの体形のキャラやCPU12体の見た目はそのままです。🆕 v30：<b>CPU検証バトル（観戦）に「チーム戦」を追加しました</b>。観戦カードの「対戦形式」で個人戦／チーム戦を切り替えられ、チーム戦では選んだ各CPUに赤・青・黄・緑のチームボタンをタップで割り当てられます。人数配分は自由で、<b>1対2・1対3のようなハンデ戦</b>や2対2、1対1対1、3対3対3なども作れます（チームは2〜4つ、ファイターのいるチームが2つ未満だと開始できません）。味方同士の攻撃はタッグマッチと同じ仕組みで当たらず、相性表にも記録されません。AIも味方を狙いません。チーム全員が脱落したら敗北、最後に残ったチームの勝ちで、結果画面とコピー文にはチーム順位が入ります。個人戦の観戦は今までどおりで、結果は戦績などに記録されません。🆕 v29.9：<b>CPUのジャンプすべてに「天井ガード」を追加し、ようかいタヌキの0％自滅を根本対策しました</b>。大人数戦で端のスロットのファイターが高い位置に復活し、復帰のジャンプで画面上の撃墜ラインを突き抜けて蓄積0％のまま自滅していた問題を修正しました。現在の重力でフルジャンプの頂点を予測し、天井に届くジャンプは落下して低い位置になってから使うようにします。低重力では1回のジャンプでも天井に届くため同様に止まりますが、通常の重力では今までどおりの動きです。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作・物理演算には影響しません。🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
+        <details class="foldNote"><summary>🆕 更新情報（v35.2〜v29）</summary><p class="small" style="margin-top:6px">🆕 v35.2：<b>🌋 火山アスレチックに難易度選択を追加しました</b>。バトル設定の「🌋 火山アスレチックの難易度」で、ボスの強さと揃えた4段階「<b>よわい／ふつう／つよい／さいきょう（鬼）</b>」から選べます（既定は「ふつう」で、今までの60秒耐久・災害ダメージ・大噴火＋超大噴火とまったく同じです）。「よわい」は災害ダメージ約半分、溶岩柱の噴出間隔が長く、隕石・ほのおシューター少なめ、浮き岩が沈みにくく、超大噴火はなく大噴火も弱め、スクロールも少し遅めで、初心者でもクリアしやすくなっています。「つよい」はダメージ約1.2倍で噴出・隕石・シューターが増え、浮き岩が速く沈み、大噴火・超大噴火が早め・長めに。「さいきょう（鬼）」はダメージ約1.4倍、噴出頻繁、隕石の雨とほのおシューター複数が常時襲い、浮き岩はすぐ沈み、超大噴火が2回発生します。制限時間60秒は全難易度共通で、仲間CPUの回避も難易度に合わせて変わります（よわいでは余裕を持って生存し、さいきょうでは脱落もあり得ます）。結果画面・戦歴・リプレイ・実況にも難易度が表示・記録されます。🆕 v35.1：<b>⚡ 全体を軽量化しました（ゲームプレイはそのまま）</b>。「なぜか重い」という報告を受けて計測したところ、対戦中も裏でホーム画面のプレビューを毎フレーム描き続けていたこと、ファイター情報の帯（HUD）が毎フレーム書き換わっていたこと、ぼかし効果（backdrop-filter）と影のぼかし描画、消えるタイル105枚や絵文字・グラデーションの毎フレーム再描画が重なっていました。プレビューは表示中だけ描くようにし、HUDは変わったところだけ更新、タイル・絵文字・名前ラベル・グラデーションはキャッシュ、光る演出は軽いグロー表現に置き換え、粒子にも上限を付けました。物理・AI・ダメージ・脱落判定・リプレイ・実況は一切変えていません。🆕 v35：<b>🫧 新モード「止まるなキケン風サバイバル」を追加しました</b>。あなた＋CPU3人の4人が、消えるタイルの層（黄→水色→紫の繰り返し、全7層）の最上層からスタートし、踏んだ床が約1秒で消えていくため穴から下の層へ落ちていきます。最下層の下はスライムで、触れたら脱落、最後の1人が優勝です（制限時間2分30秒、時間切れはいる層の高さで判定）。止まらず移動・ジャンプして床を節約するのがコツで、ジャンプで1枚分の穴、ジャンプ＋ダッシュで2枚分の穴を越えられます。<b>このモードだけ、画面の左右の端から出ると反対側から戻ってくるワープ</b>があります（弾やアイテムも同様）。攻撃も有効で、蓄積％をためて相手を穴やスライムへ落とす駆け引きもできます（脱落はスライム接触のみ、ストック1）。CPUの強さはバトル設定がそのまま使われ、結果画面の順位・詳細リザルト・コピー、リプレイと実況、デイリーミッションと戦歴にも対応しています。他のモードの場外判定は今までどおりです。🆕 v34：<b>🌋 火山アスレチックが60秒耐久になりました</b>。制限時間が30秒から<b>1分（60秒）</b>に延び、後半ほど溶岩渡り区間・ほのおシューター・隕石が増える難易度カーブになりました。溶岩柱・隕石・火の玉・コースの敵の<b>ダメージと吹っ飛びも全体的に増量</b>され、溶岩湖に触れると大ダメージを受けて跳ね上がります（戻れなければ脱落です）。さらに中盤の大噴火に加えて、後半（約42〜48秒）に<b>超大噴火</b>が発生します。大噴火より長く続き、強い画面揺れと溶岩面のさらなる上昇、溶岩柱の大量噴出、隕石の雨が襲ってきます。警告は大噴火より目立つ表示と実況で知らされるので、足場の上で構えて避ければ耐え抜けます。仲間CPUも隕石の警告円や超大噴火に対応して走ります。リプレイと実況にも超大噴火が記録されます。他のモードの挙動と溶岩ダメージは今までどおりです。🆕 v33：<b>🌋 火山アスレチックが難しくなりました</b>。コースに<b>溶岩渡り区間</b>が追加され、足場が途切れた溶岩の上を、乗ると沈んでいく<b>浮き岩</b>を飛び移って渡ります。渡っている間は数秒おきに<b>溶岩柱</b>が噴出します（泡と光の警告が出てから噴き上がるので、タイミングを見て渡れます）。耐久の中盤には警告のあと<b>大噴火イベント</b>が発生し、画面が揺れて溶岩面がせり上がり、溶岩柱と隕石が次々に襲ってきます。さらに、光って構えてから<b>火の玉</b>を撃ってくる敵「<b>ほのおシューター</b>」も登場します（倒すこともできます）。仲間CPUも浮き岩や噴出、火の玉に対応して走るようになりました。リプレイと実況にも大噴火が記録されます。他のモードの挙動は今までどおりです。🆕 v32：<b>過去5試合のリプレイ機能と、リプレイ中の実況を追加しました</b>。対戦が終わるたびに試合が自動で記録され、対戦タブの「🎬 リプレイ」カードから直近5試合（モード・参加者・勝者・日時・試合時間の一覧）をタップして見返せます。再生画面には再生／一時停止・シークバー・再生速度切替（0.5倍／1倍／2倍）・最初に戻る・閉じるがあり、人形ファイターの腕脚の動きもそのまま再現されます。再生中は撃墜・脱落・蓄積100％超え・ストックリードの変化・逆転・ボスの形態変化・勝者決定などの場面に合わせてスポーツ中継風の<b>実況字幕</b>が表示され、実況ログの一覧（タップでその場面へジャンプ、再生位置に追随してハイライト）と実況のON／OFF切替も付いています。結果画面の「🎬 この試合のリプレイを見る」からもすぐ再生できます。対象はCPU戦・タッグ・トーナメント・CPU検証バトル（個人戦／チーム戦）・ボス討伐・雑魚討伐・火山アスレチック・8人モード・ゴースト・オンライン対戦で、記録はこのページを開いている間だけ保持されます（再読み込みで消えます）。観戦バトルの結果が戦績に残らない仕様は今までどおりです。🆕 v31：<b>キャラ作成に「人形（人型）」の体を追加しました</b>。キャラ作成タブの「体のタイプ」で「いつもの体形」と「🧍 人形（人型）」を切り替えられ、人形モードでは<b>頭</b>（形・大きさ・肌の色・髪型・髪の色）、<b>胴</b>（服の色・模様・太さ・高さ）、<b>腕</b>（長さ・太さ・袖の色）、<b>脚</b>（長さ・太さ・ズボンの色・靴の色）をそれぞれ指定できます。顔・アクセサリー・武器・必殺技・オーラ・デコレーション工房・エフェクト設定はそのまま使えます。対戦中は移動で脚が振れ、ジャンプ・落下で脚が開き、攻撃・スマッシュ・必殺技で腕を振り、ガードでは腕を前に出します。武器は手に持ち、向きで前後の腕・脚が入れ替わります。人形の指定はセーブスロット・ビルドコード・ブラウザ保存・オンライン対戦のキャラ送信・戦った相手コレクションのすべてに含まれ、カスタムボスJSONでも bodyType と doll で人形ボスを作れます。今までの体形のキャラやCPU12体の見た目はそのままです。🆕 v30：<b>CPU検証バトル（観戦）に「チーム戦」を追加しました</b>。観戦カードの「対戦形式」で個人戦／チーム戦を切り替えられ、チーム戦では選んだ各CPUに赤・青・黄・緑のチームボタンをタップで割り当てられます。人数配分は自由で、<b>1対2・1対3のようなハンデ戦</b>や2対2、1対1対1、3対3対3なども作れます（チームは2〜4つ、ファイターのいるチームが2つ未満だと開始できません）。味方同士の攻撃はタッグマッチと同じ仕組みで当たらず、相性表にも記録されません。AIも味方を狙いません。チーム全員が脱落したら敗北、最後に残ったチームの勝ちで、結果画面とコピー文にはチーム順位が入ります。個人戦の観戦は今までどおりで、結果は戦績などに記録されません。🆕 v29.9：<b>CPUのジャンプすべてに「天井ガード」を追加し、ようかいタヌキの0％自滅を根本対策しました</b>。大人数戦で端のスロットのファイターが高い位置に復活し、復帰のジャンプで画面上の撃墜ラインを突き抜けて蓄積0％のまま自滅していた問題を修正しました。現在の重力でフルジャンプの頂点を予測し、天井に届くジャンプは落下して低い位置になってから使うようにします。低重力では1回のジャンプでも天井に届くため同様に止まりますが、通常の重力では今までどおりの動きです。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作・物理演算には影響しません。🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
         <div class="btnrow" style="margin-top:12px">
           <div class="modeGroupLabel">🌐 オンライン対戦</div>
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
@@ -606,7 +606,7 @@ details.foldNote .small{margin-top:6px}
           <button class="btn" id="btnDragonRoom" style="background:linear-gradient(135deg,#b04dff,#5b2a86);color:#f3e8ff;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">🏠 ボス討伐ルームを作る（コードで協力）</button>
           <button class="btn" id="btnTourney" style="background:linear-gradient(135deg,#ffe259,#c47b12);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.75),inset 0 1px 0 rgba(255,255,255,.5)">🏆 トーナメント戦（勝ち抜き）</button>
         </div>
-        <details class="foldNote"><summary>🎮 ソロモードの説明（雑魚討伐／火山アスレチック／止まるなキケン風サバイバル／禁断の8人モード）</summary><p class="small" style="margin-top:6px">🎮 <b style="color:var(--txt)">ひとりであそぶ（ソロモード）</b>：上のボタン列の「👾 雑魚討伐」「🌋 火山アスレチック」「🫧 止まるなキケン風サバイバル」「💥 禁断の8人モード」がソロ専用モードです。仲間はバトル設定の「ボス討伐の仲間1〜3」で指名できます（ボス討伐・雑魚討伐・アスレチック共通）。<br>・<b style="color:var(--txt)">雑魚討伐</b>：あなた＋CPU仲間3人のチームで、次々に湧いてくる小さな雑魚敵を吹っ飛ばして蹴散らすウェーブ討伐です。雑魚は軽くてよく飛ぶので、スマッシュで場外へ送るのが近道。たまに％がたまりすぎて破裂することもあります。目標数を倒し切ればクリア、全員のストックが尽きると敗北です。レベルは下のバトル設定「雑魚討伐のレベル」で変更できます。<br>・<b style="color:var(--txt)">火山アスレチック</b>：火山コースを強制スクロールで進みながら、<b style="color:var(--txt)">残機（ストック）1で60秒（1分）耐え抜けばクリア</b>の協力アスレチックです。コースには足場が途切れて溶岩の上を渡る<b style="color:var(--txt)">溶岩渡り区間</b>があり、乗ると沈む<b style="color:var(--txt)">浮き岩</b>を飛び移ります。数秒おきに<b style="color:var(--txt)">溶岩柱</b>が噴出しますが、噴出前には泡と光の警告が出ます。溶岩柱・隕石・火の玉のダメージは大きめで、溶岩湖に触れると大ダメージを受けて跳ね上がります（足場に戻れなければ脱落）。中盤には警告のあと<b style="color:var(--txt)">大噴火</b>が、後半（約42〜48秒）にはさらに大きい<b style="color:var(--txt)">超大噴火</b>が起こり、溶岩面が大きくせり上がって溶岩柱と隕石の雨が襲ってきます。光って構えてから<b style="color:var(--txt)">火の玉</b>を撃つ敵「ほのおシューター」や、通常の敵、隕石（赤い円は落下地点の警告）も、後半ほど増えてきます。敵は蹴散らしても、かわして進んでもOK。左の壁に追いつかれたり、溶岩から戻れなかったりしたら脱落で、仲間が落ちても、あなたが60秒耐え切ればクリア。あなたが脱落したら、その場で挑戦失敗です。<br>・<b style="color:var(--txt)">止まるなキケン風サバイバル</b>：あなた＋CPU3人の<b style="color:var(--txt)">4人サバイバル</b>です。消えるタイルの層（<b style="color:var(--txt)">黄→水色→紫</b>の繰り返し、全7層）が重なっていて、全員が最上層からスタートします。<b style="color:var(--txt)">踏んだ床は約1秒で消える</b>（消える前にひび割れ・点滅で警告）ので、穴から下の層へ落ちていきます。最下層の下はスライムで、<b style="color:var(--txt)">触れたら脱落</b>（ストック1、蓄積％は関係なし）。最後の1人まで生き残れば優勝で、制限時間2分30秒で時間切れの場合はいる層の高さの順に順位が決まります。止まらず移動・ジャンプして床を節約するのが基本で、ジャンプで1枚分の穴、ジャンプ＋ダッシュで2枚分の穴を越えられます。あえて下の層へ落ちて相手の落下先の床を先に消しておく戦術もあります。<b style="color:var(--txt)">このモードだけ画面の左右の端でワープ</b>し、左端から出ると右端から、右端から出ると左端から戻ってきます（弾・アイテムも同じ）。攻撃も有効なので、蓄積％をためて相手を吹っ飛ばし、穴やスライムへ落とす駆け引きもできます。CPUの強さはバトル設定の「CPUの強さ」がそのまま使われます。あなたが脱落しても、残りの戦いを観戦できます。<br>・<b style="color:var(--txt)">禁断の8人モード</b>：通常は最大4人までのところ、<b style="color:var(--txt)">あなた＋CPU7体の合計8人</b>で入り乱れる大乱闘です。ストック・制限時間・アイテム・ステージ・CPUの強さはバトル設定がそのまま使われます。</p></details>
+        <details class="foldNote"><summary>🎮 ソロモードの説明（雑魚討伐／火山アスレチック／止まるなキケン風サバイバル／禁断の8人モード）</summary><p class="small" style="margin-top:6px">🎮 <b style="color:var(--txt)">ひとりであそぶ（ソロモード）</b>：上のボタン列の「👾 雑魚討伐」「🌋 火山アスレチック」「🫧 止まるなキケン風サバイバル」「💥 禁断の8人モード」がソロ専用モードです。仲間はバトル設定の「ボス討伐の仲間1〜3」で指名できます（ボス討伐・雑魚討伐・アスレチック共通）。<br>・<b style="color:var(--txt)">雑魚討伐</b>：あなた＋CPU仲間3人のチームで、次々に湧いてくる小さな雑魚敵を吹っ飛ばして蹴散らすウェーブ討伐です。雑魚は軽くてよく飛ぶので、スマッシュで場外へ送るのが近道。たまに％がたまりすぎて破裂することもあります。目標数を倒し切ればクリア、全員のストックが尽きると敗北です。レベルは下のバトル設定「雑魚討伐のレベル」で変更できます。<br>・<b style="color:var(--txt)">火山アスレチック</b>：火山コースを強制スクロールで進みながら、<b style="color:var(--txt)">残機（ストック）1で60秒（1分）耐え抜けばクリア</b>の協力アスレチックです。コースには足場が途切れて溶岩の上を渡る<b style="color:var(--txt)">溶岩渡り区間</b>があり、乗ると沈む<b style="color:var(--txt)">浮き岩</b>を飛び移ります。数秒おきに<b style="color:var(--txt)">溶岩柱</b>が噴出しますが、噴出前には泡と光の警告が出ます。溶岩柱・隕石・火の玉のダメージは大きめで、溶岩湖に触れると大ダメージを受けて跳ね上がります（足場に戻れなければ脱落）。中盤には警告のあと<b style="color:var(--txt)">大噴火</b>が、後半（約42〜48秒）にはさらに大きい<b style="color:var(--txt)">超大噴火</b>が起こり、溶岩面が大きくせり上がって溶岩柱と隕石の雨が襲ってきます。光って構えてから<b style="color:var(--txt)">火の玉</b>を撃つ敵「ほのおシューター」や、通常の敵、隕石（赤い円は落下地点の警告）も、後半ほど増えてきます。敵は蹴散らしても、かわして進んでもOK。左の壁に追いつかれたり、溶岩から戻れなかったりしたら脱落で、仲間が落ちても、あなたが60秒耐え切ればクリア。あなたが脱落したら、その場で挑戦失敗です。<b style="color:var(--txt)">難易度はバトル設定の「🌋 火山アスレチックの難易度」で「よわい／ふつう／つよい／さいきょう（鬼）」の4段階から選べます</b>（既定の「ふつう」が今までのバランスです）。「よわい」は災害ダメージ約半分・噴出間隔長め・隕石とほのおシューター少なめ・浮き岩が沈みにくく・超大噴火なしで初心者向け、「つよい」はダメージ約1.2倍で災害が増え噴火も早め・長め、「さいきょう（鬼）」はダメージ約1.4倍・噴出頻繁・隕石の雨とシューター複数が常時・浮き岩がすぐ沈み・超大噴火が2回、という上級者向けです。制限時間60秒は全難易度共通です。<br>・<b style="color:var(--txt)">止まるなキケン風サバイバル</b>：あなた＋CPU3人の<b style="color:var(--txt)">4人サバイバル</b>です。消えるタイルの層（<b style="color:var(--txt)">黄→水色→紫</b>の繰り返し、全7層）が重なっていて、全員が最上層からスタートします。<b style="color:var(--txt)">踏んだ床は約1秒で消える</b>（消える前にひび割れ・点滅で警告）ので、穴から下の層へ落ちていきます。最下層の下はスライムで、<b style="color:var(--txt)">触れたら脱落</b>（ストック1、蓄積％は関係なし）。最後の1人まで生き残れば優勝で、制限時間2分30秒で時間切れの場合はいる層の高さの順に順位が決まります。止まらず移動・ジャンプして床を節約するのが基本で、ジャンプで1枚分の穴、ジャンプ＋ダッシュで2枚分の穴を越えられます。あえて下の層へ落ちて相手の落下先の床を先に消しておく戦術もあります。<b style="color:var(--txt)">このモードだけ画面の左右の端でワープ</b>し、左端から出ると右端から、右端から出ると左端から戻ってきます（弾・アイテムも同じ）。攻撃も有効なので、蓄積％をためて相手を吹っ飛ばし、穴やスライムへ落とす駆け引きもできます。CPUの強さはバトル設定の「CPUの強さ」がそのまま使われます。あなたが脱落しても、残りの戦いを観戦できます。<br>・<b style="color:var(--txt)">禁断の8人モード</b>：通常は最大4人までのところ、<b style="color:var(--txt)">あなた＋CPU7体の合計8人</b>で入り乱れる大乱闘です。ストック・制限時間・アイテム・ステージ・CPUの強さはバトル設定がそのまま使われます。</p></details>
         <label class="fl" for="joinCode">ルームコードで参加（4ケタ）</label>
         <div style="display:flex;gap:8px">
           <input type="text" id="joinCode" inputmode="numeric" maxlength="4" placeholder="例： 4821" style="flex:1">
@@ -654,6 +654,7 @@ details.foldNote .small{margin-top:6px}
           <div><label class="fl" for="itemSel" style="margin-top:0">アイテム</label><select id="itemSel"><option value="on" selected>あり（回復・大回復💖・爆弾・強化）</option><option value="off">なし（真剣勝負）</option></select></div>
           <div><label class="fl" for="bossSel" style="margin-top:0">ボス（協力レイドの相手）</label><select id="bossSel"><option value="dragon" selected>🐉 ドラゴン（炎・急降下）</option><option value="golem">🗿 鉄槌ゴーレム（ハンマー＆衝撃波）</option><option value="mage">🔮 闇の魔術師（呪文・追尾弾・メテオ）</option><option value="frost">❄️ 氷の女王フロスティア（氷弾・ブリザード・凍結ブレス）</option><option value="knight">⚔️ 暗黒騎士ダークナイト（剣の連撃・ダッシュ斬り・回転斬り）</option><option value="void">🌀 終焉竜ヴォイド【強敵】（虚空レーザー・ブラックホール）</option><option value="demon">😈 魔王アスモデウス【最強】（炎柱・召喚・瞬間移動斬り）</option></select></div>
           <div><label class="fl" for="bossLvSel" style="margin-top:0">ボスの強さ（ボス討伐専用）</label><select id="bossLvSel"><option value="weak">よわい（練習用：HP・攻撃ひかえめ／ダウンあり）</option><option value="normal" selected>ふつう（標準／怯まない・ダウン短め）</option><option value="hard">つよい（HP・攻撃・頻度アップ／ダウンさらに短め）</option><option value="oni">さいきょう（鬼）（HP大幅増・超高速／ダウンしない）</option></select></div>
+          <div><label class="fl" for="athLvSel" style="margin-top:0">🌋 火山アスレチックの難易度（アスレチック専用）✨新（v35.2）</label><select id="athLvSel"><option value="weak">よわい（災害ダメージ約半分・超大噴火なし／初心者向け）</option><option value="normal" selected>ふつう（標準：60秒・大噴火＋超大噴火）</option><option value="hard">つよい（ダメージ約1.2倍・噴火が早め・長め）</option><option value="oni">さいきょう（鬼）（ダメージ約1.4倍・超大噴火2回／上級者向け）</option></select></div>
           <div><label class="fl" for="tourneySel" style="margin-top:0">トーナメントの人数</label><select id="tourneySel"><option value="4">4人トーナメント（準決勝→決勝）</option><option value="8" selected>8人トーナメント（準々決勝→準決勝→決勝）</option></select></div>
           <div><label class="fl" for="sfxSel" style="margin-top:0">効果音 ✨新</label><select id="sfxSel"><option value="on" selected>あり</option><option value="off">なし（消音）</option></select></div>
           <div><label class="fl" for="bossCineSel" style="margin-top:0">ボス演出（降臨・形態変化）✨新（v29.1）</label><select id="bossCineSel"><option value="on" selected>あり（演出中はゲームが止まります）</option><option value="off">なし（演出なしでそのまま戦う）</option></select></div>
@@ -871,6 +872,7 @@ details.foldNote .small{margin-top:6px}
         <div><b>上スマッシュ ✨新</b><br><kbd>▲</kbd>+<kbd>J</kbd> 同時押し — 真上へ大きく吹っ飛ばす</div>
         <div><b>下スマッシュ ✨新</b><br><kbd>▼</kbd>+<kbd>J</kbd> — 両側を同時に攻撃する</div>
         <div><b>止まるなキケン風サバイバル ✨新（v35）</b><br>4人が消えるタイルの層（全7層）の最上層からスタート。踏んだ床は約1秒で消え、最下層の下のスライムに触れたら脱落。最後の1人が優勝。左右の端はワープして反対側から戻ってきます（このモードだけ）。攻撃で相手をスライムへ落とすのも有効です</div>
+        <div><b>火山アスレチックの難易度 ✨新（v35.2）</b><br>バトル設定で「よわい／ふつう／つよい／さいきょう（鬼）」の4段階から選べます。「ふつう」が今までの60秒耐久そのまま。「よわい」は災害ダメージ約半分で超大噴火がなく初心者向け、「さいきょう（鬼）」はダメージ約1.4倍・隕石の雨・超大噴火2回の上級者向けです。制限時間60秒は全難易度共通です</div>
         <div><b>一時停止</b><br><kbd>P</kbd> / <kbd>Esc</kbd></div>
         <div><b>スマホ操作 ✨新</b><br>画面左半分をドラッグすると<b>スティック</b>が出ます（左右＝移動、上＝ジャンプ、下＝急降下）。右側の大きな丸ボタンで攻撃・必殺・スマッシュ・ガード・ダッシュ・交代に加え、<b>緑の「ジャンプ」ボタン</b>でもジャンプできます（2段ジャンプ・復帰必殺の入力にも使えます）。スティックを倒しながらスマッシュボタンで方向スマッシュも出せます。<b>スティックの「上＝ジャンプ」「下＝急降下・すり抜け」は、下の「📱 スマホ操作設定」カードでそれぞれON／OFFを切り替えられます</b>（誤操作が気になる方はOFFがおすすめ）。<b>ボタンの並びも同じカードでドラッグして自由に変えられます</b></div>
       </div>
@@ -1240,7 +1242,7 @@ details.foldNote .small{margin-top:6px}
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v35.1（軽量化アップデート）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v35.2（火山アスレチック難易度）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -1249,18 +1251,30 @@ details.foldNote .small{margin-top:6px}
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v35.1 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v35.2 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v35.1）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v35.2）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v35.1</p>
+    <p class="histEra">大型アップデート期 ― v13〜v35.2</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v35.1</span> 軽量化アップデート（重さの原因を計測して最適化） <span class="hd">2026年12月13日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v35.2</span> 火山アスレチック難易度4段階（よわい／ふつう／つよい／さいきょう）・アップデート <span class="hd">2026年12月13日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>火山アスレチックに難易度選択を追加しました</b>。バトル設定の「🌋 火山アスレチックの難易度」で、ボスの強さと揃えた4段階「<b>よわい／ふつう／つよい／さいきょう（鬼）</b>」から選べます。選択は他のバトル設定と同様に保持され、再戦でも同じ難易度で挑めます。制限時間60秒（残機1）は全難易度共通です</li>
+            <li><b>「ふつう」は今まで（v34〜v35.1）とまったく同じバランスです</b>。60秒耐久、溶岩湖14％・溶岩柱13％・隕石12％・火の玉11％の災害ダメージ、中盤の大噴火と後半の超大噴火、噴出周期・浮き岩の沈み・スクロール速度・仲間CPUの回避まで、数値もタイミングも変えていません</li>
+            <li><b>「よわい」は初心者向けです</b>。災害ダメージが約半分になり、溶岩柱の噴出間隔が長く、隕石とほのおシューターが少なめで、浮き岩は沈むまで長く持ちます。超大噴火は発生せず、大噴火も遅め・短め・弱めで、スクロールも少し遅くなります。仲間CPUも余裕を持って避けて生存します</li>
+            <li><b>「つよい」は災害ダメージ約1.2倍</b>で、溶岩柱の噴出間隔が短く、隕石・ほのおシューターが増え、浮き岩が速く沈みます。大噴火・超大噴火は早めに始まって長く続き、溶岩面も高くせり上がり、スクロールも少し速くなります</li>
+            <li><b>「さいきょう（鬼）」は災害ダメージ約1.4倍</b>で、溶岩柱が頻繁に噴出し、隕石の雨とほのおシューター複数が常時襲ってきます。浮き岩はすぐ沈み、超大噴火が長く続いたあと<b>もう一度</b>発生し、スクロールも速くなります。クリアは相当難しいですが、警告を見て避ければ不可能ではありません。仲間CPUの回避も難易度に追随するので、脱落もあり得ます</li>
+            <li>結果画面と戦歴に難易度が表示され、リプレイにも難易度が記録されます。再生時は記録された難易度でコース（溶岩柱の噴出周期・浮き岩の沈み）が再現されるので、設定を変えたあとに見返しても崩れません。実況も難易度に合わせた内容になります（よわいでは超大噴火の実況は出ません）</li>
+            <li>通常対戦・CPU検証バトル・ボス討伐・止まるなキケン風サバイバル・通常スクロールステージなど、他のモードの挙動・バランスは変えていません</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v35.1</span> 軽量化アップデート（重さの原因を計測して最適化） <span class="hd">2026年12月13日</span></summary>
           <div class="hbody"><ul>
             <li><b>「なぜか重い」という報告を受けて、フレーム時間を計測して原因を特定し、全体を軽量化しました</b>。特に止まるなキケン風サバイバルと12人観戦で効果が大きく、ソフトウェア描画の計測環境ではサバイバルが約38fps→約60fps、12人観戦が約52fps→約59fpsまで改善しました（実機では端末により異なります）</li>
             <li>対戦中も裏で回り続けていたホーム画面のプレビュー描画（ファイタープレビュー2枚＋デコレーション工房）を止め、<b>画面に表示されているプレビューだけ</b>を描くようにしました。キャラ（スキン）の自動保存も、変更があったときだけ保存する方式に変えました（保存の仕様そのものは今までどおりです）</li>
@@ -1830,6 +1844,55 @@ var BOSS_LV={
   oni:{label:"さいきょう（鬼）", hp:2.10, dmg:1.65, tempo:1.45, p2:0.74, p3:0.44, staggerNeed:999999, staggerDur:0, noFlinch:true}
 };
 function bossLv(){ return BOSS_LV[BOSS_LEVEL]||BOSS_LV.normal; }
+/* ===== v35.2: volcano athletic difficulty (火山アスレチックの難易度) =====
+   Four levels mirroring the boss levels. "normal" (ふつう) is the v34
+   balance EXACTLY: every multiplier is 1 and every absolute value equals
+   the pre-v35.2 constant, and the code paths below keep the same
+   Math.random() call sequence, so a normal run is bit-for-bit the old
+   game. The other levels scale disaster damage / knockback, vent period,
+   meteor & fire-enemy & course-enemy pressure, rock sink rate, scroll
+   speed, eruption timing/duration/lava rise, and how keenly the runner
+   teammates dodge (ai* fields). The 60 s limit is common to all levels.
+   Course layout itself is unchanged; vent periods and rock sink rates
+   are derived from the level at generation time, and replays record the
+   level (rp.athLevel) and restore it for playback so the generated
+   course matches the recorded run. */
+var ATH_LEVEL="normal";
+var ATH_LV={
+  weak:{label:"よわい", dmg:0.5, kb:0.85, vent:1.6, rock:0.55, scroll:0.88,
+    meteorInt:1.8, meteorMin:1, eruptMeteorBonus:-1, eruptMeteors:2, superMeteors:0,
+    fireInt:1.7, fireShotInt:1.5, fireCharge:44, fireCapEarly:1, fireCapLate:1, fireAllEarly:4, fireAllLate:5, fireAtk:4,
+    mobInt:1.35, mobCapBonus:-1, mobAtk:3,
+    eruptAt0:1020, eruptAtR:180, eruptDur:300, eruptRise:30, eruptPair:0,
+    superCount:0, superAt0:0, superAtR:0, superDur:0, super2Dur:0, superRise:30, superPair:0, jetInt:1.6,
+    aiRockJetK:0.4, aiRockSink:27, aiRockHop:22, aiJetRange:185, aiJetRangeSuper:200, aiJetK:0.3, aiJetKSuper:0.22,
+    aiFireDodge:0.95, aiFireShield:0.5, aiAirRange:86, aiAirK:0.6, aiMeteorRange:96},
+  normal:{label:"ふつう", dmg:1, kb:1, vent:1, rock:1, scroll:1,
+    meteorInt:1, meteorMin:1, eruptMeteorBonus:0, eruptMeteors:4, superMeteors:7,
+    fireInt:1, fireShotInt:1, fireCharge:34, fireCapEarly:1, fireCapLate:2, fireAllEarly:5, fireAllLate:6, fireAtk:6,
+    mobInt:1, mobCapBonus:0, mobAtk:5,
+    eruptAt0:840, eruptAtR:180, eruptDur:380, eruptRise:46, eruptPair:0,
+    superCount:1, superAt0:2520, superAtR:360, superDur:560, super2Dur:560, superRise:74, superPair:0.5, jetInt:1,
+    aiRockJetK:0.55, aiRockSink:20, aiRockHop:15, aiJetRange:165, aiJetRangeSuper:185, aiJetK:0.4, aiJetKSuper:0.3,
+    aiFireDodge:0.85, aiFireShield:0.4, aiAirRange:72, aiAirK:0.72, aiMeteorRange:80},
+  hard:{label:"つよい", dmg:1.22, kb:1.08, vent:0.96, rock:1.08, scroll:1.02,
+    meteorInt:0.97, meteorMin:1, eruptMeteorBonus:0, eruptMeteors:5, superMeteors:8,
+    fireInt:1, fireShotInt:1, fireCharge:34, fireCapEarly:1, fireCapLate:3, fireAllEarly:5, fireAllLate:6, fireAtk:6,
+    mobInt:1, mobCapBonus:1, mobAtk:6,
+    eruptAt0:820, eruptAtR:150, eruptDur:385, eruptRise:47, eruptPair:0.08,
+    superCount:1, superAt0:2490, superAtR:300, superDur:570, super2Dur:570, superRise:75, superPair:0.51, jetInt:0.97,
+    aiRockJetK:0.56, aiRockSink:20, aiRockHop:15, aiJetRange:164, aiJetRangeSuper:184, aiJetK:0.41, aiJetKSuper:0.31,
+    aiFireDodge:0.84, aiFireShield:0.39, aiAirRange:71, aiAirK:0.73, aiMeteorRange:79},
+  oni:{label:"さいきょう（鬼）", dmg:1.35, kb:1.05, vent:0.8, rock:1.35, scroll:1.06,
+    meteorInt:0.85, meteorMin:2, eruptMeteorBonus:0, eruptMeteors:5, superMeteors:8,
+    fireInt:0.88, fireShotInt:0.88, fireCharge:32, fireCapEarly:2, fireCapLate:3, fireAllEarly:6, fireAllLate:7, fireAtk:6,
+    mobInt:0.94, mobCapBonus:1, mobAtk:6,
+    eruptAt0:760, eruptAtR:150, eruptDur:410, eruptRise:52, eruptPair:0.22,
+    superCount:2, superAt0:2220, superAtR:300, superDur:555, super2Dur:360, superRise:78, superPair:0.58, jetInt:0.9,
+    aiRockJetK:0.58, aiRockSink:18, aiRockHop:13, aiJetRange:160, aiJetRangeSuper:182, aiJetK:0.43, aiJetKSuper:0.33,
+    aiFireDodge:0.82, aiFireShield:0.37, aiAirRange:69, aiAirK:0.75, aiMeteorRange:77}
+};
+function athLv(){ return ATH_LV[ATH_LEVEL]||ATH_LV.normal; }
 /* noFlinch = super armor vs normal hits (no hitstun / knockback) on ふつう+.
    The down (stagger / 大チャンス) state is separate and graded by level:
    よわい = as before, ふつう = harder to trigger + shorter, つよい = even
@@ -2381,6 +2444,7 @@ $("btnBossFxImgClear").addEventListener("click",function(){
 })();
 syncBossImgUI();
 $("bossLvSel").addEventListener("change",function(){ BOSS_LEVEL=this.value; renderBossGuide(); });
+$("athLvSel").addEventListener("change",function(){ ATH_LEVEL=ATH_LV[this.value]? this.value : "normal"; }); /* v35.2 */
 $("tourneySel").addEventListener("change",function(){ TOURNEY_SIZE=parseInt(this.value,10)||8; });
 $("sfxSel").addEventListener("change",function(){ SFX_ON=this.value!=="off"; });
 $("bossCineSel").addEventListener("change",function(){ BOSS_CINE_ON=this.value!=="off"; });
@@ -3301,7 +3365,7 @@ var PLATFORMS=[];
 var camX=0, camY=0, scrollChunkIdx=0, scrollNextX=0; /* camY: v35 slime-survival vertical camera (0 in every other mode) */
 var lavaVents=[]; /* v33: periodic lava-jet vents of the athletic lava crossings */
 function isScroll(){ return STAGE_ID==="scroll" && MODE!=="dragon"; }
-function scrollSpeed(){ return Math.min(1.6, 0.95+stageTime*0.00018); }
+function scrollSpeed(){ var s=Math.min(1.6, 0.95+stageTime*0.00018); return MODE==="athletic"? s*athLv().scroll : s; } /* v35.2: difficulty scroll factor, athletic only */
 function scrollRng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 /* v33: the volcano athletic course (MODE "athletic" only — the normal /
    online scroll stage keeps the classic layout below, chunk for chunk).
@@ -3342,7 +3406,7 @@ function genAthleticChunk(i, R, base){
     var cx=gx0+gapW*(k+1)/(nRocks+1);
     centers.push(cx);
     var ry=452+(k%2? -15:5)+Math.floor(R()*9)-4;
-    plats.push({x:Math.round(cx-rockW/2), y:ry, w:rockW, h:16, rock:true, baseY:ry, sink:0, standT:0, gone:0, respawnT:0, sinkRate:(i>=8?1.18:1)}); /* v34: late rocks sink a little faster */
+    plats.push({x:Math.round(cx-rockW/2), y:ry, w:rockW, h:16, rock:true, baseY:ry, sink:0, standT:0, gone:0, respawnT:0, sinkRate:(i>=8?1.18:1)*athLv().rock}); /* v34: late rocks sink a little faster; v35.2: difficulty sink factor */
   }
   /* vents sit between the rocks (never right under a rock centre) and
      their cycles are staggered so the whole gap never erupts at once */
@@ -3350,7 +3414,7 @@ function genAthleticChunk(i, R, base){
   for(var v2=0;v2<centers.length-1;v2++) ventXs.push((centers[v2]+centers[v2+1])/2);
   ventXs.push(gx1-30);
   for(var vi=0;vi<ventXs.length;vi++){
-    var period=(i>=8?234:252)+Math.floor(R()*3)*36; /* erupt every ~4.2-5.4 s, ~3.9-5.1 s late (v34) */
+    var period=Math.round(((i>=8?234:252)+Math.floor(R()*3)*36)*athLv().vent); /* erupt every ~4.2-5.4 s, ~3.9-5.1 s late (v34); v35.2: difficulty period factor (same R() sequence) */
     lavaVents.push({x:Math.round(ventXs[vi]), period:period, off:(vi*89+Math.floor(R()*55))%period, _warned:false});
   }
   var perchW=Math.min(118, base+474-gx1);
@@ -3940,7 +4004,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v35.1";
+var APP_VERSION="v35.2";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -4929,11 +4993,12 @@ function startAthletic(){
   /* v33: eruptAt = the mid-run 大噴火 (great eruption), ~14-17 s in.
      v34: superAt = the late-run 超大噴火 (super eruption), ~42-48 s in,
      bigger and longer than the great eruption. */
-  athleticState={mobT:170, fireT:380, meteorT:330, kills:0, warnedMob:false, warnedMeteor:false, warnedFire:false,
-    eruptAt:840+Math.random()*180, eruptState:"wait", eruptT:0, eruptJetT:0, eruptJets:[], lavaRise:0,
-    superAt:2520+Math.random()*360, superState:"wait", superT:0};
+  var AD=athLv(); /* v35.2: difficulty parameters for this run */
+  athleticState={mobT:170*AD.mobInt, fireT:380*AD.fireInt, meteorT:330*AD.meteorInt, kills:0, warnedMob:false, warnedMeteor:false, warnedFire:false,
+    eruptAt:AD.eruptAt0+Math.random()*AD.eruptAtR, eruptState:"wait", eruptT:0, eruptJetT:0, eruptJets:[], lavaRise:0,
+    superAt:AD.superCount>0? AD.superAt0+Math.random()*AD.superAtR : 1e9, superState:"wait", superT:0, superN:0, level:ATH_LEVEL};
   var mates=soloMates();
-  var label="🌋 火山アスレチック — 溶岩渡りと大噴火・超大噴火、火を放つ敵をかわして、残機1で60秒耐え抜こう！（仲間："+mates.map(function(c){ return c.name; }).join("・")+"）";
+  var label="🌋 火山アスレチック（難易度："+AD.label+"）— 溶岩渡りと大噴火"+(AD.superCount>0? "・超大噴火"+(AD.superCount>1? "（2回！）" : "") : "")+"、火を放つ敵をかわして、残機1で60秒耐え抜こう！（仲間："+mates.map(function(c){ return c.name; }).join("・")+"）";
   setNetStatus(label,"g");
   startGame(mates, "athletic", label);
 }
@@ -4946,6 +5011,7 @@ function restoreAthleticSettings(){
    gaps and step-ups, and spend the second jump / recovery special when
    falling short of a platform. */
 function runnerControl(f){
+  var AD=athLv(); /* v35.2: dodge keenness follows the difficulty */
   var inp={left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smash:false};
   if(f.respawn>0||f.dead) return inp;
   var targetX=camX+GW*0.52;
@@ -4975,14 +5041,14 @@ function runnerControl(f){
        the rock is still firm enough to stand on */
     var jetAhead=false, jetDx=999, jets2=athleticJetList();
     for(var ji2=0;ji2<jets2.length;ji2++){ var jt2=jets2[ji2], jdx2=jt2.x-f.x;
-      if(jdx2>10&&jdx2<165&&(jt2.state==="erupt"||(jt2.state==="warn"&&jt2.k>0.55))){ jetAhead=true; if(jdx2<jetDx) jetDx=jdx2; } }
-    if(jetAhead&&(onRock.sink||0)<=20&&f.x<onRock.x+onRock.w-24){ /* v34: wait out more of the cycle */
+      if(jdx2>10&&jdx2<165&&(jt2.state==="erupt"||(jt2.state==="warn"&&jt2.k>AD.aiRockJetK))){ jetAhead=true; if(jdx2<jetDx) jetDx=jdx2; } }
+    if(jetAhead&&(onRock.sink||0)<=AD.aiRockSink&&f.x<onRock.x+onRock.w-24){ /* v34: wait out more of the cycle; v35.2: patience by difficulty */
       inp.right=false;
       /* v34: the column burns within 27 px of its centre — back up on
          the rock instead of waiting inside the burn zone */
       if(jetDx<50&&f.x>onRock.x+32){ inp.left=true; inp.jump=false; }
     }
-    else if(f.x>onRock.x+onRock.w-36||(onRock.sink||0)>15) inp.jump=true;
+    else if(f.x>onRock.x+onRock.w-36||(onRock.sink||0)>AD.aiRockHop) inp.jump=true;
   } else if(f.onGround&&f.x>camX+175){
     /* v33: wait out a lava jet that is about to erupt right ahead
        (unless the wall is close — then running beats waiting) */
@@ -4990,7 +5056,7 @@ function runnerControl(f){
     var superOn=(athleticState&&athleticState.superState==="active"); /* v34: wait earlier during the super eruption */
     for(var ji=0;ji<jets.length;ji++){ var jt=jets[ji];
       var jdx=jt.x-f.x;
-      if(jdx>-8&&jdx<(superOn?185:165)&&(jt.state==="erupt"||(jt.state==="warn"&&jt.k>(superOn?0.3:0.4)))){ /* v34: range covers the jump arc */
+      if(jdx>-8&&jdx<(superOn?AD.aiJetRangeSuper:AD.aiJetRange)&&(jt.state==="erupt"||(jt.state==="warn"&&jt.k>(superOn?AD.aiJetKSuper:AD.aiJetK)))){ /* v34: range covers the jump arc; v35.2: reaction by difficulty */
         /* v34: stop clear of the 27 px burn zone; if already inside it,
            back away (or push through when the wall is too close) */
         if(jdx>54){ inp.right=false; inp.left=false; inp.jump=false; }
@@ -5005,8 +5071,8 @@ function runnerControl(f){
     if(!pr2.owner||!pr2.owner.isMob) continue;
     var pdx=pr2.x-f.x;
     if(Math.abs(pdx)<150&&Math.abs(pr2.y-f.y)<56&&((pdx>0&&pr2.vx<0)||(pdx<0&&pr2.vx>0))){
-      if(f.onGround&&Math.random()<0.85) inp.jump=true; /* v34: fireballs hurt more, dodge keener */
-      else if(f.onGround&&Math.random()<0.4){ inp.shield=true; inp.right=false; inp.left=false; }
+      if(f.onGround&&Math.random()<AD.aiFireDodge) inp.jump=true; /* v34: fireballs hurt more, dodge keener; v35.2: by difficulty */
+      else if(f.onGround&&Math.random()<AD.aiFireShield){ inp.shield=true; inp.right=false; inp.left=false; }
       break;
     }
   }
@@ -5016,7 +5082,7 @@ function runnerControl(f){
   if(!f.onGround&&f.y>225){
     var jets3=athleticJetList();
     for(var ji3=0;ji3<jets3.length;ji3++){ var jt3=jets3[ji3], jdx3=jt3.x-f.x;
-      if(Math.abs(jdx3)<72&&(jt3.state==="erupt"||(jt3.state==="warn"&&jt3.k>0.72))){
+      if(Math.abs(jdx3)<AD.aiAirRange&&(jt3.state==="erupt"||(jt3.state==="warn"&&jt3.k>AD.aiAirK))){
         if(f.vy>0.5&&f.jumps>0&&Math.abs(jdx3)<58) inp.jump=true;
         else if(jdx3>0&&f.x>camX+175){ inp.left=true; inp.right=false; }
         else if(jdx3<=0){ inp.right=true; inp.left=false; }
@@ -5028,7 +5094,7 @@ function runnerControl(f){
      them); only on solid ground ahead, never at the cost of a gap jump */
   if(f.onGround&&!onRock&&groundAhead){
     for(var mi3=0;mi3<meteors.length;mi3++){ var mt3=meteors[mi3];
-      if(mt3.warn>0&&mt3.warn<42&&Math.abs(mt3.x-f.x)<80&&Math.abs(f.y-430)<95){
+      if(mt3.warn>0&&mt3.warn<42&&Math.abs(mt3.x-f.x)<AD.aiMeteorRange&&Math.abs(f.y-430)<95){
         if(mt3.x>=f.x){ if(f.x>camX+175){ inp.left=true; inp.right=false; } else inp.right=true; }
         else { inp.right=true; inp.left=false; }
         inp.jump=false;
@@ -5049,11 +5115,11 @@ function finishAthletic(win){
   var aKills=athleticState? athleticState.kills:0;
   recordSession(win,false);
   addMissionProg("matches",1); addMissionProg("kos", aKills); if(win){ addMissionProg("wins",1); addMissionProg("athletic",1); }
-  recordMatchHistory({mode:"火山アスレチック", win:win, result: win? "クリア" : "失敗", detail:"耐久 "+survived+"秒 ／ 生存 "+matesLeft+"人 ／ 敵撃破 "+aKills+"体", rank:null, timeSec: matchDurationSec()});
+  recordMatchHistory({mode:"火山アスレチック", win:win, result: win? "クリア" : "失敗", detail:"難易度 "+athLv().label+" ／ 耐久 "+survived+"秒 ／ 生存 "+matesLeft+"人 ／ 敵撃破 "+aKills+"体", rank:null, timeSec: matchDurationSec()}); /* v35.2 */
   buildGhostDraft(win);
   restoreAthleticSettings();
-  $("resultTitle").textContent= win? "🎉 60秒耐え抜いた！ アスレチッククリア！" : "💥 力尽きた… "+survived+"秒で脱落";
-  $("resultMsg").innerHTML= (win? "火山アスレチックを駆け抜けました！最後まで残ったメンバーは "+matesLeft+" / 4人です。コースの敵は "+aKills+" 体蹴散らしました。" : "あと "+(60-survived)+" 秒のところで脱落しました。コースの敵は "+aKills+" 体蹴散らしました。溶岩渡りの浮き岩は乗ると沈むので立ち止まらず、溶岩が泡立って光ったら噴出の合図です。溶岩に触れると大ダメージで跳ね上がるので、跳ねた先の足場をすぐ目指しましょう。大噴火と、後半の超大噴火の警告が出たら足場の上で構え、ほのおシューターが光ったら火の玉をジャンプでかわしましょう。危ないときは2段ジャンプと復帰必殺（▲+K）を残しておくのがコツです。")+"<br>"+
+  $("resultTitle").textContent= (win? "🎉 60秒耐え抜いた！ アスレチッククリア！" : "💥 力尽きた… "+survived+"秒で脱落")+"（難易度："+athLv().label+"）"; /* v35.2 */
+  $("resultMsg").innerHTML= "難易度：<b>"+athLv().label+"</b><br>"+(win? "火山アスレチックを駆け抜けました！最後まで残ったメンバーは "+matesLeft+" / 4人です。コースの敵は "+aKills+" 体蹴散らしました。" : "あと "+(60-survived)+" 秒のところで脱落しました。コースの敵は "+aKills+" 体蹴散らしました。溶岩渡りの浮き岩は乗ると沈むので立ち止まらず、溶岩が泡立って光ったら噴出の合図です。溶岩に触れると大ダメージで跳ね上がるので、跳ねた先の足場をすぐ目指しましょう。"+(athLv().superCount>0? "大噴火と、後半の超大噴火の警告が出たら足場の上で構え、" : "大噴火の警告が出たら足場の上で構え、")+"ほのおシューターが光ったら火の玉をジャンプでかわしましょう。危ないときは2段ジャンプと復帰必殺（▲+K）を残しておくのがコツです。")+"<br>"+
     game.fighters.map(function(f){ return escapeHtml(f.char.name)+"："+(f.dead? "脱落" : "生存"); }).join("<br>");
   captureOpponents();
   fillResultCapture();
@@ -5071,7 +5137,7 @@ function spawnCourseMob(){
   var t=MOB_TEMPLATES[Math.floor(Math.random()*MOB_TEMPLATES.length)];
   var c=cloneChar(t);
   c.size=0.8+Math.random()*0.1;
-  c.stats={atk:5, def:2, spd:6, jmp:6, wgt:2};
+  c.stats={atk:athLv().mobAtk, def:2, spd:6, jmp:6, wgt:2}; /* v35.2: course-enemy attack by difficulty */
   c.decos=[]; c.fxImg=null; c.fxColor=c.accent;
   ensureChar(c);
   var plat=null;
@@ -5096,7 +5162,7 @@ function spawnFireMob(){
   var c={name:"ほのおシューター", shape:"star", color:"#ff5a1a", accent:"#ffd21f", face:"ikari",
     accessory:"horn", pattern:"flame", weapon:"fist", special:"bomb", aura:"fire"};
   c=cloneChar(c);
-  c.size=0.82; c.stats={atk:6, def:2, spd:5, jmp:7, wgt:2};
+  c.size=0.82; c.stats={atk:athLv().fireAtk, def:2, spd:5, jmp:7, wgt:2}; /* v35.2 */
   c.decos=[]; c.fxImg=null; c.fxColor="#ff7a1a";
   ensureChar(c);
   var plat=null;
@@ -5110,7 +5176,7 @@ function spawnFireMob(){
     pct:0, dead:false, respawn:0, onGround:true, jumps:2, atkCd:35, spcCd:90, hitstun:0, shield:false, shieldLag:0, invuln:20,
     combo:0, comboT:0, powerUntil:0, aiT:0, aiDir:0, aiShieldT:0, aiGuardLock:0, aiShieldCd:0, dashCd:0, dashTime:0, slowT:0, superReady:false,
     lastHitBy:-1, lastHitStage:0, walkPhase:0, _pv:{}, _jumpPrev:false,
-    fireCd:55+Math.random()*45, chargeT:0, perchX:x, _lavaCd:0};
+    fireCd:(55+Math.random()*45)*athLv().fireShotInt, chargeT:0, perchX:x, _lavaCd:0}; /* v35.2 */
   mobs.push(mb);
   spawnParticles(mb.x, mb.y, "#ff7a1a", 12);
   if(athleticState&&!athleticState.warnedFire){ athleticState.warnedFire=true;
@@ -5129,14 +5195,14 @@ function fireMobControl(mb, foes, dt){
       var tx=tg.x+(tg.vx||0)*9, ty=tg.y-6;
       var dx=tx-mb.x, dy=ty-(mb.y-6), len=Math.max(1,Math.sqrt(dx*dx+dy*dy)), spd=5.4;
       projectiles.push({x:mb.x+mb.facing*(mb.r+10), y:mb.y-6, vx:dx/len*spd, vy:dy/len*spd,
-        owner:mb, color:"#ff7a1a", life:135, kind:"blast", big:true, dmg:11, kb:7.4, fire:true}); /* v34: dmg 7->11, kb 5.6->7.4 */
+        owner:mb, color:"#ff7a1a", life:135, kind:"blast", big:true, dmg:11*athLv().dmg, kb:7.4*athLv().kb, fire:true}); /* v34: dmg 7->11, kb 5.6->7.4; v35.2: difficulty scaling */
       spawnParticles(mb.x+mb.facing*(mb.r+10), mb.y-6, "#ff7a1a", 10);
       beep(340,0.14,"sawtooth",0.05);
     }
   } else if(mb.fireCd>0){ mb.fireCd-=dt; }
   else if(tg&&mb.onGround&&mb.hitstun<=0&&bd<710&&mb.x>camX-30){
-    mb.chargeT=34; /* ~0.57 s of visible charging before the shot */
-    mb.fireCd=(stageTime>2400?96:stageTime>1200?112:132)+Math.random()*60; /* v34: 60 s difficulty tiers */
+    mb.chargeT=athLv().fireCharge; /* ~0.57 s of visible charging before the shot (v35.2: longer telegraph on よわい) */
+    mb.fireCd=((stageTime>2400?96:stageTime>1200?112:132)+Math.random()*60)*athLv().fireShotInt; /* v34: 60 s difficulty tiers; v35.2: shot interval by difficulty */
     beep(660,0.12,"sine",0.04);
   }
   if(!mb.onGround){
@@ -5196,6 +5262,7 @@ function athleticJetList(){
 function updateAthleticHazards(dt){
   if(!athleticState||!game||game.over) return;
   var A=athleticState;
+  var AD=athLv(); /* v35.2: difficulty parameters (normal = v34 values) */
   /* ---- v33/v34: 大噴火 (great eruption) mid-run, 超大噴火 (super
      eruption) late-run. Great: 2.5 s warning, ~6.3 s active, lava lake
      +46. Super (v34): 3.5 s warning, ~9.3 s active, lake +74, stronger
@@ -5219,23 +5286,23 @@ function updateAthleticHazards(dt){
   } else if(A.eruptState==="warn"){
     screenShake=Math.max(screenShake,2.6);
     if(stageTime>=A.eruptAt){
-      A.eruptState="active"; A.eruptT=380; A.eruptJetT=20;
+      A.eruptState="active"; A.eruptT=AD.eruptDur; A.eruptJetT=20;
       floatTexts.push({x:camX+GW/2,y:96,txt:"🌋🌋 大噴火！！ 溶岩柱と隕石に注意！",life:110,color:"#ff5030"});
       screenShake=17; beep(70,0.5,"sawtooth",0.1);
-      for(var em=0;em<4;em++) meteors.push({x:camX+120+Math.random()*(GW-200), y:-30-Math.random()*40, warn:50+em*15, vy:0, ath:1});
+      for(var em=0;em<AD.eruptMeteors;em++) meteors.push({x:camX+120+Math.random()*(GW-200), y:-30-Math.random()*40, warn:50+em*15, vy:0, ath:1});
     }
   } else if(A.eruptState==="active"){
     A.eruptT-=dt;
     screenShake=Math.max(screenShake,3.4);
     if(A.eruptT<=0){
       A.eruptState="done";
-      floatTexts.push({x:camX+GW/2,y:96,txt:"🌋 大噴火がおさまった… まだ後半がある、油断するな！",life:95,color:"#ffb03a"});
+      floatTexts.push({x:camX+GW/2,y:96,txt:AD.superCount>0? "🌋 大噴火がおさまった… まだ後半がある、油断するな！" : "🌋 大噴火がおさまった… このまま耐え抜け！",life:95,color:"#ffb03a"}); /* v35.2: よわい has no super eruption */
     }
   }
   /* v34: 超大噴火 — the late-run super eruption (~42-48 s) */
   if(A.superState==="wait"&&stageTime>=A.superAt-210){
     A.superState="warn";
-    floatTexts.push({x:camX+GW/2,y:88,txt:"🌋🌋🌋 超大噴火が来る！！ 大噴火よりずっと大きい！ 足場の上へ！",life:130,color:"#ff3b1f"});
+    floatTexts.push({x:camX+GW/2,y:88,txt:(A.superN||0)>=1? "🌋🌋🌋 超大噴火が再び来る！！ 足場の上へ！" : "🌋🌋🌋 超大噴火が来る！！ 大噴火よりずっと大きい！ 足場の上へ！",life:130,color:"#ff3b1f"}); /* v35.2: さいきょう runs it twice */
     screenShake=Math.max(screenShake,10);
     beep(90,0.4,"sawtooth",0.1);
     setTimeout(function(){ beep(90,0.4,"sawtooth",0.1); },300);
@@ -5243,17 +5310,23 @@ function updateAthleticHazards(dt){
   } else if(A.superState==="warn"){
     screenShake=Math.max(screenShake,4.5);
     if(stageTime>=A.superAt){
-      A.superState="active"; A.superT=560; A.eruptJetT=12;
-      floatTexts.push({x:camX+GW/2,y:88,txt:"🔥🌋 超大噴火！！ 溶岩柱の大群と隕石の雨！",life:130,color:"#ff2e12"});
+      A.superN=(A.superN||0)+1;
+      A.superState="active"; A.superT=(A.superN>=2? AD.super2Dur : AD.superDur); A.eruptJetT=12;
+      floatTexts.push({x:camX+GW/2,y:88,txt:A.superN>=2? "🔥🌋 超大噴火、再び！！ 溶岩柱の大群と隕石の雨！" : "🔥🌋 超大噴火！！ 溶岩柱の大群と隕石の雨！",life:130,color:"#ff2e12"});
       screenShake=24; beep(55,0.7,"sawtooth",0.12);
-      for(var sm=0;sm<7;sm++) meteors.push({x:camX+110+Math.random()*(GW-180), y:-30-Math.random()*40, warn:45+sm*13, vy:0, ath:1});
+      for(var sm=0;sm<AD.superMeteors;sm++) meteors.push({x:camX+110+Math.random()*(GW-180), y:-30-Math.random()*40, warn:45+sm*13, vy:0, ath:1});
     }
   } else if(A.superState==="active"){
     A.superT-=dt;
     screenShake=Math.max(screenShake,5.5);
     if(A.superT<=0){
-      A.superState="done";
-      floatTexts.push({x:camX+GW/2,y:96,txt:"🌋 超大噴火がおさまった… あと少し、耐え抜け！",life:100,color:"#ffb03a"});
+      if((A.superN||0)<AD.superCount){ /* v35.2: さいきょう — a second super eruption follows */
+        A.superState="wait"; A.superAt=stageTime+330;
+        floatTexts.push({x:camX+GW/2,y:96,txt:"🌋 超大噴火がおさまった… だが山はまだうなっている、もう一度来るぞ！",life:110,color:"#ff6b3d"});
+      } else {
+        A.superState="done";
+        floatTexts.push({x:camX+GW/2,y:96,txt:"🌋 超大噴火がおさまった… あと少し、耐え抜け！",life:100,color:"#ffb03a"});
+      }
     }
   }
   var superOn=(A.superState==="active");
@@ -5261,15 +5334,16 @@ function updateAthleticHazards(dt){
   if(erupting){
     A.eruptJetT-=dt;
     if(A.eruptJetT<=0){
-      A.eruptJetT=superOn? 38+Math.random()*18 : 46+Math.random()*22; /* v34: super jets come faster, often in pairs */
+      A.eruptJetT=(superOn? 38+Math.random()*18 : 46+Math.random()*22)*AD.jetInt; /* v34: super jets come faster, often in pairs; v35.2: interval by difficulty */
       spawnEruptJet();
-      if(superOn&&Math.random()<0.5) spawnEruptJet();
+      var pairP=superOn? AD.superPair : AD.eruptPair;
+      if(pairP>0&&Math.random()<pairP) spawnEruptJet(); /* v35.2: pair chance (0 on normal great eruption = no extra random call, as before) */
       beep(200,0.1,"sine",0.035);
     }
   }
   if(A.eruptJets) A.eruptJets=A.eruptJets.filter(function(ej){ return stageTime-ej.start<JET_WARN+JET_ERUPT+12; });
-  var riseTarget=superOn?74:(A.eruptState==="active"?46:0); /* v34: super lake rises further */
-  A.lavaRise=Math.max(0,Math.min(74,(A.lavaRise||0)+Math.max(-0.32*dt,Math.min((superOn?0.65:0.5)*dt,riseTarget-(A.lavaRise||0)))));
+  var riseTarget=superOn?AD.superRise:(A.eruptState==="active"?AD.eruptRise:0); /* v34: super lake rises further; v35.2: heights by difficulty */
+  A.lavaRise=Math.max(0,Math.min(AD.superRise,(A.lavaRise||0)+Math.max(-0.32*dt,Math.min((superOn?0.65:0.5)*dt,riseTarget-(A.lavaRise||0)))));
   /* ---- v33: floating rocks sink underfoot, drop, then float back ---- */
   PLATFORMS.forEach(function(p){
     if(!p.rock) return;
@@ -5307,7 +5381,7 @@ function updateAthleticHazards(dt){
       if(o.dead||o.respawn>0||(o._lavaCd||0)>0) return;
       if(Math.abs(o.x-jt.x)<27&&o.y+o.r>surfY-jt.h+12&&o.y<surfY+6){
         o._lavaCd=58;
-        applyHit(LAVA_SRC, o, 13, 8.2, o.x>=jt.x?1:-1, 0.55, 0.9); /* v34: dmg 8->13, kb 6.8->8.2; flatter angle so a mid-% jet hit blasts you sideways, not through the ceiling blast line (headless-verified) */
+        applyHit(LAVA_SRC, o, 13*AD.dmg, 8.2*AD.kb, o.x>=jt.x?1:-1, 0.55, 0.9); /* v35.2: difficulty scaling; v34: dmg 8->13, kb 6.8->8.2; flatter angle so a mid-% jet hit blasts you sideways, not through the ceiling blast line (headless-verified) */
         spawnParticles(o.x, o.y+o.r*0.5, "#ff5a1a", 14);
       }
     };
@@ -5331,7 +5405,7 @@ function updateAthleticHazards(dt){
     }
     if(platBelow) return;
     f._lavaCd=58;
-    applyHit(LAVA_SRC, f, 14, 8.4, f.x<camX+GW/2?1:-1, 0.3, 1.0); /* bounce height grows with % but stays under the ceiling blast line until very high % */
+    applyHit(LAVA_SRC, f, 14*AD.dmg, 8.4, f.x<camX+GW/2?1:-1, 0.3, 1.0); /* v35.2: damage by difficulty, bounce kb unchanged so the rescue bounce stays generous; bounce height grows with % but stays under the ceiling blast line until very high % */
     spawnParticles(f.x, surfY-6, "#ff5a1a", 20);
     floatTexts.push({x:f.x,y:surfY-74,txt:"溶岩！大ダメージ！",life:45,color:"#ff6b3d"});
     beep(140,0.16,"sawtooth",0.07);
@@ -5343,10 +5417,12 @@ function updateAthleticHazards(dt){
      v34 tiers for the 60 s curve, heaviest in the super eruption */
   A.meteorT-=dt;
   if(A.meteorT<=0){
-    A.meteorT=superOn? 92+Math.random()*40
+    A.meteorT=(superOn? 92+Math.random()*40
       : erupting? 120+Math.random()*50
-      : (stageTime>2400?150:stageTime>1200?190:225)+Math.random()*80;
+      : (stageTime>2400?150:stageTime>1200?190:225)+Math.random()*80)*AD.meteorInt; /* v35.2: meteor interval by difficulty */
     var n=superOn?3 : erupting?2 : ((stageTime>2400&&Math.random()<0.6)||(stageTime>1500&&Math.random()<0.35))?2:1;
+    if(erupting) n+=AD.eruptMeteorBonus; /* v35.2 */
+    n=Math.max(AD.meteorMin,n); /* v35.2: さいきょう rains at least 2 at a time */
     for(var i=0;i<n;i++) meteors.push({x:camX+150+Math.random()*(GW-240), y:-30-Math.random()*36, warn:52+i*16, vy:0, ath:1});
     if(!A.warnedMeteor){ A.warnedMeteor=true; floatTexts.push({x:camX+GW/2,y:104,txt:"☄️ 隕石が降ってくる！ 赤い円から離れて！",life:85,color:"#ff8a5c"}); }
   }
@@ -5354,19 +5430,19 @@ function updateAthleticHazards(dt){
   /* course enemies waiting ahead of the camera (v34: denser late) */
   A.mobT-=dt;
   if(A.mobT<=0){
-    A.mobT=(stageTime>2400?235:stageTime>1800?265:290)+Math.random()*110;
+    A.mobT=((stageTime>2400?235:stageTime>1800?265:290)+Math.random()*110)*AD.mobInt; /* v35.2 */
     var alive=0;
     for(var k=0;k<mobs.length;k++) if(!mobs[k].dead) alive++;
-    if(alive<(stageTime>2400?4:3)) spawnCourseMob();
+    if(alive<(stageTime>2400?4:3)+AD.mobCapBonus) spawnCourseMob(); /* v35.2 */
   }
   /* v33: the fire-spitting enemy arrives on its own timer — first at
      ~6 s; v34: one at a time early, two from ~25 s, faster late */
   A.fireT-=dt;
   if(A.fireT<=0){
-    A.fireT=(stageTime>2400?320:stageTime>1500?390:440)+Math.random()*100;
+    A.fireT=((stageTime>2400?320:stageTime>1500?390:440)+Math.random()*100)*AD.fireInt; /* v35.2 */
     var aliveFire=0, aliveAll=0;
     for(var k2=0;k2<mobs.length;k2++) if(!mobs[k2].dead){ aliveAll++; if(mobs[k2].fire) aliveFire++; }
-    if(aliveAll<(stageTime>2400?6:5)&&aliveFire<(stageTime>1500?2:1)) spawnFireMob();
+    if(aliveAll<(stageTime>2400?AD.fireAllLate:AD.fireAllEarly)&&aliveFire<(stageTime>1500?AD.fireCapLate:AD.fireCapEarly)) spawnFireMob(); /* v35.2: shooter caps by difficulty */
   }
   updateMobs(dt);
 }
@@ -8107,6 +8183,7 @@ function frame(now){
    first, then the meteor falls and blasts nearby fighters. */
 function updateMeteors(dt){
   if(!game) return;
+  var AD=athLv(); /* v35.2: athletic-meteor scaling (流星群 meteors carry no ath flag and are unchanged) */
   var F=game.fighters;
   for(var mi=meteors.length-1;mi>=0;mi--){ var mt=meteors[mi];
     if(mt.warn>0){ mt.warn-=dt; }
@@ -8114,7 +8191,7 @@ function updateMeteors(dt){
       mt.vy=Math.min(15,(mt.vy||0)+0.55*dt); mt.y+=mt.vy*dt;
       if(mt.y>=428){
         spawnParticles(mt.x,430,"#ff7a1a",20); spawnParticles(mt.x,430,"#ffd21f",10); screenShake=Math.max(screenShake,9);
-        F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-mt.x)<(mt.ath?78:92)&&Math.abs(f.y-430)<140) /* v34: athletic blast radius trimmed toward the warning ring so stepping out works */ applyHit(METEOR_SRC, f, mt.ath?12:7, mt.ath?9.6:7.5, f.x>=mt.x?1:-1); }); /* v34: athletic meteors dmg 7->12, kb 7.5->9.6; 流星群 unchanged */
+        F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-mt.x)<(mt.ath?78:92)&&Math.abs(f.y-430)<140) /* v34: athletic blast radius trimmed toward the warning ring so stepping out works */ applyHit(METEOR_SRC, f, mt.ath?12*AD.dmg:7, mt.ath?9.6*AD.kb:7.5, f.x>=mt.x?1:-1); }); /* v34: athletic meteors dmg 7->12, kb 7.5->9.6; 流星群 unchanged; v35.2: difficulty scaling */
         if(MODE==="dragon"&&dragon&&!dragon.dead&&Math.abs(dragon.x-mt.x)<115) applyDragonHit(METEOR_SRC, 12);
         beep(110,0.16,"sawtooth",0.07);
         meteors.splice(mi,1);
@@ -8794,6 +8871,7 @@ function rpSlimChar(c, budget){
 function rpModeLabel(){
   var base=lastBattleSource||"対戦";
   if(game&&game.isWatch) base="CPU検証バトル（観戦）"+(game.isWatchTeam? "・チーム戦" : "・個人戦");
+  else if(MODE==="athletic") base="火山アスレチック（難易度："+athLv().label+"）"; /* v35.2 */
   else if(MODE==="tourney") base="トーナメント戦";
   else if(MODE==="ghost") base="ゴーストバトル";
   return base;
@@ -8804,7 +8882,7 @@ function rpBegin(label){
   var budget={left:520000};
   var rec={
     id:++rpSeq, at:new Date(), mode:MODE, modeLabel:rpModeLabel(), label:label||"",
-    stageId:STAGE_ID, matchTimeSetting:MATCH_TIME, stocksSetting:MATCH_STOCKS, bossLevel:BOSS_LEVEL,
+    stageId:STAGE_ID, matchTimeSetting:MATCH_TIME, stocksSetting:MATCH_STOCKS, bossLevel:BOSS_LEVEL, athLevel:ATH_LEVEL, /* v35.2 */
     isTag:!!game.isTag, isWatch:!!game.isWatch, isWatchTeam:!!game.isWatchTeam, isEight:!!game.isEight,
     guest:(MODE==="guest"||game.raidRole==="guest"),
     fighters:game.fighters.map(function(f){ return {char:rpSlimChar(f.char,budget), team:(typeof f.team==="number"? f.team : null), isGhost:!!f.isGhost}; }),
@@ -8961,9 +9039,11 @@ function rpDiffEvents(){
         if(athleticState.eruptState==="active"&&!rec.mileDone.eruption){ rec.mileDone.eruption=1; rec.events.push({t:rpR2(t), type:"mile", kind:"eruption"}); }
         if(athleticState.eruptState==="done"&&!rec.mileDone.eruptionEnd){ rec.mileDone.eruptionEnd=1; rec.events.push({t:rpR2(t), type:"mile", kind:"eruptionEnd"}); }
         /* v34: the super eruption is commentary material too */
-        if(athleticState.superState==="warn"&&!rec.mileDone.superWarn){ rec.mileDone.superWarn=1; rec.events.push({t:rpR2(t), type:"mile", kind:"superWarn"}); }
-        if(athleticState.superState==="active"&&!rec.mileDone.superEruption){ rec.mileDone.superEruption=1; rec.events.push({t:rpR2(t), type:"mile", kind:"superEruption"}); }
-        if(athleticState.superState==="done"&&!rec.mileDone.superEnd){ rec.mileDone.superEnd=1; rec.events.push({t:rpR2(t), type:"mile", kind:"superEnd"}); }
+        var sn=(athleticState.superN||0); /* v35.2: super eruptions completed/started so far */
+        if(athleticState.superState==="warn"&&!rec.mileDone["superWarn"+(sn+1)]){ rec.mileDone["superWarn"+(sn+1)]=1; rec.events.push({t:rpR2(t), type:"mile", kind:"superWarn", n:sn+1}); }
+        if(athleticState.superState==="active"&&!rec.mileDone["superEruption"+sn]){ rec.mileDone["superEruption"+sn]=1; rec.events.push({t:rpR2(t), type:"mile", kind:"superEruption", n:sn}); }
+        if(athleticState.superState==="done"&&!rec.mileDone["superEnd"+sn]){ rec.mileDone["superEnd"+sn]=1; rec.events.push({t:rpR2(t), type:"mile", kind:"superEnd", n:sn}); }
+        if(athleticState.superState==="wait"&&sn>=1&&!rec.mileDone["superEnd"+sn]){ rec.mileDone["superEnd"+sn]=1; rec.events.push({t:rpR2(t), type:"mile", kind:"superEnd", n:sn}); } /* v35.2: first super ended, second scheduled */
       }
     }
   }
@@ -9070,6 +9150,7 @@ function rpBuildCommentary(rp){
   function add(t,prio,text){ if(text) lines.push({t:Math.max(0,rpR2(t)), prio:prio, text:text}); }
   var names=rp.fighters.map(function(f){ return f.char.name; });
   var n=names.length, bossName=rp.boss? rp.boss.name : "ボス";
+  var athD=ATH_LV[rp.athLevel]||ATH_LV.normal; /* v35.2 */
   function nm(i){ return i===n? bossName : (names[i]||"?"); }
   /* intro */
   var intro="";
@@ -9089,7 +9170,7 @@ function rpBuildCommentary(rp){
   } else if(rp.mode==="slime"){
     intro="止まるなキケン風サバイバル開始！"+names.join("、")+"の4人、踏んだ床が消えていく！スライムに落ちずに最後まで生き残るのはだれだ！";
   } else if(rp.mode==="athletic"){
-    intro="火山アスレチック開始！残機1で60秒、溶岩渡りと大噴火、そして後半の超大噴火をかわして耐え抜けるか！";
+    intro="火山アスレチック開始！難易度は「"+athD.label+"」、残機1で60秒、"+(athD.superCount>0? "溶岩渡りと大噴火、そして後半の超大噴火" : "溶岩渡りと大噴火")+"をかわして耐え抜けるか！"+(athD.superCount>1? "超大噴火は2回襲ってくるぞ！" : ""); /* v35.2 */
   } else if(rp.isEight){
     intro="禁断の8人モード開始！入り乱れる大乱闘、最後に立つのはだれだ！";
   } else if(rp.mode==="tourney"){
@@ -9183,10 +9264,10 @@ function rpBuildCommentary(rp){
       else if(e.kind==="athletic") add(e.t,2,e.sec+"秒経過！残り"+(60-e.sec)+"秒、耐え抜け！");
       else if(e.kind==="eruptionWarn") add(e.t,4,"山がうなり始めた…大噴火が来る！足場の上で構えろ！");
       else if(e.kind==="eruption") add(e.t,5,"大噴火だああ！溶岩柱が次々に噴き上がる、隕石も降り注ぐ！");
-      else if(e.kind==="eruptionEnd") add(e.t,3,"大噴火がおさまった！だが後半には、さらに大きい噴火が待っている…！");
-      else if(e.kind==="superWarn") add(e.t,5,"山全体がうなっている…超大噴火が来る！大噴火とは比べものにならない、足場の上で構えろ！");
-      else if(e.kind==="superEruption") add(e.t,6,"超大噴火だあああ！溶岩柱の大群に隕石の雨、溶岩面もせり上がる！生き延びろ！");
-      else if(e.kind==="superEnd") add(e.t,4,"超大噴火がおさまった！よく耐えた、あと少しでクリアだ！");
+      else if(e.kind==="eruptionEnd") add(e.t,3,athD.superCount>0? "大噴火がおさまった！だが後半には、さらに大きい噴火が待っている…！" : "大噴火がおさまった！このまま耐え抜け！"); /* v35.2 */
+      else if(e.kind==="superWarn") add(e.t,5,(e.n||1)>=2? "山が再びうなり始めた…超大噴火、2回目が来る！足場の上で構えろ！" : "山全体がうなっている…超大噴火が来る！大噴火とは比べものにならない、足場の上で構えろ！"); /* v35.2 */
+      else if(e.kind==="superEruption") add(e.t,6,(e.n||1)>=2? "超大噴火、再びだあああ！溶岩柱の大群に隕石の雨、生き延びろ！" : "超大噴火だあああ！溶岩柱の大群に隕石の雨、溶岩面もせり上がる！生き延びろ！"); /* v35.2 */
+      else if(e.kind==="superEnd") add(e.t,4,(e.n||1)<athD.superCount? "超大噴火がおさまった！だが山はまだうなっている…もう一度来るぞ！" : "超大噴火がおさまった！よく耐えた、あと少しでクリアだ！"); /* v35.2 */
       else if(e.kind==="slimeLow") add(e.t,3,"床が残り少なくなってきた！一歩の判断が命取りになる！");
     } else if(e.type==="timeup"){
       add(e.t,5,"ここでタイムアップ！勝敗は判定に入ります！");
@@ -9269,7 +9350,7 @@ function rpBuildCommentary(rp){
   else if(rp.endKind==="dragonLose") endText="全滅…"+bossName+"の前にチームは力尽きた。次こそ討伐を！";
   else if(rp.endKind==="hordeWin") endText="雑魚討伐クリア！"+rp.hordeTotal+"体の大群を蹴散らした！";
   else if(rp.endKind==="hordeLose") endText="チームは力尽きた…雑魚の大群に押し切られた！";
-  else if(rp.endKind==="athWin") endText="60秒耐え抜いた！超大噴火も乗り越えて、火山アスレチック、クリアです！";
+  else if(rp.endKind==="athWin") endText="60秒耐え抜いた！"+(athD.superCount>0? "超大噴火も乗り越えて、" : "大噴火も乗り越えて、")+"火山アスレチック（難易度："+athD.label+"）、クリアです！"; /* v35.2 */
   else if(rp.endKind==="athLose") endText="力尽きた…火山コースの壁は厚かった！";
   else if(rp.endKind==="slimeWin") endText="決着！優勝は"+rp.winnerLabel+"！消える床の上で最後まで生き残った！";
   else if(rp.endKind==="abort") endText="試合はここで終了となりました。";
@@ -9391,7 +9472,7 @@ function openReplay(id, fromResult){
     game:game, MODE:MODE, STAGE_ID:STAGE_ID, dragon:dragon, mobs:mobs, projectiles:projectiles,
     particles:particles, floatTexts:floatTexts, items:items, meteors:meteors, bossFx:bossFx,
     camX:camX, stageTime:stageTime, matchTime:matchTime, MATCH_TIME:MATCH_TIME, MATCH_STOCKS:MATCH_STOCKS,
-    BOSS_LEVEL:BOSS_LEVEL, PLATFORMS:PLATFORMS, screenShake:screenShake, hitstop:hitstop,
+    BOSS_LEVEL:BOSS_LEVEL, ATH_LEVEL:ATH_LEVEL, PLATFORMS:PLATFORMS, screenShake:screenShake, hitstop:hitstop, /* v35.2 */
     gamePaused:gamePaused, hordeState:hordeState, athleticState:athleticState, slimeState:slimeState, camY:camY,
     statusTxt:$("gameStatus").textContent, quitTxt:$("btnQuit").textContent,
     secFightHidden:$("secFight").classList.contains("hidden"),
@@ -9400,7 +9481,7 @@ function openReplay(id, fromResult){
   };
   if(rafId) cancelAnimationFrame(rafId); rafId=null;
   RP.active=true; RP.replay=rp; RP.t=0; RP.playing=true; RP.fromResult=!!fromResult; RP.commIdx=-2; RP.scrubbing=false;
-  MODE=rp.mode; STAGE_ID=rp.stageId; MATCH_TIME=rp.matchTimeSetting; MATCH_STOCKS=rp.stocksSetting; BOSS_LEVEL=rp.bossLevel;
+  MODE=rp.mode; STAGE_ID=rp.stageId; MATCH_TIME=rp.matchTimeSetting; MATCH_STOCKS=rp.stocksSetting; BOSS_LEVEL=rp.bossLevel; ATH_LEVEL=ATH_LV[rp.athLevel]? rp.athLevel : "normal"; /* v35.2: recorded difficulty drives course generation in playback */
   screenShake=0; hitstop=0; gamePaused=false; particles=[];
   RP.fighters=rp.fighters.map(function(meta,i){
     return {char:meta.char, team:meta.team, isGhost:meta.isGhost, slot:i, r:30*(meta.char.size||1),
@@ -9456,7 +9537,7 @@ function closeReplay(){
   items=s.items||[]; meteors=s.meteors||[]; bossFx=s.bossFx||[];
   camX=s.camX||0; stageTime=s.stageTime||0; matchTime=(typeof s.matchTime==="number"? s.matchTime : 180);
   MATCH_TIME=(typeof s.MATCH_TIME==="number"? s.MATCH_TIME : 180);
-  MATCH_STOCKS=s.MATCH_STOCKS||3; BOSS_LEVEL=s.BOSS_LEVEL||"normal";
+  MATCH_STOCKS=s.MATCH_STOCKS||3; BOSS_LEVEL=s.BOSS_LEVEL||"normal"; ATH_LEVEL=ATH_LV[s.ATH_LEVEL]? s.ATH_LEVEL : "normal"; /* v35.2 */
   PLATFORMS=s.PLATFORMS||PLATFORMS; screenShake=s.screenShake||0; hitstop=s.hitstop||0;
   gamePaused=!!s.gamePaused; hordeState=s.hordeState||null; athleticState=s.athleticState||null;
   slimeState=s.slimeState||null; camY=s.camY||0; /* v35 */
