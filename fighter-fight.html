@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v34-volcano-athletic-60s-super-eruption 2026-12-13 -->
+<!-- build: v35-slime-survival-wrap 2026-12-13 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -559,8 +559,8 @@ details.foldNote .small{margin-top:6px}
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v34（火山アスレチック60秒・超大噴火）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v34 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v35（止まるなキケン風サバイバル）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v35 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -584,7 +584,7 @@ details.foldNote .small{margin-top:6px}
       <div class="card" id="playCard">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <details class="foldNote"><summary>🆕 更新情報（v34〜v29）</summary><p class="small" style="margin-top:6px">🆕 v34：<b>🌋 火山アスレチックが60秒耐久になりました</b>。制限時間が30秒から<b>1分（60秒）</b>に延び、後半ほど溶岩渡り区間・ほのおシューター・隕石が増える難易度カーブになりました。溶岩柱・隕石・火の玉・コースの敵の<b>ダメージと吹っ飛びも全体的に増量</b>され、溶岩湖に触れると大ダメージを受けて跳ね上がります（戻れなければ脱落です）。さらに中盤の大噴火に加えて、後半（約42〜48秒）に<b>超大噴火</b>が発生します。大噴火より長く続き、強い画面揺れと溶岩面のさらなる上昇、溶岩柱の大量噴出、隕石の雨が襲ってきます。警告は大噴火より目立つ表示と実況で知らされるので、足場の上で構えて避ければ耐え抜けます。仲間CPUも隕石の警告円や超大噴火に対応して走ります。リプレイと実況にも超大噴火が記録されます。他のモードの挙動と溶岩ダメージは今までどおりです。🆕 v33：<b>🌋 火山アスレチックが難しくなりました</b>。コースに<b>溶岩渡り区間</b>が追加され、足場が途切れた溶岩の上を、乗ると沈んでいく<b>浮き岩</b>を飛び移って渡ります。渡っている間は数秒おきに<b>溶岩柱</b>が噴出します（泡と光の警告が出てから噴き上がるので、タイミングを見て渡れます）。耐久の中盤には警告のあと<b>大噴火イベント</b>が発生し、画面が揺れて溶岩面がせり上がり、溶岩柱と隕石が次々に襲ってきます。さらに、光って構えてから<b>火の玉</b>を撃ってくる敵「<b>ほのおシューター</b>」も登場します（倒すこともできます）。仲間CPUも浮き岩や噴出、火の玉に対応して走るようになりました。リプレイと実況にも大噴火が記録されます。他のモードの挙動は今までどおりです。🆕 v32：<b>過去5試合のリプレイ機能と、リプレイ中の実況を追加しました</b>。対戦が終わるたびに試合が自動で記録され、対戦タブの「🎬 リプレイ」カードから直近5試合（モード・参加者・勝者・日時・試合時間の一覧）をタップして見返せます。再生画面には再生／一時停止・シークバー・再生速度切替（0.5倍／1倍／2倍）・最初に戻る・閉じるがあり、人形ファイターの腕脚の動きもそのまま再現されます。再生中は撃墜・脱落・蓄積100％超え・ストックリードの変化・逆転・ボスの形態変化・勝者決定などの場面に合わせてスポーツ中継風の<b>実況字幕</b>が表示され、実況ログの一覧（タップでその場面へジャンプ、再生位置に追随してハイライト）と実況のON／OFF切替も付いています。結果画面の「🎬 この試合のリプレイを見る」からもすぐ再生できます。対象はCPU戦・タッグ・トーナメント・CPU検証バトル（個人戦／チーム戦）・ボス討伐・雑魚討伐・火山アスレチック・8人モード・ゴースト・オンライン対戦で、記録はこのページを開いている間だけ保持されます（再読み込みで消えます）。観戦バトルの結果が戦績に残らない仕様は今までどおりです。🆕 v31：<b>キャラ作成に「人形（人型）」の体を追加しました</b>。キャラ作成タブの「体のタイプ」で「いつもの体形」と「🧍 人形（人型）」を切り替えられ、人形モードでは<b>頭</b>（形・大きさ・肌の色・髪型・髪の色）、<b>胴</b>（服の色・模様・太さ・高さ）、<b>腕</b>（長さ・太さ・袖の色）、<b>脚</b>（長さ・太さ・ズボンの色・靴の色）をそれぞれ指定できます。顔・アクセサリー・武器・必殺技・オーラ・デコレーション工房・エフェクト設定はそのまま使えます。対戦中は移動で脚が振れ、ジャンプ・落下で脚が開き、攻撃・スマッシュ・必殺技で腕を振り、ガードでは腕を前に出します。武器は手に持ち、向きで前後の腕・脚が入れ替わります。人形の指定はセーブスロット・ビルドコード・ブラウザ保存・オンライン対戦のキャラ送信・戦った相手コレクションのすべてに含まれ、カスタムボスJSONでも bodyType と doll で人形ボスを作れます。今までの体形のキャラやCPU12体の見た目はそのままです。🆕 v30：<b>CPU検証バトル（観戦）に「チーム戦」を追加しました</b>。観戦カードの「対戦形式」で個人戦／チーム戦を切り替えられ、チーム戦では選んだ各CPUに赤・青・黄・緑のチームボタンをタップで割り当てられます。人数配分は自由で、<b>1対2・1対3のようなハンデ戦</b>や2対2、1対1対1、3対3対3なども作れます（チームは2〜4つ、ファイターのいるチームが2つ未満だと開始できません）。味方同士の攻撃はタッグマッチと同じ仕組みで当たらず、相性表にも記録されません。AIも味方を狙いません。チーム全員が脱落したら敗北、最後に残ったチームの勝ちで、結果画面とコピー文にはチーム順位が入ります。個人戦の観戦は今までどおりで、結果は戦績などに記録されません。🆕 v29.9：<b>CPUのジャンプすべてに「天井ガード」を追加し、ようかいタヌキの0％自滅を根本対策しました</b>。大人数戦で端のスロットのファイターが高い位置に復活し、復帰のジャンプで画面上の撃墜ラインを突き抜けて蓄積0％のまま自滅していた問題を修正しました。現在の重力でフルジャンプの頂点を予測し、天井に届くジャンプは落下して低い位置になってから使うようにします。低重力では1回のジャンプでも天井に届くため同様に止まりますが、通常の重力では今までどおりの動きです。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作・物理演算には影響しません。🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
+        <details class="foldNote"><summary>🆕 更新情報（v35〜v29）</summary><p class="small" style="margin-top:6px">🆕 v35：<b>🫧 新モード「止まるなキケン風サバイバル」を追加しました</b>。あなた＋CPU3人の4人が、消えるタイルの層（黄→水色→紫の繰り返し、全7層）の最上層からスタートし、踏んだ床が約1秒で消えていくため穴から下の層へ落ちていきます。最下層の下はスライムで、触れたら脱落、最後の1人が優勝です（制限時間2分30秒、時間切れはいる層の高さで判定）。止まらず移動・ジャンプして床を節約するのがコツで、ジャンプで1枚分の穴、ジャンプ＋ダッシュで2枚分の穴を越えられます。<b>このモードだけ、画面の左右の端から出ると反対側から戻ってくるワープ</b>があります（弾やアイテムも同様）。攻撃も有効で、蓄積％をためて相手を穴やスライムへ落とす駆け引きもできます（脱落はスライム接触のみ、ストック1）。CPUの強さはバトル設定がそのまま使われ、結果画面の順位・詳細リザルト・コピー、リプレイと実況、デイリーミッションと戦歴にも対応しています。他のモードの場外判定は今までどおりです。🆕 v34：<b>🌋 火山アスレチックが60秒耐久になりました</b>。制限時間が30秒から<b>1分（60秒）</b>に延び、後半ほど溶岩渡り区間・ほのおシューター・隕石が増える難易度カーブになりました。溶岩柱・隕石・火の玉・コースの敵の<b>ダメージと吹っ飛びも全体的に増量</b>され、溶岩湖に触れると大ダメージを受けて跳ね上がります（戻れなければ脱落です）。さらに中盤の大噴火に加えて、後半（約42〜48秒）に<b>超大噴火</b>が発生します。大噴火より長く続き、強い画面揺れと溶岩面のさらなる上昇、溶岩柱の大量噴出、隕石の雨が襲ってきます。警告は大噴火より目立つ表示と実況で知らされるので、足場の上で構えて避ければ耐え抜けます。仲間CPUも隕石の警告円や超大噴火に対応して走ります。リプレイと実況にも超大噴火が記録されます。他のモードの挙動と溶岩ダメージは今までどおりです。🆕 v33：<b>🌋 火山アスレチックが難しくなりました</b>。コースに<b>溶岩渡り区間</b>が追加され、足場が途切れた溶岩の上を、乗ると沈んでいく<b>浮き岩</b>を飛び移って渡ります。渡っている間は数秒おきに<b>溶岩柱</b>が噴出します（泡と光の警告が出てから噴き上がるので、タイミングを見て渡れます）。耐久の中盤には警告のあと<b>大噴火イベント</b>が発生し、画面が揺れて溶岩面がせり上がり、溶岩柱と隕石が次々に襲ってきます。さらに、光って構えてから<b>火の玉</b>を撃ってくる敵「<b>ほのおシューター</b>」も登場します（倒すこともできます）。仲間CPUも浮き岩や噴出、火の玉に対応して走るようになりました。リプレイと実況にも大噴火が記録されます。他のモードの挙動は今までどおりです。🆕 v32：<b>過去5試合のリプレイ機能と、リプレイ中の実況を追加しました</b>。対戦が終わるたびに試合が自動で記録され、対戦タブの「🎬 リプレイ」カードから直近5試合（モード・参加者・勝者・日時・試合時間の一覧）をタップして見返せます。再生画面には再生／一時停止・シークバー・再生速度切替（0.5倍／1倍／2倍）・最初に戻る・閉じるがあり、人形ファイターの腕脚の動きもそのまま再現されます。再生中は撃墜・脱落・蓄積100％超え・ストックリードの変化・逆転・ボスの形態変化・勝者決定などの場面に合わせてスポーツ中継風の<b>実況字幕</b>が表示され、実況ログの一覧（タップでその場面へジャンプ、再生位置に追随してハイライト）と実況のON／OFF切替も付いています。結果画面の「🎬 この試合のリプレイを見る」からもすぐ再生できます。対象はCPU戦・タッグ・トーナメント・CPU検証バトル（個人戦／チーム戦）・ボス討伐・雑魚討伐・火山アスレチック・8人モード・ゴースト・オンライン対戦で、記録はこのページを開いている間だけ保持されます（再読み込みで消えます）。観戦バトルの結果が戦績に残らない仕様は今までどおりです。🆕 v31：<b>キャラ作成に「人形（人型）」の体を追加しました</b>。キャラ作成タブの「体のタイプ」で「いつもの体形」と「🧍 人形（人型）」を切り替えられ、人形モードでは<b>頭</b>（形・大きさ・肌の色・髪型・髪の色）、<b>胴</b>（服の色・模様・太さ・高さ）、<b>腕</b>（長さ・太さ・袖の色）、<b>脚</b>（長さ・太さ・ズボンの色・靴の色）をそれぞれ指定できます。顔・アクセサリー・武器・必殺技・オーラ・デコレーション工房・エフェクト設定はそのまま使えます。対戦中は移動で脚が振れ、ジャンプ・落下で脚が開き、攻撃・スマッシュ・必殺技で腕を振り、ガードでは腕を前に出します。武器は手に持ち、向きで前後の腕・脚が入れ替わります。人形の指定はセーブスロット・ビルドコード・ブラウザ保存・オンライン対戦のキャラ送信・戦った相手コレクションのすべてに含まれ、カスタムボスJSONでも bodyType と doll で人形ボスを作れます。今までの体形のキャラやCPU12体の見た目はそのままです。🆕 v30：<b>CPU検証バトル（観戦）に「チーム戦」を追加しました</b>。観戦カードの「対戦形式」で個人戦／チーム戦を切り替えられ、チーム戦では選んだ各CPUに赤・青・黄・緑のチームボタンをタップで割り当てられます。人数配分は自由で、<b>1対2・1対3のようなハンデ戦</b>や2対2、1対1対1、3対3対3なども作れます（チームは2〜4つ、ファイターのいるチームが2つ未満だと開始できません）。味方同士の攻撃はタッグマッチと同じ仕組みで当たらず、相性表にも記録されません。AIも味方を狙いません。チーム全員が脱落したら敗北、最後に残ったチームの勝ちで、結果画面とコピー文にはチーム順位が入ります。個人戦の観戦は今までどおりで、結果は戦績などに記録されません。🆕 v29.9：<b>CPUのジャンプすべてに「天井ガード」を追加し、ようかいタヌキの0％自滅を根本対策しました</b>。大人数戦で端のスロットのファイターが高い位置に復活し、復帰のジャンプで画面上の撃墜ラインを突き抜けて蓄積0％のまま自滅していた問題を修正しました。現在の重力でフルジャンプの頂点を予測し、天井に届くジャンプは落下して低い位置になってから使うようにします。低重力では1回のジャンプでも天井に届くため同様に止まりますが、通常の重力では今までどおりの動きです。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作・物理演算には影響しません。🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
         <div class="btnrow" style="margin-top:12px">
           <div class="modeGroupLabel">🌐 オンライン対戦</div>
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
@@ -595,6 +595,7 @@ details.foldNote .small{margin-top:6px}
           <button class="btn" id="btnGoGhost" style="background:linear-gradient(135deg,#7b6cff,#b04dff);color:#f3e8ff;border-color:#c9a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">👻 ゴーストバトル（自分のゴーストと対戦）✨新</button>
           <button class="btn" id="btnHorde" style="background:linear-gradient(135deg,#2ed573,#0f9d8f);color:#eafff3;border-color:#7dffb0;box-shadow:0 10px 26px -8px rgba(46,213,115,.7),inset 0 1px 0 rgba(255,255,255,.4)">👾 雑魚討伐スタート（ソロ）</button>
           <button class="btn" id="btnAthletic" style="background:linear-gradient(135deg,#ff7a1a,#c21847);color:#ffe9d9;border-color:#ffb08a;box-shadow:0 10px 26px -8px rgba(255,90,40,.7),inset 0 1px 0 rgba(255,255,255,.35)">🌋 火山アスレチック（60秒・残機1）</button>
+          <button class="btn" id="btnSlime" style="background:linear-gradient(135deg,#ff5da2,#b04dff);color:#ffe9f6;border-color:#ffb0d6;box-shadow:0 10px 26px -8px rgba(255,60,150,.75),inset 0 1px 0 rgba(255,255,255,.4)">🫧 止まるなキケン風サバイバル（4人・消える床で生き残れ！）✨新</button>
           <button class="btn" id="btnEight" style="background:linear-gradient(135deg,#571c87,#c21847);color:#ffe9f3;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,40,120,.75),inset 0 1px 0 rgba(255,255,255,.35)">💥 禁断の8人モード（8人乱闘）</button>
           <button class="btn" id="btnGoReplay" style="background:linear-gradient(135deg,#c21847,#571c87);color:#ffe9f3;border-color:#ff8ab0;box-shadow:0 10px 26px -8px rgba(194,24,71,.7),inset 0 1px 0 rgba(255,255,255,.35)">🎬 リプレイ（過去5試合を見返す・実況付き）✨新</button>
           <button class="btn" id="btnGoWatch" style="background:linear-gradient(135deg,#0f766e,#155e75);color:#e6fffa;border-color:#5eead4;box-shadow:0 10px 26px -8px rgba(20,160,150,.7),inset 0 1px 0 rgba(255,255,255,.35)">🔬 CPU検証バトル（好きなCPUを最大12人で観戦）✨新</button>
@@ -605,7 +606,7 @@ details.foldNote .small{margin-top:6px}
           <button class="btn" id="btnDragonRoom" style="background:linear-gradient(135deg,#b04dff,#5b2a86);color:#f3e8ff;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">🏠 ボス討伐ルームを作る（コードで協力）</button>
           <button class="btn" id="btnTourney" style="background:linear-gradient(135deg,#ffe259,#c47b12);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.75),inset 0 1px 0 rgba(255,255,255,.5)">🏆 トーナメント戦（勝ち抜き）</button>
         </div>
-        <details class="foldNote"><summary>🎮 ソロモードの説明（雑魚討伐／火山アスレチック／禁断の8人モード）</summary><p class="small" style="margin-top:6px">🎮 <b style="color:var(--txt)">ひとりであそぶ（ソロモード）</b>：上のボタン列の「👾 雑魚討伐」「🌋 火山アスレチック」「💥 禁断の8人モード」がソロ専用モードです。仲間はバトル設定の「ボス討伐の仲間1〜3」で指名できます（ボス討伐・雑魚討伐・アスレチック共通）。<br>・<b style="color:var(--txt)">雑魚討伐</b>：あなた＋CPU仲間3人のチームで、次々に湧いてくる小さな雑魚敵を吹っ飛ばして蹴散らすウェーブ討伐です。雑魚は軽くてよく飛ぶので、スマッシュで場外へ送るのが近道。たまに％がたまりすぎて破裂することもあります。目標数を倒し切ればクリア、全員のストックが尽きると敗北です。レベルは下のバトル設定「雑魚討伐のレベル」で変更できます。<br>・<b style="color:var(--txt)">火山アスレチック</b>：火山コースを強制スクロールで進みながら、<b style="color:var(--txt)">残機（ストック）1で60秒（1分）耐え抜けばクリア</b>の協力アスレチックです。コースには足場が途切れて溶岩の上を渡る<b style="color:var(--txt)">溶岩渡り区間</b>があり、乗ると沈む<b style="color:var(--txt)">浮き岩</b>を飛び移ります。数秒おきに<b style="color:var(--txt)">溶岩柱</b>が噴出しますが、噴出前には泡と光の警告が出ます。溶岩柱・隕石・火の玉のダメージは大きめで、溶岩湖に触れると大ダメージを受けて跳ね上がります（足場に戻れなければ脱落）。中盤には警告のあと<b style="color:var(--txt)">大噴火</b>が、後半（約42〜48秒）にはさらに大きい<b style="color:var(--txt)">超大噴火</b>が起こり、溶岩面が大きくせり上がって溶岩柱と隕石の雨が襲ってきます。光って構えてから<b style="color:var(--txt)">火の玉</b>を撃つ敵「ほのおシューター」や、通常の敵、隕石（赤い円は落下地点の警告）も、後半ほど増えてきます。敵は蹴散らしても、かわして進んでもOK。左の壁に追いつかれたり、溶岩から戻れなかったりしたら脱落で、仲間が落ちても、あなたが60秒耐え切ればクリア。あなたが脱落したら、その場で挑戦失敗です。<br>・<b style="color:var(--txt)">禁断の8人モード</b>：通常は最大4人までのところ、<b style="color:var(--txt)">あなた＋CPU7体の合計8人</b>で入り乱れる大乱闘です。ストック・制限時間・アイテム・ステージ・CPUの強さはバトル設定がそのまま使われます。</p></details>
+        <details class="foldNote"><summary>🎮 ソロモードの説明（雑魚討伐／火山アスレチック／止まるなキケン風サバイバル／禁断の8人モード）</summary><p class="small" style="margin-top:6px">🎮 <b style="color:var(--txt)">ひとりであそぶ（ソロモード）</b>：上のボタン列の「👾 雑魚討伐」「🌋 火山アスレチック」「🫧 止まるなキケン風サバイバル」「💥 禁断の8人モード」がソロ専用モードです。仲間はバトル設定の「ボス討伐の仲間1〜3」で指名できます（ボス討伐・雑魚討伐・アスレチック共通）。<br>・<b style="color:var(--txt)">雑魚討伐</b>：あなた＋CPU仲間3人のチームで、次々に湧いてくる小さな雑魚敵を吹っ飛ばして蹴散らすウェーブ討伐です。雑魚は軽くてよく飛ぶので、スマッシュで場外へ送るのが近道。たまに％がたまりすぎて破裂することもあります。目標数を倒し切ればクリア、全員のストックが尽きると敗北です。レベルは下のバトル設定「雑魚討伐のレベル」で変更できます。<br>・<b style="color:var(--txt)">火山アスレチック</b>：火山コースを強制スクロールで進みながら、<b style="color:var(--txt)">残機（ストック）1で60秒（1分）耐え抜けばクリア</b>の協力アスレチックです。コースには足場が途切れて溶岩の上を渡る<b style="color:var(--txt)">溶岩渡り区間</b>があり、乗ると沈む<b style="color:var(--txt)">浮き岩</b>を飛び移ります。数秒おきに<b style="color:var(--txt)">溶岩柱</b>が噴出しますが、噴出前には泡と光の警告が出ます。溶岩柱・隕石・火の玉のダメージは大きめで、溶岩湖に触れると大ダメージを受けて跳ね上がります（足場に戻れなければ脱落）。中盤には警告のあと<b style="color:var(--txt)">大噴火</b>が、後半（約42〜48秒）にはさらに大きい<b style="color:var(--txt)">超大噴火</b>が起こり、溶岩面が大きくせり上がって溶岩柱と隕石の雨が襲ってきます。光って構えてから<b style="color:var(--txt)">火の玉</b>を撃つ敵「ほのおシューター」や、通常の敵、隕石（赤い円は落下地点の警告）も、後半ほど増えてきます。敵は蹴散らしても、かわして進んでもOK。左の壁に追いつかれたり、溶岩から戻れなかったりしたら脱落で、仲間が落ちても、あなたが60秒耐え切ればクリア。あなたが脱落したら、その場で挑戦失敗です。<br>・<b style="color:var(--txt)">止まるなキケン風サバイバル</b>：あなた＋CPU3人の<b style="color:var(--txt)">4人サバイバル</b>です。消えるタイルの層（<b style="color:var(--txt)">黄→水色→紫</b>の繰り返し、全7層）が重なっていて、全員が最上層からスタートします。<b style="color:var(--txt)">踏んだ床は約1秒で消える</b>（消える前にひび割れ・点滅で警告）ので、穴から下の層へ落ちていきます。最下層の下はスライムで、<b style="color:var(--txt)">触れたら脱落</b>（ストック1、蓄積％は関係なし）。最後の1人まで生き残れば優勝で、制限時間2分30秒で時間切れの場合はいる層の高さの順に順位が決まります。止まらず移動・ジャンプして床を節約するのが基本で、ジャンプで1枚分の穴、ジャンプ＋ダッシュで2枚分の穴を越えられます。あえて下の層へ落ちて相手の落下先の床を先に消しておく戦術もあります。<b style="color:var(--txt)">このモードだけ画面の左右の端でワープ</b>し、左端から出ると右端から、右端から出ると左端から戻ってきます（弾・アイテムも同じ）。攻撃も有効なので、蓄積％をためて相手を吹っ飛ばし、穴やスライムへ落とす駆け引きもできます。CPUの強さはバトル設定の「CPUの強さ」がそのまま使われます。あなたが脱落しても、残りの戦いを観戦できます。<br>・<b style="color:var(--txt)">禁断の8人モード</b>：通常は最大4人までのところ、<b style="color:var(--txt)">あなた＋CPU7体の合計8人</b>で入り乱れる大乱闘です。ストック・制限時間・アイテム・ステージ・CPUの強さはバトル設定がそのまま使われます。</p></details>
         <label class="fl" for="joinCode">ルームコードで参加（4ケタ）</label>
         <div style="display:flex;gap:8px">
           <input type="text" id="joinCode" inputmode="numeric" maxlength="4" placeholder="例： 4821" style="flex:1">
@@ -693,7 +694,7 @@ details.foldNote .small{margin-top:6px}
     <div class="card foldable open" id="replayCard" style="margin-top:14px">
       <h2>🎬 リプレイ（過去5試合）<button class="foldBtn" type="button" aria-expanded="true">閉じる <span class="foldChev">▾</span></button></h2>
       <div class="foldBody">
-        <p class="small">対戦が終わるたびに試合が自動で記録され、<b style="color:var(--txt)">直近5試合</b>までここから見返せます。タップすると再生画面が開き、再生／一時停止・シークバー・再生速度切替（0.5倍／1倍／2倍）が使えます。再生中は撃墜・脱落・逆転などの場面に合わせて<b style="color:var(--txt)">実況字幕</b>が流れ、実況ログの一覧とON／OFF切替も付いています。人形ファイターの腕脚の動きも再現されます。対象はCPU戦・タッグ・トーナメント・CPU検証バトル（個人戦／チーム戦）・ボス討伐・雑魚討伐・火山アスレチック・8人モード・ゴースト・オンライン対戦です。<b style="color:var(--txt)">リプレイはこのページを開いている間だけ保持され、再読み込みすると消えます</b>（6試合目からは古いものから順に消えます。とても長い試合は記録の上限で途中までの再生になることがあります）。</p>
+        <p class="small">対戦が終わるたびに試合が自動で記録され、<b style="color:var(--txt)">直近5試合</b>までここから見返せます。タップすると再生画面が開き、再生／一時停止・シークバー・再生速度切替（0.5倍／1倍／2倍）が使えます。再生中は撃墜・脱落・逆転などの場面に合わせて<b style="color:var(--txt)">実況字幕</b>が流れ、実況ログの一覧とON／OFF切替も付いています。人形ファイターの腕脚の動きも再現されます。対象はCPU戦・タッグ・トーナメント・CPU検証バトル（個人戦／チーム戦）・ボス討伐・雑魚討伐・火山アスレチック・止まるなキケン風サバイバル・8人モード・ゴースト・オンライン対戦です。<b style="color:var(--txt)">リプレイはこのページを開いている間だけ保持され、再読み込みすると消えます</b>（6試合目からは古いものから順に消えます。とても長い試合は記録の上限で途中までの再生になることがあります）。</p>
         <div class="rpList" id="replayList"></div>
       </div>
     </div>
@@ -869,6 +870,7 @@ details.foldNote .small{margin-top:6px}
         <div><b>横スマッシュ ✨新</b><br>方向キーをはじいてすぐ <kbd>J</kbd>（または <kbd>X</kbd>）— 強力な横吹っ飛ばし</div>
         <div><b>上スマッシュ ✨新</b><br><kbd>▲</kbd>+<kbd>J</kbd> 同時押し — 真上へ大きく吹っ飛ばす</div>
         <div><b>下スマッシュ ✨新</b><br><kbd>▼</kbd>+<kbd>J</kbd> — 両側を同時に攻撃する</div>
+        <div><b>止まるなキケン風サバイバル ✨新（v35）</b><br>4人が消えるタイルの層（全7層）の最上層からスタート。踏んだ床は約1秒で消え、最下層の下のスライムに触れたら脱落。最後の1人が優勝。左右の端はワープして反対側から戻ってきます（このモードだけ）。攻撃で相手をスライムへ落とすのも有効です</div>
         <div><b>一時停止</b><br><kbd>P</kbd> / <kbd>Esc</kbd></div>
         <div><b>スマホ操作 ✨新</b><br>画面左半分をドラッグすると<b>スティック</b>が出ます（左右＝移動、上＝ジャンプ、下＝急降下）。右側の大きな丸ボタンで攻撃・必殺・スマッシュ・ガード・ダッシュ・交代に加え、<b>緑の「ジャンプ」ボタン</b>でもジャンプできます（2段ジャンプ・復帰必殺の入力にも使えます）。スティックを倒しながらスマッシュボタンで方向スマッシュも出せます。<b>スティックの「上＝ジャンプ」「下＝急降下・すり抜け」は、下の「📱 スマホ操作設定」カードでそれぞれON／OFFを切り替えられます</b>（誤操作が気になる方はOFFがおすすめ）。<b>ボタンの並びも同じカードでドラッグして自由に変えられます</b></div>
       </div>
@@ -1238,7 +1240,7 @@ details.foldNote .small{margin-top:6px}
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v34（火山アスレチック60秒・超大噴火）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v35（止まるなキケン風サバイバル）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -1247,18 +1249,30 @@ details.foldNote .small{margin-top:6px}
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v34 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v35 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v34）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v35）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v34</p>
+    <p class="histEra">大型アップデート期 ― v13〜v35</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v34</span> 火山アスレチック60秒耐久・超大噴火・災害ダメージ増量・アップデート <span class="hd">2026年12月13日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v35</span> 止まるなキケン風サバイバル（4人・消える床・左右ワープ）・アップデート <span class="hd">2026年12月13日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>新モード「🫧 止まるなキケン風サバイバル」を追加しました</b>。ホーム画面の「🎮 ひとりで遊ぶ」にボタンがあります。あなた＋CPU3人の4人が、消えるタイルの層（黄→水色→紫の繰り返し、全7層）の最上層からスタートします。踏んだ床は約1秒で消えてしまう（消える前にひび割れ・点滅で警告）ので、穴から下の層へ落ちていき、最下層の下のスライムに触れたら脱落（ストック1、蓄積％によらない）。最後の1人まで生き残った者が優勝です。制限時間は2分30秒で、時間切れの場合はいる層の高さの順に順位が決まります</li>
+            <li><b>止まらず移動・ジャンプして床を節約するのがコツです</b>。タイル1枚はジャンプで越えられる大きさで、1枚分の穴はジャンプ、2枚分の穴はジャンプ＋ダッシュで越えられます。上層でジャンプを繰り返して床の消費を抑えて粘ったり、あえて先に下の層へ落ちて相手の落下先の床を消しておいたり、といった原作の戦術も使えます。このモードだけジャンプは1段・低めの弧になっています（上の層へ跳び戻ることはできません）</li>
+            <li><b>このモードだけ、画面の左右の端でワープします</b>。左端から出ると右端から、右端から出ると左端から戻ってきます。ファイターだけでなく弾やアイテムもワープするので、端を抜けて近道したり、吹っ飛ばされても反対側から戻ってきたりできます。他のモードの場外判定は一切変えていません</li>
+            <li><b>攻撃も有効です</b>。通常攻撃・スマッシュ・必殺技で蓄積％をためて相手を吹っ飛ばし、穴やスライムへ落とす駆け引きができます（撃墜として記録されます）。CPUは止まらず移動・ジャンプして床を節約し、穴を避けてなるべく上層に留まり、時には下の層へ降りて相手の落下先の床を消し、近くの相手も攻撃してきます。CPUの強さはバトル設定の「CPUの強さ」がそのまま使われます</li>
+            <li>全7層が1画面に収まるので、自分の位置と下の層の状態がいつでも分かります。あなたが脱落しても残りの戦いを観戦でき、結果画面では生存順の順位、詳細リザルトとコピー（順位／詳細／全部）を確認できます</li>
+            <li>リプレイと実況にも対応しています。タイルが消えていく様子や脱落・優勝の実況が再生画面でも再現されます。デイリーミッション（サバイバル優勝）と戦歴にも組み込まれています</li>
+            <li>通常対戦・CPU検証バトル・ボス討伐・火山アスレチックなど、他のモードの挙動・バランス・場外判定は変えていません</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v34</span> 火山アスレチック60秒耐久・超大噴火・災害ダメージ増量・アップデート <span class="hd">2026年12月13日</span></summary>
           <div class="hbody"><ul>
             <li><b>火山アスレチックの耐久時間が30秒から60秒（1分）に延びました</b>。コース生成と敵・災害の出現ペースを60秒分に合わせ直し、後半（40秒以降）は溶岩渡り区間が増え、浮き岩の沈みと溶岩柱の噴出周期も少し速くなり、ほのおシューターと隕石も増える山場の難易度カーブになりました</li>
             <li><b>災害ダメージを全体的に増やしました</b>。溶岩柱（基礎ダメージ8→13）、隕石（7→12）、ほのおシューターの火の玉（7→11）、コースの敵の攻撃（通常5→7／スマッシュ8→11）で、吹っ飛びもあわせて強くなっています。溶岩湖に触れたときも大ダメージ（基礎14）を受けて跳ね上がるようになりました。足場に戻れなければそのまま脱落します。警告表示（泡・光・赤い円・構え）は今までどおりで、見て避ければ回避できます</li>
@@ -1791,6 +1805,8 @@ var MOB_TEMPLATES=[
   {name:"メタルちび", shape:"penta", color:"#7f8fa6", accent:"#00e5ff", face:"robot", accessory:"antenna", pattern:"stripes", weapon:"hammer", special:"wave", aura:"spark"}
 ];
 var ATHLETIC_SAVE=null;
+var SLIME_SAVE=null; /* v35: menu settings the slime survival overrides */
+var slimeState=null; /* v35: 止まるなキケン風サバイバル runtime */
 var athleticState=null; /* v26.1: volcano athletic hazard runtime (course enemies / meteors / kill count) */
 var bossFx=[]; /* boss hazards: laser beams, black holes, flame pillars */
 var BOSS_LEVEL="normal";
@@ -3117,7 +3133,7 @@ var PLATFORMS=[];
    the left edge is a KO. Platforms are generated in deterministic 480px
    chunks (seeded by chunk index) so the host and guest of an online match
    build the exact same course from the shared camX. ===== */
-var camX=0, scrollChunkIdx=0, scrollNextX=0;
+var camX=0, camY=0, scrollChunkIdx=0, scrollNextX=0; /* camY: v35 slime-survival vertical camera (0 in every other mode) */
 var lavaVents=[]; /* v33: periodic lava-jet vents of the athletic lava crossings */
 function isScroll(){ return STAGE_ID==="scroll" && MODE!=="dragon"; }
 function scrollSpeed(){ return Math.min(1.6, 0.95+stageTime*0.00018); }
@@ -3194,7 +3210,8 @@ function ensureScrollPlatforms(){
   for(var vj=lavaVents.length-1;vj>=0;vj--){ if(lavaVents[vj].x<camX-340) lavaVents.splice(vj,1); }
 }
 function setStagePlatforms(){
-  camX=0; scrollChunkIdx=0; scrollNextX=0; lavaVents=[];
+  camX=0; camY=0; scrollChunkIdx=0; scrollNextX=0; lavaVents=[];
+  if(MODE==="slime"){ var sc=genSlimeCourse(slimeState? slimeState.seed : 12345); PLATFORMS=sc.plats; return; } /* v35 */
   if(STAGE_ID==="scroll" && MODE!=="dragon"){ PLATFORMS=[]; ensureScrollPlatforms(); return; }
   if(STAGE_ID==="isle"){ PLATFORMS=[{x:180,y:430,w:600,h:22,main:true},{x:230,y:300,w:150,h:14,moving:true,baseX:230,range:90,phase:0},{x:580,y:300,w:150,h:14},{x:405,y:185,w:150,h:14}]; }
   else if(STAGE_ID==="volcano"){ PLATFORMS=[{x:230,y:430,w:500,h:22,main:true},{x:260,y:295,w:140,h:14},{x:560,y:295,w:140,h:14},{x:405,y:180,w:150,h:14}]; }
@@ -3267,7 +3284,7 @@ function ghostClamp01(v){ return Math.max(0, Math.min(1, v)); }
 function ghostClamp(v,lo,hi){ return Math.max(lo, Math.min(hi, v)); }
 function resetGhostTrack(){ ghostTrack={frames:0,atk:0,spc:0,smash:0,shieldUses:0,shieldFrames:0,jumpUses:0,dashUses:0,moveFrames:0,closeFrames:0,farFrames:0,offFrames:0,recTry:0,recOk:0,wasOff:false,distSum:0,distN:0}; }
 resetGhostTrack();
-function ghostEligibleMode(){ return (MODE==="cpu"||MODE==="tourney"||MODE==="tag"||MODE==="dragon"||MODE==="ghost"||MODE==="horde"||MODE==="athletic") && !(game&&game.raidRole); }
+function ghostEligibleMode(){ return (MODE==="cpu"||MODE==="tourney"||MODE==="tag"||MODE==="dragon"||MODE==="ghost"||MODE==="horde"||MODE==="athletic"||MODE==="slime") && !(game&&game.raidRole); }
 function trackGhost(f, inp, prev, foes, dt){
   if(!ghostTrack||!game||!ghostEligibleMode()) return;
   var pf = MODE==="tag"? game.fighters[game.controlIdx||0] : game.p1;
@@ -3758,7 +3775,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v34";
+var APP_VERSION="v35";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -3983,6 +4000,8 @@ function startGame(oppChars, mode, label){
   MODE=mode;
   if(mode!=="dragon") dragon=null;
   mobs=[]; if(mode!=="horde") hordeState=null;
+  if(mode!=="athletic") athleticState=null;
+  if(mode!=="slime") slimeState=null; /* v35 */
   /* v29.5: in the watch battle there is no player character at all —
      every fighter is one of the picked CPUs (oppChars holds them all). */
   var watchMode=!!NEXT_WATCH; NEXT_WATCH=false;
@@ -4026,6 +4045,7 @@ function startGame(oppChars, mode, label){
   else if(game.isWatch) lastBattleSource="CPU検証バトル（観戦）";
   else if(mode==="horde") lastBattleSource="雑魚討伐";
   else if(mode==="athletic") lastBattleSource="火山アスレチック";
+  else if(mode==="slime") lastBattleSource="止まるなキケン風サバイバル"; /* v35 */
   /* In the co-op solo modes the other fighters are teammates, not
      opponents, so nothing is saved into the opponent collection. */
   lastBattleOpponents = (mode==="horde"||mode==="athletic"||game.isWatch)? [] : (mode==="dragon" && dragon)? [bossCaptureChar(dragon)] : (mode==="tag"? oppChars.slice(1) : oppChars).map(function(c){ return cloneChar(c); });
@@ -5196,6 +5216,316 @@ function startEightBattle(){
   setNetStatus(label,"g");
   startGame(opps, "cpu", label);
 }
+/* ================= v35: 止まるなキケン風サバイバル =================
+   HEX-A-GONE in 2D: seven layers of tiles (yellow -> cyan -> purple,
+   repeating) hang over a pool of pink slime. All four fighters start
+   on the top layer. A tile starts crumbling the moment it is stepped
+   on and vanishes about a second later (cracks, then blinking, warn
+   you first; hopping or moving off slows the crumble a little, so
+   keep moving to conserve floor). Holes drop you to the layer below;
+   under the bottom layer is slime, and touching it eliminates you
+   (1 stock, % does not matter). Last fighter standing wins; the
+   2:30 clock is the backstop, ranked by layer height on time-up.
+   ONLY in this mode the left/right screen edges wrap around:
+   leaving on one side brings you back on the other (fighters,
+   projectiles and items). Every other mode keeps its blast zones.
+   Jump physics are toned down in this mode only (one jump, lower
+   arc) so a tile gap is jumpable but the layer above is not. */
+var SLIME_LAYERS=7, SLIME_TILE_W=64, SLIME_TOP_Y=72, SLIME_LAYER_GAP=60;
+var SLIME_Y=506, SLIME_TIME=150, SLIME_TILE_LIFE=66; /* ~1 s of standing */
+var SLIME_LAYER_COLORS=["#ffd21f","#35c4e8","#9b59ff"]; /* yellow, cyan, purple */
+function slimeWrapDx(dx){ /* shortest signed horizontal distance on the wrap-around arena */
+  dx=((dx%GW)+GW)%GW;
+  if(dx>GW/2) dx-=GW;
+  return dx;
+}
+function slimeWrapX(o){ if(o.x<0) o.x+=GW; else if(o.x>GW) o.x-=GW; }
+function genSlimeCourse(seed){
+  var plats=[];
+  for(var layer=0;layer<SLIME_LAYERS;layer++){
+    var y=SLIME_TOP_Y+layer*SLIME_LAYER_GAP;
+    for(var i=0;i<GW/SLIME_TILE_W;i++){
+      plats.push({x:i*SLIME_TILE_W+1,y:y,w:SLIME_TILE_W-2,h:14,slimeKind:"tile",
+        layer:layer,col:i,timer:0,touched:false,gone:0});
+    }
+  }
+  return {plats:plats};
+}
+function startSlimeBattle(){
+  cleanupPeer(); netBusy=false; closeMatchModal();
+  SLIME_SAVE={stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME};
+  STAGE_ID="sky"; MATCH_STOCKS=1; MATCH_TIME=SLIME_TIME;
+  slimeState={seed:(Math.floor(Math.random()*2147483646)+1), slimeY:SLIME_Y, warned:false};
+  var pool=CPU_CHARS.slice();
+  for(var i=pool.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=pool[i]; pool[i]=pool[j]; pool[j]=t; }
+  var opps=pool.slice(0,3);
+  var label="🫧 止まるなキケン風サバイバル — 踏んだ床が消えていく！スライムに落ちずに最後まで生き残れ（相手："+opps.map(function(c){ return c.name; }).join("・")+"）";
+  setNetStatus(label,"g");
+  startGame(opps,"slime",label);
+  if(game) game.fighters.forEach(function(f,fi){
+    f.x=140+fi*227; f.y=SLIME_TOP_Y-f.r-6; f.vx=0; f.vy=0; f.jumps=1;
+    f._slimeMaxLayer=0; f._slTarget=null; f._slTargetT=0;
+  });
+}
+function restoreSlimeSettings(){
+  if(!SLIME_SAVE) return;
+  STAGE_ID=SLIME_SAVE.stage; MATCH_STOCKS=SLIME_SAVE.stocks; MATCH_TIME=SLIME_SAVE.time;
+  SLIME_SAVE=null; syncCreatorControls();
+}
+function slimeStandingPlat(f){
+  if(!f.onGround) return null;
+  for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i];
+    if(p.gone) continue;
+    if(f.x>p.x-f.r*0.4&&f.x<p.x+p.w+f.r*0.4&&Math.abs(f.y+f.r-p.y)<11) return p;
+  }
+  return null;
+}
+function slimeLayerOf(f){ /* 0 = top layer */
+  return Math.max(0,Math.min(SLIME_LAYERS-1,Math.round((f.y+f.r-SLIME_TOP_Y)/SLIME_LAYER_GAP)));
+}
+/* CPU brain: keep moving between fresh tiles on the current layer,
+   hop to conserve floor, jump holes, stay high, sometimes drop a
+   layer to eat the floor under a rival, and swing at close rivals.
+   The menu CPU level (AI_LV) sets reaction, tile choice and aggression. */
+function slimeControl(f, foes){
+  var inp={left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smash:false};
+  if(f.dead||f.respawn>0) return inp;
+  var P=AI_LV[CPU_LEVEL]||AI_LV.normal;
+  var smart=CPU_LEVEL==="expert"?1 : CPU_LEVEL==="hard"?0.75 : CPU_LEVEL==="easy"?0.25 : 0.5;
+  var feet=f.y+f.r;
+  var stand=slimeStandingPlat(f);
+  var myLayer=stand? stand.layer : slimeLayerOf(f);
+  /* nearest rival (wrap-aware) */
+  var foe=null, foeDx=0, foeDist=1e12;
+  (foes||[]).forEach(function(o){
+    if(o.dead||o.respawn>0) return;
+    var ddx=slimeWrapDx(o.x-f.x), ddy=o.y-f.y;
+    var dd=Math.abs(ddx)+Math.abs(ddy)*1.4;
+    if(dd<foeDist){ foeDist=dd; foe=o; foeDx=ddx; }
+  });
+  /* swing at a close rival on the same layer, harder near a hole */
+  f._slAtkT=(f._slAtkT||0)-FRAME_DT;
+  if(foe&&Math.abs(foeDx)<92&&Math.abs(foe.y-f.y)<64&&f._slAtkT<=0){
+    f._slAtkT=30+Math.random()*34;
+    if(Math.random()<P.atkP){
+      inp.left=foeDx<0; inp.right=foeDx>=0;
+      if(Math.random()<P.smashP&&(foe.pct>45||myLayer>=SLIME_LAYERS-2||Math.random()<0.35)) inp.smash=true; else inp.atk=true;
+      return inp;
+    }
+  }
+  /* pick a target tile: fresh tiles on this layer first; a tile under
+     a rival above us is worth eating; only drop when this layer is
+     nearly gone around us (or on an occasional aggressive dive) */
+  f._slTargetT=(f._slTargetT||0)-FRAME_DT;
+  var tgt=f._slTarget;
+  if(!tgt||tgt.gone||f._slTargetT<=0){
+    f._slTargetT=22+Math.random()*26;
+    var dive=false;
+    if(f.onGround&&myLayer<SLIME_LAYERS-1&&Math.random()<0.012+smart*0.02) dive=true; /* go eat floor below */
+    var best=null,bestScore=1e12;
+    for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i];
+      if(p.gone) continue;
+      var dl=p.layer-myLayer;
+      if(f.onGround){
+        if(dl<0) continue;
+        if(dl===0&&p===stand) continue;
+        if(dl>1) continue;
+        if(dl===1&&!dive){
+          /* dropping is a last resort: only score lower tiles when the
+             current layer has almost nothing fresh left nearby */
+          var freshHere=0;
+          for(var k=0;k<PLATFORMS.length;k++){ var q=PLATFORMS[k];
+            if(q.layer===myLayer&&!q.gone&&q.timer<SLIME_TILE_LIFE*0.55&&Math.abs(slimeWrapDx(q.x+q.w/2-f.x))<330) freshHere++; }
+          if(freshHere>2) continue;
+        }
+      } else {
+        if(p.y<feet-8) continue; /* falling: only tiles at/below our feet */
+        if(p.y>feet+SLIME_LAYER_GAP*2.4) continue;
+      }
+      var dx=Math.abs(slimeWrapDx(p.x+p.w/2-f.x));
+      var score=dx
+        + (p.timer||0)*(1.6+smart*2.6)          /* prefer fresh floor */
+        + (dl>0? 190-dl*30 : 0)                  /* stay high */
+        + (Math.random()*(1-smart)*130);         /* weaker CPUs wander */
+      if(foe&&foe.y<f.y-30&&Math.abs(slimeWrapDx(p.x+p.w/2-foe.x))<95) score-=120*smart; /* eat their landing */
+      if(score<bestScore){ bestScore=score; best=p; }
+    }
+    tgt=best; f._slTarget=tgt;
+  }
+  var wantX=tgt? tgt.x+tgt.w/2 : GW/2;
+  var dxT=slimeWrapDx(wantX-f.x);
+  if(dxT<-13) inp.left=true; else if(dxT>13) inp.right=true;
+  var wantJump=false;
+  if(f.onGround&&stand){
+    var dir=inp.left?-1:inp.right?1:0;
+    /* hole right ahead in the run direction? jump it (1 tile), dash
+       helps for 2; the wrap edge is never a hole */
+    if(dir!==0){
+      var aheadX=((f.x+dir*(f.r+16))%GW+GW)%GW;
+      var aheadTile=null;
+      for(var ai=0;ai<PLATFORMS.length;ai++){ var ap=PLATFORMS[ai];
+        if(ap.layer===stand.layer&&aheadX>=ap.x&&aheadX<ap.x+ap.w){ aheadTile=ap; break; } }
+      if(!aheadTile||aheadTile.gone){
+        if(tgt&&tgt.layer===stand.layer) wantJump=true;
+        /* two-tile hole: add a dash mid-jump (handled airborne) */
+        f._slHoleDash=(Math.random()<0.35+smart*0.55);
+      }
+    }
+    /* our tile is crumbling: hop to conserve it / move on */
+    if(stand.timer>SLIME_TILE_LIFE*(0.52-smart*0.14)) wantJump=true;
+    /* running to a far tile: periodic hops save the floor we cross */
+    f._slHopT=(f._slHopT||0)-FRAME_DT;
+    if(Math.abs(dxT)>120&&f._slHopT<=0){ wantJump=true; f._slHopT=34+Math.random()*30; }
+    /* target is a layer below and roughly under us: just walk off */
+    if(tgt&&tgt.layer>stand.layer&&Math.abs(dxT)<46){ inp.left=false; inp.right=false; wantJump=false; f._slTargetT=0; }
+  } else if(!f.onGround){
+    if(f._slHoleDash&&f.dashCd<=0&&f.vy>-2){ inp.dash=true; f._slHoleDash=false; }
+    /* falling toward the slime with a tile still reachable: recovery */
+    if(f.vy>3&&feet>SLIME_Y-150&&f.spcCd<=0){ inp.jump=true; inp.spc=true; f._slPrevJump=true; return inp; }
+  }
+  if(wantJump&&!f._slPrevJump) inp.jump=true;
+  f._slPrevJump=!!inp.jump;
+  return inp;
+}
+function eliminateSlime(f){
+  if(!game||game.over||f.dead) return;
+  var killerIdx=-1;
+  var lastStage=(typeof f.lastHitStage==="number")? f.lastHitStage : -99999;
+  if(typeof f.lastHitBy==="number"&&f.lastHitBy>=0&&(stageTime-lastStage)<900) killerIdx=f.lastHitBy;
+  recordKO(killerIdx, partIndex(f), f.pct);
+  f.lastHitBy=-1;
+  f.stocks=0; f.dead=true; f.elimSeq=++game.elimCounter;
+  if(battleStats&&battleStats.elims) battleStats.elims.push({v:partIndex(f), sec:Math.round(matchDurationSec())});
+  spawnParticles(f.x, SLIME_Y-8, "#ff5da2", 26);
+  spawnParticles(f.x, SLIME_Y-8, f.char.accent, 14);
+  beep(90,0.35,"sawtooth",0.09);
+  var alive=game.fighters.filter(function(x){ return !x.dead; });
+  floatTexts.push({x:GW/2,y:120,txt:"🫧 "+f.char.name+" スライムに落ちた！ 残り"+alive.length+"人",life:75,color:"#ff8ac2"});
+  if(alive.length<=1){ finishSlime(alive[0]||null,"last"); return; }
+  if(f===game.p1) setGameStatus("🫧 脱落… 残りの戦いを観戦中（残り"+alive.length+"人）","y");
+}
+function slimeRanking(winner){
+  var alive=game.fighters.filter(function(f){ return !f.dead; })
+    .sort(function(a,b){ return (a.y-b.y)||(a.pct-b.pct); });
+  var dead=game.fighters.filter(function(f){ return f.dead; })
+    .sort(function(a,b){ return (b.elimSeq||0)-(a.elimSeq||0); });
+  var arr=alive.concat(dead);
+  if(winner&&arr[0]!==winner){ arr.splice(arr.indexOf(winner),1); arr.unshift(winner); }
+  return arr;
+}
+function finishSlime(winner, reason){
+  if(!game||game.over) return; game.over=true;
+  if(battleStats) battleStats.endSec=Math.round(matchDurationSec());
+  var ranking=slimeRanking(winner);
+  winner=winner||ranking[0]||null;
+  rpFinishSlime(winner, reason); /* v35 */
+  var iWon=winner===game.p1;
+  var myRank=ranking.indexOf(game.p1)+1;
+  recordSession(!!iWon,false);
+  addMissionProg("matches",1); if(iWon){ addMissionProg("wins",1); addMissionProg("slimewin",1); }
+  addMissionProg("kos", battleStats? (battleStats.kos[0]||0) : 0);
+  recordMatchHistory({mode:"止まるなキケン風サバイバル", win:!!iWon, result:myRank+"位",
+    detail:"vs "+game.fighters.slice(1).map(function(f){ return f.char.name; }).join("・"),
+    rank:null, timeSec:matchDurationSec()});
+  buildGhostDraft(!!iWon);
+  restoreSlimeSettings();
+  $("btnRematch").textContent="🔁 もう一度サバイバル";
+  $("resultTitle").textContent= iWon? "🏆 最後まで生き残った！優勝！"
+    : "結果："+myRank+"位 ／ 4人（優勝："+(winner? winner.char.name : "—")+"）";
+  var head= reason==="time"? "⏱ 時間切れ！いる層の高さの順に判定しました。"
+    : "🫧 最後の1人まで生き残ったのは "+escapeHtml(winner? winner.char.name : "")+" でした！";
+  $("resultMsg").innerHTML=head+"<br>"+ranking.map(function(f,i){
+    return (i===0?"👑 ":"")+(i+1)+"位：<b>"+escapeHtml(f.char.name)+"</b>（"+(f.dead? "スライムで脱落" : (slimeLayerOf(f)+1)+"層目で生存")+"）";
+  }).join("<br>")+buildResultStatsHtml()+buildCoachHtml(iWon);
+  captureOpponents();
+  fillResultCapture();
+  $("resultModal").classList.add("show");
+  beep(iWon?880:220,0.3,"square",0.07);
+}
+function updateSlime(dt){
+  if(!game||game.over||!slimeState) return;
+  var F=game.fighters;
+  /* tiles crumble while stood on (~1 s); a touched tile keeps
+     crumbling slowly even after you hop off, so hopping conserves
+     floor but never saves it forever */
+  var stoodCount={};
+  F.forEach(function(f){
+    if(f.dead) return;
+    slimeWrapX(f);
+    var stand=slimeStandingPlat(f);
+    if(stand){ var key=stand.layer*100+stand.col; stoodCount[key]=(stoodCount[key]||0)+1; stand._stood=true; }
+  });
+  PLATFORMS.forEach(function(p){
+    if(p.gone) return;
+    if(p._stood){
+      p.touched=true;
+      var n=stoodCount[p.layer*100+p.col]||1;
+      p.timer=(p.timer||0)+dt*(1+(n-1)*0.6);
+      p._stood=false;
+    } else if(p.touched){
+      p.timer=(p.timer||0)+dt*0.35;
+    }
+    if(p.timer>=SLIME_TILE_LIFE) p.gone=1;
+  });
+  if(!slimeState.warned){
+    var left=PLATFORMS.filter(function(p){ return !p.gone; }).length;
+    if(left<=PLATFORMS.length*0.34){
+      slimeState.warned=true;
+      floatTexts.push({x:GW/2,y:86,txt:"🫧 床が残り少なくなってきた！",life:85,color:"#ff8ac2"});
+      beep(660,0.14,"square",0.06);
+    }
+  }
+  /* slime contact eliminates (lowest first when several touch at once) */
+  var touching=F.filter(function(f){ return !f.dead&&(f.y+f.r*0.55)>=SLIME_Y; })
+                .sort(function(a,b){ return b.y-a.y; });
+  for(var ti=0;ti<touching.length;ti++){ eliminateSlime(touching[ti]); if(game.over) return; }
+}
+/* v35 arena dressing, drawn inside the world transform (camY stays 0:
+   every layer is on screen at once) */
+function drawSlimeExtras(ctx, now){
+  /* layer side labels */
+  ctx.save();
+  ctx.font="900 12px sans-serif"; ctx.textAlign="left";
+  for(var layer=0;layer<SLIME_LAYERS;layer++){
+    ctx.fillStyle=SLIME_LAYER_COLORS[layer%3];
+    ctx.globalAlpha=0.85;
+    ctx.fillText((layer+1)+"層", 6, SLIME_TOP_Y+layer*SLIME_LAYER_GAP-6);
+  }
+  ctx.globalAlpha=1;
+  ctx.restore();
+  /* the slime pool */
+  var sy=SLIME_Y;
+  ctx.save();
+  var grd=ctx.createLinearGradient(0,sy,0,GH);
+  grd.addColorStop(0,"#ff8ac2"); grd.addColorStop(0.35,"#ff5da2"); grd.addColorStop(1,"#c2186b");
+  ctx.fillStyle=grd;
+  ctx.beginPath();
+  ctx.moveTo(-20,GH+10);
+  ctx.lineTo(-20,sy+Math.sin(now/210)*4);
+  for(var wx=0;wx<=GW;wx+=48) ctx.lineTo(wx, sy+Math.sin(now/210+wx/95)*5);
+  ctx.lineTo(GW+20,GH+10);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle="rgba(255,255,255,.55)";
+  for(var b=0;b<16;b++){
+    var bx=((b*149+Math.floor(now/16))%(GW+60))-30;
+    var by=sy+10+((b*37)%Math.max(12,GH-sy-14));
+    ctx.beginPath(); ctx.arc(bx,by,2.6+(b%4)*1.5,0,Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle="rgba(255,255,255,.92)"; ctx.font="900 15px sans-serif"; ctx.textAlign="center";
+  ctx.fillText("🫧 スライム（落ちたら脱落）🫧", GW/2, sy+24);
+  ctx.restore();
+  /* alive banner + remaining floor */
+  if(game&&game.fighters){
+    var alive=game.fighters.filter(function(f){ return !f.dead; });
+    var left=PLATFORMS.filter(function(p){ return !p.gone; }).length;
+    ctx.save();
+    ctx.fillStyle="rgba(10,14,24,.55)"; roundRect(ctx,GW/2-205,8,410,32,16); ctx.fill();
+    ctx.fillStyle="#ffd7ec"; ctx.font="900 16px sans-serif"; ctx.textAlign="center";
+    ctx.fillText("🫧 残り"+alive.length+"人 ／ 床あと"+left+"枚 ／ 左右の端はワープ！", GW/2, 30);
+    ctx.restore();
+  }
+}
+
 /* ================= v29.5: CPU watch battle (verification) =================
    Pick 2-12 of the built-in CPUs and let them fight each other while
    the player only watches. watchSel holds indices into CPU_CHARS and
@@ -5414,9 +5744,10 @@ var MISSION_POOL=[
   {key:"events", label:"🎲 ランダムイベントを3回 体験する", target:3},
   {key:"tagwin", label:"👥 タッグマッチで1勝する", target:1},
   {key:"horde", label:"👾 雑魚討伐を1回クリアする", target:1},
-  {key:"athletic", label:"🌋 火山アスレチックを1回クリアする", target:1}
+  {key:"athletic", label:"🌋 火山アスレチックを1回クリアする", target:1},
+  {key:"slimewin", label:"🫧 止まるなキケン風サバイバルで1回優勝する", target:1}
 ];
-var missionProg={wins:0,matches:0,kos:0,raid:0,super:0,events:0,tagwin:0,horde:0,athletic:0};
+var missionProg={wins:0,matches:0,kos:0,raid:0,super:0,events:0,tagwin:0,horde:0,athletic:0,slimewin:0};
 var missionDone={};
 var TODAYS_MISSIONS=(function(){
   var d=new Date(); var seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
@@ -6921,7 +7252,7 @@ function stepFighter(f, inp, foes, dt){
         var sKb = smash==="side"?8.4 : (smash==="up"?8.8:7.6);
         foes.forEach(function(foe){
           if(foe.dead||foe.respawn>0) return;
-          var dx=foe.x-f.x, dy=foe.y-f.y, hit=false;
+          var dx=(MODE==="slime"? slimeWrapDx(foe.x-f.x) : foe.x-f.x), dy=foe.y-f.y, hit=false; /* v35 wrap */
           if(smash==="side") hit = Math.abs(dx)<f.r+foe.r+wp.reach+12 && Math.abs(dy)<f.r+foe.r+20 && dx*f.facing>=-f.r*0.4;
           else if(smash==="up") hit = Math.abs(dx)<f.r+foe.r+18 && dy<f.r*0.6 && dy>-(f.r+foe.r+56);
           else hit = Math.abs(dx)<f.r+foe.r+wp.reach+6 && Math.abs(dy)<f.r+foe.r+16;
@@ -6939,7 +7270,7 @@ function stepFighter(f, inp, foes, dt){
         spawnParticles(f.x+f.facing*f.r*1.2, f.y, fxCol(f.char), 4);
         foes.forEach(function(foe){
           if(foe.dead||foe.respawn>0) return;
-          var dx=foe.x-f.x, dy=foe.y-f.y;
+          var dx=(MODE==="slime"? slimeWrapDx(foe.x-f.x) : foe.x-f.x), dy=foe.y-f.y; /* v35 wrap */
           if(Math.abs(dx)<f.r+foe.r+wp.reach+(dashAtk?14:0) && Math.abs(dy)<f.r+foe.r+18){
             applyHit(f, foe, 6.5*wp.dmg*(dashAtk?1.5:1), 4.6*wp.kb*(dashAtk?1.45:1), dx>=0?1:-1);
           }
@@ -6949,7 +7280,7 @@ function stepFighter(f, inp, foes, dt){
       }
     }
     if(inp.down && f.jumpBuf>0 && f.onGround){ f.dropT=14; f.y+=6; f.onGround=false; f.jumpBuf=0; }
-    else if(f.jumpBuf>0 && (f.jumps>0 || f.coyote>0)){ if(f.coyote>0 && !f.onGround && f.jumps===2){ } f.vy=-jumpPower(f); if(!(f.coyote>0&&f.jumps===2)) f.jumps--; else f.jumps=1; f.coyote=0; f.jumpBuf=0; f.onGround=false; beep(500,0.05,"sine",0.03); }
+    else if(f.jumpBuf>0 && (f.jumps>0 || f.coyote>0)){ if(f.coyote>0 && !f.onGround && f.jumps===2){ } f.vy=-jumpPower(f)*(MODE==="slime"?0.72:1); if(MODE==="slime") f.jumps=0; else if(!(f.coyote>0&&f.jumps===2)) f.jumps--; else f.jumps=1; /* v35: lower single jump on the tiles */ f.coyote=0; f.jumpBuf=0; f.onGround=false; beep(500,0.05,"sine",0.03); }
     if(inp.spc && !prev.spc && f.superReady){
       /* v22 切り札「決戦スマッシュ」: the fighter who picked up the 決戦ボール
          trades their next special for a huge shockwave that launches every
@@ -6958,7 +7289,7 @@ function stepFighter(f, inp, foes, dt){
       screenShake=16; hitstop=Math.max(hitstop,5);
       spawnParticles(f.x,f.y,"#ffd21f",30); spawnParticles(f.x,f.y,"#ff8ae2",22); spawnParticles(f.x,f.y,"#ffffff",14);
       floatTexts.push({x:f.x,y:f.y-84,txt:"決戦スマッシュ！！",life:70,color:"#ff8ae2"});
-      foes.forEach(function(foe){ if(foe.dead||foe.respawn>0) return; var dx=foe.x-f.x, dy=foe.y-f.y; if(dx*dx+dy*dy<250*250) applyHit(f, foe, 17, 12.5, dx>=0?1:-1, 1, 0.85); });
+      foes.forEach(function(foe){ if(foe.dead||foe.respawn>0) return; var dx=(MODE==="slime"? slimeWrapDx(foe.x-f.x) : foe.x-f.x), dy=foe.y-f.y; if(dx*dx+dy*dy<250*250) applyHit(f, foe, 17, 12.5, dx>=0?1:-1, 1, 0.85); });
       if(MODE==="dragon") applyDragonHit(f, 55);
       beep(70,0.4,"sawtooth",0.1); setTimeout(function(){ beep(1250,0.2,"square",0.06); },90);
       if(MODE!=="watch" && game && (game.isTag? (game.fighters[game.controlIdx||0]===f) : (f===game.p1))) addMissionProg("super",1);
@@ -6968,7 +7299,7 @@ function stepFighter(f, inp, foes, dt){
       var upHeld = inp.jump; // recovery special: hold up while pressing special in air
       f.spcT=16; /* v31: doll special thrust */
       if(upHeld && !f.onGround){
-        f.spcCd=70; f.vy=-12.4; f.vx=f.facing*1.2; f.invuln=Math.max(f.invuln,10);
+        f.spcCd=70; f.vy=(MODE==="slime"? -7.6 : -12.4); f.vx=f.facing*1.2; /* v35 */ f.invuln=Math.max(f.invuln,10);
         projectiles.push({x:f.x, y:f.y+f.r+8, vx:0, vy:6, owner:f, color:fxCol(f.char), life:40, kind:"blast"});
         spawnParticles(f.x,f.y+f.r,"#ffffff",12); beep(980,0.12,"sine",0.06);
       } else {
@@ -6983,7 +7314,7 @@ function stepFighter(f, inp, foes, dt){
     }
   } else if(f.onGround){ f.vx*=0.8; }
   // physics
-  var grav = (inp.down && !f.onGround ? 1.15 : 0.6) * ((STAGE_ID==="moon" && MODE!=="dragon") ? 0.55 : 1) * ((game && game.evGravT>0) ? 0.5 : 1);
+  var grav = (inp.down && !f.onGround ? 1.15 : 0.6) * ((STAGE_ID==="moon" && MODE!=="dragon") ? 0.55 : 1) * ((game && game.evGravT>0) ? 0.5 : 1) * (MODE==="slime"? 1.75 : 1); /* v35: snappier arcs so the layer above stays out of reach */
   /* Gravity MUST scale with dt, just like the position update below
      (f.y += f.vy*dt). It previously added a flat amount per rendered frame,
      so when the game ran slowly each frame moved the fighter dt-times
@@ -6999,7 +7330,7 @@ function stepFighter(f, inp, foes, dt){
       if(f.x>p.x-f.r*0.55 && f.x<p.x+p.w+f.r*0.55){
         var top=p.y;
         if(f.y+f.r>=top && f.y+f.r<=top+Math.max(18,f.vy*dt+14)){
-          f.y=top-f.r; f.vy=0; f.onGround=true; f.jumps=2;
+          f.y=top-f.r; f.vy=0; f.onGround=true; f.jumps=(MODE==="slime"?1:2); /* v35 */
         }
       }
     }
@@ -7007,8 +7338,11 @@ function stepFighter(f, inp, foes, dt){
   if(f.onGround && !wasGround){ spawnParticles(f.x,f.y+f.r,"#8fa3c0",4); }
   // blast zones (on the scroll stage the left/right zones follow the camera:
   // being caught by the advancing wall on the left is a KO)
-  var blastL=isScroll()? camX-70 : -130, blastR=isScroll()? camX+GW+130 : GW+130;
-  if(f.x<blastL||f.x>blastR||f.y<-190||f.y>GH+130){ ko(f); }
+  if(MODE==="slime"){ slimeWrapX(f); } /* v35: left/right edges wrap; the slime below is the only way out */
+  else {
+    var blastL=isScroll()? camX-70 : -130, blastR=isScroll()? camX+GW+130 : GW+130;
+    if(f.x<blastL||f.x>blastR||f.y<-190||f.y>GH+130){ ko(f); }
+  }
   savePrev(f,inp);
 }
 function ko(f){
@@ -7033,6 +7367,9 @@ function ko(f){
     /* v26 solo modes: in the athletic run the player's fall ends the
        challenge at once (teammates may fall without ending it); in the
        horde mode the team fights on until EVERY member is out. */
+    if(MODE==="slime"&&slimeState&&slimeState.warned&&!rec.mileDone.slimeLow){
+      rec.mileDone.slimeLow=1; rec.events.push({t:rpR2(t), type:"mile", kind:"slimeLow"});
+    }
     if(MODE==="athletic"){
       f.dead=true; f.elimSeq=++game.elimCounter;
       if(f===game.p1){ finishAthletic(false); }
@@ -7400,9 +7737,9 @@ function frame(now){
     if(STAGE_ID==="volcano"){ F.forEach(function(f){ if(f.y>505 && f.respawn<=0 && !f.dead){ f.vy=-13; f.pct+=4; spawnParticles(f.x,520,"#ff5a1a",14); floatTexts.push({x:f.x,y:480,txt:"溶岩！",life:35,color:"#ff9a3d"}); beep(160,0.12,"sawtooth",0.06);} }); }
     // items
     if(ITEMS_ON && MODE!=="guest" && !(MODE==="dragon"&&game.raidRole==="guest")){
-      itemTimer-=dt; if(itemTimer<=0){ itemTimer=650+Math.random()*350; var kinds=[["apple","🍎"],["bomb","💣"],["star","⭐"],["shoes","👟"],["heart","💖"]]; var kk=kinds[Math.floor(Math.random()*kinds.length)]; if(FINAL_ITEM_ON && Math.random()<0.12) kk=["orb","🔮"]; items.push({x:(isScroll()? camX+200:220)+Math.random()*520,y:120,kind:kk[0],emoji:kk[1],vy:0,life:900}); }
-      for(var ii=items.length-1;ii>=0;ii--){ var it=items[ii]; it.y+=1.2*dt; if(it.y>410) it.y=410; it.life-=dt; var picked=null;
-        F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(f.x-it.x)<f.r+18&&Math.abs(f.y-it.y)<f.r+18) picked=f; });
+      itemTimer-=dt; if(itemTimer<=0){ itemTimer=650+Math.random()*350; var kinds=[["apple","🍎"],["bomb","💣"],["star","⭐"],["shoes","👟"],["heart","💖"]]; var kk=kinds[Math.floor(Math.random()*kinds.length)]; if(FINAL_ITEM_ON && Math.random()<0.12) kk=["orb","🔮"]; items.push({x:(isScroll()? camX+200:220)+Math.random()*520,y:(MODE==="slime"?26:120),kind:kk[0],emoji:kk[1],vy:0,life:900}); /* v35 */ }
+      for(var ii=items.length-1;ii>=0;ii--){ var it=items[ii]; it.y+=1.2*dt; if(MODE==="slime"){ if(it.y>SLIME_Y-16){ items.splice(ii,1); continue; } } else if(it.y>410) it.y=410; it.life-=dt; var picked=null; /* v35 */
+        F.forEach(function(f){ if(!f.dead&&f.respawn<=0&&Math.abs(MODE==="slime"? slimeWrapDx(f.x-it.x) : f.x-it.x)<f.r+18&&Math.abs(f.y-it.y)<f.r+18) picked=f; });
         if(picked){ if(it.kind==="heart"){ picked.pct=Math.max(0,picked.pct-35); floatTexts.push({x:picked.x,y:picked.y-55,txt:"大回復 -35%",life:55,color:"#ff6b9d"}); }
           else if(it.kind==="apple"){ picked.pct=Math.max(0,picked.pct-22); floatTexts.push({x:picked.x,y:picked.y-55,txt:"回復 -22%",life:50,color:"#2ed573"}); }
           else if(it.kind==="bomb"){ spawnParticles(it.x,it.y,"#ff7a1a",22); screenShake=12;
@@ -7416,7 +7753,7 @@ function frame(now){
                backstops every mode). */
             if(MODE==="dragon"){ if(dragon&&!dragon.dead&&Math.abs(dragon.x-it.x)<175&&Math.abs(dragon.y-it.y)<175) applyDragonHit(picked, 10); }
             else if(MODE==="horde"||MODE==="athletic"){ mobs.forEach(function(mb){ if(!mb.dead&&Math.abs(mb.x-it.x)<130&&Math.abs(mb.y-it.y)<130) applyHit(picked, mb, 6, 8, mb.x>=it.x?1:-1); }); }
-            else F.forEach(function(f){ if(f!==picked&&!f.dead&&f.respawn<=0&&!((game.isTag||game.isWatchTeam)&&f.team===picked.team)&&Math.abs(f.x-it.x)<130&&Math.abs(f.y-it.y)<130) applyHit(picked, f, 6, 8, f.x>=it.x?1:-1); });
+            else F.forEach(function(f){ if(f!==picked&&!f.dead&&f.respawn<=0&&!((game.isTag||game.isWatchTeam)&&f.team===picked.team)&&Math.abs(MODE==="slime"? slimeWrapDx(f.x-it.x) : f.x-it.x)<130&&Math.abs(f.y-it.y)<130) applyHit(picked, f, 6, 8, (MODE==="slime"? slimeWrapDx(f.x-it.x) : f.x-it.x)>=0?1:-1); }); /* v35 */
           }
           else if(it.kind==="star"){ picked.powerUntil=Date.now()+7000; floatTexts.push({x:picked.x,y:picked.y-55,txt:"パワーUP!",life:50,color:"#ffd21f"}); }
           else if(it.kind==="shoes"){ picked.dashCd=0; picked.vx=picked.facing*10; floatTexts.push({x:picked.x,y:picked.y-55,txt:"スピード!",life:40,color:"#7ee8fa"}); }
@@ -7428,7 +7765,7 @@ function frame(now){
     /* v22 random events: host-simulated only (same authority as items), so
        online guests see the effects through the streamed state. The
        wind / low-gravity timers live on game and are read by stepFighter. */
-    if(RAND_EVENT!=="off" && MODE!=="guest" && MODE!=="athletic" && !(MODE==="dragon"&&game.raidRole==="guest")){ /* v26: no random events in the athletic run — the course itself is the challenge */
+    if(RAND_EVENT!=="off" && MODE!=="guest" && MODE!=="athletic" && MODE!=="slime" && !(MODE==="dragon"&&game.raidRole==="guest")){ /* v26: no random events in the athletic run — the course itself is the challenge */
       if(game.evWindT>0) game.evWindT-=dt;
       if(game.evGravT>0) game.evGravT-=dt;
       if(typeof game.evNext!=="number") game.evNext=randEventInterval();
@@ -7494,6 +7831,10 @@ function frame(now){
       for(var ai2=1;ai2<F.length;ai2++){ var af=F[ai2]; stepFighter(af, runnerControl(af), afoes, dt); }
       updateAthleticHazards(dt);
     }
+    else if(MODE==="slime"){
+      /* v35: CPUs run the tiles; the player is stepped below as usual */
+      for(var si=1;si<F.length;si++){ var sf=F[si]; var sfoes=F.filter(function(o){ return o!==sf; }); stepFighter(sf, slimeControl(sf, sfoes), sfoes, dt); }
+    }
     else if(MODE==="host"){ stepFighter(game.p2, remoteKeys, [game.p1], dt); }
     if(MODE!=="guest" && !(MODE==="dragon"&&game.raidRole==="guest")){
       if(MODE==="tag"){
@@ -7503,9 +7844,10 @@ function frame(now){
       else if(MODE!=="watch") stepFighter(game.p1, keys, MODE==="dragon"? [] : (MODE==="horde"||MODE==="athletic")? mobs.filter(function(m){ return !m.dead; }) : F.slice(1), dt);
       // projectiles (hit any fighter except the owner; wave passes through but hits each fighter once)
       for(var i=projectiles.length-1;i>=0;i--){ var pr=projectiles[i];
-        if(pr.kind==="homing"){ var tg=null, bd=1e12; F.forEach(function(o){ if(o===pr.owner||o.dead||o.respawn>0) return; if((game.isTag||game.isWatchTeam) && pr.owner && typeof pr.owner.team==="number" && o.team===pr.owner.team) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); if((MODE==="horde"||MODE==="athletic") && pr.owner && !pr.owner.isMob){ /* v26: team homing rounds chase mobs, not teammates */ tg=null; bd=1e12; mobs.forEach(function(o){ if(o.dead) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); } if(MODE==="dragon" && dragon && !dragon.dead && pr.owner && pr.owner!==dragon && isTeamFighter(pr.owner)){ /* v29: a teammate's homing shot homes on the BOSS, never on a teammate (it used to chase allies around the stage) */ tg=dragon; } if(tg){ var hy=tg.y-pr.y; pr.vy=(pr.vy||0)+Math.sign(hy)*0.18*dt; if(pr.vy>3)pr.vy=3; if(pr.vy<-3)pr.vy=-3; } }
+        if(pr.kind==="homing"){ var tg=null, bd=1e12; F.forEach(function(o){ if(o===pr.owner||o.dead||o.respawn>0) return; if((game.isTag||game.isWatchTeam) && pr.owner && typeof pr.owner.team==="number" && o.team===pr.owner.team) return; var dd=Math.abs(MODE==="slime"? slimeWrapDx(o.x-pr.x) : o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); if((MODE==="horde"||MODE==="athletic") && pr.owner && !pr.owner.isMob){ /* v26: team homing rounds chase mobs, not teammates */ tg=null; bd=1e12; mobs.forEach(function(o){ if(o.dead) return; var dd=Math.abs(o.x-pr.x)+Math.abs(o.y-pr.y); if(dd<bd){ bd=dd; tg=o; } }); } if(MODE==="dragon" && dragon && !dragon.dead && pr.owner && pr.owner!==dragon && isTeamFighter(pr.owner)){ /* v29: a teammate's homing shot homes on the BOSS, never on a teammate (it used to chase allies around the stage) */ tg=dragon; } if(tg){ var hy=tg.y-pr.y; pr.vy=(pr.vy||0)+Math.sign(hy)*0.18*dt; if(pr.vy>3)pr.vy=3; if(pr.vy<-3)pr.vy=-3; } }
         if(pr.kind==="bomb"){ pr.vy=(pr.vy||0)+0.35*dt; }
         pr.x+=pr.vx*dt; pr.y+=(pr.vy||0)*dt; pr.life-=dt;
+        if(MODE==="slime") slimeWrapX(pr); /* v35: shots wrap too */
         if(!pr.hitSet) pr.hitSet=[];
         // co-op raid: fighter shots hit the dragon (never teammates); dragon shots hit fighters
         if(MODE==="dragon" && dragon && !dragon.dead && pr.owner!==dragon && !pr._dragHit){
@@ -7535,15 +7877,16 @@ function frame(now){
           if(MODE==="dragon" && pr.owner!==dragon) continue;
           if((MODE==="horde"||MODE==="athletic") && pr.owner && !pr.owner.isMob) continue; /* no friendly fire in the horde / athletic modes */
           if((game.isTag||game.isWatchTeam) && pr.owner && typeof pr.owner.team==="number" && target.team===pr.owner.team) continue; /* no friendly fire */
-          if(Math.abs(pr.x-target.x)<target.r+(pr.big?22:10) && Math.abs(pr.y-target.y)<target.r+(pr.big?22:10)){
+          if(Math.abs(MODE==="slime"? slimeWrapDx(pr.x-target.x) : pr.x-target.x)<target.r+(pr.big?22:10) && Math.abs(pr.y-target.y)<target.r+(pr.big?22:10)){ /* v35 */
             if(pr.kind==="bomb"){ spawnParticles(pr.x,pr.y,"#ff7a1a",24); screenShake=12; F.forEach(function(o){ if(o!==pr.owner&&!o.dead&&o.respawn<=0&&!((game.isTag||game.isWatchTeam)&&pr.owner&&typeof pr.owner.team==="number"&&o.team===pr.owner.team)&&Math.abs(o.x-pr.x)<95&&Math.abs(o.y-pr.y)<95) applyHit(pr.owner, o, (typeof pr.dmg==="number"? pr.dmg : 10), (typeof pr.kb==="number"? pr.kb : 7.5), o.x>=pr.x?1:-1); }); }
             else applyHit(pr.owner, target, (typeof pr.dmg==="number"? pr.dmg : (pr.big?7:8)), (typeof pr.kb==="number"? pr.kb : (pr.big?6.5:5.2)), pr.vx>=0?1:-1);
             pr.hitSet.push(target); hitDone=true; break;
           }
         }
         if(hitDone && pr.kind!=="wave"){ projectiles.splice(i,1); continue; }
-        if(pr.life<=0||pr.x<(isScroll()?camX-60:-20)||pr.x>(isScroll()?camX+GW+60:GW+20)) projectiles.splice(i,1); /* v33: scroll-aware cull so shots live on the course */
+        if(pr.life<=0||(MODE!=="slime"&&(pr.x<(isScroll()?camX-60:-20)||pr.x>(isScroll()?camX+GW+60:GW+20)))||(MODE==="slime"&&pr.y>SLIME_Y+30)) projectiles.splice(i,1); /* v35 */ /* v33: scroll-aware cull so shots live on the course */
       }
+      if(MODE==="slime") updateSlime(dt); /* v35: crumbling tiles + slime eliminations */
       // timer
       if(MATCH_TIME!==0){ var elapsed=stageTime/60; matchTime=Math.max(0,MATCH_TIME-elapsed); }
       var sec=Math.ceil(matchTime);
@@ -7653,6 +7996,7 @@ function timeUp(){
   if(MODE==="dragon"){ finishDragon(false); return; }
   if(MODE==="athletic"){ finishAthletic(true); return; } /* v26/v34: the 60 s timer reaching zero means the team survived */
   if(MODE==="horde"){ finishHorde(false); return; } /* v26: time out before clearing the wave = defeat */
+  if(MODE==="slime"){ finishSlime(slimeRanking()[0]||null,"time"); return; } /* v35: judged by layer height */
   if(game.isTag){
     /* Time-up in a tag match is decided per team: more stocks left wins,
        then lower total accumulated %. */
@@ -7871,6 +8215,7 @@ function drawGame(now){
   else if(SID==="isle"){ grd.addColorStop(0,"#0e2a3a"); grd.addColorStop(0.7,"#174a5e"); grd.addColorStop(1,"#1f6a72"); }
   else if(SID==="scroll"&&MODE==="athletic"){ grd.addColorStop(0,"#2b0f14"); grd.addColorStop(0.6,"#571f16"); grd.addColorStop(1,"#8a3418"); }
   else if(SID==="scroll"){ grd.addColorStop(0,"#241430"); grd.addColorStop(0.55,"#5c2447"); grd.addColorStop(1,"#a34a3a"); }
+  else if(MODE==="slime"){ grd.addColorStop(0,"#2b1055"); grd.addColorStop(0.55,"#571c87"); grd.addColorStop(1,"#8a2a6b"); } /* v35 candy arena */
   else if(SID==="moon"){ grd.addColorStop(0,"#05070f"); grd.addColorStop(0.6,"#10182e"); grd.addColorStop(1,"#232c47"); }
   else { grd.addColorStop(0,"#101b30"); grd.addColorStop(0.7,"#1a2a47"); grd.addColorStop(1,"#24365a"); }
   ctx.fillStyle=grd; ctx.fillRect(0,0,GW,GH);
@@ -7882,6 +8227,26 @@ function drawGame(now){
   ctx.save(); ctx.translate(-camX,0);
   // platforms
   PLATFORMS.forEach(function(p){
+    if(MODE==="slime"&&p.slimeKind==="tile"){ /* v35 hex tile: layer colour, cracks, blink */
+      if(p.gone) return;
+      var tcol=SLIME_LAYER_COLORS[p.layer%3];
+      var tprog=Math.min(1,(p.timer||0)/SLIME_TILE_LIFE);
+      ctx.save();
+      if(tprog>0.72&&Math.floor(now/70)%2===0) ctx.globalAlpha=0.45;
+      ctx.fillStyle=tcol; roundRect(ctx,p.x,p.y,p.w,p.h,5); ctx.fill();
+      ctx.fillStyle="rgba(255,255,255,.45)"; ctx.fillRect(p.x+3,p.y+2,p.w-6,3);
+      ctx.fillStyle="rgba(0,0,0,.28)"; ctx.fillRect(p.x+3,p.y+p.h-4,p.w-6,4);
+      if(tprog>0.3){
+        ctx.strokeStyle="rgba(30,16,40,"+(0.35+tprog*0.6)+")"; ctx.lineWidth=1.8;
+        ctx.beginPath();
+        ctx.moveTo(p.x+p.w*0.22,p.y+2); ctx.lineTo(p.x+p.w*0.36,p.y+p.h-3);
+        ctx.moveTo(p.x+p.w*0.58,p.y+1); ctx.lineTo(p.x+p.w*0.5,p.y+p.h*0.6); ctx.lineTo(p.x+p.w*0.68,p.y+p.h-2);
+        if(tprog>0.6){ ctx.moveTo(p.x+p.w*0.82,p.y+2); ctx.lineTo(p.x+p.w*0.74,p.y+p.h-3); }
+        ctx.stroke();
+      }
+      ctx.restore();
+      return;
+    }
     if(p.rock){ /* v33: floating rock of a lava crossing */
       var rk=rockVisual(p), sink=rk[0], gone=rk[1];
       var ry=p.baseY+sink, jitter=sink>11? (Math.random()-0.5)*3 : 0;
@@ -7901,6 +8266,7 @@ function drawGame(now){
     ctx.fillStyle="#ffd21f"; ctx.fillRect(p.x+4,p.y,p.w-8,4);
     ctx.fillStyle="rgba(0,0,0,.25)"; ctx.fillRect(p.x+4,p.y+p.h-5,p.w-8,5);
   });
+  if(MODE==="slime") drawSlimeExtras(ctx, now); /* v35: slime pool + banner (under fighters) */
   if(SID==="volcano"){ ctx.fillStyle="#ff5a1a"; ctx.fillRect(0,522,GW,18); ctx.fillStyle="#ffd21f"; ctx.fillRect(0,522,GW,4); }
   if(MODE==="athletic"){ /* v26: the volcano athletic course runs over a lava lake */
     var lavaY=532-((athleticState&&athleticState.lavaRise)||0); /* v33: rises in the great eruption */
@@ -8181,6 +8547,7 @@ function rpBegin(label){
     boss:null, bossChars:[], bossCharKey:"", mobChars:[], mobCharKeys:{},
     hordeTotal:(MODE==="horde"&&hordeState)? hordeState.total : 0,
     hordeLabel:(MODE==="horde"&&hordeState)? hordeState.label : "",
+    slimeSeed:(MODE==="slime"&&slimeState)? slimeState.seed : null, /* v35 */
     frames:[], events:[], commentary:[], duration:0, winnerLabel:"", resultLabel:"", endKind:"", winnerIdx:null, winnerTeam:null,
     maxFrames:(game.fighters.length>=9? 5400 : RP_MAX_FRAMES),
     koLog:[], truncated:false, started:false, interval:(game.fighters.length>=9? 4 : 3), lastSample:-999,
@@ -8264,6 +8631,7 @@ function rpSample(force){
     /* v33: great-eruption state so the replay shows the banner, the
        rising lake, the extra jets and the sinking rocks (the crossing
        vents themselves are stageTime functions and need no recording) */
+    sl:(MODE==="slime")? PLATFORMS.map(function(p){ return p.gone? "3" : (p.timer||0)>SLIME_TILE_LIFE*0.72? "2" : (p.timer||0)>SLIME_TILE_LIFE*0.3? "1" : "0"; }).join("") : null, /* v35 tile states */
     ath:(MODE==="athletic"&&athleticState)? [
       athleticState.eruptState==="warn"?1 : athleticState.eruptState==="active"?2 : athleticState.eruptState==="done"?3 : 0,
       rpR1(athleticState.lavaRise||0),
@@ -8406,6 +8774,9 @@ function rpFinishDragon(win){
 function rpFinishHorde(win){
   rpFinish(win? "討伐チーム" : "雑魚の大群", win? "クリア" : "失敗", win? "hordeWin" : "hordeLose", null, null);
 }
+function rpFinishSlime(winner, reason){
+  rpFinish(winner? winner.char.name : "—", "優勝", "slimeWin", winner? game.fighters.indexOf(winner) : null, null);
+}
 function rpFinishAthletic(win){
   rpFinish(win? game.fighters[0].char.name+"たち" : "火山コース", win? "クリア" : "失敗", win? "athWin" : "athLose", null, null);
 }
@@ -8451,6 +8822,8 @@ function rpBuildCommentary(rp){
     intro=bossName+"討伐戦、開始！"+names[0]+"ら"+n+"人のチームが挑む！";
   } else if(rp.mode==="horde"){
     intro="雑魚討伐スタート！目標は"+rp.hordeTotal+"体、"+names[0]+"たちチームで蹴散らせ！";
+  } else if(rp.mode==="slime"){
+    intro="止まるなキケン風サバイバル開始！"+names.join("、")+"の4人、踏んだ床が消えていく！スライムに落ちずに最後まで生き残るのはだれだ！";
   } else if(rp.mode==="athletic"){
     intro="火山アスレチック開始！残機1で60秒、溶岩渡りと大噴火、そして後半の超大噴火をかわして耐え抜けるか！";
   } else if(rp.isEight){
@@ -8467,6 +8840,7 @@ function rpBuildCommentary(rp){
   add(0,5,intro);
   if(rp.mode==="dragon") add(2.5,1,"ボスのHPを削り切れば討伐成功。ダウンした瞬間の集中攻撃が鍵になります！");
   else if(rp.mode==="horde") add(2.5,1,"雑魚は軽くてよく飛びます。端へ追い込んでスマッシュで送り出しましょう！");
+  else if(rp.mode==="slime") add(2.5,1,"踏んだ床は約1秒で消えます。止まらず移動・ジャンプして床を節約し、左右の端のワープも使いましょう！");
   else if(rp.mode==="athletic") add(2.5,1,"左の壁に追いつかれたら脱落。浮き岩は沈むので立ち止まらず、溶岩の泡が噴出の合図です！");
   else add(2.5,1,"ストック"+rp.stocksSetting+"、制限時間"+(rp.matchTimeSetting===0? "なし" : Math.round(rp.matchTimeSetting/60)+"分")+"。蓄積％がたまるほど遠くへ吹っ飛びます！");
 
@@ -8482,7 +8856,11 @@ function rpBuildCommentary(rp){
         add(e.t,5,(k? k+"がとどめを刺した！" : "")+bossName+"、ついに倒れた！");
         return;
       }
-      if(k&&e.k<n){
+      if(rp.mode==="slime"){
+        if(k&&e.k<n) add(e.t,4,k+"が"+v+"をスライムへ落とした！（蓄積"+e.pct+"％）");
+        else add(e.t,4,v+"、スライムに落ちてしまった！");
+        lastKoKiller=(e.k>=0&&e.k<n)? e.k : -99; lastKoAnyT=e.t;
+      } else if(k&&e.k<n){
         /* 連続撃墜 = the same fighter scores back-to-back KOs with
            nobody else's KO in between (within 15 s) */
         streak[e.k]=(lastKoKiller===e.k&&e.t-lastKoAnyT<=15)? (streak[e.k]||1)+1 : 1;
@@ -8545,6 +8923,7 @@ function rpBuildCommentary(rp){
       else if(e.kind==="superWarn") add(e.t,5,"山全体がうなっている…超大噴火が来る！大噴火とは比べものにならない、足場の上で構えろ！");
       else if(e.kind==="superEruption") add(e.t,6,"超大噴火だあああ！溶岩柱の大群に隕石の雨、溶岩面もせり上がる！生き延びろ！");
       else if(e.kind==="superEnd") add(e.t,4,"超大噴火がおさまった！よく耐えた、あと少しでクリアだ！");
+      else if(e.kind==="slimeLow") add(e.t,3,"床が残り少なくなってきた！一歩の判断が命取りになる！");
     } else if(e.type==="timeup"){
       add(e.t,5,"ここでタイムアップ！勝敗は判定に入ります！");
     }
@@ -8628,6 +9007,7 @@ function rpBuildCommentary(rp){
   else if(rp.endKind==="hordeLose") endText="チームは力尽きた…雑魚の大群に押し切られた！";
   else if(rp.endKind==="athWin") endText="60秒耐え抜いた！超大噴火も乗り越えて、火山アスレチック、クリアです！";
   else if(rp.endKind==="athLose") endText="力尽きた…火山コースの壁は厚かった！";
+  else if(rp.endKind==="slimeWin") endText="決着！優勝は"+rp.winnerLabel+"！消える床の上で最後まで生き残った！";
   else if(rp.endKind==="abort") endText="試合はここで終了となりました。";
   else if(rp.endKind==="watchWin") endText="決着！優勝は"+rp.winnerLabel+"！最後に立っていたのはこのファイターだ！";
   else if(rp.endKind==="teamWin") endText="決着！勝者は"+rp.winnerLabel+"！チームの連携が勝利を呼び込んだ！";
@@ -8748,7 +9128,7 @@ function openReplay(id, fromResult){
     particles:particles, floatTexts:floatTexts, items:items, meteors:meteors, bossFx:bossFx,
     camX:camX, stageTime:stageTime, matchTime:matchTime, MATCH_TIME:MATCH_TIME, MATCH_STOCKS:MATCH_STOCKS,
     BOSS_LEVEL:BOSS_LEVEL, PLATFORMS:PLATFORMS, screenShake:screenShake, hitstop:hitstop,
-    gamePaused:gamePaused, hordeState:hordeState, athleticState:athleticState,
+    gamePaused:gamePaused, hordeState:hordeState, athleticState:athleticState, slimeState:slimeState, camY:camY,
     statusTxt:$("gameStatus").textContent, quitTxt:$("btnQuit").textContent,
     secFightHidden:$("secFight").classList.contains("hidden"),
     secCreateHidden:$("secCreate").classList.contains("hidden"),
@@ -8779,6 +9159,7 @@ function openReplay(id, fromResult){
   RP.mobs=[]; mobs=RP.mobs;
   hordeState=(rp.mode==="horde")? {label:rp.hordeLabel||"Lv1", total:rp.hordeTotal, kills:0} : null;
   athleticState=(rp.mode==="athletic")? {kills:0} : null;
+  slimeState=(rp.mode==="slime")? {seed:rp.slimeSeed||12345, slimeY:SLIME_Y, warned:false} : null; /* v35 */
   setStagePlatforms();
   if(window.__syncViewport) window.__syncViewport();
   try{ window.scrollTo(0,0); }catch(e){}
@@ -8814,6 +9195,7 @@ function closeReplay(){
   MATCH_STOCKS=s.MATCH_STOCKS||3; BOSS_LEVEL=s.BOSS_LEVEL||"normal";
   PLATFORMS=s.PLATFORMS||PLATFORMS; screenShake=s.screenShake||0; hitstop=s.hitstop||0;
   gamePaused=!!s.gamePaused; hordeState=s.hordeState||null; athleticState=s.athleticState||null;
+  slimeState=s.slimeState||null; camY=s.camY||0; /* v35 */
   Object.keys(keys).forEach(function(k){ keys[k]=false; });
   $("gameWrap").classList.remove("replaying");
   $("replayBar").classList.add("hidden");
@@ -8909,6 +9291,14 @@ function rpRender(){
       eruptJets:(a.ath[2]||[]).map(function(ej){ return {x:ej[0], age:ej[1]+u*dtTicks}; }),
       rockState:rockState};
   } else if(athleticState){ athleticState={kills:a.athKills||0}; }
+  if(a.sl){ /* v35: tile crumble states, in platform order */
+    PLATFORMS.forEach(function(p,i){
+      var c=a.sl.charAt(i);
+      p.gone=(c==="3")?1:0;
+      p.timer=(c==="2")? SLIME_TILE_LIFE*0.85 : (c==="1")? SLIME_TILE_LIFE*0.5 : 0;
+      p.touched=c!=="0";
+    });
+  }
   FRAME_DT=1;
   drawGame(RP.t*1000);
   updateHud();
@@ -10339,6 +10729,7 @@ $("btnDragon").addEventListener("click",function(){
 $("btnHorde").addEventListener("click",function(){ startHordeBattle(); });
 $("btnAthletic").addEventListener("click",function(){ startAthletic(); });
 $("btnEight").addEventListener("click",function(){ startEightBattle(); });
+$("btnSlime").addEventListener("click",function(){ startSlimeBattle(); }); /* v35 */
 $("btnGoWatch").addEventListener("click",function(){ if(window.__openHomeCard) window.__openHomeCard("watchCard"); });
 $("btnWatchStart").addEventListener("click",function(){ startWatchBattle(); });
 $("btnWatchFmtFree").addEventListener("click",function(){ watchFormat="free"; var m=$("watchMsg"); if(m) m.textContent=""; renderWatchPicker(); });
@@ -10363,6 +10754,7 @@ $("btnQuit").addEventListener("click",function(){
   if(MODE==="tourney"&&TOURNEY&&!TOURNEY.done){ TOURNEY.done=true; TOURNEY.pendingNext=false; TOURNEY.playerPlace="棄権"; CPU_LEVEL=TOURNEY.savedCpuLevel; }
   sendEvent({t:"end", winnerIsHost: MODE!=="host"});
   if(MODE==="athletic") restoreAthleticSettings(); /* v26: undo the 1-stock / 30 s / scroll-stage overrides */
+  if(MODE==="slime") restoreSlimeSettings(); /* v35 */
   if(MODE==="horde"&&hordeState&&hordeState.prevStage){ STAGE_ID=hordeState.prevStage; hordeState.prevStage=null; syncCreatorControls(); }
   var addedQ=captureOpponents(); // quitting mid-battle still counts as having fought them
   cleanupPeer(); netBusy=false; endGameLocal(); setNetStatus("対戦を終了しました","");
@@ -10387,6 +10779,7 @@ $("btnRematch").addEventListener("click",function(){
   else if(MODE==="dragon"){ startDragonBattle(); }
   else if(MODE==="horde"){ startHordeBattle(); }
   else if(MODE==="athletic"){ startAthletic(); }
+  else if(MODE==="slime"){ startSlimeBattle(); } /* v35 */
   else if(MODE==="watch"){ startWatchBattle(); }
   else if(MODE==="cpu"&&game&&game.isEight){ startEightBattle(); }
   else if(MODE==="tag"){ startTagBattle(); }
