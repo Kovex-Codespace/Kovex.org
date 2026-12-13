@@ -11,7 +11,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<!-- build: v32-replay-commentary 2026-12-11 -->
+<!-- build: v33-volcano-athletic-plus 2026-12-13 -->
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -559,8 +559,8 @@ details.foldNote .small{margin-top:6px}
     <div class="badge">ログイン不要 ・ 無料 ・ ブラウザですぐ対戦</div>
     <h1>大闘争<span class="a">ファイター</span><span class="b">ファイト</span></h1>
     <p>吹っ飛ばして落としたら勝ち！ダメージがたまるほど遠くへ飛ぶ、スマッシュ系アクション。自分だけのファイターを作って、ランダムマッチで世界のだれかと対戦しよう。</p>
-    <div><span class="verline">🆕 現在の版：<span id="verLabel">v32（過去5試合のリプレイ＆実況）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
-    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v32 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
+    <div><span class="verline">🆕 現在の版：<span id="verLabel">v33（火山アスレチック強化）</span><button id="btnForceReload" type="button">🔄 最新版に更新</button><button id="btnGoHistory" type="button">📜 バージョン履歴</button></span></div>
+    <p class="small" style="max-width:640px;margin:8px auto 0">「現在の版」が v33 になっていれば最新版です。古い版が表示されるときは「最新版に更新」を押してください。なお、ダウンロードしたHTMLファイルは自動では更新されません（古いファイルを開いていると前の版のままになります）。これまでの更新内容は上の「📜 バージョン履歴」ボタンから、専用の履歴画面でいつでも確認できます。</p>
   </div>
 
   <div class="tabs">
@@ -584,7 +584,7 @@ details.foldNote .small{margin-top:6px}
       <div class="card" id="playCard">
         <h2>対戦モード</h2>
         <p class="small">対戦相手とマッチングします。オンライン対戦は PeerJS（P2P通信）を使い、ログインや登録は一切不要です。</p>
-        <details class="foldNote"><summary>🆕 更新情報（v32〜v29）</summary><p class="small" style="margin-top:6px">🆕 v32：<b>過去5試合のリプレイ機能と、リプレイ中の実況を追加しました</b>。対戦が終わるたびに試合が自動で記録され、対戦タブの「🎬 リプレイ」カードから直近5試合（モード・参加者・勝者・日時・試合時間の一覧）をタップして見返せます。再生画面には再生／一時停止・シークバー・再生速度切替（0.5倍／1倍／2倍）・最初に戻る・閉じるがあり、人形ファイターの腕脚の動きもそのまま再現されます。再生中は撃墜・脱落・蓄積100％超え・ストックリードの変化・逆転・ボスの形態変化・勝者決定などの場面に合わせてスポーツ中継風の<b>実況字幕</b>が表示され、実況ログの一覧（タップでその場面へジャンプ、再生位置に追随してハイライト）と実況のON／OFF切替も付いています。結果画面の「🎬 この試合のリプレイを見る」からもすぐ再生できます。対象はCPU戦・タッグ・トーナメント・CPU検証バトル（個人戦／チーム戦）・ボス討伐・雑魚討伐・火山アスレチック・8人モード・ゴースト・オンライン対戦で、記録はこのページを開いている間だけ保持されます（再読み込みで消えます）。観戦バトルの結果が戦績に残らない仕様は今までどおりです。🆕 v31：<b>キャラ作成に「人形（人型）」の体を追加しました</b>。キャラ作成タブの「体のタイプ」で「いつもの体形」と「🧍 人形（人型）」を切り替えられ、人形モードでは<b>頭</b>（形・大きさ・肌の色・髪型・髪の色）、<b>胴</b>（服の色・模様・太さ・高さ）、<b>腕</b>（長さ・太さ・袖の色）、<b>脚</b>（長さ・太さ・ズボンの色・靴の色）をそれぞれ指定できます。顔・アクセサリー・武器・必殺技・オーラ・デコレーション工房・エフェクト設定はそのまま使えます。対戦中は移動で脚が振れ、ジャンプ・落下で脚が開き、攻撃・スマッシュ・必殺技で腕を振り、ガードでは腕を前に出します。武器は手に持ち、向きで前後の腕・脚が入れ替わります。人形の指定はセーブスロット・ビルドコード・ブラウザ保存・オンライン対戦のキャラ送信・戦った相手コレクションのすべてに含まれ、カスタムボスJSONでも bodyType と doll で人形ボスを作れます。今までの体形のキャラやCPU12体の見た目はそのままです。🆕 v30：<b>CPU検証バトル（観戦）に「チーム戦」を追加しました</b>。観戦カードの「対戦形式」で個人戦／チーム戦を切り替えられ、チーム戦では選んだ各CPUに赤・青・黄・緑のチームボタンをタップで割り当てられます。人数配分は自由で、<b>1対2・1対3のようなハンデ戦</b>や2対2、1対1対1、3対3対3なども作れます（チームは2〜4つ、ファイターのいるチームが2つ未満だと開始できません）。味方同士の攻撃はタッグマッチと同じ仕組みで当たらず、相性表にも記録されません。AIも味方を狙いません。チーム全員が脱落したら敗北、最後に残ったチームの勝ちで、結果画面とコピー文にはチーム順位が入ります。個人戦の観戦は今までどおりで、結果は戦績などに記録されません。🆕 v29.9：<b>CPUのジャンプすべてに「天井ガード」を追加し、ようかいタヌキの0％自滅を根本対策しました</b>。大人数戦で端のスロットのファイターが高い位置に復活し、復帰のジャンプで画面上の撃墜ラインを突き抜けて蓄積0％のまま自滅していた問題を修正しました。現在の重力でフルジャンプの頂点を予測し、天井に届くジャンプは落下して低い位置になってから使うようにします。低重力では1回のジャンプでも天井に届くため同様に止まりますが、通常の重力では今までどおりの動きです。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作・物理演算には影響しません。🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
+        <details class="foldNote"><summary>🆕 更新情報（v33〜v29）</summary><p class="small" style="margin-top:6px">🆕 v33：<b>🌋 火山アスレチックが難しくなりました</b>。コースに<b>溶岩渡り区間</b>が追加され、足場が途切れた溶岩の上を、乗ると沈んでいく<b>浮き岩</b>を飛び移って渡ります。渡っている間は数秒おきに<b>溶岩柱</b>が噴出します（泡と光の警告が出てから噴き上がるので、タイミングを見て渡れます）。耐久の中盤には警告のあと<b>大噴火イベント</b>が発生し、画面が揺れて溶岩面がせり上がり、溶岩柱と隕石が次々に襲ってきます。さらに、光って構えてから<b>火の玉</b>を撃ってくる敵「<b>ほのおシューター</b>」も登場します（倒すこともできます）。仲間CPUも浮き岩や噴出、火の玉に対応して走るようになりました。リプレイと実況にも大噴火が記録されます。他のモードの挙動は今までどおりです。🆕 v32：<b>過去5試合のリプレイ機能と、リプレイ中の実況を追加しました</b>。対戦が終わるたびに試合が自動で記録され、対戦タブの「🎬 リプレイ」カードから直近5試合（モード・参加者・勝者・日時・試合時間の一覧）をタップして見返せます。再生画面には再生／一時停止・シークバー・再生速度切替（0.5倍／1倍／2倍）・最初に戻る・閉じるがあり、人形ファイターの腕脚の動きもそのまま再現されます。再生中は撃墜・脱落・蓄積100％超え・ストックリードの変化・逆転・ボスの形態変化・勝者決定などの場面に合わせてスポーツ中継風の<b>実況字幕</b>が表示され、実況ログの一覧（タップでその場面へジャンプ、再生位置に追随してハイライト）と実況のON／OFF切替も付いています。結果画面の「🎬 この試合のリプレイを見る」からもすぐ再生できます。対象はCPU戦・タッグ・トーナメント・CPU検証バトル（個人戦／チーム戦）・ボス討伐・雑魚討伐・火山アスレチック・8人モード・ゴースト・オンライン対戦で、記録はこのページを開いている間だけ保持されます（再読み込みで消えます）。観戦バトルの結果が戦績に残らない仕様は今までどおりです。🆕 v31：<b>キャラ作成に「人形（人型）」の体を追加しました</b>。キャラ作成タブの「体のタイプ」で「いつもの体形」と「🧍 人形（人型）」を切り替えられ、人形モードでは<b>頭</b>（形・大きさ・肌の色・髪型・髪の色）、<b>胴</b>（服の色・模様・太さ・高さ）、<b>腕</b>（長さ・太さ・袖の色）、<b>脚</b>（長さ・太さ・ズボンの色・靴の色）をそれぞれ指定できます。顔・アクセサリー・武器・必殺技・オーラ・デコレーション工房・エフェクト設定はそのまま使えます。対戦中は移動で脚が振れ、ジャンプ・落下で脚が開き、攻撃・スマッシュ・必殺技で腕を振り、ガードでは腕を前に出します。武器は手に持ち、向きで前後の腕・脚が入れ替わります。人形の指定はセーブスロット・ビルドコード・ブラウザ保存・オンライン対戦のキャラ送信・戦った相手コレクションのすべてに含まれ、カスタムボスJSONでも bodyType と doll で人形ボスを作れます。今までの体形のキャラやCPU12体の見た目はそのままです。🆕 v30：<b>CPU検証バトル（観戦）に「チーム戦」を追加しました</b>。観戦カードの「対戦形式」で個人戦／チーム戦を切り替えられ、チーム戦では選んだ各CPUに赤・青・黄・緑のチームボタンをタップで割り当てられます。人数配分は自由で、<b>1対2・1対3のようなハンデ戦</b>や2対2、1対1対1、3対3対3なども作れます（チームは2〜4つ、ファイターのいるチームが2つ未満だと開始できません）。味方同士の攻撃はタッグマッチと同じ仕組みで当たらず、相性表にも記録されません。AIも味方を狙いません。チーム全員が脱落したら敗北、最後に残ったチームの勝ちで、結果画面とコピー文にはチーム順位が入ります。個人戦の観戦は今までどおりで、結果は戦績などに記録されません。🆕 v29.9：<b>CPUのジャンプすべてに「天井ガード」を追加し、ようかいタヌキの0％自滅を根本対策しました</b>。大人数戦で端のスロットのファイターが高い位置に復活し、復帰のジャンプで画面上の撃墜ラインを突き抜けて蓄積0％のまま自滅していた問題を修正しました。現在の重力でフルジャンプの頂点を予測し、天井に届くジャンプは落下して低い位置になってから使うようにします。低重力では1回のジャンプでも天井に届くため同様に止まりますが、通常の重力では今までどおりの動きです。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作・物理演算には影響しません。🆕 v29.8：<b>CPUの場外追撃に安全条件を追加し、蓄積0％での自滅落下を防ぎました</b>。復活直後の約2秒は追撃せずステージへ戻ることを優先し、二段ジャンプも復帰必殺も残っていないときは追撃を切り上げて復帰に専念します。低重力では条件をさらに厳しくし、ステージより下にいる相手は追いません。安全な場面での場外追撃はこれまでどおり行います。対象はCPUが操作する全ファイターで、ボス・オンライン・人間の操作には影響しません。🆕 v29.7：<b>結果画面のリザルトを、まとめてコピーできるようになりました</b>。詳細リザルトの末尾に「📋 順位をコピー」「📋 詳細をコピー」「📋 全部コピー」の3つのボタンが付き、順位だけ・詳細だけ・両方まとめて、をプレーンテキストでコピーできます（通常戦・CPU戦・タッグ・トーナメント・ボス討伐・オンライン対戦・CPU検証バトル観戦の全結果画面に対応）。あわせて<b>詳細リザルトに「⏱ 脱落タイムライン」を追加しました</b>。各ファイターがストックを使い切って脱落した瞬間を、試合開始（GO）からの秒数で「○○秒：ここで ○○ 脱落！」と時系列に表示します。制限時間いっぱいで終わった試合では、その旨も末尾に表示されます。タイムラインはコピー用テキスト（詳細・全部）にも含まれます。オンライン対戦ではゲスト側の結果画面でもタイムラインとコピーが正しく表示されます。🆕 v29.6：<b>CPUの動きが、キャラのステータスに合わせて変わるようになりました</b>。これまではCPUの強さレベルごとの共通の思考でしたが、各ファイターのパワー／ガード／スピード／ジャンプ／おもさに応じて行動傾向が変わります。スピードの高いキャラは攻撃後にダッシュで離れるヒットアンドアウェイをし、自分の％が高いと距離を取ります。ジャンプの高いキャラは崖際で場外へ追撃に出たり空中戦を好んだりします。パワーの高いキャラは相手が高％のときスマッシュで仕留めにいく頻度が上がり、ガードの高いキャラはガードが増えてステージ中央を守り、おもさの高いキャラは中央に居座って殴り合いに応じ、場外へは追いません。逆に低いステータスでは、その行動を控えます。効き方はステータス値に応じてなだらかに変わります。CPU戦・トーナメント・タッグ・ボス討伐の仲間・雑魚討伐・ゴースト・CPU検証バトル（観戦）など、CPUが操作する全ファイターに適用されます。ボス本体の動きと、オンライン対戦の仕組み（ホスト側のAIにだけ影響）は変わりません。🆕 v29.5：<b>「🔬 CPU検証バトル（観戦）」を追加しました</b>。CPUファイター12体の中から好きなCPUを2〜12体まで選んで、CPU同士で戦わせる観戦専用モードです。あなたは操作せず、最後の1体が残るまで自動で進みます。ストック・制限時間・CPUの強さ・ステージ・アイテムはバトル設定がそのまま使われ、結果は順位と詳細リザルト（与ダメージ・撃墜・落下・相性表）で確認できます。戦績・ミッション・ランク・ゴーストには記録されません。12人ぶんのファイター情報が下の帯に2段で並び、P番号の色も12色に増えました。🆕 v29.4：<b>ホーム画面を整理しました</b>。対戦モードのボタンは「オンライン／ひとりで／チーム・協力・大会」にグループ分けし、バトル設定とカスタムボスは専用カードへ分けました。下のほうに並んでいたカード類も、ランク・戦績・ミッションのダッシュボードと、開閉できるカードのグリッドにまとめ直しています（中身と遊び方は今までどおりです）。🆕 v29.3：<b>ボスにも、キャラ作成と同じように画像を追加できるようになりました</b>。バトル設定の「📥 カスタムボス」内にある「🖼️ ボスへの画像追加」で、端末の画像をボスの体に貼るデコ画像（ドラッグで移動・大きさ・回転・前後を調整可能）と、必殺技の弾やヒット時の粒になるエフェクト画像を設定できます。画像はJSONの decos／fxImg として書き出し・オンライン協力への送信にも含まれ、形態変化の forms でも形態ごとに画像を差し替えられます。カスタムボス未設定のまま画像を追加すると、選択中のボス（または貼り付けたJSON）からカスタムボスが自動で作られます。🆕 v29.2：<b>ボスが形態変化すると、見た目も変わるようになりました</b>。既存ボスは形態ごとに体の色・大きさ・オーラの色が変化し、カスタムボスはJSONの <b>forms</b> で第2形態・最終形態の姿（色・形・顔・装飾・名前・絵文字など）を指定できます。あわせて<b>雑魚討伐の雑魚敵を大幅に増やして難しくしました</b>（Lv1＝16体〜Lv5＝70体、同時出現数も増加）。🆕 v29.1：<b>降臨・形態変化アニメーションの表示中はゲームが止まるようになり、バトル設定で演出のON／OFFも切り替えられるようになりました</b>。あわせて、ボス戦でボスHPバーとスマホのタッチボタンが重なる問題も修正しました。🆕 v29：<b>ボス討伐の仲間ウチ（味方への誤射）を修正し、ボスに降臨アニメーションと形態変化アニメーション、各ボスの攻略説明を追加しました</b>。攻略説明はバトル設定のボス選択の下に表示されます。🆕 v28：<b>カスタムボスJSONが高度化し、新しい技とエフェクトもJSONで追加できるようになりました</b>。JSONの <b>moves</b> に技を書くと、base の技に加えてその技も使うようになります（狙撃・全方位バースト・隕石の雨・衝撃波・爆発ノヴァ・爆発サークル・レーザー・ブラックホール・炎柱の9タイプ）。<b>effects</b> では移動の軌跡・オーラ・被弾スパーク・リング・撃破爆発の色も指定できます。書き方はバトル設定の「📥 カスタムボス」の説明とサンプルJSONをご覧ください。ソロモード（雑魚討伐・火山アスレチック・禁断の8人モード）はこのボタン列から選べます。各モードの説明はボタン列の下をご覧ください。</p></details>
         <div class="btnrow" style="margin-top:12px">
           <div class="modeGroupLabel">🌐 オンライン対戦</div>
           <button class="btn primary" id="btnRandom">🎲 ランダムマッチ（オンライン）</button>
@@ -605,7 +605,7 @@ details.foldNote .small{margin-top:6px}
           <button class="btn" id="btnDragonRoom" style="background:linear-gradient(135deg,#b04dff,#5b2a86);color:#f3e8ff;border-color:#d3a6ff;box-shadow:0 10px 26px -8px rgba(150,80,255,.7),inset 0 1px 0 rgba(255,255,255,.35)">🏠 ボス討伐ルームを作る（コードで協力）</button>
           <button class="btn" id="btnTourney" style="background:linear-gradient(135deg,#ffe259,#c47b12);color:#2a1802;border-color:#ffe9a8;box-shadow:0 10px 26px -8px rgba(255,170,40,.75),inset 0 1px 0 rgba(255,255,255,.5)">🏆 トーナメント戦（勝ち抜き）</button>
         </div>
-        <details class="foldNote"><summary>🎮 ソロモードの説明（雑魚討伐／火山アスレチック／禁断の8人モード）</summary><p class="small" style="margin-top:6px">🎮 <b style="color:var(--txt)">ひとりであそぶ（ソロモード）</b>：上のボタン列の「👾 雑魚討伐」「🌋 火山アスレチック」「💥 禁断の8人モード」がソロ専用モードです。仲間はバトル設定の「ボス討伐の仲間1〜3」で指名できます（ボス討伐・雑魚討伐・アスレチック共通）。<br>・<b style="color:var(--txt)">雑魚討伐</b>：あなた＋CPU仲間3人のチームで、次々に湧いてくる小さな雑魚敵を吹っ飛ばして蹴散らすウェーブ討伐です。雑魚は軽くてよく飛ぶので、スマッシュで場外へ送るのが近道。たまに％がたまりすぎて破裂することもあります。目標数を倒し切ればクリア、全員のストックが尽きると敗北です。レベルは下のバトル設定「雑魚討伐のレベル」で変更できます。<br>・<b style="color:var(--txt)">火山アスレチック</b>：火山コースを強制スクロールで進みながら、<b style="color:var(--txt)">残機（ストック）1で30秒耐え抜けばクリア</b>の協力アスレチックです。コース上には<b style="color:var(--txt)">敵</b>が立ちはだかり、空からは<b style="color:var(--txt)">隕石</b>も降ってきます（赤い円は落下地点の警告）。敵は蹴散らしても、かわして進んでもOK。左の壁に追いつかれたり足場から落ちたりしたら脱落で、仲間が落ちても、あなたが30秒耐え切ればクリア。あなたが落ちたら、その場で挑戦失敗です。<br>・<b style="color:var(--txt)">禁断の8人モード</b>：通常は最大4人までのところ、<b style="color:var(--txt)">あなた＋CPU7体の合計8人</b>で入り乱れる大乱闘です。ストック・制限時間・アイテム・ステージ・CPUの強さはバトル設定がそのまま使われます。</p></details>
+        <details class="foldNote"><summary>🎮 ソロモードの説明（雑魚討伐／火山アスレチック／禁断の8人モード）</summary><p class="small" style="margin-top:6px">🎮 <b style="color:var(--txt)">ひとりであそぶ（ソロモード）</b>：上のボタン列の「👾 雑魚討伐」「🌋 火山アスレチック」「💥 禁断の8人モード」がソロ専用モードです。仲間はバトル設定の「ボス討伐の仲間1〜3」で指名できます（ボス討伐・雑魚討伐・アスレチック共通）。<br>・<b style="color:var(--txt)">雑魚討伐</b>：あなた＋CPU仲間3人のチームで、次々に湧いてくる小さな雑魚敵を吹っ飛ばして蹴散らすウェーブ討伐です。雑魚は軽くてよく飛ぶので、スマッシュで場外へ送るのが近道。たまに％がたまりすぎて破裂することもあります。目標数を倒し切ればクリア、全員のストックが尽きると敗北です。レベルは下のバトル設定「雑魚討伐のレベル」で変更できます。<br>・<b style="color:var(--txt)">火山アスレチック</b>：火山コースを強制スクロールで進みながら、<b style="color:var(--txt)">残機（ストック）1で30秒耐え抜けばクリア</b>の協力アスレチックです。コースには足場が途切れて溶岩の上を渡る<b style="color:var(--txt)">溶岩渡り区間</b>があり、乗ると沈む<b style="color:var(--txt)">浮き岩</b>を飛び移ります。数秒おきに<b style="color:var(--txt)">溶岩柱</b>が噴出しますが、噴出前には泡と光の警告が出ます。中盤には警告のあと<b style="color:var(--txt)">大噴火</b>が起こり、溶岩面がせり上がって溶岩柱と隕石が増えます。光って構えてから<b style="color:var(--txt)">火の玉</b>を撃つ敵「ほのおシューター」や、通常の敵、隕石（赤い円は落下地点の警告）も襲ってきます。敵は蹴散らしても、かわして進んでもOK。左の壁に追いつかれたり足場から落ちたりしたら脱落で、仲間が落ちても、あなたが30秒耐え切ればクリア。あなたが落ちたら、その場で挑戦失敗です。<br>・<b style="color:var(--txt)">禁断の8人モード</b>：通常は最大4人までのところ、<b style="color:var(--txt)">あなた＋CPU7体の合計8人</b>で入り乱れる大乱闘です。ストック・制限時間・アイテム・ステージ・CPUの強さはバトル設定がそのまま使われます。</p></details>
         <label class="fl" for="joinCode">ルームコードで参加（4ケタ）</label>
         <div style="display:flex;gap:8px">
           <input type="text" id="joinCode" inputmode="numeric" maxlength="4" placeholder="例： 4821" style="flex:1">
@@ -1238,7 +1238,7 @@ details.foldNote .small{margin-top:6px}
     <p class="pauseHint">操作（初期配置）：◀▶移動 / ▲ジャンプ（2段） / J攻撃 / 方向はじき+J＝横スマッシュ・▲+J＝上スマッシュ・▼+J＝下スマッシュ / K必殺（空中で▲+K＝復帰必殺） / Lガード / Shiftダッシュ / P一時停止 ｜ キーは対戦タブの「⌨️ キー配置」で変更できます ｜ スマホ：左半分をドラッグ＝スティック（上に倒すとジャンプ、下で急降下・すり抜け ※どちらも対戦タブの「📱 スマホ操作設定」でON／OFF切替可）、右の丸ボタン＝ジャンプ・攻撃・必殺・スマッシュ・ガード・ダッシュ・交代（緑の「ジャンプ」ボタンでも2段ジャンプできます。スティックを倒しながらスマッシュボタンで方向スマッシュ。ボタンの並びは「📱 スマホ操作設定」でドラッグして変更できます）</p>
   </section>
 
-  <footer>大闘争ファイターファイト <span id="verFoot">v32（過去5試合のリプレイ＆実況）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
+  <footer>大闘争ファイターファイト <span id="verFoot">v33（火山アスレチック強化）</span> — PeerJSによるP2P対戦（通信は対戦相手と直接行われ、サーバーにデータは保存されません）<br>キャラ（スキン）のデータはこのブラウザに保存され、次に開いたときもそのまま使えます（キャラ作成タブでリセットできます）。本物のAI機能を使うときだけ、質問文や試合記録が選んだAIサービスへ送信されます。</footer>
 </div>
 
 <!-- Version history dialog -->
@@ -1247,18 +1247,30 @@ details.foldNote .small{margin-top:6px}
     <div class="histHead">
       <div>
         <h2 id="historyTitle">📜 バージョンアップ履歴</h2>
-        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v32 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
+        <p class="hsub">「大闘争ファイターファイト」の歩みを、初版 v1 から現在の v33 まで全版収録しています。気になる版をタップすると、そのときの更新内容が開きます。</p>
       </div>
       <button class="histClose" id="btnCloseHistory" type="button">✕ 閉じる</button>
     </div>
     <div class="histTools" role="group" aria-label="履歴の絞り込み">
-      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v32）</button>
+      <button type="button" class="on" data-hfilter="all">すべて表示（v1〜v33）</button>
       <button type="button" data-hfilter="major">大型更新だけ</button>
     </div>
-    <p class="histEra">大型アップデート期 ― v13〜v32</p>
+    <p class="histEra">大型アップデート期 ― v13〜v33</p>
     <div class="hist">
         <details class="now" open data-kind="major">
-          <summary><span class="hv">v32</span> 過去5試合のリプレイ＆実況・アップデート <span class="hd">2026年12月11日</span><span class="hl">★ 現在の版</span></summary>
+          <summary><span class="hv">v33</span> 火山アスレチック強化（溶岩渡り・大噴火・火を放つ敵）・アップデート <span class="hd">2026年12月13日</span><span class="hl">★ 現在の版</span></summary>
+          <div class="hbody"><ul>
+            <li><b>火山アスレチックのコースに「溶岩渡り区間」を追加しました</b>。通常の足場が途切れて、下は溶岩湖という場所がコース内に複数あり、小さな<b>浮き岩</b>をジャンプ・2段ジャンプ・復帰必殺で飛び移って渡ります。浮き岩は乗っていると少しずつ沈み、約2.5秒で溶岩に沈んで消えます（しばらくすると浮き上がってきます）。立ち止まらずに渡るのがコツです</li>
+            <li><b>溶岩渡り区間では数秒おきに溶岩柱が噴出します</b>。噴出の約1秒前から溶岩が泡立って光り、「！」の警告が出るので、タイミングを見て渡れます。柱に触れるとダメージを受けて跳ね飛ばされます。噴出は区間ごとにずらしてあるので、全体が同時に噴き上がることはありません</li>
+            <li><b>中盤に「大噴火イベント」が発生します</b>。約14〜17秒のところで警告と地鳴りのあと大噴火が起こり、約6秒間、画面が揺れて溶岩面がせり上がり、画面のあちこちから溶岩柱（こちらも警告付き）が噴き上がって、隕石も増えます。足場の上で構えていれば耐え抜けます。終われば溶岩面も元に戻ります</li>
+            <li><b>火を放つ敵「ほのおシューター」を追加しました</b>。足場の上に陣取り、光って構えてから、あなたや仲間を狙って火の玉を撃ってきます。当たるとダメージと吹っ飛びを受けますが、通常の敵と同じく蹴散らして倒せます。後半ほど出てくる頻度が上がり、終盤は2体同時に出ることもあります</li>
+            <li>仲間CPUの走行AIも新しいコースに対応しました。浮き岩では立ち止まらずに飛び移り、噴出の警告が出たら手前で待ってやり過ごし、飛んでくる火の玉はジャンプやガードでかわそうとします</li>
+            <li>リプレイと実況にも対応しています。大噴火の警告・発生・終了が実況に入り、再生画面でも溶岩柱・せり上がる溶岩面・沈む浮き岩・ほのおシューターの構えが再現されます</li>
+            <li>通常対戦・CPU検証バトル・ボス討伐など、他のモードの挙動とバランスは変えていません（強制スクロールステージ自体も、火山アスレチック以外では今までどおりです）</li>
+          </ul></div>
+        </details>
+        <details data-kind="major">
+          <summary><span class="hv">v32</span> 過去5試合のリプレイ＆実況・アップデート <span class="hd">2026年12月11日</span></summary>
           <div class="hbody"><ul>
             <li><b>過去5試合を見返せるリプレイ機能を追加しました</b>。対戦が始まるたびに試合の状態（各ファイターの位置・速度・向き・蓄積％・残りストック・行動状態、弾・アイテム・雑魚・ボスの状態・ステージ・制限時間など）を毎秒約20回記録し、終了時に直近5試合分を保持します（6試合目からは古いものから順に消えます）。記録は再シミュレーションではなく状態スナップショット方式なので、乱数に左右されずそのままの試合が再現されます。とても長い試合では記録の上限に達した時点で途中までの再生になります</li>
             <li><b>対戦タブに「🎬 リプレイ」カードを追加しました</b>。過去5試合がモード・参加者・勝者・日時・試合時間の一覧で並び、タップで再生画面が開きます。再生コントロールは再生／一時停止・シークバー（経過秒表示）・再生速度切替（0.5倍／1倍／2倍）・最初に戻る・閉じるで、キーボードではスペースで再生／一時停止、←→で5秒移動、Escで閉じられます。描画は通常の対戦描画をそのまま使うため、人形ファイターの腕脚アニメーション、ボスの形態変化の姿、チーム色の表示なども再生時に再現されます。結果画面の「🎬 この試合のリプレイを見る」からもすぐ再生できます</li>
@@ -1722,6 +1734,8 @@ var meteors=[]; /* falling meteors from the 流星群 random event */
    scaling / effect colour) and combo fields; partIndex() returns -1 for
    it, so meteor damage is credited to nobody in the detailed result. */
 var METEOR_SRC={char:{name:"流星", stats:{atk:8,def:7,spd:7,jmp:7,wgt:7}, fxColor:"#ff9d3d", fxImg:null, accent:"#ff9d3d"}, combo:0, comboT:0, powerUntil:0};
+/* v33: same dummy-attacker trick for lava jet hits on the athletic course */
+var LAVA_SRC={char:{name:"溶岩", stats:{atk:8,def:7,spd:7,jmp:7,wgt:7}, fxColor:"#ff5a1a", fxImg:null, accent:"#ff5a1a"}, combo:0, comboT:0, powerUntil:0};
 var NEXT_TAG=false; /* set by startTagBattle so startGame builds a 2v2 team game */
 /* ================= v26: solo expansion (horde / athletic / 8-player) =================
    NEXT_EIGHT flags the next startGame as the forbidden 8-player brawl
@@ -3093,12 +3107,66 @@ var PLATFORMS=[];
    chunks (seeded by chunk index) so the host and guest of an online match
    build the exact same course from the shared camX. ===== */
 var camX=0, scrollChunkIdx=0, scrollNextX=0;
+var lavaVents=[]; /* v33: periodic lava-jet vents of the athletic lava crossings */
 function isScroll(){ return STAGE_ID==="scroll" && MODE!=="dragon"; }
 function scrollSpeed(){ return Math.min(1.6, 0.95+stageTime*0.00018); }
 function scrollRng(seed){ return function(){ seed|=0; seed=seed+0x6D2B79F5|0; var t=Math.imul(seed^seed>>>15,1|seed); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
+/* v33: the volcano athletic course (MODE "athletic" only — the normal /
+   online scroll stage keeps the classic layout below, chunk for chunk).
+   Several chunks are LAVA CROSSINGS: the main ground breaks off and the
+   team must hop across small floating rocks over the lava lake while
+   lava jets erupt from vents in the gap on a fixed cycle (bubble/glow
+   warning first, then the column). Rocks sink while stood on and drop
+   away after ~2.5 s, then float back up. Layout is seeded by chunk
+   index like the classic course, so a replay rebuilds the exact same
+   course (and vent cycles are pure functions of stageTime). */
+function genAthleticChunk(i, R, base){
+  var plats=[];
+  var crossing = (i===2||i===4||i===5||(i>=6&&i%2===0));
+  if(i===0){
+    plats.push({x:base,y:430,w:480,h:22,main:true});
+    plats.push({x:base+320,y:300,w:132,h:14,perch:true});
+    return plats;
+  }
+  if(!crossing){
+    var lead=Math.floor(R()*26), w=432+Math.floor(R()*48);
+    if(lead+w>480) w=480-lead;
+    plats.push({x:base+lead,y:430,w:w,h:22,main:true});
+    var fy=R()<0.5?300:185;
+    plats.push({x:base+40+Math.floor(R()*250), y:fy, w:128+Math.floor(R()*30), h:14, perch:true});
+    if(R()<0.4) plats.push({x:base+210+Math.floor(R()*170), y:fy===185?300:185, w:118, h:14, perch:true});
+    return plats;
+  }
+  var d = i===2?0 : i===4?1 : 2; /* difficulty step of this crossing */
+  var gapW=[252,322,302][d]+Math.floor(R()*21)-10;
+  var gx0=base+[122,72,88][d];
+  var gx1=gx0+gapW;
+  plats.push({x:base,y:430,w:gx0-base,h:22,main:true});
+  plats.push({x:gx1,y:430,w:base+480-gx1,h:22,main:true});
+  var nRocks=d===0?2:3, rockW=d===0?86:76, centers=[];
+  for(var k=0;k<nRocks;k++){
+    var cx=gx0+gapW*(k+1)/(nRocks+1);
+    centers.push(cx);
+    var ry=452+(k%2? -15:5)+Math.floor(R()*9)-4;
+    plats.push({x:Math.round(cx-rockW/2), y:ry, w:rockW, h:16, rock:true, baseY:ry, sink:0, standT:0, gone:0, respawnT:0});
+  }
+  /* vents sit between the rocks (never right under a rock centre) and
+     their cycles are staggered so the whole gap never erupts at once */
+  var ventXs=[gx0+30];
+  for(var v2=0;v2<centers.length-1;v2++) ventXs.push((centers[v2]+centers[v2+1])/2);
+  ventXs.push(gx1-30);
+  for(var vi=0;vi<ventXs.length;vi++){
+    var period=252+Math.floor(R()*3)*36; /* erupt every ~4.2-5.4 s */
+    lavaVents.push({x:Math.round(ventXs[vi]), period:period, off:(vi*89+Math.floor(R()*55))%period, _warned:false});
+  }
+  var perchW=Math.min(118, base+474-gx1);
+  if(perchW>=64) plats.push({x:gx1+6,y:292,w:perchW,h:14,perch:true});
+  return plats;
+}
 function genScrollChunk(i){
   var R=scrollRng(987123+i*7919);
   var base=i*480, plats=[];
+  if(MODE==="athletic") return genAthleticChunk(i, R, base);
   if(i<2){ plats.push({x:base,y:430,w:480,h:22,main:true}); }
   else { var lead=Math.floor(R()*30); var w=420+Math.floor(R()*60); if(lead+w>480) w=480-lead; plats.push({x:base+lead,y:430,w:w,h:22,main:true}); }
   var fy=R()<0.5?300:185;
@@ -3110,9 +3178,10 @@ function ensureScrollPlatforms(){
   var need=camX+GW+560;
   while(scrollNextX<need){ var ch=genScrollChunk(scrollChunkIdx); for(var i=0;i<ch.length;i++) PLATFORMS.push(ch[i]); scrollChunkIdx++; scrollNextX+=480; }
   for(var j=PLATFORMS.length-1;j>=0;j--){ if(PLATFORMS[j].x+PLATFORMS[j].w<camX-340) PLATFORMS.splice(j,1); }
+  for(var vj=lavaVents.length-1;vj>=0;vj--){ if(lavaVents[vj].x<camX-340) lavaVents.splice(vj,1); }
 }
 function setStagePlatforms(){
-  camX=0; scrollChunkIdx=0; scrollNextX=0;
+  camX=0; scrollChunkIdx=0; scrollNextX=0; lavaVents=[];
   if(STAGE_ID==="scroll" && MODE!=="dragon"){ PLATFORMS=[]; ensureScrollPlatforms(); return; }
   if(STAGE_ID==="isle"){ PLATFORMS=[{x:180,y:430,w:600,h:22,main:true},{x:230,y:300,w:150,h:14,moving:true,baseX:230,range:90,phase:0},{x:580,y:300,w:150,h:14},{x:405,y:185,w:150,h:14}]; }
   else if(STAGE_ID==="volcano"){ PLATFORMS=[{x:230,y:430,w:500,h:22,main:true},{x:260,y:295,w:140,h:14},{x:560,y:295,w:140,h:14},{x:405,y:180,w:150,h:14}]; }
@@ -3676,7 +3745,7 @@ function buildCoachHtml(iWon){
    Default provider is Pollinations' free text API (no key). The player
    can instead paste their own OpenAI-compatible API key; the key lives
    only in this tab's memory and is never stored. */
-var APP_VERSION="v32";
+var APP_VERSION="v33";
 var LAST_AI_WON=false, LAST_AI_SUMMARY="";
 var AI_ENDPOINTS={
   openai:{url:"https://api.openai.com/v1/chat/completions", model:"gpt-4o-mini", label:"OpenAI / gpt-4o-mini"},
@@ -4605,7 +4674,7 @@ function mobStep(mb, inp, foes, dt){
   mb.x+=mb.vx*dt; mb.y+=mb.vy*dt;
   mb.onGround=false;
   if(mb.vy>=0){
-    for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i];
+    for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i]; if(p.gone) continue; /* v33: sunken rock */
       if(mb.x>p.x-mb.r*0.55 && mb.x<p.x+p.w+mb.r*0.55){
         if(mb.y+mb.r>=p.y && mb.y+mb.r<=p.y+Math.max(18,mb.vy*dt+14)){ mb.y=p.y-mb.r; mb.vy=0; mb.onGround=true; mb.jumps=2; }
       }
@@ -4621,7 +4690,9 @@ function updateMobs(dt){
     var mb=mobs[i]; if(mb.dead) continue;
     if(mb.atkCd>0)mb.atkCd-=dt; if(mb.spcCd>0)mb.spcCd-=dt; if(mb.invuln>0)mb.invuln-=dt; if(mb.hitstun>0)mb.hitstun-=dt;
     if(mb.dashCd>0)mb.dashCd-=dt; if(mb.comboT>0){ mb.comboT-=dt; if(mb.comboT<=0){ mb.comboT=0; mb.combo=0; } }
-    mobStep(mb, aiControl(mb, foes, prof), foes, dt);
+    /* v33: the fire enemy keeps its perch and shoots fireballs instead
+       of chasing like a normal mob */
+    mobStep(mb, (MODE==="athletic"&&mb.fire)? fireMobControl(mb, foes, dt) : aiControl(mb, foes, prof), foes, dt);
     if(mb.dead) continue;
     if(mb.pct>=150){ /* over-accumulated mobs burst even at centre stage, so the wave always makes progress */
       spawnParticles(mb.x,mb.y,"#ffd21f",22);
@@ -4657,9 +4728,11 @@ function startAthletic(){
   cleanupPeer(); netBusy=false; closeMatchModal();
   ATHLETIC_SAVE={stage:STAGE_ID, stocks:MATCH_STOCKS, time:MATCH_TIME};
   STAGE_ID="scroll"; MATCH_STOCKS=1; MATCH_TIME=30;
-  athleticState={mobT:170, meteorT:330, kills:0, warnedMob:false, warnedMeteor:false};
+  /* v33: eruptAt = the mid-run 大噴火 (great eruption), ~14-17 s in */
+  athleticState={mobT:170, fireT:380, meteorT:330, kills:0, warnedMob:false, warnedMeteor:false, warnedFire:false,
+    eruptAt:840+Math.random()*180, eruptState:"wait", eruptT:0, eruptJetT:0, eruptJets:[], lavaRise:0};
   var mates=soloMates();
-  var label="🌋 火山アスレチック — 敵と隕石をかわして、残機1で30秒耐え抜こう！（仲間："+mates.map(function(c){ return c.name; }).join("・")+"）";
+  var label="🌋 火山アスレチック — 溶岩渡りと大噴火、火を放つ敵をかわして、残機1で30秒耐え抜こう！（仲間："+mates.map(function(c){ return c.name; }).join("・")+"）";
   setNetStatus(label,"g");
   startGame(mates, "athletic", label);
 }
@@ -4678,15 +4751,50 @@ function runnerControl(f){
   if(f.x<targetX-30) inp.right=true; else if(f.x>targetX+190) inp.left=true;
   var probeX=f.x+(inp.left? -46 : 46);
   var groundAhead=false, platTop=1e9;
-  for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i]; if(probeX>p.x-6&&probeX<p.x+p.w+6&&p.y>=f.y+f.r-26){ groundAhead=true; if(p.y<platTop) platTop=p.y; } }
+  for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i]; if(p.gone) continue; if(probeX>p.x-6&&probeX<p.x+p.w+6&&p.y>=f.y+f.r-26){ groundAhead=true; if(p.y<platTop) platTop=p.y; } }
   if(f.onGround){
     if(!groundAhead) inp.jump=true;
     else if(platTop<f.y+f.r-40) inp.jump=true;
   } else {
     var overPlat=false;
-    for(var j=0;j<PLATFORMS.length;j++){ var q=PLATFORMS[j]; if(f.x>q.x-10&&f.x<q.x+q.w+10&&q.y>f.y) overPlat=true; }
+    for(var j=0;j<PLATFORMS.length;j++){ var q=PLATFORMS[j]; if(q.gone) continue; if(f.x>q.x-10&&f.x<q.x+q.w+10&&q.y>f.y) overPlat=true; }
     if(f.vy>2.4 && f.y>400 && !overPlat){ if(f.jumps>0) inp.jump=true; else if(f.spcCd<=0){ inp.jump=true; inp.spc=true; } }
     if(f.x<camX+150){ inp.right=true; if(f.dashCd<=0&&f.jumps<=0) inp.dash=true; }
+  }
+  /* v33: on a floating rock, never dawdle — it is sinking. Head right
+     and hop off before the edge / before it drops away. */
+  var onRock=null;
+  if(f.onGround){
+    for(var ri=0;ri<PLATFORMS.length;ri++){ var rp2=PLATFORMS[ri];
+      if(rp2.rock&&!rp2.gone&&f.x>rp2.x-8&&f.x<rp2.x+rp2.w+8&&Math.abs(f.y+f.r-rp2.y)<9){ onRock=rp2; break; } }
+  }
+  if(onRock){
+    inp.right=true; inp.left=false;
+    /* wait out the jet between this rock and the next landing, while
+       the rock is still firm enough to stand on */
+    var jetAhead=false, jets2=athleticJetList();
+    for(var ji2=0;ji2<jets2.length;ji2++){ var jt2=jets2[ji2], jdx2=jt2.x-f.x;
+      if(jdx2>24&&jdx2<165&&(jt2.state==="erupt"||(jt2.state==="warn"&&jt2.k>0.55))) jetAhead=true; }
+    if(jetAhead&&(onRock.sink||0)<=12&&f.x<onRock.x+onRock.w-24){ inp.right=false; }
+    else if(f.x>onRock.x+onRock.w-36||(onRock.sink||0)>15) inp.jump=true;
+  } else if(f.onGround&&f.x>camX+175){
+    /* v33: wait out a lava jet that is about to erupt right ahead
+       (unless the wall is close — then running beats waiting) */
+    var jets=athleticJetList();
+    for(var ji=0;ji<jets.length;ji++){ var jt=jets[ji];
+      var jdx=jt.x-f.x;
+      if(jdx>16&&jdx<112&&(jt.state==="erupt"||(jt.state==="warn"&&jt.k>0.4))){ inp.right=false; inp.left=false; inp.jump=false; break; }
+    }
+  }
+  /* v33: dodge an incoming fireball from a fire enemy */
+  for(var pi2=0;pi2<projectiles.length;pi2++){ var pr2=projectiles[pi2];
+    if(!pr2.owner||!pr2.owner.isMob) continue;
+    var pdx=pr2.x-f.x;
+    if(Math.abs(pdx)<135&&Math.abs(pr2.y-f.y)<56&&((pdx>0&&pr2.vx<0)||(pdx<0&&pr2.vx>0))){
+      if(f.onGround&&Math.random()<0.8) inp.jump=true;
+      else if(f.onGround&&Math.random()<0.4){ inp.shield=true; inp.right=false; inp.left=false; }
+      break;
+    }
   }
   /* v26.1: swat a course enemy that blocks the way */
   for(var ci2=0;ci2<mobs.length;ci2++){ var cmb=mobs[ci2]; if(cmb.dead) continue; if(Math.abs(cmb.x-f.x)<f.r+cmb.r+30&&Math.abs(cmb.y-f.y)<74){ if(Math.random()<0.3) inp.smash=true; else inp.atk=true; break; } }
@@ -4705,7 +4813,7 @@ function finishAthletic(win){
   buildGhostDraft(win);
   restoreAthleticSettings();
   $("resultTitle").textContent= win? "🎉 30秒耐え抜いた！ アスレチッククリア！" : "💥 力尽きた… "+survived+"秒で脱落";
-  $("resultMsg").innerHTML= (win? "火山アスレチックを駆け抜けました！最後まで残ったメンバーは "+matesLeft+" / 4人です。コースの敵は "+aKills+" 体蹴散らしました。" : "あと "+(30-survived)+" 秒のところで脱落しました。コースの敵は "+aKills+" 体蹴散らしました。足場の切れ目では早めのジャンプ、危ないときは2段ジャンプと復帰必殺（▲+K）を残しておくのがコツです。隕石は赤い円の警告が出たらすぐ離れましょう。")+"<br>"+
+  $("resultMsg").innerHTML= (win? "火山アスレチックを駆け抜けました！最後まで残ったメンバーは "+matesLeft+" / 4人です。コースの敵は "+aKills+" 体蹴散らしました。" : "あと "+(30-survived)+" 秒のところで脱落しました。コースの敵は "+aKills+" 体蹴散らしました。溶岩渡りの浮き岩は乗ると沈むので立ち止まらず、溶岩が泡立って光ったら噴出の合図です。大噴火の警告が出たら足場の上で構え、ほのおシューターが光ったら火の玉をジャンプでかわしましょう。危ないときは2段ジャンプと復帰必殺（▲+K）を残しておくのがコツです。")+"<br>"+
     game.fighters.map(function(f){ return escapeHtml(f.char.name)+"："+(f.dead? "脱落" : "生存"); }).join("<br>");
   captureOpponents();
   fillResultCapture();
@@ -4739,6 +4847,76 @@ function spawnCourseMob(){
   spawnParticles(mb.x, mb.y, "#ff8a5c", 8);
   if(athleticState&&!athleticState.warnedMob){ athleticState.warnedMob=true; floatTexts.push({x:camX+GW/2,y:132,txt:"👾 コースに敵が出現！ 蹴散らすか、かわして進もう！",life:85,color:"#ffb03a"}); }
 }
+/* v33: 火を放つ敵 — a fire-spitting enemy that perches on a platform
+   ahead of the team, telegraphs with a charging glow, then lobs a
+   fireball at the nearest runner. Beatable like any course mob
+   (knock it into the lava / burst it at 150%). */
+function spawnFireMob(){
+  if(!game||game.over) return;
+  var c={name:"ほのおシューター", shape:"star", color:"#ff5a1a", accent:"#ffd21f", face:"ikari",
+    accessory:"horn", pattern:"flame", weapon:"fist", special:"bomb", aura:"fire"};
+  c=cloneChar(c);
+  c.size=0.82; c.stats={atk:6, def:2, spd:5, jmp:7, wgt:2};
+  c.decos=[]; c.fxImg=null; c.fxColor="#ff7a1a";
+  ensureChar(c);
+  var plat=null;
+  for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i];
+    if(p.perch&&!p.gone&&p.x+p.w>camX+GW*0.6&&p.x<camX+GW+270){ plat=p; break; } }
+  if(!plat){ for(var i2=0;i2<PLATFORMS.length;i2++){ var p2=PLATFORMS[i2]; if(p2.main&&p2.x+p2.w>camX+GW+200){ plat=p2; break; } } }
+  if(!plat) return;
+  var r=30*c.size;
+  var x=Math.min(plat.x+plat.w-r-8, Math.max(plat.x+r+8, plat.x+plat.w/2));
+  var mb={isMob:true, fire:true, char:c, x:x, y:plat.y-r-2, vx:0, vy:0, r:r, facing:-1,
+    pct:0, dead:false, respawn:0, onGround:true, jumps:2, atkCd:35, spcCd:90, hitstun:0, shield:false, shieldLag:0, invuln:20,
+    combo:0, comboT:0, powerUntil:0, aiT:0, aiDir:0, aiShieldT:0, aiGuardLock:0, aiShieldCd:0, dashCd:0, dashTime:0, slowT:0, superReady:false,
+    lastHitBy:-1, lastHitStage:0, walkPhase:0, _pv:{}, _jumpPrev:false,
+    fireCd:55+Math.random()*45, chargeT:0, perchX:x, _lavaCd:0};
+  mobs.push(mb);
+  spawnParticles(mb.x, mb.y, "#ff7a1a", 12);
+  if(athleticState&&!athleticState.warnedFire){ athleticState.warnedFire=true;
+    floatTexts.push({x:camX+GW/2,y:160,txt:"🔥 火を放つ敵が出現！ 光ったら火の玉が来る！",life:85,color:"#ff9d3d"}); }
+}
+function fireMobControl(mb, foes, dt){
+  var inp={left:false,right:false,jump:false,down:false,atk:false,spc:false,shield:false,dash:false,smash:false};
+  var tg=null, bd=1e12;
+  foes.forEach(function(f){ if(f.dead||f.respawn>0) return; var dd=Math.abs(f.x-mb.x)+Math.abs(f.y-mb.y)*0.6; if(dd<bd){ bd=dd; tg=f; } });
+  if(tg) mb.facing=tg.x>=mb.x?1:-1;
+  /* firing cycle: charge (telegraph) -> fireball at the target */
+  if(mb.chargeT>0){
+    mb.chargeT-=dt;
+    if(Math.random()<0.55) spawnParticles(mb.x+mb.facing*(mb.r+6), mb.y-6, "#ffb03a", 2);
+    if(mb.chargeT<=0&&tg&&mb.hitstun<=0){
+      var tx=tg.x+(tg.vx||0)*9, ty=tg.y-6;
+      var dx=tx-mb.x, dy=ty-(mb.y-6), len=Math.max(1,Math.sqrt(dx*dx+dy*dy)), spd=5.4;
+      projectiles.push({x:mb.x+mb.facing*(mb.r+10), y:mb.y-6, vx:dx/len*spd, vy:dy/len*spd,
+        owner:mb, color:"#ff7a1a", life:135, kind:"blast", big:true, dmg:7, kb:5.6, fire:true});
+      spawnParticles(mb.x+mb.facing*(mb.r+10), mb.y-6, "#ff7a1a", 10);
+      beep(340,0.14,"sawtooth",0.05);
+    }
+  } else if(mb.fireCd>0){ mb.fireCd-=dt; }
+  else if(tg&&mb.onGround&&mb.hitstun<=0&&bd<710&&mb.x>camX-30){
+    mb.chargeT=34; /* ~0.57 s of visible charging before the shot */
+    mb.fireCd=(stageTime>1200?108:132)+Math.random()*60;
+    beep(660,0.12,"sine",0.04);
+  }
+  if(!mb.onGround){
+    /* knocked off the perch: drift back and spend jumps to recover */
+    if(mb.x<mb.perchX-14) inp.right=true; else if(mb.x>mb.perchX+14) inp.left=true;
+    if(mb.vy>2.4&&mb.y>380){ if(mb.jumps>0) inp.jump=true; else if(mb.spcCd<=0){ inp.jump=true; inp.spc=true; } }
+    return inp;
+  }
+  if(mb.x<camX+130){ /* the wall is coming: abandon the perch and run */
+    mb.perchX=camX+GW*0.72; inp.right=true;
+    var probe=mb.x+44, ground=false;
+    for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i]; if(!p.gone&&probe>p.x-6&&probe<p.x+p.w+6&&p.y>=mb.y+mb.r-26) ground=true; }
+    if(!ground) inp.jump=true;
+    return inp;
+  }
+  /* hold the perch; swat anyone who climbs up to it */
+  if(Math.abs(mb.x-mb.perchX)>30){ if(mb.x<mb.perchX) inp.right=true; else inp.left=true; }
+  if(tg&&Math.abs(tg.x-mb.x)<mb.r+tg.r+26&&Math.abs(tg.y-mb.y)<70) inp.atk=true;
+  return inp;
+}
 function defeatCourseMob(mb){
   if(mb.dead) return;
   mb.dead=true;
@@ -4747,24 +4925,153 @@ function defeatCourseMob(mb){
   floatTexts.push({x:mb.x,y:mb.y-50,txt:"撃破！",life:40,color:"#7dffb0"});
   beep(520,0.08,"square",0.04);
 }
+/* v33: lava jet state. A vent's cycle is a pure function of stageTime
+   (idle -> 62 ticks of bubbling/glow warning -> 48 ticks of eruption),
+   so replays reproduce the columns exactly. Eruption-event jets carry
+   their own age instead. athleticJetList() unifies both for the hit
+   test, the runner AI and the renderer. */
+var JET_WARN=62, JET_ERUPT=48, JET_H=288;
+function jetHeight(age){ /* age in ticks since the eruption started */
+  if(age<0||age>=JET_ERUPT) return 0;
+  var up=Math.min(1, age/9), down=Math.min(1, (JET_ERUPT-age)/13);
+  return JET_H*Math.min(up, down);
+}
+function athleticJetList(){
+  var out=[];
+  for(var i=0;i<lavaVents.length;i++){ var v=lavaVents[i];
+    var ph=(stageTime+v.off)%v.period;
+    if(ph<JET_ERUPT) out.push({x:v.x, state:"erupt", k:ph/JET_ERUPT, h:jetHeight(ph), vent:v});
+    else if(ph>=v.period-JET_WARN) out.push({x:v.x, state:"warn", k:(ph-(v.period-JET_WARN))/JET_WARN, h:0, vent:v});
+    else out.push({x:v.x, state:"idle", k:0, h:0, vent:v});
+  }
+  if(athleticState&&athleticState.eruptJets){
+    for(var j=0;j<athleticState.eruptJets.length;j++){ var ej=athleticState.eruptJets[j];
+      var age=(typeof ej.age==="number")? ej.age : stageTime-ej.start;
+      if(age<JET_WARN) out.push({x:ej.x, state:"warn", k:Math.max(0,age)/JET_WARN, h:0});
+      else out.push({x:ej.x, state:"erupt", k:(age-JET_WARN)/JET_ERUPT, h:jetHeight(age-JET_WARN)});
+    }
+  }
+  return out;
+}
 function updateAthleticHazards(dt){
   if(!athleticState||!game||game.over) return;
+  var A=athleticState;
+  var erupting=(A.eruptState==="active");
+  /* ---- v33: 大噴火 (great eruption) event, once mid-run ----
+     2.5 s of warning rumble, then ~6.3 s of shaking, a rising lava
+     lake, extra jets bursting across the screen (each with its own
+     warning glow) and a heavier meteor rain. Survivable on the
+     platforms; the lake never reaches the ground or the rocks. */
+  if(A.eruptState==="wait"&&stageTime>=A.eruptAt-150){
+    A.eruptState="warn";
+    floatTexts.push({x:camX+GW/2,y:96,txt:"🌋 大噴火が来る！ 足場の上で構えて！",life:110,color:"#ff6b5c"});
+    screenShake=Math.max(screenShake,7);
+    beep(120,0.3,"sawtooth",0.08); setTimeout(function(){ beep(120,0.3,"sawtooth",0.08); },260);
+  } else if(A.eruptState==="warn"){
+    screenShake=Math.max(screenShake,2.6);
+    if(stageTime>=A.eruptAt){
+      A.eruptState="active"; A.eruptT=380; A.eruptJetT=20; erupting=true;
+      floatTexts.push({x:camX+GW/2,y:96,txt:"🌋🌋 大噴火！！ 溶岩柱と隕石に注意！",life:110,color:"#ff5030"});
+      screenShake=17; beep(70,0.5,"sawtooth",0.1);
+      for(var em=0;em<4;em++) meteors.push({x:camX+120+Math.random()*(GW-200), y:-30-Math.random()*40, warn:50+em*15, vy:0});
+    }
+  } else if(A.eruptState==="active"){
+    A.eruptT-=dt;
+    screenShake=Math.max(screenShake,3.4);
+    A.eruptJetT-=dt;
+    if(A.eruptJetT<=0){
+      A.eruptJetT=46+Math.random()*22;
+      var jx=camX+100+Math.random()*(GW-200);
+      for(var tries=0;tries<4;tries++){ /* never burst right under a runner */
+        var clear=true;
+        game.fighters.forEach(function(f){ if(!f.dead&&Math.abs(f.x-jx)<58) clear=false; });
+        if(clear) break;
+        jx=camX+100+Math.random()*(GW-200);
+      }
+      A.eruptJets.push({x:jx, start:stageTime});
+      beep(200,0.1,"sine",0.035);
+    }
+    if(A.eruptT<=0){
+      A.eruptState="done";
+      floatTexts.push({x:camX+GW/2,y:96,txt:"🌋 大噴火がおさまった… ラストスパート！",life:95,color:"#ffb03a"});
+    }
+  }
+  if(A.eruptJets) A.eruptJets=A.eruptJets.filter(function(ej){ return stageTime-ej.start<JET_WARN+JET_ERUPT+12; });
+  var riseTarget=erupting?46:0;
+  A.lavaRise=Math.max(0,Math.min(46,(A.lavaRise||0)+Math.max(-0.32*dt,Math.min(0.5*dt,riseTarget-(A.lavaRise||0)))));
+  /* ---- v33: floating rocks sink underfoot, drop, then float back ---- */
+  PLATFORMS.forEach(function(p){
+    if(!p.rock) return;
+    if(p.gone){
+      p.respawnT-=dt;
+      if(p.respawnT<=0){ p.gone=0; p.standT=0; p.sink=0; p.y=p.baseY;
+        spawnParticles(p.x+p.w/2, 532-(A.lavaRise||0), "#ff9d3d", 8); }
+      return;
+    }
+    var stood=false;
+    game.fighters.forEach(function(f){ if(!f.dead&&f.respawn<=0&&f.onGround&&f.x>p.x-f.r*0.4&&f.x<p.x+p.w+f.r*0.4&&Math.abs(f.y+f.r-p.y)<9) stood=true; });
+    mobs.forEach(function(mb){ if(!mb.dead&&mb.onGround&&mb.x>p.x-mb.r*0.4&&mb.x<p.x+p.w+mb.r*0.4&&Math.abs(mb.y+mb.r-p.y)<9) stood=true; });
+    if(stood) p.standT+=dt*(erupting?1.25:1);
+    else p.standT=Math.max(0,p.standT-dt*0.7);
+    p.sink=Math.min(1,p.standT/150)*36;
+    p.y=p.baseY+p.sink;
+    if(p.standT>=150){
+      p.gone=1; p.respawnT=215; p.standT=0; p.sink=0; p.y=p.baseY;
+      spawnParticles(p.x+p.w/2, 532-(A.lavaRise||0), "#ff5a1a", 16);
+      beep(150,0.14,"sawtooth",0.05);
+    }
+  });
+  /* ---- v33: lava jets burn whoever the column catches ---- */
+  var jets=athleticJetList();
+  var surfY=532-(A.lavaRise||0);
+  jets.forEach(function(jt){
+    if(jt.vent){ /* soft hiss as the warning starts, if on screen */
+      if(jt.state==="warn"&&!jt.vent._warned){ jt.vent._warned=true;
+        if(jt.x>camX-40&&jt.x<camX+GW+40) beep(230,0.1,"sine",0.032); }
+      else if(jt.state==="idle") jt.vent._warned=false;
+    }
+    if(jt.state!=="erupt"||jt.h<70) return;
+    if(Math.random()<0.7) spawnParticles(jt.x+(Math.random()-0.5)*30, surfY-jt.h+8, "#ffb03a", 2);
+    var burn=function(o){
+      if(o.dead||o.respawn>0||(o._lavaCd||0)>0) return;
+      if(Math.abs(o.x-jt.x)<27&&o.y+o.r>surfY-jt.h+12&&o.y<surfY+6){
+        o._lavaCd=58;
+        applyHit(LAVA_SRC, o, 8, 6.8, o.x>=jt.x?1:-1, 0.5, 1.45);
+        spawnParticles(o.x, o.y+o.r*0.5, "#ff5a1a", 14);
+      }
+    };
+    game.fighters.forEach(burn);
+    mobs.forEach(burn);
+  });
+  game.fighters.forEach(function(f){ if(f._lavaCd>0) f._lavaCd-=dt; });
+  mobs.forEach(function(mb){ if(mb._lavaCd>0) mb._lavaCd-=dt; });
   /* meteors: the same falling-meteor system as the 流星群 random event;
-     the second half of the run gets a faster, sometimes doubled rain */
-  athleticState.meteorT-=dt;
-  if(athleticState.meteorT<=0){
-    athleticState.meteorT=(stageTime>900? 165:225)+Math.random()*90;
-    var n=(stageTime>900&&Math.random()<0.5)? 2:1;
+     the second half of the run gets a faster, sometimes doubled rain,
+     and the great eruption makes it heavier still */
+  A.meteorT-=dt;
+  if(A.meteorT<=0){
+    A.meteorT=erupting? 120+Math.random()*50 : (stageTime>900? 165:225)+Math.random()*90;
+    var n=erupting? 2 : ((stageTime>900&&Math.random()<0.5)? 2:1);
     for(var i=0;i<n;i++) meteors.push({x:camX+150+Math.random()*(GW-240), y:-30-Math.random()*36, warn:52+i*16, vy:0});
-    if(!athleticState.warnedMeteor){ athleticState.warnedMeteor=true; floatTexts.push({x:camX+GW/2,y:104,txt:"☄️ 隕石が降ってくる！ 赤い円から離れて！",life:85,color:"#ff8a5c"}); }
+    if(!A.warnedMeteor){ A.warnedMeteor=true; floatTexts.push({x:camX+GW/2,y:104,txt:"☄️ 隕石が降ってくる！ 赤い円から離れて！",life:85,color:"#ff8a5c"}); }
   }
   updateMeteors(dt);
   /* course enemies waiting ahead of the camera */
-  athleticState.mobT-=dt;
-  if(athleticState.mobT<=0){
-    athleticState.mobT=290+Math.random()*130;
-    var alive=0; for(var k=0;k<mobs.length;k++) if(!mobs[k].dead) alive++;
+  A.mobT-=dt;
+  if(A.mobT<=0){
+    A.mobT=(stageTime>1200? 250:290)+Math.random()*120;
+    var alive=0;
+    for(var k=0;k<mobs.length;k++) if(!mobs[k].dead) alive++;
     if(alive<3) spawnCourseMob();
+  }
+  /* v33: the fire-spitting enemy arrives on its own timer — first at
+     ~6 s, then every ~7-9 s, two at once in the final stretch */
+  A.fireT-=dt;
+  if(A.fireT<=0){
+    A.fireT=(stageTime>1200? 360:440)+Math.random()*110;
+    var aliveFire=0, aliveAll=0;
+    for(var k2=0;k2<mobs.length;k2++) if(!mobs[k2].dead){ aliveAll++; if(mobs[k2].fire) aliveFire++; }
+    if(aliveAll<5&&aliveFire<(stageTime>1200?2:1)) spawnFireMob();
   }
   updateMobs(dt);
 }
@@ -6578,7 +6885,7 @@ function stepFighter(f, inp, foes, dt){
   if(game && game.evWindT>0 && f.respawn<=0) f.x+=game.evWindDir*1.15*dt;
   var wasGround=f.onGround; f.onGround=false;
   if(f.vy>=0 && f.dropT<=0){
-    for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i];
+    for(var i=0;i<PLATFORMS.length;i++){ var p=PLATFORMS[i]; if(p.gone) continue; /* v33: sunken rock */
       if(f.x>p.x-f.r*0.55 && f.x<p.x+p.w+f.r*0.55){
         var top=p.y;
         if(f.y+f.r>=top && f.y+f.r<=top+Math.max(18,f.vy*dt+14)){
@@ -7125,7 +7432,7 @@ function frame(now){
           }
         }
         if(hitDone && pr.kind!=="wave"){ projectiles.splice(i,1); continue; }
-        if(pr.life<=0||pr.x<-20||pr.x>GW+20) projectiles.splice(i,1);
+        if(pr.life<=0||pr.x<(isScroll()?camX-60:-20)||pr.x>(isScroll()?camX+GW+60:GW+20)) projectiles.splice(i,1); /* v33: scroll-aware cull so shots live on the course */
       }
       // timer
       if(MATCH_TIME!==0){ var elapsed=stageTime/60; matchTime=Math.max(0,MATCH_TIME-elapsed); }
@@ -7387,6 +7694,63 @@ function updateHud(){
   var m=Math.floor(matchTime/60), s=Math.floor(matchTime%60); if(MATCH_TIME===0){ $("timerLabel").textContent="∞"; return; }
   $("timerLabel").textContent=m+":"+(s<10?"0":"")+s;
 }
+/* v33: rock sink/gone as the renderer should show it — live state on
+   the course, snapshot state during a replay */
+function rockVisual(p){
+  if(athleticState&&athleticState.rockState){
+    var v=athleticState.rockState[Math.round(p.x)];
+    if(v) return v;
+  }
+  return [p.sink||0, p.gone?1:0];
+}
+/* v33: lava jet columns + their warning glow, in world coordinates */
+function drawLavaJets(ctx, now, lavaY){
+  athleticJetList().forEach(function(jt){
+    if(jt.x<camX-70||jt.x>camX+GW+70) return;
+    if(jt.state==="idle"){
+      ctx.save(); ctx.fillStyle="rgba(255,210,31,.5)";
+      var bub=3+Math.sin(now/240+jt.x)*1.6;
+      ctx.beginPath(); ctx.arc(jt.x, lavaY+3, Math.max(1.4,bub), 0, Math.PI*2); ctx.fill();
+      ctx.restore();
+      return;
+    }
+    if(jt.state==="warn"){
+      var pulse=0.55+0.45*Math.sin(now/55);
+      ctx.save();
+      ctx.fillStyle="rgba(255,90,26,"+(0.35+0.4*jt.k*pulse)+")";
+      ctx.beginPath(); ctx.ellipse(jt.x, lavaY+2, 30+16*jt.k, 8+4*jt.k, 0, 0, Math.PI*2); ctx.fill();
+      ctx.strokeStyle="rgba(255,80,60,.95)"; ctx.lineWidth=3;
+      ctx.beginPath(); ctx.ellipse(jt.x, lavaY+2, 34+14*jt.k, 10+4*jt.k, 0, 0, Math.PI*2); ctx.stroke();
+      ctx.fillStyle="#ffd21f";
+      for(var b=0;b<4;b++){ var bx=jt.x-18+b*12+Math.sin(now/90+b*2)*3;
+        ctx.beginPath(); ctx.arc(bx, lavaY-4-((now/9+b*17)%26), 2.6+b%2, 0, Math.PI*2); ctx.fill(); }
+      ctx.fillStyle="#ff6b5c"; ctx.font="900 19px sans-serif"; ctx.textAlign="center";
+      ctx.fillText("！", jt.x, lavaY-34-6*jt.k);
+      ctx.restore();
+      return;
+    }
+    /* erupting column */
+    var h=jt.h, top=lavaY-h;
+    ctx.save();
+    ctx.shadowColor="#ff5a1a"; ctx.shadowBlur=18;
+    var grd2=ctx.createLinearGradient(0,top,0,lavaY);
+    grd2.addColorStop(0,"#ffd21f"); grd2.addColorStop(0.35,"#ff8a1a"); grd2.addColorStop(1,"#e83a08");
+    ctx.fillStyle=grd2;
+    ctx.beginPath();
+    ctx.moveTo(jt.x-21,lavaY+4);
+    ctx.quadraticCurveTo(jt.x-13,top+h*0.45,jt.x-8,top+10);
+    ctx.quadraticCurveTo(jt.x,top-9,jt.x+8,top+10);
+    ctx.quadraticCurveTo(jt.x+13,top+h*0.45,jt.x+21,lavaY+4);
+    ctx.closePath(); ctx.fill();
+    ctx.shadowBlur=0;
+    ctx.fillStyle="rgba(255,240,180,.9)";
+    ctx.beginPath(); ctx.ellipse(jt.x, top+h*0.42, 6.5, h*0.34, 0, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle="#ffb03a";
+    for(var d2=0;d2<5;d2++){ var dx2=Math.sin(now/70+d2*2.4+jt.x)*24;
+      ctx.beginPath(); ctx.arc(jt.x+dx2, top+14+((now/6+d2*37)%Math.max(20,h-24)), 3+(d2%3), 0, Math.PI*2); ctx.fill(); }
+    ctx.restore();
+  });
+}
 function drawGame(now){
   var cv=$("gameCanvas"), ctx=cv.getContext("2d");
   ctx.save(); if(screenShake>0){ ctx.translate((Math.random()-0.5)*screenShake,(Math.random()-0.5)*screenShake); screenShake*=0.82; if(screenShake<0.4)screenShake=0; }
@@ -7408,16 +7772,33 @@ function drawGame(now){
   ctx.save(); ctx.translate(-camX,0);
   // platforms
   PLATFORMS.forEach(function(p){
+    if(p.rock){ /* v33: floating rock of a lava crossing */
+      var rk=rockVisual(p), sink=rk[0], gone=rk[1];
+      var ry=p.baseY+sink, jitter=sink>11? (Math.random()-0.5)*3 : 0;
+      ctx.save();
+      if(gone) ctx.globalAlpha=0.22;
+      ctx.fillStyle="#4a3436"; roundRect(ctx,p.x+jitter,ry,p.w,p.h+7,8); ctx.fill();
+      ctx.fillStyle="#6e4a3a"; roundRect(ctx,p.x+3+jitter,ry,p.w-6,7,4); ctx.fill();
+      ctx.strokeStyle=sink>11? "#ff7a1a" : "rgba(255,150,60,.55)"; ctx.lineWidth=2;
+      ctx.beginPath();
+      ctx.moveTo(p.x+p.w*0.22+jitter,ry+4); ctx.lineTo(p.x+p.w*0.38+jitter,ry+13); ctx.lineTo(p.x+p.w*0.3+jitter,ry+20);
+      ctx.moveTo(p.x+p.w*0.66+jitter,ry+3); ctx.lineTo(p.x+p.w*0.56+jitter,ry+12); ctx.lineTo(p.x+p.w*0.72+jitter,ry+19);
+      ctx.stroke();
+      ctx.restore();
+      return;
+    }
     ctx.fillStyle=p.main?"#46587a":"#3c4e6e"; roundRect(ctx,p.x,p.y,p.w,p.h,7); ctx.fill();
     ctx.fillStyle="#ffd21f"; ctx.fillRect(p.x+4,p.y,p.w-8,4);
     ctx.fillStyle="rgba(0,0,0,.25)"; ctx.fillRect(p.x+4,p.y+p.h-5,p.w-8,5);
   });
   if(SID==="volcano"){ ctx.fillStyle="#ff5a1a"; ctx.fillRect(0,522,GW,18); ctx.fillStyle="#ffd21f"; ctx.fillRect(0,522,GW,4); }
   if(MODE==="athletic"){ /* v26: the volcano athletic course runs over a lava lake */
-    ctx.fillStyle="#ff5a1a"; ctx.fillRect(camX-60,532,GW+120,90);
-    ctx.fillStyle="#ffd21f"; ctx.fillRect(camX-60,532,GW+120,5);
+    var lavaY=532-((athleticState&&athleticState.lavaRise)||0); /* v33: rises in the great eruption */
+    ctx.fillStyle="#ff5a1a"; ctx.fillRect(camX-60,lavaY,GW+120,GH-lavaY+40);
+    ctx.fillStyle="#ffd21f"; ctx.fillRect(camX-60,lavaY,GW+120,5);
     ctx.fillStyle="rgba(255,210,31,.75)";
-    for(var lb=0;lb<7;lb++){ var lx=camX+((lb*167+Math.floor(stageTime*0.7))%(GW+40))-20; ctx.beginPath(); ctx.arc(lx, 552+((lb*53)%52), 4+(lb%3)*2, 0, Math.PI*2); ctx.fill(); }
+    for(var lb=0;lb<7;lb++){ var lx=camX+((lb*167+Math.floor(stageTime*0.7))%(GW+40))-20; ctx.beginPath(); ctx.arc(lx, lavaY+20+((lb*53)%52), 4+(lb%3)*2, 0, Math.PI*2); ctx.fill(); }
+    drawLavaJets(ctx, now, lavaY); /* v33 */
   }
   // items
   items.forEach(function(it){ ctx.save(); ctx.shadowColor="#ffd21f"; ctx.shadowBlur=12; ctx.font="30px sans-serif"; ctx.textAlign="center"; ctx.fillText(it.emoji,it.x,it.y+10); ctx.restore(); });
@@ -7523,8 +7904,21 @@ function drawGame(now){
       if(mb.invuln>0 && Math.floor(now/90)%2===0){ ctx.save(); ctx.globalAlpha=0.45; drawFighterShape(ctx,mb.char,mb.x,mb.y,mb.r,mb.facing,now,mb); ctx.restore(); }
       else drawFighterShape(ctx,mb.char,mb.x,mb.y,mb.r,mb.facing,now,mb);
       if(mb.shield){ ctx.save(); ctx.strokeStyle="rgba(120,200,255,.9)"; ctx.fillStyle="rgba(90,170,255,.18)"; ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(mb.x,mb.y,mb.r+9,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.restore(); }
+      if(mb.fire){ /* v33: flame ring + charging fireball telegraph */
+        ctx.save();
+        ctx.strokeStyle="rgba(255,122,26,.85)"; ctx.lineWidth=2.5; ctx.shadowColor="#ff7a1a"; ctx.shadowBlur=10;
+        ctx.beginPath(); ctx.arc(mb.x,mb.y,mb.r+7+Math.sin(now/130)*2,0,Math.PI*2); ctx.stroke();
+        if(mb.chargeT>0){
+          var ck=1-Math.max(0,mb.chargeT)/34;
+          ctx.fillStyle="#ffb03a";
+          ctx.beginPath(); ctx.arc(mb.x+mb.facing*(mb.r+9), mb.y-6, 4+11*ck, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle="#fff3c4";
+          ctx.beginPath(); ctx.arc(mb.x+mb.facing*(mb.r+9), mb.y-6, 2+5*ck, 0, Math.PI*2); ctx.fill();
+        }
+        ctx.restore();
+      }
       ctx.fillStyle="#fff"; ctx.font="800 11px sans-serif"; ctx.textAlign="center";
-      ctx.fillText(mb.char.name, mb.x, mb.y-mb.r-16);
+      ctx.fillText((mb.fire?"🔥":"")+mb.char.name, mb.x, mb.y-mb.r-16);
       ctx.font="900 11px sans-serif"; ctx.fillStyle=mb.pct>100? "#ff4757" : mb.pct>55? "#ffd21f" : "#baffd9";
       ctx.fillText(Math.floor(mb.pct)+"%", mb.x, mb.y-mb.r-3);
     });
@@ -7588,6 +7982,16 @@ function drawGame(now){
   // v22: active random-event banners (wind / low gravity)
   if(game.evWindT>0){ ctx.fillStyle="rgba(126,232,250,.9)"; ctx.font="900 24px sans-serif"; ctx.textAlign="center"; ctx.fillText(game.evWindDir<0? "🍃 ◀◀◀ 突風" : "突風 ▶▶▶ 🍃", camX+GW/2, 56); }
   if(game.evGravT>0){ ctx.fillStyle="rgba(165,180,255,.9)"; ctx.font="900 24px sans-serif"; ctx.textAlign="center"; ctx.fillText("🌌 低重力中", camX+GW/2, game.evWindT>0? 88 : 56); }
+  if(MODE==="athletic"&&athleticState&&(athleticState.eruptState==="warn"||athleticState.eruptState==="active")){
+    /* v33: great-eruption banner */
+    ctx.save();
+    ctx.globalAlpha=0.75+0.25*Math.sin(now/110);
+    ctx.fillStyle=athleticState.eruptState==="warn"? "#ffb03a" : "#ff5030";
+    ctx.font="900 27px sans-serif"; ctx.textAlign="center";
+    ctx.shadowColor="#ff5a1a"; ctx.shadowBlur=14;
+    ctx.fillText(athleticState.eruptState==="warn"? "🌋 大噴火が来る…！" : "🌋 大噴火中！！", camX+GW/2, 52);
+    ctx.restore();
+  }
   // advancing wall of the scroll stage (touching it is a KO)
   if(isScroll()){
     var wpulse=0.42+Math.sin(now/140)*0.16;
@@ -7714,7 +8118,7 @@ function rpSample(force){
   if(MODE==="horde"||MODE==="athletic"){
     for(var mi=0;mi<mobs.length&&mb.length<16;mi++){
       var m=mobs[mi]; if(m.dead) continue;
-      mb.push([mi, rpMobCharIdx(rec,m), rpR1(m.r)].concat(rpFighterTuple(m)));
+      mb.push([mi, rpMobCharIdx(rec,m), rpR1(m.r)].concat(rpFighterTuple(m)).concat([m.fire?1:0, rpR1(m.chargeT||0)])); /* v33: fire enemy */
     }
   }
   var boss=null;
@@ -7741,7 +8145,16 @@ function rpSample(force){
     met:meteors.slice(0,20).map(function(mt){ return [rpR1(mt.x),rpR1(mt.y),rpR1(mt.warn||0),rpR2(mt.vy||0)]; }),
     ft:floatTexts.slice(0,8).map(function(t){ return [rpR1(t.x),rpR1(t.y),t.txt,t.color,rpR1(t.life)]; }),
     horde:(MODE==="horde"&&hordeState)? [hordeState.kills,hordeState.total] : null,
-    athKills:(MODE==="athletic"&&athleticState)? athleticState.kills : 0
+    athKills:(MODE==="athletic"&&athleticState)? athleticState.kills : 0,
+    /* v33: great-eruption state so the replay shows the banner, the
+       rising lake, the extra jets and the sinking rocks (the crossing
+       vents themselves are stageTime functions and need no recording) */
+    ath:(MODE==="athletic"&&athleticState)? [
+      athleticState.eruptState==="warn"?1 : athleticState.eruptState==="active"?2 : athleticState.eruptState==="done"?3 : 0,
+      rpR1(athleticState.lavaRise||0),
+      (athleticState.eruptJets||[]).slice(0,10).map(function(ej){ return [rpR1(ej.x), rpR1(stageTime-ej.start)]; }),
+      PLATFORMS.filter(function(p){ return p.rock; }).slice(0,10).map(function(p){ return [Math.round(p.x), rpR1(p.sink||0), p.gone?1:0]; })
+    ] : null
   });
 }
 /* Event detection by diffing live state against the previous tick.
@@ -7794,6 +8207,12 @@ function rpDiffEvents(){
         var key="ath"+s;
         if(!rec.mileDone[key]&&t>=s){ rec.mileDone[key]=1; rec.events.push({t:rpR2(t), type:"mile", kind:"athletic", sec:s}); }
       });
+      /* v33: the great eruption is commentary material */
+      if(athleticState){
+        if(athleticState.eruptState==="warn"&&!rec.mileDone.eruptWarn){ rec.mileDone.eruptWarn=1; rec.events.push({t:rpR2(t), type:"mile", kind:"eruptionWarn"}); }
+        if(athleticState.eruptState==="active"&&!rec.mileDone.eruption){ rec.mileDone.eruption=1; rec.events.push({t:rpR2(t), type:"mile", kind:"eruption"}); }
+        if(athleticState.eruptState==="done"&&!rec.mileDone.eruptionEnd){ rec.mileDone.eruptionEnd=1; rec.events.push({t:rpR2(t), type:"mile", kind:"eruptionEnd"}); }
+      }
     }
   }
   rec.prev=cur;
@@ -7913,7 +8332,7 @@ function rpBuildCommentary(rp){
   } else if(rp.mode==="horde"){
     intro="雑魚討伐スタート！目標は"+rp.hordeTotal+"体、"+names[0]+"たちチームで蹴散らせ！";
   } else if(rp.mode==="athletic"){
-    intro="火山アスレチック開始！残機1で30秒、敵と隕石をかわして耐え抜けるか！";
+    intro="火山アスレチック開始！残機1で30秒、溶岩渡りと大噴火、火を放つ敵をかわして耐え抜けるか！";
   } else if(rp.isEight){
     intro="禁断の8人モード開始！入り乱れる大乱闘、最後に立つのはだれだ！";
   } else if(rp.mode==="tourney"){
@@ -7928,7 +8347,7 @@ function rpBuildCommentary(rp){
   add(0,5,intro);
   if(rp.mode==="dragon") add(2.5,1,"ボスのHPを削り切れば討伐成功。ダウンした瞬間の集中攻撃が鍵になります！");
   else if(rp.mode==="horde") add(2.5,1,"雑魚は軽くてよく飛びます。端へ追い込んでスマッシュで送り出しましょう！");
-  else if(rp.mode==="athletic") add(2.5,1,"左の壁に追いつかれたら脱落。前へ、前へ進み続けましょう！");
+  else if(rp.mode==="athletic") add(2.5,1,"左の壁に追いつかれたら脱落。浮き岩は沈むので立ち止まらず、溶岩の泡が噴出の合図です！");
   else add(2.5,1,"ストック"+rp.stocksSetting+"、制限時間"+(rp.matchTimeSetting===0? "なし" : Math.round(rp.matchTimeSetting/60)+"分")+"。蓄積％がたまるほど遠くへ吹っ飛びます！");
 
   /* event lines */
@@ -8000,6 +8419,9 @@ function rpBuildCommentary(rp){
       else if(e.kind==="stagger") add(e.t,3,"ボスがダウン！今が集中攻撃のチャンスだ！");
       else if(e.kind==="horde") add(e.t,2,"撃破"+e.kills+"体！残り"+(e.total-e.kills)+"体、チームの連携が光る！");
       else if(e.kind==="athletic") add(e.t,2,e.sec+"秒経過！残り"+(30-e.sec)+"秒、耐え抜け！");
+      else if(e.kind==="eruptionWarn") add(e.t,4,"山がうなり始めた…大噴火が来る！足場の上で構えろ！");
+      else if(e.kind==="eruption") add(e.t,5,"大噴火だああ！溶岩柱が次々に噴き上がる、隕石も降り注ぐ！");
+      else if(e.kind==="eruptionEnd") add(e.t,3,"大噴火がおさまった！ここからラストスパート、耐え抜け！");
     } else if(e.type==="timeup"){
       add(e.t,5,"ここでタイムアップ！勝敗は判定に入ります！");
     }
@@ -8326,10 +8748,11 @@ function rpRender(){
   b.mb.forEach(function(m){ mobByIdx[m[0]]=m; });
   mobs=a.mb.map(function(m){
     var bm=mobByIdx[m[0]];
-    var tu=bm? rpInterpTuple(m.slice(3), bm.slice(3), u) : m.slice(3);
+    var tu=bm? rpInterpTuple(m.slice(3,23), bm.slice(3,23), u) : m.slice(3,23);
     var f={slot:m[0], r:m[2], team:null, _hudCache:"", _hudPct:0};
     rpApplyTuple(f, tu, rp.mobChars[m[1]]||rp.fighters[0].char);
     f.isMob=true;
+    f.fire=!!m[23]; f.chargeT=m[24]||0; /* v33 */
     return f;
   });
   RP.mobs=mobs;
@@ -8353,6 +8776,15 @@ function rpRender(){
     .filter(function(t){ return t.life>0; });
   particles=[];
   if(hordeState&&a.horde){ hordeState.kills=a.horde[0]; hordeState.total=a.horde[1]; }
+  if(a.ath){ /* v33: eruption / lava rise / extra jets / rock sink */
+    var rockState={};
+    (a.ath[3]||[]).forEach(function(rk){ rockState[rk[0]]=[rk[1], rk[2]]; });
+    athleticState={kills:a.athKills||0,
+      eruptState:a.ath[0]===1?"warn" : a.ath[0]===2?"active" : a.ath[0]===3?"done" : "wait",
+      lavaRise:rpLerp(a.ath[1], (b.ath? b.ath[1] : a.ath[1]), u),
+      eruptJets:(a.ath[2]||[]).map(function(ej){ return {x:ej[0], age:ej[1]+u*dtTicks}; }),
+      rockState:rockState};
+  } else if(athleticState){ athleticState={kills:a.athKills||0}; }
   FRAME_DT=1;
   drawGame(RP.t*1000);
   updateHud();
